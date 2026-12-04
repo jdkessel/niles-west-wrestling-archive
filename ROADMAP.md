@@ -13,7 +13,6 @@ Answer any time, in any order — even a one-word reply helps.
 
 1. **Sheet cleanup method:** connect the Google Sheets connector so Claude can fix the Sheet directly, or get step-by-step instructions to do it yourself?
 2. **Possible same person:** Who is `R, Lee,` (Accolades)? Is `C Friedman` = Chuck Friedman?
-3. **Sheet Batch 5 (awaiting OK):** add 12 Porter state bouts (1977 Bob x3, 1977 Bill x4, 1978 Bill x5) to IndividualMatches from IHSA brackets; optionally fix 1977/1978 State event dates to Feb 25, 1977 / Feb 24, 1978.
 8. **Tournament index?** Suggested: a Tournaments page grouping recurring tournaments (Rus Erb, Barrington, Lake Park, Mahomet-Seymour...) with NW place each year.
 4. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
 5. **Custom domain** (e.g. nileswestwrestling.com, ~$12/yr)? Want one?
@@ -58,6 +57,8 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-03 — Site: wrestler pages list **all** recorded matches (not just ones with video) with a "N on video" count; JV / Frosh / Soph tag on match rows; head-to-head and search include bouts without video.
+- 2026-12-03 — **Sheet Batch 5 applied**: 12 Porter state bouts from IHSA brackets added to IndividualMatches (Match 2589-2600); 1977/1978 State event dates set to 1977-02-25 / 1978-02-24.
 - 2026-12-03 — **Sheet Batch 4 applied** (from IHSA brackets): Accolades + Bob Porter 1976-77 State Qualifier 105; Bill Porter 1976-77 State Placer 2nd 112; Bill Porter 1977-78 State Placer 3rd 119. Final records: Bill 34-2-0 (76-77), 36-1-0 (77-78); Bob 25-3-0 (76-77).
 - 2026-12-03 — Search: finds events by where they were held (e.g. "mahomet" → Bulldog Invitational at Mahomet-Seymour), shows bouts vs. matching schools, ignores hyphens/periods and Saint/St.
 - 2026-12-03 — Season_Stats: 3 rows `Eric Hildebrandt (1996)` → `Erik Hildebrandt (1996)` (rows 60, 159, 355). Data check down to 1 (C Friedman).

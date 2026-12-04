@@ -168,6 +168,7 @@ function build(t) {
     w.won = sumN(w.stats, 'won'); w.lost = sumN(w.stats, 'lost'); w.tied = sumN(w.stats, 'tied');
     w.recIncomplete = w.stats.some(s => s.won == null || s.lost == null);
     w.videos = w.matches.filter(m => m.video?.url).length;
+    w.bouts = w.matches.filter(m => !m.mtype || m.mtype === 'Match').length;
   }
   DB.seasonList = [...DB.seasons.values()].sort((a, b) => a.start - b.start);
 
@@ -178,7 +179,7 @@ function build(t) {
     if (!DB.opps.has(e.opp)) DB.opps.set(e.opp, { name: e.opp, events: [], bouts: [] });
     DB.opps.get(e.opp).events.push(e);
   }
-  for (const m of DB.matches) { const o = DB.opps.get(m.oppSchool); if (o && m.video?.url && m.w) o.bouts.push(m); }
+  for (const m of DB.matches) { const o = DB.opps.get(m.oppSchool); if (o && m.w && (!m.mtype || m.mtype === 'Match')) o.bouts.push(m); }
   for (const o of DB.opps.values()) {
     o.events.sort(byDate);
     const v = o.events.filter(e => e.level === 'Varsity' && /^[WLT]$/.test(e.result));
@@ -248,6 +249,8 @@ const sLink = s => s ? `<a href="#/s/${enc(s.id)}">${esc(s.id)}</a>` : '';
 const oppName = n => (n || '').replace(/\s+High School$/i, '');
 const oLink = n => DB.opps?.has(n) ? `<a href="#/o/${enc(n)}">${esc(oppName(n))}</a>` : esc(oppName(n));
 const pct3 = v => v == null ? '—' : v.toFixed(3).replace(/^0/, '');
+const LVL_SHORT = { JV: 'JV', Freshman: 'Frosh', Sophomore: 'Soph' };
+const lvlTag = e => e && e.level && e.level !== 'Varsity' ? ` <span class="lvl" title="${esc(e.level)}">${esc(LVL_SHORT[e.level] || e.level)}</span>` : '';
 const eTitle = e => !e ? '' : e.type === 'Dual' ? `vs. ${e.opp || 'Unknown'}` : (e.name || e.opp || 'Tournament');
 function eResult(e) {
   if (e.type === 'Dual' && e.result) return `${badge(e.result)} ${e.nw || e.os ? `<b>${esc(e.nw)}–${esc(e.os)}</b>` : ''}`;
@@ -261,8 +264,8 @@ function crumbs(...parts) { return `<div class="crumbs">${parts.join(' › ')}</
 
 function matchRow(m, opts = {}) {
   const e = m.event, d = e?.date;
-  const who = opts.showWrestler ? `<div class="title">${esc(m.w ? m.w.name : m.label)}${m.weight ? ` <span class="muted small">${esc(m.weight)}</span>` : ''}</div>`
-    : `<div class="title">${esc(eTitle(e))}</div>`;
+  const who = opts.showWrestler ? `<div class="title">${esc(m.w ? m.w.name : m.label)}${m.weight ? ` <span class="muted small">${esc(m.weight)}</span>` : ''}${opts.noLevel ? '' : lvlTag(e)}</div>`
+    : `<div class="title">${esc(eTitle(e))}${lvlTag(e)}</div>`;
   const oppBits = [m.opp, m.oppSchool].filter(Boolean).join(', ');
   const kind = m.mtype && m.mtype !== 'Match' ? m.mtype : m.round;
   const sub = [opts.showWrestler ? (oppBits ? 'vs. ' + oppBits : '') : (m.opp ? 'vs. ' + m.opp : ''), kind, m.rtype, m.score && m.oscore ? `${m.score}–${m.oscore}` : '', m.time]
@@ -310,7 +313,7 @@ function search(q) {
   const seasons = DB.seasonList.filter(s => hit(`${s.id} ${s.team || ''}`)).slice(0, 10);
   const opps = DB.matches.filter(m => m.opp && hit(m.opp)).slice(0, 25);
   // bouts against a school (Opp_School), newest first — e.g. "mahomet" finds every bout vs. Mahomet-Seymour
-  const vsAll = DB.matches.filter(m => m.w && m.video?.url && m.oppSchool && hit(m.oppSchool) && !opps.includes(m))
+  const vsAll = DB.matches.filter(m => m.w && (!m.mtype || m.mtype === 'Match') && m.oppSchool && hit(m.oppSchool) && !opps.includes(m))
     .sort((a, b) => (b.event?.date || 0) - (a.event?.date || 0));
   const coaches = DB.coachList.filter(c => hit(c.name));
   const schools = DB.oppList.filter(o => hit(o.name)).slice(0, 10);
@@ -336,12 +339,12 @@ function renderResults(r) {
   return h;
 }
 function wrestlerRow(w) {
-  const bits = [w.cls ? `Class of ${w.cls}` : '', w.stats.length ? `${record(w.won, w.lost, w.tied)} career` : '', w.videos ? `${w.videos} video${w.videos > 1 ? 's' : ''}` : '', w.accolades.length ? `🏅 ${w.accolades.length}` : ''].filter(Boolean).join(' · ');
+  const bits = [w.cls ? `Class of ${w.cls}` : '', w.stats.length ? `${record(w.won, w.lost, w.tied)} career` : '', w.bouts ? `${w.bouts} match${w.bouts > 1 ? 'es' : ''}` : '', w.accolades.length ? `🏅 ${w.accolades.length}` : ''].filter(Boolean).join(' · ');
   return `<a class="row" href="#/w/${enc(w.key)}"><div class="avatar">${esc(initials(w.name))}</div><div class="main"><div class="title">${esc(w.name)}</div><div class="sub">${bits}</div></div>${CHEV}</a>`;
 }
 function eventRow(e) {
   const d = e.date;
-  const sub = [e.type === 'Dual' ? e.name : '',e.level !== 'Varsity' ? e.level : '', e.host ? '@ ' + e.host : '', e.matches.length ? `${e.matches.length} bouts on video` : ''].filter(Boolean).join(' · ');
+  const sub = [e.type === 'Dual' ? e.name : '',e.level !== 'Varsity' ? e.level : '', e.host ? '@ ' + e.host : '', e.matches.length ? `${e.matches.length} bout${e.matches.length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
   return `<a class="row" href="#/e/${enc(e.id)}">${d ? `<div class="when" style="flex:none;width:46px;text-align:center;font-size:.72rem;color:var(--muted);line-height:1.1">${MONTHS[d.getMonth()]}<b style="display:block;font-size:1.05rem;color:var(--ink)">${d.getDate()}</b>${d.getFullYear()}</div>` : ''}
     <div class="main"><div class="title">${esc(eTitle(e))}</div><div class="sub">${esc(sub) || '&nbsp;'}</div></div>${eResult(e)}${e.video || e.matches.length ? ' <span title="Video available">🎥</span>' : ''}</a>`;
 }
@@ -448,15 +451,15 @@ function pageWrestler(key, params) {
   <div class="tiles">
     <div class="tile"><b>${w.stats.length ? recTile[0] : known.length ? record(...['W', 'L', 'T'].map(o => known.filter(m => m.outcome === o).length)) : '—'}</b><span>${w.stats.length ? recTile[1] : 'record (from video)'}</span></div>
     <div class="tile"><b>${falls ?? '—'}</b><span>falls</span></div>
-    <div class="tile"><b>${w.videos}</b><span>matches on video</span></div>
+    <div class="tile"><b>${w.bouts}</b><span>matches${w.videos ? ` · ${w.videos} on video` : ''}</span></div>
     <div class="tile"><b>${w.accolades.length}</b><span>honors</span></div>
   </div>
   ${w.accolades.length ? `<h2>Honors</h2><div>${[...w.accolades].sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="#/s/${enc(a.season?.id || '')}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div>` : ''}
   ${w.stats.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}` : ''}
-  <h2>Matches on video</h2>
+  <h2>Matches${w.matches.length ? ` <span class="muted small">· ${w.matches.length}${w.videos < w.matches.length ? ` · ${w.videos} on video` : ''}</span>` : ''}</h2>
   ${w.matches.length ? [...bySeason].map(([sid, ms]) => `<h3 style="margin-top:14px">${DB.seasons.has(sid) ? sLink(DB.seasons.get(sid)) + yrTag(w, DB.seasons.get(sid)) : esc(sid)} <span class="muted small">· ${ms.length}</span></h3>
     <div class="list">${ms.map(m => matchRow(m).replace('<div class="row match"', `<div class="row match" ${m.id === hl ? 'id="hl" style="background:var(--gold-soft)"' : ''}`)).join('')}</div>`).join('')
-    : '<div class="card empty">No match videos tagged for this wrestler yet.</div>'}`;
+    : '<div class="card empty">No individual matches recorded for this wrestler yet.</div>'}`;
 
   if (w.stats.length) fillTable('ws', [
     { k: 'season', h: 'Season', v: r => r.season?.start || 0, html: r => sLink(r.season), cls: 'lead' },
@@ -509,7 +512,7 @@ function pageSeason(id) {
     <div class="tile"><b>${esc(s.dual || (() => { const d = s.events.filter(e => e.type === 'Dual' && e.level === 'Varsity'); const c = o => d.filter(e => e.result === o).length; return c('W') + c('L') + c('T') ? record(c('W'), c('L'), c('T')) : '—'; })())}</b><span>dual record</span></div>
     <div class="tile"><b>${esc(s.conf || '—')}</b><span>conference finish</span></div>
     <div class="tile"><b>${s.events.length}</b><span>events</span></div>
-    <div class="tile"><b>${s.events.reduce((n, e) => n + e.matches.length, 0)}</b><span>bouts on video</span></div>
+    <div class="tile"><b>${s.events.reduce((n, e) => n + e.matches.length, 0)}</b><span>bouts recorded</span></div>
   </div>
   ${s.recap ? `<div class="card" style="margin-top:12px">${esc(s.recap)}</div>` : ''}
   ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3>${honorIcon(t)} ${esc(t)}</h3>${ws.map(x => wLink(x) + (schoolYr(x, s) ? ` <span class="muted small">${schoolYr(x, s)}</span>` : '')).join(', ')}</div>`).join('')}</div>` : ''}
@@ -543,7 +546,7 @@ function pageEvent(id) {
   <div style="margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${eResult(e)} ${e.video ? watchBtn(e.video, 'Watch full meet') : ''}
     ${e.type === 'Dual' && DB.opps.has(e.opp) ? `<a class="chip" href="#/o/${enc(e.opp)}">All-time vs. ${esc(oppName(e.opp))} · ${record(DB.opps.get(e.opp).won, DB.opps.get(e.opp).lost, DB.opps.get(e.opp).tied)}</a>` : ''}</div>
   <h2>Bouts${e.matches.length ? ` <span class="muted small">· ${e.matches.length}</span>` : ''}</h2>
-  ${e.matches.length ? `<div class="list">${e.matches.map(m => matchRow(m, { showWrestler: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : '<div class="card empty">No individual bouts recorded for this event.</div>'}`;
+  ${e.matches.length ? `<div class="list">${e.matches.map(m => matchRow(m, { showWrestler: true, noLevel: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : '<div class="card empty">No individual bouts recorded for this event.</div>'}`;
 }
 
 function pageRecords(params) {
@@ -646,7 +649,7 @@ function pageOpp(name) {
   </div>
   <h2>Every dual <span class="muted small">· ${evs.length}</span></h2>
   <div class="list">${evs.map(eventRow).join('')}</div>
-  ${o.bouts.length ? `<h2>Bouts on video vs. ${esc(oppName(o.name))} <span class="muted small">· ${o.bouts.length}</span></h2>
+  ${o.bouts.length ? `<h2>Bouts vs. ${esc(oppName(o.name))} <span class="muted small">· ${o.bouts.length}</span></h2>
     <p class="muted small">Includes tournaments, not just duals.</p>
     <div class="list">${o.bouts.slice(0, nb).map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>
     ${o.bouts.length > nb ? `<details><summary class="btn" style="margin-top:10px">Show all ${o.bouts.length}</summary><div class="list">${o.bouts.slice(nb).map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div></details>` : ''}` : ''}`;
