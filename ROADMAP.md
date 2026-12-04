@@ -33,7 +33,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] Sheet changes Batch 1 — **APPROVED** (#1–4, #6; #5 Robert Mueller pending John's look at the evidence). Waiting on: Sheets connector + edit link.
+- [ ] Sheet changes Batch 1 — **APPROVED** (all 6 items incl. #5 Robert Mueller). Waiting on: Sheets connector + edit link.
 - [ ] Batch 2 adds: merge Korkmaz — Match_ID 138 `Karem Korkmaz? ()` → `Kerem Korkmaz ()`, delete Roster row `Karem Korkmaz?` (needs approval)
 - [ ] John: add "New archive →" link/banner to the Google Site home page
 - [ ] Data cleanup Priority 1: fix 13 broken YouTube links; make 17 Event IDs unique
