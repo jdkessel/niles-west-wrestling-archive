@@ -45,11 +45,12 @@ Answer any time, in any order — even a one-word reply helps.
 
 ## 🔜 Next up
 - [ ] 🔎 **Research list (John):**
+  - Early-80s Season_Stats vs IHSA-derived final records (1985-86 on all match): Sylvan 80-81 33-6 vs 35-6; Kahan 80-81 24-11 vs 27-12; McManamon 80-81 31-7 vs 31-6; Zygmun 80-81 34-7 vs 35-7, 81-82 35 wins vs 36-5-1; LaManna 81-82 23-7 vs 21-7, 82-83 10-1 vs 9-2-1; McCarthy 82-83 39-4 vs 38-4-1; Bravos 84-85 31-14 vs 31-13.
   - Season_Stats wins vs IHSA final record (maybe a team dual after state?): Rick Van Roeyen 1981-82 (40 vs IHSA 39-5), Bill LaManna 1983-84 (41 vs 40-3), Matt Unterberger 1984-85 (37-6 vs 35-6-2).
   - Clip Match 2227 (2003-01-04 Loyola) is "NW Wrestler Thomas Maddex?" — probably Tommy Maddex (2005)? Confirm, then relink.
   - Roster row `Gould ()` — who is it?
   - Real dates for Jan 1 placeholder events; second "varsity" duals (see below) — Skokie library, summer 2027.
-- [ ] **State bouts, next batch: 1980s** (23 entries; needs new Events rows for 1981, 1983, 1989 State). Then 1997-2003, then 2004-08.
+- [ ] **Sheet Batch 8 (awaiting OK): 1980s state bouts** — 61 bouts (1981-1990, 23 entries); new Events rows 1981-02-27-State, 1983-02-25-State, 1989-02-17-State; real dates for 1982/84/85/86/87/88/90 State; fill Rotblatt 83-84 L=7 T=0, Nutting 85-86 28-12-1, St. Marie 85-86 T=1. Then 1997-2003, then 2004-08.
 - [ ] Optional after Batch 6: add state bouts for every qualifier (like the Porters) and fill blank losses from IHSA final records.
 - [ ] 🔎 **Research (summer 2027, Skokie library — local newspapers, library computers only):** were these second "varsity" duals real or JV/Frosh-Soph? 1983-84 Grant, 1983-84 Maine East (W 28-27 / L 25-26), 1984-85 Lake Forest, 1984-85 Loyola, 1985-86 Grant, 1987-88 Wheeling, 1988-12-10 Palatine (same date & host). Also look for printed schedules → real dates for the Jan 1 placeholders. Yearbook & Chicago Tribune already checked — no answer.
 - [ ] John: add "New archive →" link/banner to the Google Site home page
