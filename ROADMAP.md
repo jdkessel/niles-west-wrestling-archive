@@ -21,6 +21,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- In memoriam: only add people John confirms. Coach Bob Porter is ALIVE (in his 90s as of Dec 2026) — the Robert E Porter Award does not mean he has died; never list him. Pending Batch 15 (awaiting OK): In_Memoriam tab with Aponte (2000), Danny Kim (1995), Art Zygmun (1982), Robert Gershbein (1985), Kraig Foyteck (1998), coaches Charles Anderson, Bill Richardson, Fred Richardi.
 - Public contact = the archive Gmail (NOT John's personal email) + the Facebook group (facebook.com/groups/nileswesthighschoolwrestling). Address is assembled in JS so it never appears whole in the source.
 - Newspaper schedules work for fixing Jan-1 dates: John found a Pioneer Press 1985-86 schedule (Nov 14, 1985). Coach Bob Porter (the father of wrestlers Bob '77 and Bill '78) coached 1964-78, then returned for 1985-86 after the previous coach (Fred Richardi, 1980-85) left.
 - Don't label the Porters "Sr." / "Jr." (coach Bob Porter vs. wrestler Bob Porter '77) — John hasn't seen them labeled that way. On hold; leave names as-is.
