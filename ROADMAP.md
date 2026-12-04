@@ -46,7 +46,6 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] Optional: Roster Status = "Unidentified" on the 150 NW Wrestler rows.
 - [ ] 🔎 **Research list (John):**
   - Early-80s Season_Stats vs IHSA-derived final records (1985-86 on all match): Sylvan 80-81 33-6 vs 35-6; Kahan 80-81 24-11 vs 27-12; McManamon 80-81 31-7 vs 31-6; Zygmun 80-81 34-7 vs 35-7, 81-82 35 wins vs 36-5-1; LaManna 81-82 23-7 vs 21-7, 82-83 10-1 vs 9-2-1; McCarthy 82-83 39-4 vs 38-4-1; Bravos 84-85 31-14 vs 31-13.
   - DiBasilio 1998-99 Season_Stats 27-12 = his entering record; IHSA final 27-14. Kolovic 2001-02 29-18 vs IHSA 29-17.
@@ -72,6 +71,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — IndividualMatches: Roster Status = **Unidentified** on all 150 `NW Wrestler ()` rows (filter on it in the Sheet). Values: Verified / Check Spelling / Unidentified.
 - 2026-12-04 — Roster: deleted 19 unused placeholder rows (Rayan, Tommy, NW Chris?, Rich Hoffman?, Jason?, etc.). Kept `NW Wrestler`. Roster now has no "?" names.
 - 2026-12-04 — **Unidentified wrestlers, done properly.** New IndividualMatches column Z **ID Guess**; the 27 guess-named bouts → `NW Wrestler ()` with the guess moved to ID Guess (Rayan ×9, Chris? ×3, Rich Hoffman? ×2, Peter Kopec? ×2, Frank?, Angelo?, Gary Farr?, Joe Patyk?, Alex Huen?, Angelo Apostolou?, James Lee?, Jason?, Andre?, Tommy, Ben?). Site: "NW Wrestler" is no longer a person (wrestler count 333 → 313); those bouts show as *Unidentified wrestler · possibly X*, still appear on meet / head-to-head / search, and searching a guess name finds them. New **Help identify** page (#/id, home tile) lists all 150 by season. v=22.
 - 2026-12-04 — Match 2227 (2003-01-04 Loyola, clip 19:18) → `Tommy Maddex (2005)`, Verified (John watched it). Unused Roster row `NW Wrestler Thomas Maddex?` deleted.
