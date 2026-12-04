@@ -69,6 +69,7 @@ Answer any time, in any order — even a one-word reply helps.
 - [ ] Site: tournament medals on wrestler pages (after Placements tab)
 
 ## 💡 Ideas backlog
+- **Family links + Geni profiles** (John likes the idea, later): small "Family" tab (Person A, Person B, Relationship) → "Brother of Howard Fogel" etc. on pages (Fogels, Porters, Goulds, Rayans, Ravennas, Robertsons, Kozlowskis…). Geni links maybe as a hidden view only John sees (e.g. a switch). Caution: anything in the *published* Sheet is publicly readable even if the site hides it — keep Geni links for living people out of published tabs (unpublished tab, or deceased only).
 - IHSA archive has state brackets as PDFs (ihsa.org/archive/wr/PDF-Brackets/State%20Wrestling%20YYYY-AA.pdf): mine them for every NW state qualifier's bouts (search "Niles" / "Skokie").
 - Embedded YouTube player on match rows (watch without leaving the site)
 - Team photos + season recaps on season pages (needs Season_Summaries filled in)
