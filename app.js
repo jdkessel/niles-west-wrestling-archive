@@ -214,6 +214,13 @@ function schoolYr(w, season) {
 }
 const yrTag = (w, s) => { const y = schoolYr(w, s); return y ? ` <span class="badge n">${y}</span>` : ''; };
 
+/* Honors: state results rank first everywhere. Accolade Types: "State Champion", "State Placer", "State Qualifier".
+   Put the place / weight in Notes, e.g. "4th, 145 lbs". */
+const HONOR_ORDER = ['State Champion', 'State Placer', 'State Qualifier'];
+const honorRank = t => { const i = HONOR_ORDER.findIndex(h => h.toLowerCase() === String(t).toLowerCase()); return i < 0 ? 99 : i; };
+const isState = t => /^state /i.test(t || '');
+const honorIcon = t => /champion/i.test(t) ? '🏆' : isState(t) ? '🥇' : '🏅';
+
 /* ---------------- shared bits ---------------- */
 const wLink = w => w ? `<a href="#/w/${enc(w.key)}">${esc(w.name)}</a>` : '';
 const sLink = s => s ? `<a href="#/s/${enc(s.id)}">${esc(s.id)}</a>` : '';
@@ -405,7 +412,7 @@ function pageWrestler(key, params) {
     <div class="tile"><b>${w.videos}</b><span>matches on video</span></div>
     <div class="tile"><b>${w.accolades.length}</b><span>honors</span></div>
   </div>
-  ${w.accolades.length ? `<h2>Honors</h2><div>${w.accolades.map(a => `<a class="award" href="#/s/${enc(a.season?.id || '')}">🏅 ${esc(a.type)} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div>` : ''}
+  ${w.accolades.length ? `<h2>Honors</h2><div>${[...w.accolades].sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="#/s/${enc(a.season?.id || '')}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div>` : ''}
   ${w.stats.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}` : ''}
   <h2>Matches on video</h2>
   ${w.matches.length ? [...bySeason].map(([sid, ms]) => `<h3 style="margin-top:14px">${DB.seasons.has(sid) ? sLink(DB.seasons.get(sid)) + yrTag(w, DB.seasons.get(sid)) : esc(sid)} <span class="muted small">· ${ms.length}</span></h3>
@@ -453,7 +460,7 @@ function pageSeason(id) {
   const LEVEL_ORDER = ['Varsity', 'JV', 'Sophomore', 'Freshman'];
   const rank = l => { const i = LEVEL_ORDER.indexOf(l); return i < 0 ? 99 : i; };
   const levels = [...new Set(s.events.map(e => e.level))].sort((a, b) => rank(a) - rank(b));
-  const honors = new Map(); for (const a of s.accolades) { if (!honors.has(a.type)) honors.set(a.type, []); honors.get(a.type).push(a.w); }
+  const honors = new Map(); for (const a of [...s.accolades].sort((a, b) => honorRank(a.type) - honorRank(b.type))) { if (!honors.has(a.type)) honors.set(a.type, []); honors.get(a.type).push(a.w); }
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', esc(s.id))}
   <h1>${esc(s.id)} Season</h1>
   <div class="muted">${[s.team ? esc(s.team) : '', s.coach ? 'Head coach ' + cLink(s.coach) : '',
@@ -466,7 +473,7 @@ function pageSeason(id) {
     <div class="tile"><b>${s.events.reduce((n, e) => n + e.matches.length, 0)}</b><span>bouts on video</span></div>
   </div>
   ${s.recap ? `<div class="card" style="margin-top:12px">${esc(s.recap)}</div>` : ''}
-  ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3>🏅 ${esc(t)}</h3>${ws.map(x => wLink(x) + (schoolYr(x, s) ? ` <span class="muted small">${schoolYr(x, s)}</span>` : '')).join(', ')}</div>`).join('')}</div>` : ''}
+  ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3>${honorIcon(t)} ${esc(t)}</h3>${ws.map(x => wLink(x) + (schoolYr(x, s) ? ` <span class="muted small">${schoolYr(x, s)}</span>` : '')).join(', ')}</div>`).join('')}</div>` : ''}
   <h2>Schedule &amp; results</h2>
   ${levels.length > 1 ? `<div class="chips" id="lv">${levels.map((l, j) => `<button class="chip ${j ? '' : 'on'}" data-l="${esc(l)}">${esc(l)}</button>`).join('')}</div>` : ''}
   <div class="list" id="ev"></div>
@@ -518,8 +525,8 @@ function pageRecords(params) {
     let body = '';
     if (tab === 'honors') {
       const types = new Map(); for (const s of DB.seasonList) for (const a of s.accolades) { if (!types.has(a.type)) types.set(a.type, []); types.get(a.type).push(a); }
-      const order = [...types.keys()].sort((a, b) => types.get(a).length - types.get(b).length);
-      body = `<div class="grid cols-2">${order.map(t => `<div class="card board"><h3>🏅 ${esc(t)} <span class="muted small">${types.get(t).length}</span></h3><ol>${types.get(t).slice().reverse().map(a =>
+      const order = [...types.keys()].sort((a, b) => honorRank(a) - honorRank(b) || types.get(a).length - types.get(b).length);
+      body = `<div class="grid cols-2">${order.map(t => `<div class="card board"><h3>${honorIcon(t)} ${esc(t)} <span class="muted small">${types.get(t).length}</span></h3><ol>${types.get(t).slice().reverse().map(a =>
         `<li><span class="who">${wLink(a.w)}</span><span class="muted small">${sLink(a.season)}</span></li>`).join('')}</ol></div>`).join('')}</div>`;
     } else {
       const rows = tab === 'season' ? allStats : career;

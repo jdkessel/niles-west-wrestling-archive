@@ -103,6 +103,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 14px 40px}
 .badge.W{background:var(--win-bg);color:var(--win)} .badge.L{background:var(--loss-bg);color:var(--loss)} .badge.T{background:var(--tie-bg);color:var(--tie)}
 .badge.n{background:#eef1f6;color:var(--muted)}
 .award{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--brand);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+.award.state{background:#fff3c4;color:#6b4e00;border:1px solid #f2d06b}
 .award:hover{text-decoration:none;filter:brightness(.97)}
 
 /* ---------- Buttons ---------- */

@@ -22,6 +22,10 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- Kerem Korkmaz = Class of 1996.
+- Sync_ID column isn't used anywhere — ignore it (safe to delete someday).
+- Accolades will track **State Champion / State Placer / State Qualifier** (place + weight in Notes, e.g. "4th, 145 lbs"). Site already ranks these first with gold chips.
+- All 271 YouTube videos referenced in the Sheet were checked 2026-12-03 and play (270 Niles West Wrestling channel, 1 IHSA Archives).
 - Karem / Kerem Korkmaz are probably the same person (John watched the videos) → merge into `Kerem Korkmaz`.
 - Robert Herkert 1961-62: 29-0 is correct — and he was a **state champion** (not yet in Accolades).
 - John is connecting the Google Sheets connector. **Rule: Claude lists every Sheet change and waits for approval before editing.**
@@ -34,7 +38,6 @@ Answer any time, in any order — even a one-word reply helps.
 
 ## 🔜 Next up
 - [ ] Batch 2 (needs approval): Korkmaz merge; Herkert State Champion accolade; delete duplicate Aaron Bendel 2001-02 All-Conference; unique IDs for 17 duplicate Event IDs; `Mark Nabong ()` / `Slava Medvin ()` in IndividualMatches → Roster spelling
-- [ ] Note: IndividualMatches Sync_ID for Match 2303–2315 still points to old video `ruCKkfsf_oU` (deleted/private). Harmless for the site; update if Sync_ID is used elsewhere.
 - [ ] John: add "New archive →" link/banner to the Google Site home page
 - [ ] Data cleanup Priority 1: fix 13 broken YouTube links; make 17 Event IDs unique
 - [ ] Data cleanup Priority 2: name consistency + Roster dropdowns (see DATA_CLEANUP.md)
