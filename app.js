@@ -400,10 +400,23 @@ function eventRow(e) {
 function bindSearch(input, out, syncUrl) {
   const go = () => { out.innerHTML = renderResults(search(input.value)); if (syncUrl) history.replaceState(null, '', '#/search?q=' + enc(input.value)); };
   let t; input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(go, 120); });
+  // Phones: the keyboard covers half the screen. The keyboard's "Search" key closes it and jumps to the results,
+  // and focusing the box slides it up under the top bar so results show right below it.
+  const form = input.closest('form');
+  if (form) form.addEventListener('submit', ev => {
+    ev.preventDefault(); clearTimeout(t); go(); input.blur();
+    const y = out.getBoundingClientRect().top + window.scrollY - topOffset();
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  });
+  if (matchMedia('(pointer:coarse)').matches) input.addEventListener('focus', () => setTimeout(() => {
+    const y = input.getBoundingClientRect().top + window.scrollY - topOffset();
+    if (y > 0) window.scrollTo({ top: y, behavior: 'smooth' });
+  }, 250));
   if (input.value) go();
 }
+const topOffset = () => (document.querySelector('.topbar')?.offsetHeight || 0) + 8;
 const searchBox = (val = '', ph = 'Search wrestlers, opponents, schools, seasons…') =>
-  `<label class="searchbox">${SEARCH_ICON}<input id="q" type="search" autocomplete="off" placeholder="${ph}" value="${esc(val)}"></label>`;
+  `<form class="searchform" role="search" action="#"><label class="searchbox">${SEARCH_ICON}<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${ph}" value="${esc(val)}"></label></form>`;
 
 /* ---------------- pages ---------------- */
 function pageHome() {
@@ -441,7 +454,8 @@ function pageHome() {
   </div>
   <div class="footer">${DB.live ? 'Live from the archive spreadsheet' : 'Showing saved snapshot of the archive'} · <a href="https://www.youtube.com/results?search_query=Niles+West+Wrestling" target="_blank" rel="noopener">YouTube</a> · <a href="#/check">Data check</a></div>`;
   const input = document.getElementById('q'), res = document.getElementById('results'), body = document.getElementById('home-body');
-  input.addEventListener('input', () => { body.style.display = input.value.trim().length >= 2 ? 'none' : ''; });
+  const stats = document.querySelector('.hero .stats-row');
+  input.addEventListener('input', () => { const on = input.value.trim().length >= 2; body.style.display = on ? 'none' : ''; stats.style.display = on ? 'none' : ''; });
   bindSearch(input, res);
   document.getElementById('rand').onclick = ev => {
     ev.preventDefault();

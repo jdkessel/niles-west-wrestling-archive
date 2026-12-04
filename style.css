@@ -183,3 +183,4 @@ table.rt{width:100%;border-collapse:collapse;font-size:.92rem}
 .unk{font-style:italic}
 .footer.contact{margin-top:28px;padding:14px 0 6px;border-top:1px solid var(--line,#e3e6ee)}
 .row .sub a.mail{color:var(--red,#c8102e);font-weight:600;text-decoration:none}
+.searchform{margin:0}
