@@ -77,3 +77,38 @@ One score contradicts its result: **1981-01-01-Addison-Trail** (Result vs NW_Sco
 - `BoysOrGirls` is blank on every Roster row and 124 Events.
 - 16 cells with leading/trailing/double spaces (Data → Data cleanup → Trim whitespace).
 - 8 matches have no YouTube link (Match_ID 2281–2283, 2316–2320).
+
+---
+
+## Proposed structure changes (Dec 3 2026)
+
+### A. Replace `MatchType` with a clear `ClipType` (IndividualMatches)
+Today `MatchType` is blank (1,677) or `Match` (858) for the *same* thing — real bouts — just entered in different eras; `Misc` (26) mixes true non-match clips with real wrestle-offs; `Awards` (22) stuffs podium results into the `Opp_Wrestler` column.
+
+New dropdown `ClipType`:
+| Value | Meaning | Today |
+|---|---|---|
+| `Bout` | a real match vs. another school | blank + `Match` |
+| `Wrestle-off` | NW vs NW (practice, challenge matches, wrestle-offs) | some `Misc` (e.g. 1999 Freshman Challenge, Match_ID 1557–1572) |
+| `Awards` | podium / medal ceremony | `Awards` |
+| `Team` | introductions, captains & ref, bench, warm-ups, crowd | rest of `Misc` |
+
+- Wrestle-offs are currently entered **twice** (once from each wrestler's side). Keep one row per bout and put the other NW wrestler in `Opp_Wrestler`.
+- `BracketRound` → dropdown: `Quarterfinal, Semifinal, Consolation, 1st Place, 3rd Place, 5th Place, 7th Place`. (Only 10 rows use it now, with mixed capitalization.)
+
+### B. New tab: `Placements` (pull the podium data out of Awards text)
+Columns: `Event_ID, Wrestler, Weight, Place, Notes`.
+The Awards rows already contain this ("3rd – Sol Ashbach, 112 lbs") but as text the site can't count. With a Placements tab the site can show **tournament medals** on wrestler pages and a "Most tournament placements" record board. NW wrestler placements could also go in Events-level results.
+
+### C. Uncertain identities → Roster columns, not "?" in the name
+Add to Roster:
+| Column | Values |
+|---|---|
+| `ID Status` | `Confirmed` / `Probable` / `Unknown` |
+| `Best Guess` | free text, e.g. "maybe Chris Kimura" |
+
+Naming rule for people you can't identify: `Unknown NW Wrestler – <event or season>` (or a first name if known: `Chris (unknown last name) – 2002`). Each distinct unknown person gets one Roster row so all their clips stay together.
+Site behavior: unconfirmed wrestlers get a "?" badge, are left out of record books and wrestler counts, and are listed on a **"Help identify"** page with their videos so alumni can tell you who they are.
+
+### D. `Raw Description Line` has info that never reached the columns
+~12 rows have a weight (e.g. "171lbs") with `Weight` blank; ~180 have "vs …" with `Opp_Wrestler`/`Opp_School` blank; 128 contain "?" (uncertainty noted only in the text). These can be back-filled automatically once the Sheet is connected.
