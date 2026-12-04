@@ -184,3 +184,6 @@ table.rt{width:100%;border-collapse:collapse;font-size:.92rem}
 .footer.contact{margin-top:28px;padding:14px 0 6px;border-top:1px solid var(--line,#e3e6ee)}
 .row .sub a.mail{color:var(--red,#c8102e);font-weight:600;text-decoration:none}
 .searchform{margin:0}
+.memoriam{margin:10px 0 4px;padding:8px 12px;border-left:3px solid #8a94a6;background:#f4f5f8;border-radius:6px;font-size:.88rem;color:#4a5263}
+.memoriam b{font-weight:600;color:#3a4150}
+.memoriam a{display:inline-block;margin-top:2px}

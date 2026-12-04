@@ -11,6 +11,7 @@ const TABS = {
   summaries: { gid: 904814565,  file: 'Season_Summaries.csv' },
   accolades: { gid: 2031887200, file: 'Accolades.csv' },
   roster:    { gid: 1848966924, file: 'Roster.csv' },
+  memoriam:  { gid: 777000001,  file: 'In_Memoriam.csv' },
 };
 
 /* ---------------- helpers ---------------- */
@@ -91,7 +92,9 @@ document.addEventListener('click', ev => {
   location.href = `mailto:${mailAddr()}${q ? '?' + q : ''}`;
 });
 const fbLink = (text = 'Facebook group') => `<a href="${FB_GROUP}" target="_blank" rel="noopener">${text}</a>`;
-const contactFoot = () => `<div class="footer contact">Questions, corrections, photos or old results? ${mailLink('Email the archive', 'Niles West Wrestling Archive')} · Join the ${fbLink('Niles West wrestling Facebook group')}</div>`;
+const contactFoot = () => `<div class="footer contact">Questions, corrections, photos or old results? ${mailLink('Email the archive', 'Niles West Wrestling Archive')} · Join the ${fbLink('Niles West wrestling Facebook group')}${DB.memoriam?.length ? ' · <a href="#/memoriam">In memoriam</a>' : ''}</div>`;
+
+const memLine = mem => !mem ? '' : `<div class="memoriam"><b>In memoriam</b>${mem.died ? ` · ${esc(mem.died)}` : ''}${mem.tribute ? `<div>${esc(mem.tribute)}</div>` : ''}${mem.link ? `<a href="${esc(mem.link)}" target="_blank" rel="noopener">Obituary</a>` : ''}</div>`;
 
 /* ---------------- data model ---------------- */
 const DB = { wrestlers: new Map(), events: new Map(), seasons: new Map(), matches: [], live: false };
@@ -240,6 +243,14 @@ function build(t) {
   for (const c of DB.coaches.values()) {
     const r = c.head.map(seasonDual).reduce((t, d) => ({ w: t.w + d.w, l: t.l + d.l, t: t.t + d.t, n: t.n + (d.w + d.l + d.t ? 1 : 0) }), { w: 0, l: 0, t: 0, n: 0 });
     c.rec = r;
+  }
+  // In memoriam: only people John has confirmed. Wrestlers by Search Name, coaches by their Season_Summaries name.
+  DB.memoriam = [];
+  for (const r of t.memoriam || []) {
+    const name = (r['Name'] || '').trim(); if (!name) continue;
+    const mem = { died: (r['Died'] || '').trim(), tribute: (r['Tribute'] || '').trim(), link: (r['Link'] || '').trim() };
+    if (/coach/i.test(r['Role'] || '')) { const c = DB.coaches.get(name); if (c) { c.memorial = mem; DB.memoriam.push({ coach: c, mem }); } }
+    else { const w = DB.wrestlers.get(canon(name, 'In_Memoriam')); if (w) { w.memorial = mem; DB.memoriam.push({ w, mem }); } }
   }
   DB.coachList = [...DB.coaches.values()].sort((a, b) => (a.head[0] || a.asst[0]).start - (b.head[0] || b.asst[0]).start);
   for (const [k, w] of DB.wrestlers) if (/^NW Wrestler$/i.test(w.name) || ((/\?/.test(w.name) || /^NW /.test(w.name)) && !w.matches.length && !w.stats.length && !w.accolades.length)) DB.wrestlers.delete(k);
@@ -512,6 +523,7 @@ function pageWrestler(key, params) {
   $app.innerHTML = `${crumbs('<a href="#/wrestlers">Wrestlers</a>', esc(w.name))}
   <div class="phead"><div class="avatar">${esc(initials(w.name))}</div><div><h1>${esc(w.name)}</h1>
     <div class="sub">${w.cls ? `Class of ${esc(w.cls)}` : 'Class year unknown'}${(() => { const wts = [...new Set(w.stats.map(s => s.weight).filter(Boolean))]; return wts.length ? ` · ${esc(wts.join(', '))} lbs` : ''; })()}</div></div></div>
+  ${memLine(w.memorial)}
   ${w.note ? `<div class="note">${esc(w.note)}</div>` : ''}
   <p class="small muted" style="margin:6px 0 0">Know something about ${esc(w.name)}? ${mailLink('Send a correction, record or photo', `About ${w.name}${w.cls ? ' (' + w.cls + ')' : ''}`)}</p>
   <div class="tiles">
@@ -649,7 +661,7 @@ function pageRecords(params) {
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
     history.replaceState(null, '', '#/records?t=' + tab);
   };
-  $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><a href="#/opp">Head-to-head</a><a href="#/t">Tournaments</a></div><div id="rb"></div>`;
+  $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><a href="#/opp">Head-to-head</a><a href="#/t">Tournaments</a>${DB.memoriam.length ? '<a href="#/memoriam">In memoriam</a>' : ''}</div><div id="rb"></div>`;
   document.querySelector('.seg').onclick = e => { if (e.target.dataset.t) { tab = e.target.dataset.t; draw(); } };
   draw();
 }
@@ -663,6 +675,7 @@ function pageCoach(name) {
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', 'Coaches', esc(c.name))}
   <div class="phead"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div><div><h1>${esc(c.name)}</h1>
     <div class="sub">${c.head.length ? `Head coach · ${esc(spans(c.head))}` : ''}${c.asst.length ? `${c.head.length ? '<br>' : ''}Assistant coach · ${esc(spans(c.asst))}` : ''}</div></div></div>
+  ${memLine(c.memorial)}
   <div class="tiles">
     <div class="tile"><b>${c.head.length}</b><span>seasons as head coach</span></div>
     <div class="tile"><b>${r.n ? record(r.w, r.l, r.t) : '—'}</b><span>dual record${r.n && r.n < c.head.length ? ` (${r.n} of ${c.head.length} seasons known)` : ''}</span></div>
@@ -794,6 +807,17 @@ function pageIdentify() {
     ${[...bySeason].map(([s, ms]) => `<h2 id="id-${esc(s)}">${esc(s)}</h2><div class="list">${ms.map(m => matchRow(m, { showWrestler: true, year: true, extra: idLink })).join('')}</div>`).join('') || '<div class="card empty">Everyone is identified!</div>'}`;
 }
 
+/* In memoriam: Niles West wrestlers and coaches who have passed away (In_Memoriam tab) */
+function pageMemoriam() {
+  const coaches = DB.memoriam.filter(x => x.coach), wr = DB.memoriam.filter(x => x.w).sort((a, b) => (a.w.cls || '9999').localeCompare(b.w.cls || '9999') || a.w.name.localeCompare(b.w.name));
+  const extra = mem => [mem.died, mem.tribute].filter(Boolean).map(esc).join(' · ');
+  $app.innerHTML = `<h1>In memoriam</h1>
+    <p class="muted">Remembering the Niles West wrestlers and coaches who are no longer with us. If someone is missing, or something here should be changed, ${mailLink('please let the archive know', 'In memoriam')}.</p>
+    ${coaches.length ? `<h2>Coaches</h2><div class="list">${coaches.map(({ coach: c, mem }) => `<a class="row" href="#/c/${enc(c.name)}"><div class="main"><div class="title">${esc(c.name)}</div><div class="sub">${esc([c.head.length ? 'Head coach ' + spans(c.head) : '', c.asst.length ? 'Assistant ' + spans(c.asst) : ''].filter(Boolean).join(' · '))}${extra(mem) ? ' · ' + extra(mem) : ''}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
+    ${wr.length ? `<h2>Wrestlers</h2><div class="list">${wr.map(({ w, mem }) => `<a class="row" href="#/w/${enc(w.key)}"><div class="main"><div class="title">${esc(w.name)}</div><div class="sub">${w.cls ? 'Class of ' + esc(w.cls) : ''}${extra(mem) ? ' · ' + extra(mem) : ''}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
+    ${DB.memoriam.length ? '' : '<div class="card empty">No one is listed yet.</div>'}`;
+}
+
 /* Data check: names in other tabs that don't exactly match Roster → Search Name */
 function pageCheck() {
   const uniq = new Map();
@@ -824,11 +848,11 @@ function route() {
     a.dataset.nav === section || (a.dataset.nav === 'opp' && section === 'o') || (a.dataset.nav === 'records' && section === 't') || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e'))));
   const views = {
     home: () => pageHome(), search: () => pageSearch(params), wrestlers: () => pageWrestlers(params), w: () => pageWrestler(parts[1], params),
-    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), id: () => pageIdentify(), t: () => parts[1] ? pageTourn(parts[1]) : pageTourns(), opp: () => pageOpps(), o: () => pageOpp(parts[1]), check: () => pageCheck(), c: () => pageCoach(parts[1]),
+    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), id: () => pageIdentify(), memoriam: () => pageMemoriam(), t: () => parts[1] ? pageTourn(parts[1]) : pageTourns(), opp: () => pageOpps(), o: () => pageOpp(parts[1]), check: () => pageCheck(), c: () => pageCoach(parts[1]),
   };
   (views[section] || notFound)();
   $app.insertAdjacentHTML('beforeend', contactFoot());
-  const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && parseName(parts[1]).name, seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check', clips: 'Moments & extras', id: 'Help identify', t: parts[1] || 'Tournaments', opp: 'Head-to-head', o: parts[1] && `vs. ${oppName(parts[1])}` }[section];
+  const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && parseName(parts[1]).name, seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check', clips: 'Moments & extras', id: 'Help identify', memoriam: 'In memoriam', t: parts[1] || 'Tournaments', opp: 'Head-to-head', o: parts[1] && `vs. ${oppName(parts[1])}` }[section];
   document.title = (t ? t + ' · ' : '') + 'Niles West Wrestling Archive';
 }
 let lastPath = '';

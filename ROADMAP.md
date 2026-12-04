@@ -21,7 +21,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
-- In memoriam: only add people John confirms. Coach Bob Porter is ALIVE (in his 90s as of Dec 2026) — the Robert E Porter Award does not mean he has died; never list him. Pending Batch 15 (awaiting OK): In_Memoriam tab with Aponte (2000), Danny Kim (1995), Art Zygmun (1982), Robert Gershbein (1985), Kraig Foyteck (1998), coaches Charles Anderson, Bill Richardson, Fred Richardi.
+- In memoriam: only add people John confirms. Coach Bob Porter is ALIVE (in his 90s as of Dec 2026) — the Robert E Porter Award does not mean he has died; never list him. Batch 15 applied: In_Memoriam tab with Aponte (2000), Danny Kim (1995), Art Zygmun (1982), Robert Gershbein (1985), Kraig Foyteck (1998), coaches Charles Anderson, Bill Richardson, Fred Richardi.
 - Public contact = the archive Gmail (NOT John's personal email) + the Facebook group (facebook.com/groups/nileswesthighschoolwrestling). Address is assembled in JS so it never appears whole in the source.
 - Newspaper schedules work for fixing Jan-1 dates: John found a Pioneer Press 1985-86 schedule (Nov 14, 1985). Coach Bob Porter (the father of wrestlers Bob '77 and Bill '78) coached 1964-78, then returned for 1985-86 after the previous coach (Fred Richardi, 1980-85) left.
 - Don't label the Porters "Sr." / "Jr." (coach Bob Porter vs. wrestler Bob Porter '77) — John hasn't seen them labeled that way. On hold; leave names as-is.
@@ -48,6 +48,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
+- [ ] In_Memoriam: John to fill in Died / Tribute / obituary Link when he has them (optional).
 - [ ] 🔎 **Research list (John):**
   - Early-80s Season_Stats vs IHSA-derived final records (1985-86 on all match): Sylvan 80-81 33-6 vs 35-6; Kahan 80-81 24-11 vs 27-12; McManamon 80-81 31-7 vs 31-6; Zygmun 80-81 34-7 vs 35-7, 81-82 35 wins vs 36-5-1; LaManna 81-82 23-7 vs 21-7, 82-83 10-1 vs 9-2-1; McCarthy 82-83 39-4 vs 38-4-1; Bravos 84-85 31-14 vs 31-13.
   - DiBasilio 1998-99 Season_Stats 27-12 = his entering record; IHSA final 27-14. Kolovic 2001-02 29-18 vs IHSA 29-17.
@@ -73,6 +74,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — **Sheet Batch 15 + site: In memoriam.** New tab `In_Memoriam` (gid 777000001; columns Name, Role, Died, Tribute, Link, Source) with 5 wrestlers + 3 coaches. Site: quiet "In memoriam" note on their wrestler/coach pages (shows Died / Tribute / Obituary link when filled in), new #/memoriam page linked from Record Book + footer. Snapshot data/In_Memoriam.csv added. v=25.
 - 2026-12-04 — **Phone search**: keyboard shows a blue **Search** key (enterkeyhint); tapping it closes the keyboard and scrolls to results; tapping the box slides it up under the top bar; the home stats tiles hide while searching so results start right under the box. Also turned off autocorrect/autocapitalize on the search box. v=24.
 - 2026-12-04 — **Contact links**: footer on every page (Email the archive · Facebook group); Help identify page points to the Facebook group and each clip has an "✉️ I know who this is" email link pre-filled with match #, meet, date and video link; wrestler pages have "Send a correction, record or photo". v=23.
 - 2026-12-04 — IndividualMatches: Roster Status = **Unidentified** on all 150 `NW Wrestler ()` rows (filter on it in the Sheet). Values: Verified / Check Spelling / Unidentified.
