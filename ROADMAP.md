@@ -49,7 +49,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] Research: NWHOF bio says Charles Anderson was a Niles West **assistant for 2 years** before 3 years as head coach (likely 1959-60, 1960-61). Season_Summaries has no assistant listed for those years — confirm and add.
+- [ ] Research: NWHOF bio says Charles Anderson was a Niles West **assistant for 2 years** before 3 years as head coach (likely 1959-60, 1960-61). Season_Summaries has no assistant listed for those years — confirm and add. John (Dec 2026): Niles West may have had only underclassmen in 1959-60 / 1960-61 (split with Niles East?), so those may not have been full varsity seasons — research before adding anything.
 - [ ] In_Memoriam: John to fill in Died / Tribute / obituary Link when he has them (optional).
 - [ ] 🔎 **Research list (John):**
   - Early-80s Season_Stats vs IHSA-derived final records (1985-86 on all match): Sylvan 80-81 33-6 vs 35-6; Kahan 80-81 24-11 vs 27-12; McManamon 80-81 31-7 vs 31-6; Zygmun 80-81 34-7 vs 35-7, 81-82 35 wins vs 36-5-1; LaManna 81-82 23-7 vs 21-7, 82-83 10-1 vs 9-2-1; McCarthy 82-83 39-4 vs 38-4-1; Bravos 84-85 31-14 vs 31-13.
