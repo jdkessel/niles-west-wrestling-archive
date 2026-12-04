@@ -51,7 +51,6 @@ Answer any time, in any order — even a one-word reply helps.
   - DiBasilio 1998-99 Season_Stats 27-12 = his entering record; IHSA final 27-14. Kolovic 2001-02 29-18 vs IHSA 29-17.
   - Season_Stats wins vs IHSA final record (maybe a team dual after state?): Rick Van Roeyen 1981-82 (40 vs IHSA 39-5), Bill LaManna 1983-84 (41 vs 40-3), Matt Unterberger 1984-85 (37-6 vs 35-6-2).
   - Clip Match 2227 (2003-01-04 Loyola) is "NW Wrestler Thomas Maddex?" — probably Tommy Maddex (2005)? Confirm, then relink.
-  - Roster row `Gould ()` — who is it?
   - 1985-86 best guesses (from John's old web page order): Lake Zurich, Grant 28-33, Dundee-Crown = 12-7-85 Glenbrook North Tournament; East Moline = 1-18-86 Fenton triple dual; Grant 20-38 = 1-25-86 at Grant with Holy Cross. Confirm in Chicago Tribune archive.
   - Real dates for Jan 1 placeholder events; second "varsity" duals (see below) — Skokie library, summer 2027.
 - [ ] Optional: mine IHSA District/Sectional results? (IHSA archive has state only.)
