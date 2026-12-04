@@ -53,7 +53,8 @@ Answer any time, in any order — even a one-word reply helps.
   - Roster row `Gould ()` — who is it?
   - 1985-86 best guesses (from John's old web page order): Lake Zurich, Grant 28-33, Dundee-Crown = 12-7-85 Glenbrook North Tournament; East Moline = 1-18-86 Fenton triple dual; Grant 20-38 = 1-25-86 at Grant with Holy Cross. Confirm in Chicago Tribune archive.
   - Real dates for Jan 1 placeholder events; second "varsity" duals (see below) — Skokie library, summer 2027.
-- [ ] **Sheet Batch 11 (awaiting OK): 2004-08 state bouts** — 32 bouts (11 entries) + 5 new State events (2004-02-20, 2005-02-18, 2006-02-17, 2007-02-16, 2008-02-15). Optional: Season_Stats rows for 2002-03 → 2007-08 qualifiers from IHSA-derived final records.
+- [ ] Optional: Season_Stats rows for 2002-03 → 2007-08 state qualifiers from IHSA-derived final records (most are missing).
+- [ ] Optional: mine IHSA District/Sectional results? (IHSA archive has state only.)
 - [ ] Optional after Batch 6: add state bouts for every qualifier (like the Porters) and fill blank losses from IHSA final records.
 - [ ] 🔎 **Research (summer 2027, Skokie library — local newspapers, library computers only):** were these second "varsity" duals real or JV/Frosh-Soph? 1983-84 Grant, 1983-84 Maine East (W 28-27 / L 25-26), 1984-85 Lake Forest, 1984-85 Loyola, 1985-86 Grant, 1987-88 Wheeling, 1988-12-10 Palatine (same date & host). Also look for printed schedules → real dates for the Jan 1 placeholders. Yearbook & Chicago Tribune already checked — no answer.
 - [ ] John: add "New archive →" link/banner to the Google Site home page
@@ -72,6 +73,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — **Sheet Batch 11 applied**: 32 state bouts 2004-2008 (Match 2709-2740) + 5 State events (2004-02-20 … 2008-02-15). **Every NW state bout 1963-2008 is now in the Sheet.**
 - 2026-12-04 — **Sheet Batch 10 applied**: 1997-2003 state bouts — results filled on 16 existing video rows (Holmes 98, DiBasilio 99/00, Horvath 00, Ravenna 01) + 25 new bouts (Match 2684-2708); new Events row 2003-02-21-State.
 - 2026-12-04 — **Sheet Batch 9 applied**: 26 events in 1985-86 got real dates + host from the Pioneer Press schedule (Nov 14, 1985) and John's old season order. Event IDs then renamed to real dates (e.g. 1986-01-31-Maine-West; second Grant dual → 1986-01-25-Grant). 1986 Regional/Sectional/State keep their IDs (State has bouts attached).
 - 2026-12-04 — **Sheet Batch 8 applied**: 61 state bouts 1981-1990 (Match 2623-2683); new Events 1981-02-27-State, 1983-02-25-State, 1989-02-17-State; real dates for 1982/84/85/86/87/88/90 State; Rotblatt 83-84 37-7-0, Nutting 85-86 28-12-1.
