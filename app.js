@@ -77,6 +77,22 @@ function yt(url) {
 const watchBtn = (url, label = 'Watch') => url ? `<a class="watch" href="${esc(url)}" target="_blank" rel="noopener">${PLAY}${label}</a>` : '';
 const badge = o => o ? `<span class="badge ${'WLT'.includes(o) ? o : 'n'}">${esc(o)}</span>` : '';
 
+/* ---------------- contact ---------------- */
+// The address is stitched together at click time so it never appears whole in the page source (cuts down on spam bots).
+const FB_GROUP = 'https://www.facebook.com/groups/nileswesthighschoolwrestling';
+const MAIL_PARTS = ['NilesWestWrestlingArchive', 'gmail', 'com'];
+const mailAddr = () => `${MAIL_PARTS[0]}@${MAIL_PARTS[1]}.${MAIL_PARTS[2]}`;
+const mailLink = (text, subject = '', body = '') =>
+  `<a href="#" class="mail" data-subject="${esc(subject)}" data-body="${esc(body)}">${text}</a>`;
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('a.mail'); if (!a) return;
+  ev.preventDefault();
+  const q = [a.dataset.subject && 'subject=' + encodeURIComponent(a.dataset.subject), a.dataset.body && 'body=' + encodeURIComponent(a.dataset.body)].filter(Boolean).join('&');
+  location.href = `mailto:${mailAddr()}${q ? '?' + q : ''}`;
+});
+const fbLink = (text = 'Facebook group') => `<a href="${FB_GROUP}" target="_blank" rel="noopener">${text}</a>`;
+const contactFoot = () => `<div class="footer contact">Questions, corrections, photos or old results? ${mailLink('Email the archive', 'Niles West Wrestling Archive')} · Join the ${fbLink('Niles West wrestling Facebook group')}</div>`;
+
 /* ---------------- data model ---------------- */
 const DB = { wrestlers: new Map(), events: new Map(), seasons: new Map(), matches: [], live: false };
 
@@ -302,7 +318,7 @@ function matchRow(m, opts = {}) {
   const evLine = opts.showWrestler && opts.year && e ? `<div class="sub ev"><a href="#/e/${enc(e.id)}">${e.type === 'Dual' ? 'Dual meet' : '🏆 ' + esc(eTitle(e))}${e.type !== 'Dual' && e.host && e.host !== 'Niles West' && !(eTitle(e) || '').includes(e.host) ? ' @ ' + esc(e.host) : ''}</a></div>` : '';
   return `<div class="row match">
     ${d ? `<div class="when">${MONTHS[d.getMonth()]}<b>${d.getDate()}</b>${opts.year ? d.getFullYear() : ''}</div>` : ''}
-    <div class="main">${href ? `<a href="${href}" style="color:inherit">${who}</a>` : who}<div class="sub">${esc(sub) || '&nbsp;'}</div>${evLine}</div>
+    <div class="main">${href ? `<a href="${href}" style="color:inherit">${who}</a>` : who}<div class="sub">${esc(sub) || '&nbsp;'}</div>${evLine}${opts.extra ? opts.extra(m) : ''}</div>
     ${badge(m.outcome)} ${watchBtn(m.video?.url)}</div>`;
 }
 
@@ -483,6 +499,7 @@ function pageWrestler(key, params) {
   <div class="phead"><div class="avatar">${esc(initials(w.name))}</div><div><h1>${esc(w.name)}</h1>
     <div class="sub">${w.cls ? `Class of ${esc(w.cls)}` : 'Class year unknown'}${(() => { const wts = [...new Set(w.stats.map(s => s.weight).filter(Boolean))]; return wts.length ? ` · ${esc(wts.join(', '))} lbs` : ''; })()}</div></div></div>
   ${w.note ? `<div class="note">${esc(w.note)}</div>` : ''}
+  <p class="small muted" style="margin:6px 0 0">Know something about ${esc(w.name)}? ${mailLink('Send a correction, record or photo', `About ${w.name}${w.cls ? ' (' + w.cls + ')' : ''}`)}</p>
   <div class="tiles">
     <div class="tile"><b>${w.stats.length ? recTile[0] : known.length ? record(...['W', 'L', 'T'].map(o => known.filter(m => m.outcome === o).length)) : '—'}</b><span>${w.stats.length ? recTile[1] : 'record (from video)'}</span></div>
     <div class="tile"><b>${falls ?? '—'}</b><span>falls</span></div>
@@ -751,15 +768,16 @@ function pageClips(params) {
     ${[...bySeason].map(([s, ms]) => `<h2>${esc(s)}</h2><div class="list">${ms.map(row).join('')}</div>`).join('') || '<div class="card empty">No clips yet.</div>'}`;
 }
 
+const idLink = m => `<div class="sub">${mailLink('✉️ I know who this is', `Match ${m.id}: unidentified wrestler`, `Match ${m.id}\n${eTitle(m.event)} ${m.event?.date ? fmtDate(m.event.date) : ''}\n${m.video?.url || ''}\n${m.guess ? 'Current guess: ' + m.guess + '\n' : ''}\nThe Niles West wrestler is: `)}</div>`;
 /* Help identify: bouts whose Niles West wrestler is still "NW Wrestler ()" */
 function pageIdentify() {
   const all = DB.matches.filter(m => m.unknown).sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0) || a.id - b.id);
   const bySeason = new Map();
   for (const m of all) { const s = m.event?.season?.id || 'Unknown season'; if (!bySeason.has(s)) bySeason.set(s, []); bySeason.get(s).push(m); }
   $app.innerHTML = `<h1>Help identify</h1>
-    <p class="muted">${all.length} bouts on video have a Niles West wrestler nobody has named yet. If you recognize someone, leave a comment on the YouTube video with the time and the name, and the archive will be updated. "Possibly" means there's a guess that still needs confirming.</p>
+    <p class="muted">${all.length} bouts on video have a Niles West wrestler nobody has named yet. Recognize someone? Post in the ${fbLink('Facebook group')} or tap <b>I know who this is</b> to email the archive, and it'll be updated. "Possibly" means there's a guess that still needs confirming.</p>
     <div class="chips">${[...bySeason].map(([s, ms]) => `<a class="chip" href="#id-${enc(s)}" onclick="document.getElementById('id-${esc(s)}').scrollIntoView();return false">${esc(s)} (${ms.length})</a>`).join('')}</div>
-    ${[...bySeason].map(([s, ms]) => `<h2 id="id-${esc(s)}">${esc(s)}</h2><div class="list">${ms.map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>`).join('') || '<div class="card empty">Everyone is identified!</div>'}`;
+    ${[...bySeason].map(([s, ms]) => `<h2 id="id-${esc(s)}">${esc(s)}</h2><div class="list">${ms.map(m => matchRow(m, { showWrestler: true, year: true, extra: idLink })).join('')}</div>`).join('') || '<div class="card empty">Everyone is identified!</div>'}`;
 }
 
 /* Data check: names in other tabs that don't exactly match Roster → Search Name */
@@ -795,6 +813,7 @@ function route() {
     seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), id: () => pageIdentify(), t: () => parts[1] ? pageTourn(parts[1]) : pageTourns(), opp: () => pageOpps(), o: () => pageOpp(parts[1]), check: () => pageCheck(), c: () => pageCoach(parts[1]),
   };
   (views[section] || notFound)();
+  $app.insertAdjacentHTML('beforeend', contactFoot());
   const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && parseName(parts[1]).name, seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check', clips: 'Moments & extras', id: 'Help identify', t: parts[1] || 'Tournaments', opp: 'Head-to-head', o: parts[1] && `vs. ${oppName(parts[1])}` }[section];
   document.title = (t ? t + ' · ' : '') + 'Niles West Wrestling Archive';
 }

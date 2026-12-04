@@ -21,6 +21,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- Public contact = the archive Gmail (NOT John's personal email) + the Facebook group (facebook.com/groups/nileswesthighschoolwrestling). Address is assembled in JS so it never appears whole in the source.
 - Newspaper schedules work for fixing Jan-1 dates: John found a Pioneer Press 1985-86 schedule (Nov 14, 1985). Coach Bob Porter (the father of wrestlers Bob '77 and Bill '78) coached 1964-78, then returned for 1985-86 after the previous coach (Fred Richardi, 1980-85) left.
 - Don't label the Porters "Sr." / "Jr." (coach Bob Porter vs. wrestler Bob Porter '77) — John hasn't seen them labeled that way. On hold; leave names as-is.
 - State history from IHSA brackets: 1961-62 → 1989-90 = 33 qualifier entries; 1980-81 → 1989-90 had qualifiers 10 straight years (23 entries). Drought 1990-91 → 1995-96. New streak 1996-97 → 2009-10 (14 straight years); best year 2002-03 with 5.
@@ -71,6 +72,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — **Contact links**: footer on every page (Email the archive · Facebook group); Help identify page points to the Facebook group and each clip has an "✉️ I know who this is" email link pre-filled with match #, meet, date and video link; wrestler pages have "Send a correction, record or photo". v=23.
 - 2026-12-04 — IndividualMatches: Roster Status = **Unidentified** on all 150 `NW Wrestler ()` rows (filter on it in the Sheet). Values: Verified / Check Spelling / Unidentified.
 - 2026-12-04 — Roster: deleted 19 unused placeholder rows (Rayan, Tommy, NW Chris?, Rich Hoffman?, Jason?, etc.). Kept `NW Wrestler`. Roster now has no "?" names.
 - 2026-12-04 — **Unidentified wrestlers, done properly.** New IndividualMatches column Z **ID Guess**; the 27 guess-named bouts → `NW Wrestler ()` with the guess moved to ID Guess (Rayan ×9, Chris? ×3, Rich Hoffman? ×2, Peter Kopec? ×2, Frank?, Angelo?, Gary Farr?, Joe Patyk?, Alex Huen?, Angelo Apostolou?, James Lee?, Jason?, Andre?, Tommy, Ben?). Site: "NW Wrestler" is no longer a person (wrestler count 333 → 313); those bouts show as *Unidentified wrestler · possibly X*, still appear on meet / head-to-head / search, and searching a guess name finds them. New **Help identify** page (#/id, home tile) lists all 150 by season. v=22.

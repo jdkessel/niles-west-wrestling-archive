@@ -181,3 +181,5 @@ table.rt{width:100%;border-collapse:collapse;font-size:.92rem}
 .row .sub.ev a{color:var(--muted);text-decoration:none}
 .row .sub.ev a:hover{text-decoration:underline;color:var(--accent,inherit)}
 .unk{font-style:italic}
+.footer.contact{margin-top:28px;padding:14px 0 6px;border-top:1px solid var(--line,#e3e6ee)}
+.row .sub a.mail{color:var(--red,#c8102e);font-weight:600;text-decoration:none}
