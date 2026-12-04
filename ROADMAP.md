@@ -50,7 +50,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] **Custom domain (in progress)**: John to buy at Porkbun under the archive Gmail (suggested nileswestwrestlingarchive.com, also .org; both were unregistered 2026-12-04), prepay multi-year + auto-renew + WHOIS privacy. Then: add CNAME to repo, DNS records, update contact/footer + old Google Site notices (all 12 pages + menu link drafted, NOT yet published — publish after domain is live). Write succession/takeover steps in README.
+- [x] Custom domain: done (see Done log).
 - [ ] Research: LaManna mismatches vs IHSA: 1981-82 Sheet 23-7 vs IHSA 21-7; 1982-83 Sheet 10-1 vs IHSA 9-2-1.
 - [ ] Research: 1999-00 CSL South duals (Evanston, Waukegan, GBS, New Trier, Maine South) are in Events with no results and not flagged Conference. Conference membership for 1962-63 → 1991-92 and 2002+ unknown. Optional: Schools tab (103 schools + city) from Access Schools.xlsx.
 - [ ] Research: assistant coaches before 1980-81 and after 1999-00 (Access DB has none); "M. Valenzia" (1988-89 Soph) first name.
@@ -82,6 +82,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — **Old Google Site published with redirects**: every public page (home + 11) shows "This archive has moved! Visit the new site: NilesWestWrestlingArchive.com" linking to the matching new page (#/seasons, #/wrestlers, #/opp, #/t or home); menu link "NilesWestWrestlingArchive.com" on every page. Site contact email now info@nileswestwrestlingarchive.com (Porkbun forward → archive Gmail). Hidden page "1991-92" left as is. 3 notices sit at the bottom of their page (Welcome desktop, Welcome mobile, Tournament Index) — John can drag them up if he wants.
 - 2026-12-04 — **Live at https://nileswestwrestlingarchive.com** (Porkbun, archive Gmail account, auto-renew). DNS A records → GitHub Pages; CNAME file + Pages custom domain set; HTTPS certificate approved and enforced. Old github.io address 301-redirects to the new domain. README has handoff/fallback notes. Still to do: www CNAME (John), info@ email forward (John), switch site mail links + old Google Site notices to new domain, then publish old site on OK.
 - 2026-12-04 — Home: "Random match" tile replaced with **In memoriam** tile. Fixed: "Latest video additions" and the 🎥 icon now only count events that really have video (bracket-only State events were showing). v=37.
 - 2026-12-04 — **Batch 25**: read every IHSA state bracket page with a Prev Dec near a NW wrestler; added 6 Prev Dec rows (Match 2742-2747): Bob Porter over Ayala 1976, Van Roeyen over Pierre 1982, Unterberger over Dan O'Brien 1985, Rudin over Beccastro 1988, Willis over Marty Gould 2004, Marty Gould over Cusick 2005 (all Consolation Semi-finals, Outcome blank). Site: PD rows say who got the decision; same-day bracket bouts sort in round order on wrestler pages. v=35.
