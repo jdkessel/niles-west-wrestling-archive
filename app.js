@@ -91,9 +91,33 @@ function S(id) {
   return s;
 }
 
+/* Name matching: the Roster tab's "Search Name" is the master list.
+ * Other tabs sometimes spell names differently ("Barry, Albach, 1986", "Robert Mueller ()").
+ * canon() maps those onto the Roster entry when it safely can, and logs every mismatch
+ * so it shows up on the #/check page for fixing in the Sheet. */
+const ROSTER = new Set(), BY_NAME = new Map();
+DB.issues = [];
+function canon(raw, tab) {
+  raw = (raw || '').trim(); if (!raw) return '';
+  if (ROSTER.has(raw)) return raw;
+  let name, cls;
+  const m = raw.match(/^([^,()]+),\s*([^,()]+),\s*(\d{4})?\s*$/);       // "First, Last, Year"
+  if (m) { name = `${m[1].trim()} ${m[2].trim()}`; cls = m[3] || ''; }
+  else ({ name, cls } = parseName(raw));
+  let key = `${name} (${cls})`;
+  if (!ROSTER.has(key)) {
+    const same = BY_NAME.get(name.toLowerCase()) || [];                    // same name, year missing on one side
+    if (same.length === 1 && (!cls || !parseName(same[0]).cls)) key = same[0];
+  }
+  DB.issues.push({ tab, raw, key, fixed: ROSTER.has(key) });
+  return key;
+}
+
 function build(t) {
   for (const r of t.roster) {
     const key = r['Search Name'] || `${r['Wrestler Name']} (${r['ClassOf'] || ''})`;
+    ROSTER.add(key);
+    const n = parseName(key).name.toLowerCase(); BY_NAME.set(n, [...(BY_NAME.get(n) || []), key]);
     const w = W(key); if (w) { w.note = r['Career Note']; w.gender = r['BoysOrGirls']; if (r['ClassOf']) w.cls = r['ClassOf']; }
   }
   for (const r of t.summaries) {
@@ -110,21 +134,24 @@ function build(t) {
   }
   for (const r of t.matches) {
     const e = DB.events.get(r['Event_ID']);
-    const w = W(r['NW Wrestler']);
-    const m = { id: num(r['Match_ID']), event: e, w, weight: r['Weight'], opp: r['Opp_Wrestler'], oppSchool: r['Opp_School'] || e?.opp || '',
+    const key = canon(r['NW Wrestler'], 'IndividualMatches');
+    // Clips like "Introduction" or award ceremonies stay on the event page but don't get a wrestler page
+    const isClip = r['MatchType'] && r['MatchType'] !== 'Match';
+    const w = ROSTER.has(key) || !isClip ? W(key) : null;
+    const m = { id: num(r['Match_ID']), event: e, w, label: r['NW Wrestler'], weight: r['Weight'], opp: r['Opp_Wrestler'], oppSchool: r['Opp_School'] || e?.opp || '',
       outcome: r['Outcome'], rtype: r['ResultType'], time: r['Time'], score: r['Score'], oscore: r['OpponentScore'],
       video: yt(r['YouTubeLink']), mtype: r['MatchType'], round: r['BracketRound'] };
     DB.matches.push(m); if (e) e.matches.push(m); if (w) w.matches.push(m);
   }
   for (const r of t.stats) {
-    const w = W(r['Wrestler']); const s = S(r['Season']); if (!w) continue;
+    const w = W(canon(r['Wrestler'], 'Season_Stats')); const s = S(r['Season']); if (!w) continue;
     const st = { w, season: s, weight: r['Weight'], level: r['Level'], grade: r['Grade'], won: num(r['Won']), lost: num(r['Lost']), tied: num(r['Tied']),
       tp: num(r['Team Points']), falls: num(r['Falls']), ftd: num(r['First Takedown']), td: num(r['Takedowns']), esc: num(r['Escapes']), rev: num(r['Reverses']),
       nf2: num(r['2-point Near Falls']), nf3: num(r['3-point Near Falls']), pts: num(r['Total Points']) };
     w.stats.push(st); if (s) s.stats.push(st);
   }
   for (const r of t.accolades) {
-    const w = W(r['NW Wrestler']); const s = S(r['Season']); if (!w) continue;
+    const w = W(canon(r['NW Wrestler'], 'Accolades')); const s = S(r['Season']); if (!w) continue;
     const a = { w, season: s, type: r['Accolade Type'], notes: r['Notes'] };
     w.accolades.push(a); if (s) s.accolades.push(a);
   }
@@ -158,7 +185,7 @@ function crumbs(...parts) { return `<div class="crumbs">${parts.join(' › ')}</
 
 function matchRow(m, opts = {}) {
   const e = m.event, d = e?.date;
-  const who = opts.showWrestler ? `<div class="title">${m.w ? esc(m.w.name) : ''}${m.weight ? ` <span class="muted small">${esc(m.weight)}</span>` : ''}</div>`
+  const who = opts.showWrestler ? `<div class="title">${esc(m.w ? m.w.name : m.label)}${m.weight ? ` <span class="muted small">${esc(m.weight)}</span>` : ''}</div>`
     : `<div class="title">${esc(eTitle(e))}</div>`;
   const oppBits = [m.opp, m.oppSchool].filter(Boolean).join(', ');
   const kind = m.mtype && m.mtype !== 'Match' ? m.mtype : m.round;
@@ -265,7 +292,7 @@ function pageHome() {
     <h2>Latest video additions</h2>
     <div class="list">${latestVideoEvents(6).map(eventRow).join('')}</div>
   </div>
-  <div class="footer">${DB.live ? 'Live from the archive spreadsheet' : 'Showing saved snapshot of the archive'} · <a href="https://www.youtube.com/results?search_query=Niles+West+Wrestling" target="_blank" rel="noopener">YouTube</a></div>`;
+  <div class="footer">${DB.live ? 'Live from the archive spreadsheet' : 'Showing saved snapshot of the archive'} · <a href="https://www.youtube.com/results?search_query=Niles+West+Wrestling" target="_blank" rel="noopener">YouTube</a> · <a href="#/check">Data check</a></div>`;
   const input = document.getElementById('q'), res = document.getElementById('results'), body = document.getElementById('home-body');
   input.addEventListener('input', () => { body.style.display = input.value.trim().length >= 2 ? 'none' : ''; });
   bindSearch(input, res);
@@ -457,6 +484,24 @@ function pageRecords(params) {
   draw();
 }
 
+/* Data check: names in other tabs that don't exactly match Roster → Search Name */
+function pageCheck() {
+  const uniq = new Map();
+  for (const i of DB.issues) { const k = i.tab + '|' + i.raw; if (!uniq.has(k)) uniq.set(k, { ...i, n: 0 }); uniq.get(k).n++; }
+  const all = [...uniq.values()].sort((a, b) => a.tab.localeCompare(b.tab) || a.raw.localeCompare(b.raw));
+  const fixed = all.filter(i => i.fixed), missing = all.filter(i => !i.fixed);
+  const rows = list => `<div class="list">${list.map(i => `<div class="row"><div class="main">
+      <div class="title">${esc(i.raw)}</div>
+      <div class="sub">${esc(i.tab)} · ${i.n} row${i.n > 1 ? 's' : ''}${i.fixed ? ` · site is using <b>${esc(i.key)}</b>` : ''}</div></div>
+      ${i.fixed ? `<a class="chip" href="#/w/${enc(i.key)}">View</a>` : ''}</div>`).join('')}</div>`;
+  $app.innerHTML = `<h1>Data check</h1>
+    <p class="muted">Every wrestler name in Accolades, Season_Stats and IndividualMatches should exactly match a <b>Search Name</b> on the Roster tab, e.g. <code>Barry Albach (1986)</code>. Names that don't match are listed here. When this page is empty, the data is clean.</p>
+    <div class="tiles"><div class="tile"><b>${fixed.length}</b><span>auto-matched</span></div><div class="tile"><b>${missing.length}</b><span>not on Roster</span></div></div>
+    ${missing.length ? `<h2>Not on the Roster (${missing.length})</h2><p class="muted small">Add these people to Roster, correct the spelling, or ignore them if they aren't wrestlers. Clips that aren't matches don't get a wrestler page.</p>${rows(missing)}` : ''}
+    ${fixed.length ? `<h2>Auto-matched (${fixed.length})</h2><p class="muted small">The site figured these out, but you should still change them in the Sheet to the Roster spelling shown.</p>${rows(fixed)}` : ''}
+    ${!all.length ? '<div class="card empty">✅ All names match the Roster.</div>' : ''}`;
+}
+
 function notFound() { $app.innerHTML = `<div class="card empty"><h2>Not found</h2><p>That page isn't in the archive.</p><a class="btn" href="#/">Go home</a></div>`; }
 
 /* ---------------- router ---------------- */
@@ -469,7 +514,7 @@ function route() {
     a.dataset.nav === section || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e'))));
   const views = {
     home: () => pageHome(), search: () => pageSearch(params), wrestlers: () => pageWrestlers(params), w: () => pageWrestler(parts[1], params),
-    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params),
+    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), check: () => pageCheck(),
   };
   (views[section] || notFound)();
   const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && parseName(parts[1]).name, seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book' }[section];
