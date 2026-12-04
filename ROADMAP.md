@@ -13,7 +13,8 @@ Answer any time, in any order — even a one-word reply helps.
 
 1. **Sheet cleanup method:** connect the Google Sheets connector so Claude can fix the Sheet directly, or get step-by-step instructions to do it yourself?
 2. **Possible same person:** Who is `R, Lee,` (Accolades)? Is `C Friedman` = Chuck Friedman?
-3. **Event IDs (Batch 3):** OK to add `-Tournament` / `-2` to the 15 clashing IDs? And who were the 1977 & 1978 state qualifiers?
+3. **Who were the 1977 & 1978 state qualifiers?** (Will add each as State Qualifier in Accolades.)
+8. **Erik or Eric Hildebrandt (1996)?** Roster + ~60 match rows say **Erik**; 3 Season_Stats rows (1993-94, 1994-95, 1995-96) say **Eric**. Video descriptions use both. Whichever is right, the other gets fixed (Erik = 3 cells; Eric = Roster + ~60 match cells).
 4. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
 5. **Custom domain** (e.g. nileswestwrestling.com, ~$12/yr)? Want one?
 6. **Girls wrestling:** BoysOrGirls is blank everywhere — is there girls data coming, or drop the column?
@@ -39,9 +40,6 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] **Sheet Batch 3 — make Event IDs unique (awaiting John's OK):**
-  - B. Tournament vs. dual on the same Jan 1 placeholder date (6): add `-Tournament` to the tournament row's ID — 1981/1984/1987 Glenbrook North, 1984/1985/1986 Leyden.
-  - C. Two duals vs. same school (9 pairs): add `-2` to the second row's ID. Level/scores unchanged. Confirmed real: 1980-81 Notre Dame (2 duals), 1982-83 Glenbrook North (GBN dual-team tournament).
 - [ ] **State qualifiers 1977 & 1978:** who went to state? (Add each as `State Qualifier` in Accolades once named.)
 - [ ] 🔎 **Research (summer 2027, Skokie library — local newspapers, library computers only):** were these second "varsity" duals real or JV/Frosh-Soph? 1983-84 Grant, 1983-84 Maine East (W 28-27 / L 25-26), 1984-85 Lake Forest, 1984-85 Loyola, 1985-86 Grant, 1987-88 Wheeling, 1988-12-10 Palatine (same date & host). Also look for printed schedules → real dates for the Jan 1 placeholders. Yearbook & Chicago Tribune already checked — no answer.
 - [ ] John: add "New archive →" link/banner to the Google Site home page
@@ -59,6 +57,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Simple "submit a correction" form for alumni
 
 ## ✅ Done
+- 2026-12-03 — **Sheet Batch 3 applied**: 15 clashing Event IDs made unique (6 tournaments → `-Tournament`, 9 second duals → `-2`). All 982 Event IDs now unique.
 - 2026-12-03 — Deleted duplicate 1977 & 1978 IHSA State Tournament rows from Events (one row per year now).
 - 2026-12-03 — **Sheet Batch 2 applied**: Kerem Korkmaz Class of 1996 + both matches linked, `Karem Korkmaz?` Roster row deleted; Herkert 1961-62 State Champion (165 lbs) added; duplicate Bendel 2001-02 All-Conference row deleted; Mark Nabong / Slava Medvin stray spellings fixed. Data check: 7 → 5 (3 video clips + Eric Hildebrandt + C Friedman).
 - 2026-12-03 — State honors shown first with gold chips / 🏆 on wrestler, season and Record Book pages
