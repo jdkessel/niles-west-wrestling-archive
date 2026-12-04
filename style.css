@@ -1,7 +1,7 @@
 /* ===== Niles West Wrestling Archive — mobile-first styles =====
    Team colors (Niles West red & white) live here; change these to re-theme the whole site. */
 :root{
-  --brand:#8e1224; --brand-2:#c8102e; --accent:#ffffff; --accent-soft:#fdecee;
+  --brand:#c8102e; --brand-2:#e4002b; --accent:#ffffff; --accent-soft:#fdecee;
   --bg:#f3f5f8; --card:#fff; --ink:#1a1f2b; --muted:#667085; --line:#e3e7ee;
   --win:#14804a; --win-bg:#e3f6ec; --loss:#b42318; --loss-bg:#fdecea; --tie:#8a6d00; --tie-bg:#fff6d6;
   --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
