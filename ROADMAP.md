@@ -37,7 +37,10 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] **Sheet Batch 2 — waiting for approval** (details in chat 2026-12-03): Korkmaz merge (Class of 1996), Herkert State Champion row, delete duplicate Bendel row 135, Nabong/Medvin names, 17 duplicate Event IDs (`-2` suffix; ask re identical 1977/1978 State rows)
+- [ ] **Duplicate Event IDs — John reviewing** (3 groups):
+  - A. 1977 & 1978 IHSA State Tournament rows are identical pairs (rows 258/259, 280/281) — true duplicates, or one row per state qualifier?
+  - B. Tournament vs. dual against same school (5): 1981/1984/1987 Glenbrook North, 1984/1985/1986 Leyden — clearly different events; fix = add `-Tournament` to the tournament's ID.
+  - C. Two varsity duals vs. same school, back-to-back rows, different scores (10): 1981 Notre Dame, 1982 Glenbrook North, 1984 Grant, 1984 Maine East, 1985 Lake Forest, 1985 Loyola, 1986 Grant, 1988 Wheeling, 1988-12-10 Palatine (same date & host!). Two meetings in a season, or a JV/Frosh-Soph result mislabeled Varsity? Check scorebook/yearbook.
 - [ ] John: add "New archive →" link/banner to the Google Site home page
 - [ ] Data cleanup Priority 1: fix 13 broken YouTube links; make 17 Event IDs unique
 - [ ] Data cleanup Priority 2: name consistency + Roster dropdowns (see DATA_CLEANUP.md)
@@ -53,6 +56,8 @@ Answer any time, in any order — even a one-word reply helps.
 - Simple "submit a correction" form for alumni
 
 ## ✅ Done
+- 2026-12-03 — **Sheet Batch 2 applied**: Kerem Korkmaz Class of 1996 + both matches linked, `Karem Korkmaz?` Roster row deleted; Herkert 1961-62 State Champion (165 lbs) added; duplicate Bendel 2001-02 All-Conference row deleted; Mark Nabong / Slava Medvin stray spellings fixed. Data check: 7 → 5 (3 video clips + Eric Hildebrandt + C Friedman).
+- 2026-12-03 — State honors shown first with gold chips / 🏆 on wrestler, season and Record Book pages
 - 2026-12-03 — **Sheet Batch 1 applied** (via Sheets connector): 13 broken YouTube links fixed (Match 2303–2315 → Emysok0pZYA&t=…), Herkert 1962 State link standardized (Match 2284), 50 Accolades names → Roster spelling, 261 Accolades seasons → YYYY-YY (stored as text), Robert Mueller () → (1965) ×3, trailing spaces trimmed (3 Opp_Wrestler cells, Damien Kulikowski on Roster + Season_Stats). Data check: 37 → 7 issues.
 - 2026-12-03 — Blank stats show "—" / "31-?" instead of 0; Win % board skips seasons with unrecorded losses
 - 2026-12-03 — Coach pages count All-Conference only (not MVP)
