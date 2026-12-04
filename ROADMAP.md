@@ -21,6 +21,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- Newspaper schedules work for fixing Jan-1 dates: John found a Pioneer Press 1985-86 schedule (Nov 14, 1985). Bob Porter (Class of 1977, 3x state placer) was first-year head coach in 1985-86.
 - State history from IHSA brackets: 1961-62 → 1989-90 = 33 qualifier entries; 1980-81 → 1989-90 had qualifiers 10 straight years (23 entries). Drought 1990-91 → 1995-96. New streak 1996-97 → 2009-10 (14 straight years); best year 2002-03 with 5.
 - "Glenbrook South Tournament" = Rus Erb Tournament (same event, name varies).
 - Fill blank Season_Stats W/L/T from IHSA final records ("closer than nothing"); don't overwrite existing numbers without asking.
@@ -50,7 +51,8 @@ Answer any time, in any order — even a one-word reply helps.
   - Clip Match 2227 (2003-01-04 Loyola) is "NW Wrestler Thomas Maddex?" — probably Tommy Maddex (2005)? Confirm, then relink.
   - Roster row `Gould ()` — who is it?
   - Real dates for Jan 1 placeholder events; second "varsity" duals (see below) — Skokie library, summer 2027.
-- [ ] **Sheet Batch 8 (awaiting OK): 1980s state bouts** — 61 bouts (1981-1990, 23 entries); new Events rows 1981-02-27-State, 1983-02-25-State, 1989-02-17-State; real dates for 1982/84/85/86/87/88/90 State; fill Rotblatt 83-84 L=7 T=0, Nutting 85-86 28-12-1, St. Marie 85-86 T=1. Then 1997-2003, then 2004-08.
+- [ ] **State bouts, next: 1997-2003, then 2004-08.**
+- [ ] **Sheet Batch 9 (awaiting OK): 1985-86 real dates** from Pioneer Press schedule (Nov 14, 1985): 22 events get real Date + HostSite; optionally rename their Jan-1 Event IDs to real dates (no matches attached except State). Missing: 12-7 Glenbrook North Tournament (not in Events) — Dundee-Crown, East Moline, Lake Zurich duals (not on schedule) probably happened there; Grant-2 unexplained.
 - [ ] Optional after Batch 6: add state bouts for every qualifier (like the Porters) and fill blank losses from IHSA final records.
 - [ ] 🔎 **Research (summer 2027, Skokie library — local newspapers, library computers only):** were these second "varsity" duals real or JV/Frosh-Soph? 1983-84 Grant, 1983-84 Maine East (W 28-27 / L 25-26), 1984-85 Lake Forest, 1984-85 Loyola, 1985-86 Grant, 1987-88 Wheeling, 1988-12-10 Palatine (same date & host). Also look for printed schedules → real dates for the Jan 1 placeholders. Yearbook & Chicago Tribune already checked — no answer.
 - [ ] John: add "New archive →" link/banner to the Google Site home page
@@ -69,6 +71,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — **Sheet Batch 8 applied**: 61 state bouts 1981-1990 (Match 2623-2683); new Events 1981-02-27-State, 1983-02-25-State, 1989-02-17-State; real dates for 1982/84/85/86/87/88/90 State; Rotblatt 83-84 37-7-0, Nutting 85-86 28-12-1.
 - 2026-12-04 — **Sheet Batch 7 applied**: 22 state bouts 1963-1976 (Match 2601-2622: Brown, Beutler, Gilbert, Frazee, Bob & Bill Porter); new Events row 1967-02-25-State; 1970 State host → Illinois State University, date 1970-02-27; 1974 State → 1974-03-01; 1976 State → 1976-02-27; Beutler 1966-67 → 20-3-1.
 - 2026-12-04 — **Sheet Batch 6 applied**: 43 state Accolades 1962-63 → 2002-03 + 11 for 2003-04 → 2007-08 (58 state rows total); Roster + Lewis Hutchison (2005), Tommy Maddex (2005), David Robertson (2008), David Gould (2008), Stephen Robertson (2011); blank records filled from IHSA finals: Gilbert 1969-70 25-4-1, Frazee 1973-74 18-2-0, Bob Porter 1975-76 32-4-0, Bill Porter 1975-76 31-2-2, Tadelman 1989-90 40-3-0.
 - 2026-12-04 — Tournaments: Glenbrook South Tournament merged into Rus Erb (14 seasons).
