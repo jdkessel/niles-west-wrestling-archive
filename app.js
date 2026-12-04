@@ -538,7 +538,7 @@ function pageCoach(name) {
   const r = c.rec, last = c.name.split(' ').pop().toLowerCase();
   // clips/videos whose label mentions the coach, e.g. "Coach Fogel and others"
   const clips = DB.matches.filter(m => !m.w?.stats.length && (m.label || '').toLowerCase().includes(last) && /coach/i.test(m.label || ''));
-  const honors = c.head.flatMap(s => s.accolades.filter(a => /mvp|all-conf/i.test(a.type)));
+  const honors = c.head.flatMap(s => s.accolades.filter(a => /all-conf/i.test(a.type)));
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', 'Coaches', esc(c.name))}
   <div class="phead"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div><div><h1>${esc(c.name)}</h1>
     <div class="sub">${c.head.length ? `Head coach · ${esc(spans(c.head))}` : ''}${c.asst.length ? `${c.head.length ? '<br>' : ''}Assistant coach · ${esc(spans(c.asst))}` : ''}</div></div></div>
@@ -546,7 +546,7 @@ function pageCoach(name) {
     <div class="tile"><b>${c.head.length}</b><span>seasons as head coach</span></div>
     <div class="tile"><b>${r.n ? record(r.w, r.l, r.t) : '—'}</b><span>dual record${r.n && r.n < c.head.length ? ` (${r.n} of ${c.head.length} seasons known)` : ''}</span></div>
     <div class="tile"><b>${r.n && r.w + r.l ? (r.w / (r.w + r.l) * 100).toFixed(0) + '%' : '—'}</b><span>dual win %</span></div>
-    <div class="tile"><b>${honors.length}</b><span>MVP / All-Conference honors under him</span></div>
+    <div class="tile"><b>${honors.length}</b><span>All-Conference selections</span></div>
   </div>
   ${c.head.length ? `<h2>Seasons as head coach</h2><div class="list">${c.head.map(s => { const d = seasonDual(s); return `<a class="row" href="#/s/${enc(s.id)}">
       <div class="main"><div class="title">${esc(s.id)}${s.team ? ` <span class="muted small">${esc(s.team)}</span>` : ''}</div>
