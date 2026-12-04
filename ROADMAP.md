@@ -71,7 +71,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
-- 2026-12-04 — **Sheet Batch 9 applied**: 26 events in 1985-86 got real dates + host from the Pioneer Press schedule (Nov 14, 1985) and John's old season order. Event IDs unchanged (still 1986-01-01-…).
+- 2026-12-04 — **Sheet Batch 9 applied**: 26 events in 1985-86 got real dates + host from the Pioneer Press schedule (Nov 14, 1985) and John's old season order. Event IDs then renamed to real dates (e.g. 1986-01-31-Maine-West; second Grant dual → 1986-01-25-Grant). 1986 Regional/Sectional/State keep their IDs (State has bouts attached).
 - 2026-12-04 — **Sheet Batch 8 applied**: 61 state bouts 1981-1990 (Match 2623-2683); new Events 1981-02-27-State, 1983-02-25-State, 1989-02-17-State; real dates for 1982/84/85/86/87/88/90 State; Rotblatt 83-84 37-7-0, Nutting 85-86 28-12-1.
 - 2026-12-04 — **Sheet Batch 7 applied**: 22 state bouts 1963-1976 (Match 2601-2622: Brown, Beutler, Gilbert, Frazee, Bob & Bill Porter); new Events row 1967-02-25-State; 1970 State host → Illinois State University, date 1970-02-27; 1974 State → 1974-03-01; 1976 State → 1976-02-27; Beutler 1966-67 → 20-3-1.
 - 2026-12-04 — **Sheet Batch 6 applied**: 43 state Accolades 1962-63 → 2002-03 + 11 for 2003-04 → 2007-08 (58 state rows total); Roster + Lewis Hutchison (2005), Tommy Maddex (2005), David Robertson (2008), David Gould (2008), Stephen Robertson (2011); blank records filled from IHSA finals: Gilbert 1969-70 25-4-1, Frazee 1973-74 18-2-0, Bob Porter 1975-76 32-4-0, Bill Porter 1975-76 31-2-2, Tadelman 1989-90 40-3-0.
