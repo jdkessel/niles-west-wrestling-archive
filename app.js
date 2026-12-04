@@ -85,7 +85,7 @@ const badge = o => o ? `<span class="badge ${'WLT'.includes(o) ? o : 'n'}">${esc
 /* ---------------- contact ---------------- */
 // The address is stitched together at click time so it never appears whole in the page source (cuts down on spam bots).
 const FB_GROUP = 'https://www.facebook.com/groups/nileswesthighschoolwrestling';
-const MAIL_PARTS = ['NilesWestWrestlingArchive', 'gmail', 'com'];
+const MAIL_PARTS = ['info', 'nileswestwrestlingarchive', 'com'];   // forwards to the archive Gmail (Porkbun email forwarding)
 const mailAddr = () => `${MAIL_PARTS[0]}@${MAIL_PARTS[1]}.${MAIL_PARTS[2]}`;
 const mailLink = (text, subject = '', body = '') =>
   `<a href="#" class="mail" data-subject="${esc(subject)}" data-body="${esc(body)}">${text}</a>`;
