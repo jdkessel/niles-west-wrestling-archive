@@ -12,6 +12,7 @@ const TABS = {
   accolades: { gid: 2031887200, file: 'Accolades.csv' },
   roster:    { gid: 1848966924, file: 'Roster.csv' },
   memoriam:  { gid: 777000001,  file: 'In_Memoriam.csv' },
+  links:     { gid: 777000002,  file: 'Links.csv' },
 };
 
 /* ---------------- helpers ---------------- */
@@ -94,8 +95,9 @@ document.addEventListener('click', ev => {
 const fbLink = (text = 'Facebook group') => `<a href="${FB_GROUP}" target="_blank" rel="noopener">${text}</a>`;
 const contactFoot = () => `<div class="footer contact">Questions, corrections, photos or old results? ${mailLink('Email the archive', 'Niles West Wrestling Archive')} · Join the ${fbLink('Niles West wrestling Facebook group')}${DB.memoriam?.length ? ' · <a href="#/memoriam">In memoriam</a>' : ''}</div>`;
 
+const linkBtns = links => links?.length ? `<div class="plinks">${links.map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : '';
 const memTag = mem => mem ? ' <span class="mem-tag">In memoriam</span>' : '';
-const memLine = mem => !mem ? '' : `<div class="memoriam"><b>In memoriam</b>${mem.died ? ` · ${esc(mem.died)}` : ''}${mem.tribute ? `<div>${esc(mem.tribute)}</div>` : ''}${mem.link ? `<a href="${esc(mem.link)}" target="_blank" rel="noopener">Obituary</a>` : ''}</div>`;
+const memLine = mem => !mem ? '' : `<div class="memoriam"><b>In memoriam</b>${mem.died ? ` · ${esc(mem.died)}` : ''}${mem.tribute ? `<div>${esc(mem.tribute)}</div>` : ''}${mem.link ? ` · <a href="${esc(mem.link)}" target="_blank" rel="noopener">Obituary</a>` : ''}</div>`;
 
 /* ---------------- data model ---------------- */
 const DB = { wrestlers: new Map(), events: new Map(), seasons: new Map(), matches: [], live: false };
@@ -252,6 +254,12 @@ function build(t) {
     const mem = { died: (r['Died'] || '').trim(), tribute: (r['Tribute'] || '').trim(), link: (r['Link'] || '').trim() };
     if (/coach/i.test(r['Role'] || '')) { const c = DB.coaches.get(name); if (c) { c.memorial = mem; DB.memoriam.push({ coach: c, mem }); } }
     else { const w = DB.wrestlers.get(canon(name, 'In_Memoriam')); if (w) { w.memorial = mem; DB.memoriam.push({ w, mem }); } }
+  }
+  // Links tab: outside pages about a wrestler or coach (Hall of Fame bios, articles…), shown as buttons on their page
+  for (const r of t.links || []) {
+    const name = (r['Name'] || '').trim(), url = (r['URL'] || '').trim(); if (!name || !/^https?:\/\//i.test(url)) continue;
+    const who = DB.coaches.get(name) || DB.wrestlers.get(canon(name, 'Links'));
+    if (who) (who.links ||= []).push({ label: (r['Label'] || '').trim() || url, url });
   }
   DB.coachList = [...DB.coaches.values()].sort((a, b) => (a.head[0] || a.asst[0]).start - (b.head[0] || b.asst[0]).start);
   for (const [k, w] of DB.wrestlers) if (/^NW Wrestler$/i.test(w.name) || ((/\?/.test(w.name) || /^NW /.test(w.name)) && !w.matches.length && !w.stats.length && !w.accolades.length)) DB.wrestlers.delete(k);
@@ -524,7 +532,7 @@ function pageWrestler(key, params) {
   $app.innerHTML = `${crumbs('<a href="#/wrestlers">Wrestlers</a>', esc(w.name))}
   <div class="phead"><div class="avatar">${esc(initials(w.name))}</div><div><h1>${esc(w.name)}</h1>
     <div class="sub">${w.cls ? `Class of ${esc(w.cls)}` : 'Class year unknown'}${(() => { const wts = [...new Set(w.stats.map(s => s.weight).filter(Boolean))]; return wts.length ? ` · ${esc(wts.join(', '))} lbs` : ''; })()}</div></div></div>
-  ${memLine(w.memorial)}
+  ${memLine(w.memorial)}${linkBtns(w.links)}
   ${w.note ? `<div class="note">${esc(w.note)}</div>` : ''}
   <p class="small muted" style="margin:6px 0 0">Know something about ${esc(w.name)}? ${mailLink('Send a correction, record or photo', `About ${w.name}${w.cls ? ' (' + w.cls + ')' : ''}`)}</p>
   <div class="tiles">
@@ -566,7 +574,7 @@ function pageSeasons(params) {
       return `<a class="card season-card" href="#/s/${enc(s.id)}"><div class="yr">${esc(s.id)}</div>
         <div class="muted small">${esc(s.coach ? 'Coach ' + s.coach : '')}</div>
         <div style="margin-top:6px">${s.dual ? esc(s.dual) : w + l + t ? `Duals ${record(w, l, t)}` : '<span class="muted">No results yet</span>'}</div>
-        <div class="muted small" style="margin-top:4px">${[s.events.length ? s.events.length + ' events' : '', vids ? '🎥 ' + vids + ' bouts' : '', s.accolades.length ? '🏅 ' + s.accolades.length : ''].filter(Boolean).join(' · ')}</div></a>`;
+        <div class="muted small" style="margin-top:4px">${[s.events.length ? s.events.length + (s.events.length > 1 ? ' events' : ' event') : '', vids ? '🎥 ' + vids + ' bouts' : '', s.accolades.length ? '🏅 ' + s.accolades.length : ''].filter(Boolean).join(' · ')}</div></a>`;
     }).join('');
     document.querySelectorAll('#dec .chip').forEach(c => c.classList.toggle('on', c.dataset.d === dec));
     history.replaceState(null, '', `#/seasons${dec ? '?d=' + dec : ''}`);
@@ -676,7 +684,7 @@ function pageCoach(name) {
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', 'Coaches', esc(c.name))}
   <div class="phead"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div><div><h1>${esc(c.name)}</h1>
     <div class="sub">${c.head.length ? `Head coach · ${esc(spans(c.head))}` : ''}${c.asst.length ? `${c.head.length ? '<br>' : ''}Assistant coach · ${esc(spans(c.asst))}` : ''}</div></div></div>
-  ${memLine(c.memorial)}
+  ${memLine(c.memorial)}${linkBtns(c.links)}
   <div class="tiles">
     <div class="tile"><b>${c.head.length}</b><span>seasons as head coach</span></div>
     <div class="tile"><b>${r.n ? record(r.w, r.l, r.t) : '—'}</b><span>dual record${r.n && r.n < c.head.length ? ` (${r.n} of ${c.head.length} seasons known)` : ''}</span></div>
@@ -685,7 +693,7 @@ function pageCoach(name) {
   </div>
   ${c.head.length ? `<h2>Seasons as head coach</h2><div class="list">${c.head.map(s => { const d = seasonDual(s); return `<a class="row" href="#/s/${enc(s.id)}">
       <div class="main"><div class="title">${esc(s.id)}${s.team ? ` <span class="muted small">${esc(s.team)}</span>` : ''}</div>
-      <div class="sub">${d.w + d.l + d.t ? 'Duals ' + record(d.w, d.l, d.t) : 'Dual record not recorded'}${s.events.length ? ' · ' + s.events.length + ' events' : ''}</div></div>${CHEV}</a>`; }).join('')}</div>` : ''}
+      <div class="sub">${d.w + d.l + d.t ? 'Duals ' + record(d.w, d.l, d.t) : 'Dual record not recorded'}${s.events.length ? ' · ' + s.events.length + (s.events.length > 1 ? ' events' : ' event') : ''}</div></div>${CHEV}</a>`; }).join('')}</div>` : ''}
   ${c.asst.length ? `<h2>Seasons as assistant</h2><div class="list">${c.asst.map(s => `<a class="row" href="#/s/${enc(s.id)}"><div class="main"><div class="title">${esc(s.id)}</div><div class="sub">Head coach ${esc(s.coach || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
   ${clips.length ? `<h2>On video</h2><div class="list">${clips.map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>` : ''}`;
 }

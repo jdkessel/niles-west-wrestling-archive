@@ -21,6 +21,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- No "Tribute" text on In memoriam entries — let the page tell the story.
 - In memoriam: only add people John confirms. Coach Bob Porter is ALIVE (in his 90s as of Dec 2026) — the Robert E Porter Award does not mean he has died; never list him. Batch 15 applied: In_Memoriam tab with Aponte (2000), Danny Kim (1995), Art Zygmun (1982), Robert Gershbein (1985), Kraig Foyteck (1998), coaches Charles Anderson, Bill Richardson, Fred Richardi.
 - Public contact = the archive Gmail (NOT John's personal email) + the Facebook group (facebook.com/groups/nileswesthighschoolwrestling). Address is assembled in JS so it never appears whole in the source.
 - Newspaper schedules work for fixing Jan-1 dates: John found a Pioneer Press 1985-86 schedule (Nov 14, 1985). Coach Bob Porter (the father of wrestlers Bob '77 and Bill '78) coached 1964-78, then returned for 1985-86 after the previous coach (Fred Richardi, 1980-85) left.
@@ -48,6 +49,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
+- [ ] Research: NWHOF bio says Charles Anderson was a Niles West **assistant for 2 years** before 3 years as head coach (likely 1959-60, 1960-61). Season_Summaries has no assistant listed for those years — confirm and add.
 - [ ] In_Memoriam: John to fill in Died / Tribute / obituary Link when he has them (optional).
 - [ ] 🔎 **Research list (John):**
   - Early-80s Season_Stats vs IHSA-derived final records (1985-86 on all match): Sylvan 80-81 33-6 vs 35-6; Kahan 80-81 24-11 vs 27-12; McManamon 80-81 31-7 vs 31-6; Zygmun 80-81 34-7 vs 35-7, 81-82 35 wins vs 36-5-1; LaManna 81-82 23-7 vs 21-7, 82-83 10-1 vs 9-2-1; McCarthy 82-83 39-4 vs 38-4-1; Bravos 84-85 31-14 vs 31-13.
@@ -74,6 +76,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — **Sheet Batch 16 applied**: In_Memoriam dates + obituary links for Charles Anderson (April 8, 1934 – February 18, 2026) and Bill Richardson (March 25, 1945 – April 10, 2020); no Tribute lines (John: "let the page tell the story"). New **Links** tab (gid 777000002: Name, Label, URL, Notes), first row = Anderson NWHOF Lifetime Service 2003. Site shows Links as buttons on wrestler/coach pages; " · " before Obituary; "1 event" plural fix. v=27.
 - 2026-12-04 — Small grey "In memoriam" tag next to the name in search results and wrestler/coach lists. v=26.
 - 2026-12-04 — **Sheet Batch 15 + site: In memoriam.** New tab `In_Memoriam` (gid 777000001; columns Name, Role, Died, Tribute, Link, Source) with 5 wrestlers + 3 coaches. Site: quiet "In memoriam" note on their wrestler/coach pages (shows Died / Tribute / Obituary link when filled in), new #/memoriam page linked from Record Book + footer. Snapshot data/In_Memoriam.csv added. v=25.
 - 2026-12-04 — **Phone search**: keyboard shows a blue **Search** key (enterkeyhint); tapping it closes the keyboard and scrolls to results; tapping the box slides it up under the top bar; the home stats tiles hide while searching so results start right under the box. Also turned off autocorrect/autocapitalize on the search box. v=24.
