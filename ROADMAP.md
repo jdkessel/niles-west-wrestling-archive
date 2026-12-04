@@ -49,6 +49,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
+- [ ] Research: assistant coaches before 1980-81 and after 1999-00 (Access DB has none); "M. Valenzia" (1988-89 Soph) first name; is Larry Fogel related to Howard?
 - [ ] Research: NWHOF bio says Charles Anderson was a Niles West **assistant for 2 years** before 3 years as head coach (likely 1959-60, 1960-61). Season_Summaries has no assistant listed for those years — confirm and add. John (Dec 2026): Niles West may have had only underclassmen in 1959-60 / 1960-61 (split with Niles East?), so those may not have been full varsity seasons — research before adding anything.
 - [ ] In_Memoriam: John to fill in Died / Tribute / obituary Link when he has them (optional).
 - [ ] 🔎 **Research list (John):**
@@ -76,6 +77,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — **Sheet Batch 21 + site: assistant coaches.** Checked Access export Coaches.xlsx: all 41 head coaches match Season_Summaries. New tab **Assistant_Coaches** (gid 777000003: Season, Coach, Level, Wrestler) with 51 JV/Sophomore/Freshman assistants 1980-81 → 1999-00 (Trippichio→Tripicchio, R./Ron Silverstein→Ron Silverstein, Bob Porter = the coach). Wrestler column links Bill Porter (1978) and Tony Tripicchio (1984). Site: season pages list full staff; every assistant has a coach page with level per season; wrestler↔coach cross-links; head-coach tiles hidden for assistant-only coaches. Also verified exports All-Conference.xlsx and Captains.xlsx already fully in Accolades. v=29.
 - 2026-12-04 — **Sheet Batch 20**: In_Memoriam Fred Richardi Died = January 24, 1941 – August 1, 1998.
 - 2026-12-04 — **Sheet Batch 19**: In_Memoriam Danny Kim (1995) Died = March 1, 1998 (age 20, Univ. of Colorado student; avalanche near Berthoud Pass, CO). No cause shown on site. Could add an obituary link if one turns up.
 - 2026-12-04 — **Sheet Batch 18**: In_Memoriam Robert Gershbein (1985) Died = August 12, 1967 – May 31, 1992 (missing and presumed drowned after a May 31, 1992 canoeing accident, Kachemak Bay near Homer, Alaska; May 31 = accident date). No cause shown on site.

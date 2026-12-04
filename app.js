@@ -13,6 +13,7 @@ const TABS = {
   roster:    { gid: 1848966924, file: 'Roster.csv' },
   memoriam:  { gid: 777000001,  file: 'In_Memoriam.csv' },
   links:     { gid: 777000002,  file: 'Links.csv' },
+  staff:     { gid: 777000003,  file: 'Assistant_Coaches.csv' },
 };
 
 /* ---------------- helpers ---------------- */
@@ -243,6 +244,18 @@ function build(t) {
     if (s.coach) C(s.coach).head.push(s);
     for (const a of (s.assistants || '').split(/[,;/&]| and /)) { const c = C(a); if (c) c.asst.push(s); }
   }
+  // Assistant_Coaches tab: one row per assistant per season, with level (JV / Sophomore / Freshman)
+  const LV = ['JV', 'Sophomore', 'Freshman'];
+  for (const r of t.staff || []) {
+    const s = S(r['Season']), c = C(r['Coach'] || ''); if (!s || !c) continue;
+    const level = (r['Level'] || '').trim();
+    (s.staff ||= []).push({ coach: c, level });
+    if (!c.asst.includes(s)) c.asst.push(s);
+    (c.levels ||= {})[s.id] = level;
+    if (r['Wrestler']) { const w = DB.wrestlers.get(canon(r['Wrestler'], 'Assistant_Coaches')); if (w) { c.wrestler = w; w.coach = c; } }
+  }
+  for (const s of DB.seasonList) s.staff?.sort((a, b) => LV.indexOf(a.level) - LV.indexOf(b.level));
+  for (const c of DB.coaches.values()) c.asst.sort((a, b) => a.start - b.start);
   for (const c of DB.coaches.values()) {
     const r = c.head.map(seasonDual).reduce((t, d) => ({ w: t.w + d.w, l: t.l + d.l, t: t.t + d.t, n: t.n + (d.w + d.l + d.t ? 1 : 0) }), { w: 0, l: 0, t: 0, n: 0 });
     c.rec = r;
@@ -533,6 +546,7 @@ function pageWrestler(key, params) {
   <div class="phead"><div class="avatar">${esc(initials(w.name))}</div><div><h1>${esc(w.name)}</h1>
     <div class="sub">${w.cls ? `Class of ${esc(w.cls)}` : 'Class year unknown'}${(() => { const wts = [...new Set(w.stats.map(s => s.weight).filter(Boolean))]; return wts.length ? ` · ${esc(wts.join(', '))} lbs` : ''; })()}</div></div></div>
   ${memLine(w.memorial)}${linkBtns(w.links)}
+  ${w.coach ? `<p class="small" style="margin:6px 0 0">Also coached at Niles West: <a href="#/c/${enc(w.coach.name)}">${esc([...new Set(Object.values(w.coach.levels || {}))].join(' / ') || 'Assistant')} coach ${esc(spans(w.coach.asst))} →</a></p>` : ''}
   ${w.note ? `<div class="note">${esc(w.note)}</div>` : ''}
   <p class="small muted" style="margin:6px 0 0">Know something about ${esc(w.name)}? ${mailLink('Send a correction, record or photo', `About ${w.name}${w.cls ? ' (' + w.cls + ')' : ''}`)}</p>
   <div class="tiles">
@@ -593,7 +607,8 @@ function pageSeason(id) {
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', esc(s.id))}
   <h1>${esc(s.id)} Season</h1>
   <div class="muted">${[s.team ? esc(s.team) : '', s.coach ? 'Head coach ' + cLink(s.coach) : '',
-    s.assistants ? 'Assistants: ' + s.assistants.split(/,/).map(cLink).join(', ') : ''].filter(Boolean).join(' · ')}</div>
+    s.staff?.length ? s.staff.map(x => `${esc(x.level || 'Assistant')} ${cLink(x.coach.name)}`).join(' · ')
+      : s.assistants ? 'Assistants: ' + s.assistants.split(/,/).map(cLink).join(', ') : ''].filter(Boolean).join(' · ')}</div>
   ${s.photo ? `<img src="${esc(s.photo)}" alt="${esc(s.id)} team photo" style="width:100%;border-radius:var(--radius);margin-top:12px">` : ''}
   <div class="tiles" style="margin-top:14px">
     <div class="tile"><b>${esc(s.dual || (() => { const d = s.events.filter(e => e.type === 'Dual' && e.level === 'Varsity'); const c = o => d.filter(e => e.result === o).length; return c('W') + c('L') + c('T') ? record(c('W'), c('L'), c('T')) : '—'; })())}</b><span>dual record</span></div>
@@ -685,16 +700,17 @@ function pageCoach(name) {
   <div class="phead"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div><div><h1>${esc(c.name)}</h1>
     <div class="sub">${c.head.length ? `Head coach · ${esc(spans(c.head))}` : ''}${c.asst.length ? `${c.head.length ? '<br>' : ''}Assistant coach · ${esc(spans(c.asst))}` : ''}</div></div></div>
   ${memLine(c.memorial)}${linkBtns(c.links)}
-  <div class="tiles">
+  ${c.wrestler ? `<p class="small" style="margin:6px 0 0">Also wrestled for Niles West: <a href="#/w/${enc(c.wrestler.key)}">${esc(c.wrestler.name)}${c.wrestler.cls ? ', Class of ' + esc(c.wrestler.cls) : ''} →</a></p>` : ''}
+  ${c.head.length ? `<div class="tiles">
     <div class="tile"><b>${c.head.length}</b><span>seasons as head coach</span></div>
     <div class="tile"><b>${r.n ? record(r.w, r.l, r.t) : '—'}</b><span>dual record${r.n && r.n < c.head.length ? ` (${r.n} of ${c.head.length} seasons known)` : ''}</span></div>
     <div class="tile"><b>${r.n && r.w + r.l ? (r.w / (r.w + r.l) * 100).toFixed(0) + '%' : '—'}</b><span>dual win %</span></div>
     <div class="tile"><b>${honors.length}</b><span>All-Conference selections</span></div>
-  </div>
+  </div>` : ''}
   ${c.head.length ? `<h2>Seasons as head coach</h2><div class="list">${c.head.map(s => { const d = seasonDual(s); return `<a class="row" href="#/s/${enc(s.id)}">
       <div class="main"><div class="title">${esc(s.id)}${s.team ? ` <span class="muted small">${esc(s.team)}</span>` : ''}</div>
       <div class="sub">${d.w + d.l + d.t ? 'Duals ' + record(d.w, d.l, d.t) : 'Dual record not recorded'}${s.events.length ? ' · ' + s.events.length + (s.events.length > 1 ? ' events' : ' event') : ''}</div></div>${CHEV}</a>`; }).join('')}</div>` : ''}
-  ${c.asst.length ? `<h2>Seasons as assistant</h2><div class="list">${c.asst.map(s => `<a class="row" href="#/s/${enc(s.id)}"><div class="main"><div class="title">${esc(s.id)}</div><div class="sub">Head coach ${esc(s.coach || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
+  ${c.asst.length ? `<h2>Seasons as assistant</h2><div class="list">${c.asst.map(s => `<a class="row" href="#/s/${enc(s.id)}"><div class="main"><div class="title">${esc(s.id)}</div><div class="sub">${esc([c.levels?.[s.id] ? c.levels[s.id] + ' coach' : 'Assistant', s.coach ? 'Head coach ' + s.coach : ''].filter(Boolean).join(' · '))}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
   ${clips.length ? `<h2>On video</h2><div class="list">${clips.map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>` : ''}`;
 }
 
