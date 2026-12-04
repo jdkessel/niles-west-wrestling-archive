@@ -13,7 +13,7 @@ Answer any time, in any order — even a one-word reply helps.
 
 1. **Sheet cleanup method:** connect the Google Sheets connector so Claude can fix the Sheet directly, or get step-by-step instructions to do it yourself?
 2. **Possible same person:** Who is `R, Lee,` (Accolades)? Is `C Friedman` = Chuck Friedman?
-3. **Duplicate Event IDs on Jan 1 placeholder dates:** do you know real dates for any of them, or just add `-2` suffixes? Are the two 1981 Notre Dame rows the same meet entered twice?
+3. **Event IDs (Batch 3):** OK to add `-Tournament` / `-2` to the 15 clashing IDs? And who were the 1977 & 1978 state qualifiers?
 4. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
 5. **Custom domain** (e.g. nileswestwrestling.com, ~$12/yr)? Want one?
 6. **Girls wrestling:** BoysOrGirls is blank everywhere — is there girls data coming, or drop the column?
@@ -23,6 +23,8 @@ Answer any time, in any order — even a one-word reply helps.
 
 ## 📝 Decisions / answers
 - Kerem Korkmaz = Class of 1996.
+- 1980-81: two real duals vs Notre Dame. 1982-83: two real duals vs Glenbrook North (GBN hosted a dual-team tournament). Other same-school pairs unknown → library research.
+- The Jan 1 Event dates are placeholders for unknown dates; that's why IDs clash.
 - Sync_ID column isn't used anywhere — ignore it (safe to delete someday).
 - Accolades will track **State Champion / State Placer / State Qualifier** (place + weight in Notes, e.g. "4th, 145 lbs"). Site already ranks these first with gold chips.
 - All 271 YouTube videos referenced in the Sheet were checked 2026-12-03 and play (270 Niles West Wrestling channel, 1 IHSA Archives).
@@ -37,10 +39,11 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] **Duplicate Event IDs — John reviewing** (3 groups):
-  - A. 1977 & 1978 IHSA State Tournament rows are identical pairs (rows 258/259, 280/281) — true duplicates, or one row per state qualifier?
-  - B. Tournament vs. dual against same school (5): 1981/1984/1987 Glenbrook North, 1984/1985/1986 Leyden — clearly different events; fix = add `-Tournament` to the tournament's ID.
-  - C. Two varsity duals vs. same school, back-to-back rows, different scores (10): 1981 Notre Dame, 1982 Glenbrook North, 1984 Grant, 1984 Maine East, 1985 Lake Forest, 1985 Loyola, 1986 Grant, 1988 Wheeling, 1988-12-10 Palatine (same date & host!). Two meetings in a season, or a JV/Frosh-Soph result mislabeled Varsity? Check scorebook/yearbook.
+- [ ] **Sheet Batch 3 — make Event IDs unique (awaiting John's OK):**
+  - B. Tournament vs. dual on the same Jan 1 placeholder date (6): add `-Tournament` to the tournament row's ID — 1981/1984/1987 Glenbrook North, 1984/1985/1986 Leyden.
+  - C. Two duals vs. same school (9 pairs): add `-2` to the second row's ID. Level/scores unchanged. Confirmed real: 1980-81 Notre Dame (2 duals), 1982-83 Glenbrook North (GBN dual-team tournament).
+- [ ] **State qualifiers 1977 & 1978:** who went to state? (Add each as `State Qualifier` in Accolades once named.)
+- [ ] 🔎 **Research (summer 2027, Skokie library — local newspapers, library computers only):** were these second "varsity" duals real or JV/Frosh-Soph? 1983-84 Grant, 1983-84 Maine East (W 28-27 / L 25-26), 1984-85 Lake Forest, 1984-85 Loyola, 1985-86 Grant, 1987-88 Wheeling, 1988-12-10 Palatine (same date & host). Also look for printed schedules → real dates for the Jan 1 placeholders. Yearbook & Chicago Tribune already checked — no answer.
 - [ ] John: add "New archive →" link/banner to the Google Site home page
 - [ ] Data cleanup Priority 1: fix 13 broken YouTube links; make 17 Event IDs unique
 - [ ] Data cleanup Priority 2: name consistency + Roster dropdowns (see DATA_CLEANUP.md)
@@ -56,6 +59,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Simple "submit a correction" form for alumni
 
 ## ✅ Done
+- 2026-12-03 — Deleted duplicate 1977 & 1978 IHSA State Tournament rows from Events (one row per year now).
 - 2026-12-03 — **Sheet Batch 2 applied**: Kerem Korkmaz Class of 1996 + both matches linked, `Karem Korkmaz?` Roster row deleted; Herkert 1961-62 State Champion (165 lbs) added; duplicate Bendel 2001-02 All-Conference row deleted; Mark Nabong / Slava Medvin stray spellings fixed. Data check: 7 → 5 (3 video clips + Eric Hildebrandt + C Friedman).
 - 2026-12-03 — State honors shown first with gold chips / 🏆 on wrestler, season and Record Book pages
 - 2026-12-03 — **Sheet Batch 1 applied** (via Sheets connector): 13 broken YouTube links fixed (Match 2303–2315 → Emysok0pZYA&t=…), Herkert 1962 State link standardized (Match 2284), 50 Accolades names → Roster spelling, 261 Accolades seasons → YYYY-YY (stored as text), Robert Mueller () → (1965) ×3, trailing spaces trimmed (3 Opp_Wrestler cells, Damien Kulikowski on Roster + Season_Stats). Data check: 37 → 7 issues.
