@@ -37,7 +37,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] Batch 2 (needs approval): Korkmaz merge; Herkert State Champion accolade; delete duplicate Aaron Bendel 2001-02 All-Conference; unique IDs for 17 duplicate Event IDs; `Mark Nabong ()` / `Slava Medvin ()` in IndividualMatches → Roster spelling
+- [ ] **Sheet Batch 2 — waiting for approval** (details in chat 2026-12-03): Korkmaz merge (Class of 1996), Herkert State Champion row, delete duplicate Bendel row 135, Nabong/Medvin names, 17 duplicate Event IDs (`-2` suffix; ask re identical 1977/1978 State rows)
 - [ ] John: add "New archive →" link/banner to the Google Site home page
 - [ ] Data cleanup Priority 1: fix 13 broken YouTube links; make 17 Event IDs unique
 - [ ] Data cleanup Priority 2: name consistency + Roster dropdowns (see DATA_CLEANUP.md)
