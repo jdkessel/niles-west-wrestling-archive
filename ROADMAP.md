@@ -22,6 +22,7 @@ Answer any time, in any order — even a one-word reply helps.
 
 ## 📝 Decisions / answers
 - Newspaper schedules work for fixing Jan-1 dates: John found a Pioneer Press 1985-86 schedule (Nov 14, 1985). Coach Bob Porter (the father of wrestlers Bob '77 and Bill '78) coached 1964-78, then returned for 1985-86 after the previous coach (Fred Richardi, 1980-85) left.
+- Don't label the Porters "Sr." / "Jr." (coach Bob Porter vs. wrestler Bob Porter '77) — John hasn't seen them labeled that way. On hold; leave names as-is.
 - State history from IHSA brackets: 1961-62 → 1989-90 = 33 qualifier entries; 1980-81 → 1989-90 had qualifiers 10 straight years (23 entries). Drought 1990-91 → 1995-96. New streak 1996-97 → 2009-10 (14 straight years); best year 2002-03 with 5.
 - "Glenbrook South Tournament" = Rus Erb Tournament (same event, name varies).
 - Fill blank Season_Stats W/L/T from IHSA final records ("closer than nothing"); don't overwrite existing numbers without asking.
