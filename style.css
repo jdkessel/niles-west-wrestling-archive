@@ -180,3 +180,4 @@ table.rt{width:100%;border-collapse:collapse;font-size:.92rem}
 
 .row .sub.ev a{color:var(--muted);text-decoration:none}
 .row .sub.ev a:hover{text-decoration:underline;color:var(--accent,inherit)}
+.unk{font-style:italic}
