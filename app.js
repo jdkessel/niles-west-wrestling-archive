@@ -102,6 +102,12 @@ const linkBtns = links => links?.length ? `<div class="plinks">${links.map(l => 
 const confShort = n => (n || '').replace(/^Central Suburban League\s*-\s*(\w+) Division$/i, 'CSL $1');
 const medal = p => p === 1 ? '🥇' : p === 2 ? '🥈' : p === 3 ? '🥉' : '';
 const placeTxt = p => p ? `${medal(p)} ${ordinal(p)}`.trim() : 'Placed';
+// IHSA's archive of state brackets: one PDF per year (single class through 1973, then AA, then 3A from 2009)
+const ihsaPdf = e => {
+  if (!e?.season || !/state/i.test(`${e.id} ${e.name}`) || /sectional|regional/i.test(`${e.id} ${e.name}`)) return '';
+  const y = num(e.season.id) + 1;
+  return `https://www.ihsa.org/archive/wr/PDF-Brackets/${encodeURIComponent(`State Wrestling ${y}${y <= 1973 ? '' : y <= 2008 ? '-AA' : '-3A'}`)}.pdf`;
+};
 const memTag = mem => mem ? ' <span class="mem-tag">In memoriam</span>' : '';
 const memLine = mem => !mem ? '' : `<div class="memoriam"><b>In memoriam</b>${mem.died ? ` · ${esc(mem.died)}` : ''}${mem.tribute ? `<div>${esc(mem.tribute)}</div>` : ''}${mem.link ? ` · <a href="${esc(mem.link)}" target="_blank" rel="noopener">Obituary</a>` : ''}</div>`;
 
@@ -175,6 +181,8 @@ function build(t) {
       outcome: r['Outcome'], rtype: r['ResultType'], time: r['Time'], score: r['Score'], oscore: r['OpponentScore'],
       video: yt(r['YouTubeLink']), mtype: r['MatchType'], round: r['BracketRound'], unknown, guess: (r['ID Guess'] || '').trim() };
     if (unknown) m.label = 'Unidentified wrestler';
+    // "Prev Dec" (previous decision): a bracket spot settled by an earlier result; no bout was wrestled and it isn't counted in records
+    m.prevDec = /prev/i.test(m.rtype || '');
     DB.matches.push(m); if (e) e.matches.push(m); if (w) w.matches.push(m);
   }
   for (const r of t.stats) {
@@ -191,7 +199,13 @@ function build(t) {
   }
   const byDate = (a, b) => (a.date || 0) - (b.date || 0);
   for (const s of DB.seasons.values()) s.events.sort(byDate);
-  for (const e of DB.events.values()) e.matches.sort((a, b) => a.id - b.id);
+  // bracket bouts: keep each wrestler's run together, in bracket order (so a Prev Dec added later still lands in the right spot)
+  const RND = ['1st round', '2nd round', 'quarter-finals', 'semi-finals', 'consolation', 'consolation semi-finals', 'consolation finals', '1st place match', '3rd place match', '5th place match'];
+  const rr = m => { const i = RND.indexOf((m.round || '').toLowerCase().trim()); return i < 0 ? 50 : i; };
+  for (const e of DB.events.values()) {
+    const first = new Map(); for (const m of [...e.matches].sort((a, b) => a.id - b.id)) { const k = m.label; if (!first.has(k)) first.set(k, m.id); }
+    e.matches.sort((a, b) => a.round && b.round && a.label === b.label ? rr(a) - rr(b) || a.id - b.id : (first.get(a.label) - first.get(b.label)) || a.id - b.id);
+  }
   for (const w of DB.wrestlers.values()) {
     w.matches.sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0) || a.id - b.id);
     w.stats.sort((a, b) => (a.season?.start || 0) - (b.season?.start || 0));
@@ -199,7 +213,7 @@ function build(t) {
     w.won = sumN(w.stats, 'won'); w.lost = sumN(w.stats, 'lost'); w.tied = sumN(w.stats, 'tied');
     w.recIncomplete = w.stats.some(s => s.won == null || s.lost == null);
     w.videos = w.matches.filter(m => m.video?.url).length;
-    w.bouts = w.matches.filter(m => !m.mtype || m.mtype === 'Match').length;
+    w.bouts = w.matches.filter(m => (!m.mtype || m.mtype === 'Match') && !m.prevDec).length;
   }
   DB.seasonList = [...DB.seasons.values()].sort((a, b) => a.start - b.start);
 
@@ -210,7 +224,7 @@ function build(t) {
     if (!DB.opps.has(e.opp)) DB.opps.set(e.opp, { name: e.opp, events: [], bouts: [] });
     DB.opps.get(e.opp).events.push(e);
   }
-  for (const m of DB.matches) { const o = DB.opps.get(m.oppSchool); if (o && (m.w || m.unknown) && (!m.mtype || m.mtype === 'Match')) o.bouts.push(m); }
+  for (const m of DB.matches) { const o = DB.opps.get(m.oppSchool); if (o && (m.w || m.unknown) && (!m.mtype || m.mtype === 'Match') && !m.prevDec) o.bouts.push(m); }
   for (const o of DB.opps.values()) {
     o.events.sort(byDate);
     const v = o.events.filter(e => e.level === 'Varsity' && /^[WLT]$/.test(e.result));
@@ -377,6 +391,7 @@ function matchRow(m, opts = {}) {
     : `<div class="title">${esc(eTitle(e))}${lvlTag(e)}</div>`;
   const oppBits = [m.opp, m.oppSchool].filter(Boolean).join(', ');
   const kind = m.mtype && m.mtype !== 'Match' ? m.mtype : m.round;
+  if (m.prevDec) m = { ...m, rtype: 'previous decision · not wrestled, not counted', outcome: '' };
   const sub = [opts.showWrestler ? (oppBits ? 'vs. ' + oppBits : '') : (m.opp ? 'vs. ' + m.opp + (e?.type !== 'Dual' && m.oppSchool ? ' (' + oppName(m.oppSchool) + ')' : '') : ''), kind, m.rtype, m.score && m.oscore ? `${m.score}–${m.oscore}` : '', m.time]
     .filter(Boolean).join(' · ');
   const href = opts.showWrestler && m.w ? `#/w/${enc(m.w.key)}` : opts.showWrestler && m.unknown ? '#/id' : e ? `#/e/${enc(e.id)}` : '';
@@ -385,7 +400,7 @@ function matchRow(m, opts = {}) {
   return `<div class="row match">
     ${d ? `<div class="when">${MONTHS[d.getMonth()]}<b>${d.getDate()}</b>${opts.year ? d.getFullYear() : ''}</div>` : ''}
     <div class="main">${href ? `<a href="${href}" style="color:inherit">${who}</a>` : who}<div class="sub">${esc(sub) || '&nbsp;'}</div>${evLine}${opts.extra ? opts.extra(m) : ''}</div>
-    ${badge(m.outcome)} ${watchBtn(m.video?.url)}</div>`;
+    ${m.prevDec ? '<span class="badge n" title="Previous decision: settled by an earlier bout, not wrestled and not counted in records">PD</span>' : badge(m.outcome)} ${watchBtn(m.video?.url)}</div>`;
 }
 
 /* sortable responsive tables */
@@ -686,6 +701,7 @@ function pageEvent(id) {
   <h1>${esc(eTitle(e))}</h1>
   <div class="muted">${[fmtDate(d), e.type === 'Dual' && e.name ? e.name : '', e.level, e.gender, e.host ? 'at ' + e.host : '', e.conf ? 'Conference' : ''].filter(Boolean).map(esc).join(' · ')}</div>
   <div style="margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${eResult(e)} ${e.video ? watchBtn(e.video, 'Watch full meet') : ''}
+    ${ihsaPdf(e) ? `<a class="chip" href="${ihsaPdf(e)}" target="_blank" rel="noopener">📄 IHSA state bracket (PDF) ↗</a>` : ''}
     ${e.tourn && DB.tourns.get(e.tourn)?.years.size > 1 ? `<a class="chip" href="#/t/${enc(e.tourn)}">Every year of ${esc(e.tourn)} →</a>` : ''}
     ${e.type === 'Dual' && DB.opps.has(e.opp) ? `<a class="chip" href="#/o/${enc(e.opp)}">All-time vs. ${esc(oppName(e.opp))} · ${record(DB.opps.get(e.opp).won, DB.opps.get(e.opp).lost, DB.opps.get(e.opp).tied)}</a>` : ''}</div>
   ${e.placings?.length ? `<h2>Niles West placers <span class="muted small">· ${e.placings.length}</span></h2><div class="list">${e.placings.map(p => `<a class="row" href="#/w/${enc(p.w.key)}"><div class="main"><div class="title">${esc(p.w.name)}${p.weight ? ` <span class="muted small">${esc(p.weight)}</span>` : ''}</div></div><b>${placeTxt(p.place)}</b></a>`).join('')}</div>` : ''}
