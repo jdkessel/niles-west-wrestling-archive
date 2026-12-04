@@ -173,3 +173,6 @@ table.rt{width:100%;border-collapse:collapse;font-size:.92rem}
 .season-card .yr{font-size:1.25rem;font-weight:800;color:var(--brand)}
 .footer{margin-top:40px;text-align:center;font-size:.8rem;color:var(--muted)}
 .note{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:.9rem;margin:10px 0}
+
+.mob-only{display:none}
+@media (max-width:640px){.mob-only{display:block}.desk-only{display:none}}

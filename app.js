@@ -171,6 +171,26 @@ function build(t) {
   }
   DB.seasonList = [...DB.seasons.values()].sort((a, b) => a.start - b.start);
 
+  // Opponents: all-time head-to-head, built from Events (Type = Dual). Record counts Varsity duals with a result.
+  DB.opps = new Map();
+  for (const e of DB.events.values()) {
+    if (e.type !== 'Dual' || !e.opp || e.opp === 'Unknown') continue;
+    if (!DB.opps.has(e.opp)) DB.opps.set(e.opp, { name: e.opp, events: [], bouts: [] });
+    DB.opps.get(e.opp).events.push(e);
+  }
+  for (const m of DB.matches) { const o = DB.opps.get(m.oppSchool); if (o && m.video?.url && m.w) o.bouts.push(m); }
+  for (const o of DB.opps.values()) {
+    o.events.sort(byDate);
+    const v = o.events.filter(e => e.level === 'Varsity' && /^[WLT]$/.test(e.result));
+    o.won = v.filter(e => e.result === 'W').length; o.lost = v.filter(e => e.result === 'L').length; o.tied = v.filter(e => e.result === 'T').length;
+    o.meets = v.length; o.pct = v.length ? o.won / v.length : null;
+    o.first = o.events[0]?.season?.id || ''; o.last = o.events.at(-1)?.season?.id || '';
+    let st = 0; const lastR = v.at(-1)?.result; for (let i = v.length - 1; i >= 0 && v[i].result === lastR; i--) st++;
+    o.streak = lastR ? `${lastR}${st}` : '';
+    o.bouts.sort((a, b) => (b.event?.date || 0) - (a.event?.date || 0));
+  }
+  DB.oppList = [...DB.opps.values()].sort((a, b) => a.name.localeCompare(b.name));
+
   // Coaches: built from Season_Summaries (Head Coach + comma-separated Assistant Coaches)
   DB.coaches = new Map();
   const C = name => { name = name.trim(); if (!name) return null; if (!DB.coaches.has(name)) DB.coaches.set(name, { name, head: [], asst: [] }); return DB.coaches.get(name); };
@@ -225,6 +245,9 @@ const honorIcon = t => /champion/i.test(t) ? '🏆' : isState(t) ? '🥇' : '�
 /* ---------------- shared bits ---------------- */
 const wLink = w => w ? `<a href="#/w/${enc(w.key)}">${esc(w.name)}</a>` : '';
 const sLink = s => s ? `<a href="#/s/${enc(s.id)}">${esc(s.id)}</a>` : '';
+const oppName = n => (n || '').replace(/\s+High School$/i, '');
+const oLink = n => DB.opps?.has(n) ? `<a href="#/o/${enc(n)}">${esc(oppName(n))}</a>` : esc(oppName(n));
+const pct3 = v => v == null ? '—' : v.toFixed(3).replace(/^0/, '');
 const eTitle = e => !e ? '' : e.type === 'Dual' ? `vs. ${e.opp || 'Unknown'}` : (e.name || e.opp || 'Tournament');
 function eResult(e) {
   if (e.type === 'Dual' && e.result) return `${badge(e.result)} ${e.nw || e.os ? `<b>${esc(e.nw)}–${esc(e.os)}</b>` : ''}`;
@@ -285,14 +308,16 @@ function search(q) {
   const seasons = DB.seasonList.filter(s => hit(`${s.id} ${s.team || ''}`)).slice(0, 10);
   const opps = DB.matches.filter(m => m.opp && hit(m.opp)).slice(0, 25);
   const coaches = DB.coachList.filter(c => hit(c.name));
-  return { coaches, wrestlers, events, seasons, opps };
+  const schools = DB.oppList.filter(o => hit(o.name)).slice(0, 10);
+  return { coaches, wrestlers, events, seasons, opps, schools };
 }
 function renderResults(r) {
   if (!r) return '';
-  const n = r.coaches.length + r.wrestlers.length + r.events.length + r.seasons.length + r.opps.length;
+  const n = r.schools.length + r.coaches.length + r.wrestlers.length + r.events.length + r.seasons.length + r.opps.length;
   if (!n) return '<div class="empty">No matches found.</div>';
   let h = '';
   if (r.coaches.length) h += `<h3>Coaches</h3><div class="list">${r.coaches.map(coachRow).join('')}</div>`;
+  if (r.schools.length) h += `<h3>Head-to-head</h3><div class="list">${r.schools.map(oppRow).join('')}</div>`;
   if (r.wrestlers.length) h += `<h3>Wrestlers</h3><div class="list">${r.wrestlers.map(wrestlerRow).join('')}</div>`;
   if (r.seasons.length) h += `<h3>Seasons</h3><div class="list">${r.seasons.map(s => `<a class="row" href="#/s/${enc(s.id)}"><div class="main"><div class="title">${esc(s.id)} season</div><div class="sub">${esc(s.coach || '')}</div></div>${CHEV}</a>`).join('')}</div>`;
   if (r.events.length) h += `<h3>Meets &amp; tournaments</h3><div class="list">${r.events.map(eventRow).join('')}</div>`;
@@ -340,14 +365,14 @@ function pageHome() {
       <a class="tile" href="#/wrestlers"><b>👤</b>Find a wrestler<br><span>Career, stats &amp; videos</span></a>
       <a class="tile" href="#/seasons"><b>📅</b>Browse seasons<br><span>Results year by year</span></a>
       <a class="tile" href="#/records"><b>🏆</b>Record book<br><span>All-time leaders &amp; honors</span></a>
+      <a class="tile" href="#/opp"><b>🤼</b>Head-to-head<br><span>All-time dual record vs. every school</span></a>
+      <a class="tile" href="#/clips"><b>🎬</b>Moments &amp; extras<br><span>Warm-ups, intros, awards</span></a>
       <a class="tile" href="#" id="rand"><b>🎲</b>Random match<br><span>Watch something from the vault</span></a>
     </div>
     <h2>Jump to a decade</h2>
     <div class="chips">${decades.map(d => `<a class="chip" href="#/seasons?d=${d}">${d}s</a>`).join('')}</div>
     <h2>Latest video additions</h2>
     <div class="list">${latestVideoEvents(6).map(eventRow).join('')}</div>
-    <h2>Extras</h2>
-    <a class="row" href="#/clips"><div class="avatar">🎬</div><div class="main"><div class="title">Moments &amp; extras</div><div class="sub">${DB.matches.filter(isExtra).length} clips — warm-ups, introductions, award ceremonies and more</div></div>${CHEV}</a>
   </div>
   <div class="footer">${DB.live ? 'Live from the archive spreadsheet' : 'Showing saved snapshot of the archive'} · <a href="https://www.youtube.com/results?search_query=Niles+West+Wrestling" target="_blank" rel="noopener">YouTube</a> · <a href="#/check">Data check</a></div>`;
   const input = document.getElementById('q'), res = document.getElementById('results'), body = document.getElementById('home-body');
@@ -504,7 +529,8 @@ function pageEvent(id) {
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', sLink(e.season), esc(eTitle(e)))}
   <h1>${esc(eTitle(e))}</h1>
   <div class="muted">${[fmtDate(d), e.type === 'Dual' && e.name ? e.name : '', e.level, e.gender, e.host ? 'at ' + e.host : '', e.conf ? 'Conference' : ''].filter(Boolean).map(esc).join(' · ')}</div>
-  <div style="margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${eResult(e)} ${e.video ? watchBtn(e.video, 'Watch full meet') : ''}</div>
+  <div style="margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${eResult(e)} ${e.video ? watchBtn(e.video, 'Watch full meet') : ''}
+    ${e.type === 'Dual' && DB.opps.has(e.opp) ? `<a class="chip" href="#/o/${enc(e.opp)}">All-time vs. ${esc(oppName(e.opp))} · ${record(DB.opps.get(e.opp).won, DB.opps.get(e.opp).lost, DB.opps.get(e.opp).tied)}</a>` : ''}</div>
   <h2>Bouts${e.matches.length ? ` <span class="muted small">· ${e.matches.length}</span>` : ''}</h2>
   ${e.matches.length ? `<div class="list">${e.matches.map(m => matchRow(m, { showWrestler: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : '<div class="card empty">No individual bouts recorded for this event.</div>'}`;
 }
@@ -542,7 +568,7 @@ function pageRecords(params) {
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
     history.replaceState(null, '', '#/records?t=' + tab);
   };
-  $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button></div><div id="rb"></div>`;
+  $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><a href="#/opp">Head-to-head</a></div><div id="rb"></div>`;
   document.querySelector('.seg').onclick = e => { if (e.target.dataset.t) { tab = e.target.dataset.t; draw(); } };
   draw();
 }
@@ -567,6 +593,52 @@ function pageCoach(name) {
       <div class="sub">${d.w + d.l + d.t ? 'Duals ' + record(d.w, d.l, d.t) : 'Dual record not recorded'}${s.events.length ? ' · ' + s.events.length + ' events' : ''}</div></div>${CHEV}</a>`; }).join('')}</div>` : ''}
   ${c.asst.length ? `<h2>Seasons as assistant</h2><div class="list">${c.asst.map(s => `<a class="row" href="#/s/${enc(s.id)}"><div class="main"><div class="title">${esc(s.id)}</div><div class="sub">Head coach ${esc(s.coach || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
   ${clips.length ? `<h2>On video</h2><div class="list">${clips.map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>` : ''}`;
+}
+
+/* Head-to-head: all-time varsity dual record vs. each opponent */
+function oppRow(o) {
+  return `<a class="row" href="#/o/${enc(o.name)}"><div class="avatar">🤼</div><div class="main"><div class="title">${esc(oppName(o.name))}</div>
+    <div class="sub">${o.meets ? `${record(o.won, o.lost, o.tied)} all-time` : 'No varsity results recorded'} · ${esc(o.first)}${o.last !== o.first ? '–' + esc(o.last.slice(-2)) : ''}</div></div>${CHEV}</a>`;
+}
+function pageOpps() {
+  const rows = DB.oppList.filter(o => o.meets);
+  const W = rows.reduce((t, o) => t + o.won, 0), L = rows.reduce((t, o) => t + o.lost, 0), T = rows.reduce((t, o) => t + o.tied, 0);
+  $app.innerHTML = `<h1>Head-to-head</h1>
+    <p class="muted">Niles West's all-time <b>varsity dual meet</b> record against every opponent. Tap a school to see every meeting.</p>
+    <div class="tiles"><div class="tile"><b>${record(W, L, T)}</b><span>all-time duals</span></div><div class="tile"><b>${pct3((W) / (W + L + T))}</b><span>win %</span></div><div class="tile"><b>${rows.length}</b><span>opponents</span></div></div>
+    <label class="searchbox">${SEARCH_ICON}<input id="of" type="search" autocomplete="off" placeholder="Filter schools…"></label>
+    <div class="desk-only">${table('ot', [], [], 'won', 'desc')}</div><div id="ol" class="list mob-only"></div>`;
+  const cols = [
+    { k: 'name', h: 'Opponent', v: o => oppName(o.name), html: o => oLink(o.name), cls: 'lead' },
+    { k: 'won', h: 'W', num: 1, v: o => o.won }, { k: 'lost', h: 'L', num: 1, v: o => o.lost }, { k: 'tied', h: 'T', num: 1, v: o => o.tied },
+    { k: 'pct', h: 'Win %', num: 1, v: o => o.pct, html: o => pct3(o.pct) },
+    { k: 'streak', h: 'Streak', v: o => o.streak, cls: 'hide-m' },
+    { k: 'first', h: 'First', v: o => o.first, cls: 'hide-m' }, { k: 'last', h: 'Last', v: o => o.last },
+  ];
+  const mrow = o => `<a class="row" href="#/o/${enc(o.name)}"><div class="main"><div class="title">${esc(oppName(o.name))}</div><div class="sub">${esc(o.first)}${o.last !== o.first ? ' – ' + esc(o.last) : ''}${o.streak ? ' · streak ' + esc(o.streak) : ''}</div></div>
+    <div style="text-align:right;white-space:nowrap"><b>${record(o.won, o.lost, o.tied)}</b><div class="muted small">${pct3(o.pct)}</div></div>${CHEV}</a>`;
+  const draw = q => { const f = rows.filter(o => !q || o.name.toLowerCase().includes(q)); fillTable('ot', cols, f);
+    document.getElementById('ol').innerHTML = [...f].sort((a, b) => b.won - a.won || a.lost - b.lost).map(mrow).join('') || '<div class="empty">No schools match.</div>'; };
+  draw(''); document.getElementById('of').addEventListener('input', ev => draw(ev.target.value.trim().toLowerCase()));
+}
+function pageOpp(name) {
+  const o = DB.opps.get(name); if (!o) return notFound();
+  const evs = [...o.events].reverse();
+  const nb = 40;
+  $app.innerHTML = `${crumbs('<a href="#/opp">Head-to-head</a>', esc(oppName(o.name)))}
+  <h1>Niles West vs. ${esc(oppName(o.name))}</h1>
+  <div class="tiles">
+    <div class="tile"><b>${o.meets ? record(o.won, o.lost, o.tied) : '—'}</b><span>varsity duals</span></div>
+    <div class="tile"><b>${pct3(o.pct)}</b><span>win %</span></div>
+    <div class="tile"><b>${esc(o.streak || '—')}</b><span>current streak</span></div>
+    <div class="tile"><b>${esc(o.first)}</b><span>first meeting</span></div>
+  </div>
+  <h2>Every dual <span class="muted small">· ${evs.length}</span></h2>
+  <div class="list">${evs.map(eventRow).join('')}</div>
+  ${o.bouts.length ? `<h2>Bouts on video vs. ${esc(oppName(o.name))} <span class="muted small">· ${o.bouts.length}</span></h2>
+    <p class="muted small">Includes tournaments, not just duals.</p>
+    <div class="list">${o.bouts.slice(0, nb).map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>
+    ${o.bouts.length > nb ? `<details><summary class="btn" style="margin-top:10px">Show all ${o.bouts.length}</summary><div class="list">${o.bouts.slice(nb).map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div></details>` : ''}` : ''}`;
 }
 
 /* Extras: video clips that aren't bouts (MatchType = Misc or Awards) */
@@ -616,13 +688,13 @@ function route() {
   const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
   const section = parts[0] || 'home';
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active',
-    a.dataset.nav === section || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e'))));
+    a.dataset.nav === section || (a.dataset.nav === 'opp' && section === 'o') || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e'))));
   const views = {
     home: () => pageHome(), search: () => pageSearch(params), wrestlers: () => pageWrestlers(params), w: () => pageWrestler(parts[1], params),
-    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), check: () => pageCheck(), c: () => pageCoach(parts[1]),
+    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), opp: () => pageOpps(), o: () => pageOpp(parts[1]), check: () => pageCheck(), c: () => pageCoach(parts[1]),
   };
   (views[section] || notFound)();
-  const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && parseName(parts[1]).name, seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check', clips: 'Moments & extras' }[section];
+  const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && parseName(parts[1]).name, seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check', clips: 'Moments & extras', opp: 'Head-to-head', o: parts[1] && `vs. ${oppName(parts[1])}` }[section];
   document.title = (t ? t + ' · ' : '') + 'Niles West Wrestling Archive';
 }
 let lastPath = '';

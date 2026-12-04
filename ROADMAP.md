@@ -50,7 +50,6 @@ Answer any time, in any order — even a one-word reply helps.
 
 ## 💡 Ideas backlog
 - Embedded YouTube player on match rows (watch without leaving the site)
-- Head-to-head / opponent school pages ("all-time vs. Glenbrook North")
 - Team photos + season recaps on season pages (needs Season_Summaries filled in)
 - "On this day" in Niles West wrestling history on the home page
 - Share buttons / nicer link previews when texting a wrestler's page
@@ -58,6 +57,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-03 — **Head-to-head** (#/opp, top nav + home tile + Record Book tab): all-time varsity dual record vs. 94 schools (W/L/T, win %, streak, first/last met), matching the old Google Site report. Each school page lists every dual and every bout on video vs. that school. Event pages link to the all-time record; search finds schools.
 - 2026-12-03 — **Moments & extras page** (#/clips, linked from home): all MatchType Misc / Awards clips by season. Data check no longer flags clips → down to 2 (C Friedman, Eric/Erik Hildebrandt).
 - 2026-12-03 — **Sheet Batch 3 applied**: 15 clashing Event IDs made unique (6 tournaments → `-Tournament`, 9 second duals → `-2`). All 982 Event IDs now unique.
 - 2026-12-03 — Deleted duplicate 1977 & 1978 IHSA State Tournament rows from Events (one row per year now).
