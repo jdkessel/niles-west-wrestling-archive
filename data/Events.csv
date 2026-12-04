@@ -1,0 +1,985 @@
+Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,NW_Score,Opp_Score,NW_Place,Total Teams,Full Video URL,Conference
+1961-11-29-Niles-East,1961-11-29,1961-62,Boys,Varsity,Dual,,Niles East,,L,17,24,,,,FALSE
+1961-12-01-Glenbard-East,1961-12-01,1961-62,Boys,Varsity,Dual,,Glenbard East,,W,31,9,,,,TRUE
+1961-12-01-Wheaton,1961-12-01,1961-62,Boys,Varsity,Dual,,Wheaton,,W,20,18,,,,TRUE
+1961-12-01-Willowbrook,1961-12-01,1961-62,Boys,Varsity,Dual,,Willowbrook,,W,29,17,,,,TRUE
+1961-12-08-Morton-West,1961-12-08,1961-62,Boys,Varsity,Dual,,Morton West,,L,18,23,,,,TRUE
+1961-12-15-Proviso-West,1961-12-15,1961-62,Boys,Varsity,Dual,,Proviso West,,W,29,13,,,,TRUE
+1961-12-16-West-Leyden,1961-12-16,1961-62,Boys,Varsity,Dual,,West Leyden,,L,18,23,,,,TRUE
+1961-12-22-Prospect,1961-12-22,1961-62,Boys,Varsity,Dual,,Prospect,,W,32,14,,,,TRUE
+1962-01-05-East-Leyden,1962-01-05,1961-62,Boys,Varsity,Dual,,East Leyden,,L,14,28,,,,FALSE
+1962-01-12-Deerfield,1962-01-12,1961-62,Boys,Varsity,Dual,,Deerfield,,W,27,17,,,,TRUE
+1962-01-13-Palatine,1962-01-13,1961-62,Boys,Varsity,Dual,,Palatine,,L,12,28,,,,FALSE
+1962-01-19-Maine-West,1962-01-19,1961-62,Boys,Varsity,Dual,,Maine West,,W,24,21,,,,TRUE
+1962-01-20-Glenbrook,1962-01-20,1961-62,Boys,Varsity,Dual,,Glenbrook,,L,12,30,,,,TRUE
+1962-01-26-North-Chicago,1962-01-26,1961-62,Boys,Varsity,Dual,,North Chicago,,L,20,22,,,,FALSE
+1962-02-02-East-Leyden,1962-02-02,1961-62,Boys,Varsity,Dual,,East Leyden,,L,14,26,,,,TRUE
+1962-02-09-Deerfield,1962-02-09,1961-62,Boys,Varsity,Dual,,Deerfield,,W,36,11,,,,FALSE
+1962-02-10-Evergreen-Park,1962-02-10,1961-62,Boys,Varsity,Dual,,Evergreen Park,,L,17,23,,,,FALSE
+1962-02-17-District,1962-02-17,1961-62,Boys,Varsity,Tournament,IHSA District Tournament,,Niles East,,51,,4,6,,FALSE
+1962-02-24-Sectional,1962-02-24,1961-62,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Waukegan,,,,11,16,,FALSE
+1962-03-03-State,1962-03-03,1961-62,Boys,Varsity,Tournament,IHSA State Tournament,,Arlington High School,,,,,,https://youtu.be/K-P1OdCVxgI?si=6qW956s5EFTqJxWq,FALSE
+1963-01-01-Deerfield,1963-01-01,1962-63,Boys,Varsity,Dual,,Deerfield,,L,16,27,,,,FALSE
+1963-01-01-East-Leyden,1963-01-01,1962-63,Boys,Varsity,Dual,,East Leyden,,L,13,28,,,,FALSE
+1963-01-01-Evanston,1963-01-01,1962-63,Boys,Varsity,Dual,,Evanston,,W,33,9,,,,FALSE
+1963-01-01-Forest-View,1963-01-01,1962-63,Boys,Varsity,Dual,,Forest View,,W,37,11,,,,FALSE
+1963-01-01-Glenbard-East,1963-01-01,1962-63,Boys,Varsity,Dual,,Glenbard East,,T,20,20,,,,FALSE
+1963-01-01-Maine-West,1963-01-01,1962-63,Boys,Varsity,Dual,,Maine West,,L,17,22,,,,FALSE
+1963-01-01-Morton-West,1963-01-01,1962-63,Boys,Varsity,Dual,,Morton West,,W,22,17,,,,FALSE
+1963-01-01-New-Trier,1963-01-01,1962-63,Boys,Varsity,Dual,,New Trier,,W,21,19,,,,FALSE
+1963-01-01-Niles-East,1963-01-01,1962-63,Boys,Varsity,Dual,,Niles East,,L,17,21,,,,FALSE
+1963-01-01-North-Chicago,1963-01-01,1962-63,Boys,Varsity,Dual,,North Chicago,,W,26,20,,,,FALSE
+1963-01-01-Palatine,1963-01-01,1962-63,Boys,Varsity,Dual,,Palatine,,L,14,28,,,,FALSE
+1963-01-01-Prospect,1963-01-01,1962-63,Boys,Varsity,Dual,,Prospect,,W,26,12,,,,FALSE
+1963-01-01-Proviso-West,1963-01-01,1962-63,Boys,Varsity,Dual,,Proviso West,,W,28,19,,,,FALSE
+1963-01-01-Riverside-Brookfield,1963-01-01,1962-63,Boys,Varsity,Dual,,Riverside-Brookfield,,W,24,17,,,,FALSE
+1963-01-01-Unknown,1963-01-01,1962-63,Boys,Varsity,Dual,,Unknown,,L,,,,,,FALSE
+1963-01-01-West-Leyden,1963-01-01,1962-63,Boys,Varsity,Dual,,West Leyden,,L,14,25,,,,FALSE
+1963-01-01-Wheaton,1963-01-01,1962-63,Boys,Varsity,Dual,,Wheaton,,W,29,15,,,,FALSE
+1963-01-01-Willowbrook,1963-01-01,1962-63,Boys,Varsity,Dual,,Willowbrook,,L,18,20,,,,FALSE
+1963-02-16-District,1963-02-16,1962-63,Boys,Varsity,Tournament,IHSA District Tournament,,Niles East,,51,,4,6,,FALSE
+1963-02-23-Sectional,1963-02-23,1962-63,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Waukegan,,13,,,,,FALSE
+1963-03-02-State,1963-03-02,1962-63,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1964-01-01-Dual1,1964-01-02,1963-64,Boys,Varsity,Dual,,North Chicago,,W,24,21,,,,FALSE
+1964-01-01-Dual2,1964-01-03,1963-64,Boys,Varsity,Dual,,Niles East,,T,18,18,,,,FALSE
+1964-01-01-Dual3,1964-01-04,1963-64,Boys,Varsity,Dual,,Deerfield,,L,14,25,,,,FALSE
+1964-01-01-Dual4,1964-01-05,1963-64,Boys,Varsity,Dual,,Evanston,,T,23,23,,,,FALSE
+1964-01-01-Dual5,1964-01-06,1963-64,Boys,Varsity,Dual,,Prospect,,L,19,24,,,,FALSE
+1964-01-01-Dual6,1964-01-07,1963-64,Boys,Varsity,Dual,,Maine West,,L,17,28,,,,FALSE
+1964-01-01-Dual7,1964-01-08,1963-64,Boys,Varsity,Dual,,Forest View,,W,20,19,,,,FALSE
+1964-01-01-Dual8,1964-01-09,1963-64,Boys,Varsity,Dual,,Glenbrook South,,W,40,6,,,,FALSE
+1964-01-01-Dual9,1964-01-10,1963-64,Boys,Varsity,Dual,,Glenbrook North,,T,20,20,,,,FALSE
+1964-01-01-Dual10,1964-01-11,1963-64,Boys,Varsity,Dual,,Proviso West,,L,19,23,,,,FALSE
+1964-01-01-Dual11,1964-01-12,1963-64,Boys,Varsity,Dual,,Palatine,,L,19,22,,,,FALSE
+1964-01-01-Dual12,1964-01-13,1963-64,Boys,Varsity,Dual,,Willowbrook,,L,13,29,,,,FALSE
+1964-01-01-Dual13,1964-01-14,1963-64,Boys,Varsity,Dual,,Waukegan,,L,3,39,,,,FALSE
+1964-01-01-Dual14,1964-01-15,1963-64,Boys,Varsity,Dual,,East Leyden,,L,8,35,,,,FALSE
+1964-01-01-Dual15,1964-01-16,1963-64,Boys,Varsity,Dual,,Morton West,,L,19,21,,,,FALSE
+1964-01-01-Dual16,1964-01-17,1963-64,Boys,Varsity,Dual,,West Leyden,,L,19,21,,,,FALSE
+1964-01-01-Prospect-Holiday-Tournament,1964-01-01,1963-64,Boys,Varsity,Tournament,Prospect Holiday Tournament,,Prospect High School,,22,,7,8,,FALSE
+1964-01-01-District,1964-02-15,1963-64,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1964-12-04-Evanston,1964-12-04,1964-65,Boys,Varsity,Dual,,Evanston,Evanston,L,9,29,,,,FALSE
+1964-12-11-Palatine,1964-12-11,1964-65,Boys,Varsity,Dual,,Palatine,Niles West,W,20,18,,,,FALSE
+1964-12-12-North-Chicago,1964-12-12,1964-65,Boys,Varsity,Dual,,North Chicago,North Chicago,W,29,14,,,,FALSE
+1964-12-17-Proviso-West,1964-12-17,1964-65,Boys,Varsity,Dual,,Proviso West,Proviso West,W,31,9,,,,FALSE
+1965-01-08-West-Leyden,1965-01-08,1964-65,Boys,Varsity,Dual,,West Leyden,Niles West,L,12,29,,,,FALSE
+1965-01-09-Glenbrook-South,1965-01-09,1964-65,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,W,23,16,,,,FALSE
+1965-01-16-Willowbrook,1965-01-16,1964-65,Boys,Varsity,Dual,,Willowbrook,Niles West,L,12,26,,,,FALSE
+1965-01-22-Morton-West,1965-01-22,1964-65,Boys,Varsity,Dual,,Morton West,Morton West,W,24,19,,,,FALSE
+1965-01-29-Maine-South,1965-01-29,1964-65,Boys,Varsity,Dual,,Maine South,Niles West,W,20,18,,,,FALSE
+1965-02-05-East-Leyden,1965-02-05,1964-65,Boys,Varsity,Dual,,East Leyden,East Leyden,L,11,31,,,,FALSE
+1965-02-06-Glenbrook-North,1965-02-06,1964-65,Boys,Varsity,Dual,,Glenbrook North,Niles West,W,23,14,,,,FALSE
+1965-01-01-District,1965-02-13,1964-65,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1965-12-03-Palatine,1965-12-03,1965-66,Boys,Varsity,Dual,,Palatine,Palatine,W,27,14,,,,FALSE
+1965-12-04-Evanston,1965-12-04,1965-66,Boys,Varsity,Dual,,Evanston,Niles West,L,3,37,,,,FALSE
+1965-12-10-Wheeling,1965-12-10,1965-66,Boys,Varsity,Dual,,Wheeling,Wheeling,W,30,13,,,,FALSE
+1965-12-17-Conant,1965-12-17,1965-66,Boys,Varsity,Dual,,Conant,Niles West,W,30,11,,,,FALSE
+1965-12-18-Morton-West,1965-12-18,1965-66,Boys,Varsity,Dual,,Morton West,Morton West,W,30,15,,,,FALSE
+1966-01-07-Prospect,1966-01-07,1965-66,Boys,Varsity,Dual,,Prospect,Niles West,L,18,23,,,,FALSE
+1966-01-14-Deerfield,1966-01-14,1965-66,Boys,Varsity,Dual,,Deerfield,Deerfield,L,20,21,,,,FALSE
+1966-01-15-Glenbrook-North,1966-01-15,1965-66,Boys,Varsity,Dual,,Glenbrook North,Niles West,L,19,24,,,,FALSE
+1966-01-21-Glenbrook-South,1966-01-21,1965-66,Boys,Varsity,Dual,,Glenbrook South,Niles West,W,22,19,,,,FALSE
+1966-01-28-Niles-North,1966-01-28,1965-66,Boys,Varsity,Dual,,Niles North,Niles North,L,18,20,,,,FALSE
+1966-02-05-Maine-South,1966-02-05,1965-66,Boys,Varsity,Dual,,Maine South,Niles West,W,33,10,,,,FALSE
+1965-12-30-Prospect-Tournament,1965-12-30,1965-66,Boys,Varsity,Tournament,Prospect Holiday Tournament,,Prospect,,65,,2,8,,FALSE
+1966-01-01-District,1966-02-12,1965-66,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1967-01-01-Conant,1967-01-01,1966-67,Boys,Varsity,Dual,,Conant,,W,29,15,,,,FALSE
+1967-01-01-Deerfield,1967-01-01,1966-67,Boys,Varsity,Dual,,Deerfield,,L,9,32,,,,FALSE
+1967-01-01-Elk-Grove,1967-01-01,1966-67,Boys,Varsity,Dual,,Elk Grove,,W,25,16,,,,FALSE
+1967-01-01-Glenbrook-North,1967-01-01,1966-67,Boys,Varsity,Dual,,Glenbrook North,,W,23,21,,,,FALSE
+1967-01-01-Glenbrook-South,1967-01-01,1966-67,Boys,Varsity,Dual,,Glenbrook South,,W,30,16,,,,FALSE
+1967-01-01-Lake-Forest,1967-01-01,1966-67,Boys,Varsity,Dual,,Lake Forest,,W,22,21,,,,FALSE
+1967-01-01-Maine-South,1967-01-01,1966-67,Boys,Varsity,Dual,,Maine South,,L,10,30,,,,FALSE
+1967-01-01-Niles-North,1967-01-01,1966-67,Boys,Varsity,Dual,,Niles North,,L,18,20,,,,FALSE
+1967-01-01-Stevenson,1967-01-01,1966-67,Boys,Varsity,Dual,,Stevenson,,W,49,3,,,,FALSE
+1967-01-01-Wheeling,1967-01-01,1966-67,Boys,Varsity,Dual,,Wheeling,,W,27,13,,,,FALSE
+1967-01-01-District,1967-02-12,1966-67,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1967-01-01-Sectional,1967-02-19,1966-67,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1967-12-01-Highland-Park,1967-12-01,1967-68,Boys,Varsity,Dual,,Highland Park,Niles West,W,27,15,,,,FALSE
+1967-12-02-Wheeling,1967-12-02,1967-68,Boys,Varsity,Dual,,Wheeling,Wheeling,W,30,11,,,,FALSE
+1967-12-15-Glenbrook-South,1967-12-15,1967-68,Boys,Varsity,Dual,,Glenbrook South,Niles West,W,22,20,,,,FALSE
+1968-01-06-New-Trier-West,1968-01-06,1967-68,Boys,Varsity,Dual,,New Trier West,New Trier West,W,34,11,,,,FALSE
+1968-01-13-Maine-South,1968-01-13,1967-68,Boys,Varsity,Dual,,Maine South,Niles West,L,17,25,,,,FALSE
+1968-01-19-Niles-North,1968-01-19,1967-68,Boys,Varsity,Dual,,Niles North,Niles North,L,17,22,,,,FALSE
+1968-01-26-Deerfield,1968-01-26,1967-68,Boys,Varsity,Dual,,Deerfield,Deerfield,L,8,33,,,,FALSE
+1968-02-02-Glenbrook-North,1968-02-02,1967-68,Boys,Varsity,Dual,,Glenbrook North,Niles West,W,27,16,,,,FALSE
+1968-02-03-Lake-Forest,1968-02-03,1967-68,Boys,Varsity,Dual,,Lake Forest,Lake Forest,W,27,24,,,,FALSE
+1968-02-09-Arlington,1968-02-09,1967-68,Boys,Varsity,Dual,,Arlington,Niles West,L,18,23,,,,FALSE
+1968-02-10-Maine-West,1968-02-10,1967-68,Boys,Varsity,Dual,,Maine West,Niles West,L,20,22,,,,FALSE
+1967-12-22-Prospect-Holiday-Tournament,1967-12-22,1967-68,Boys,Varsity,Tournament,Prospect Holiday Tournament,,Prospect,,39,,7,8,,FALSE
+1968-01-01-District,1968-02-15,1967-68,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1968-12-06-Highland-Park,1968-12-06,1968-69,Boys,Varsity,Dual,,Highland Park,Highland Park,L,18,28,,,,FALSE
+1968-12-13-Maine-East,1968-12-13,1968-69,Boys,Varsity,Dual,,Maine East,Niles West,L,19,24,,,,FALSE
+1968-12-14-Glenbrook-North,1968-12-14,1968-69,Boys,Varsity,Dual,,Glenbrook North,Glenbrook North,W,28,22,,,,FALSE
+1968-12-19-Glenbrook-South,1968-12-19,1968-69,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,W,25,23,,,,FALSE
+1969-01-10-New-Trier-West,1969-01-10,1968-69,Boys,Varsity,Dual,,New Trier West,Niles West,W,42,5,,,,FALSE
+1969-01-17-Maine-South,1969-01-17,1968-69,Boys,Varsity,Dual,,Maine South,Maine South,L,18,20,,,,FALSE
+1969-01-24-Niles-North,1969-01-24,1968-69,Boys,Varsity,Dual,,Niles North,Niles West,L,17,24,,,,FALSE
+1969-01-25-Arlington,1969-01-25,1968-69,Boys,Varsity,Dual,,Arlington,Arlington,L,12,28,,,,FALSE
+1969-01-31-Deerfield,1969-01-31,1968-69,Boys,Varsity,Dual,,Deerfield,Deerfield,L,18,24,,,,FALSE
+1969-02-01-Lake-Forest,1969-02-01,1968-69,Boys,Varsity,Dual,,Lake Forest,Niles West,W,30,14,,,,FALSE
+1969-02-08-Maine-West,1969-02-08,1968-69,Boys,Varsity,Dual,,Maine West,Maine West,L,10,32,,,,FALSE
+1969-01-01-District,1969-02-15,1968-69,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1969-12-05-Highland-Park,1969-12-05,1969-70,Boys,Varsity,Dual,,Highland Park,Highland Park,W,21,17,,,,FALSE
+1969-12-12-Glenbrook-South,1969-12-12,1969-70,Boys,Varsity,Dual,,Glenbrook South,Niles West,W,24,20,,,,FALSE
+1969-12-13-New-Trier-West,1969-12-13,1969-70,Boys,Varsity,Dual,,New Trier West,New Trier West,W,42,6,,,,FALSE
+1970-01-03-Evanston,1970-01-03,1969-70,Boys,Varsity,Dual,,Evanston,Wheeling,L,15,29,,,,FALSE
+1970-01-03-Mundelein,1970-01-03,1969-70,Boys,Varsity,Dual,,Mundelein,Wheeling,W,23,22,,,,FALSE
+1970-01-03-Wheeling,1970-01-03,1969-70,Boys,Varsity,Dual,,Wheeling,Wheeling,W,39,2,,,,FALSE
+1970-01-09-Maine-South,1970-01-09,1969-70,Boys,Varsity,Dual,,Maine South,Niles West,W,26,21,,,,FALSE
+1970-01-10-Niles-East,1970-01-10,1969-70,Boys,Varsity,Dual,,Niles East,Niles East,W,28,20,,,,FALSE
+1970-01-16-Niles-North,1970-01-16,1969-70,Boys,Varsity,Dual,,Niles North,Niles North,W,24,18,,,,FALSE
+1970-01-17-Arlington,1970-01-17,1969-70,Boys,Varsity,Dual,,Arlington,Niles West,L,17,27,,,,FALSE
+1970-01-23-Deerfield,1970-01-23,1969-70,Boys,Varsity,Dual,,Deerfield,Niles West,L,15,23,,,,FALSE
+1970-01-30-Maine-West,1970-01-30,1969-70,Boys,Varsity,Dual,,Maine West,Niles West,W,24,19,,,,FALSE
+1970-01-31-Lake-Forest,1970-01-31,1969-70,Boys,Varsity,Dual,,Lake Forest,Lake Forest,W,21,15,,,,FALSE
+1970-02-07-Glenbrook-North,1970-02-07,1969-70,Boys,Varsity,Dual,,Glenbrook North,Niles West,L,21,23,,,,FALSE
+1970-01-01-District,1970-02-14,1969-70,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1970-01-01-Sectional,1970-02-21,1969-70,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1970-01-01-State,1970-02-28,1969-70,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1970-12-04-Highland-Park,1970-12-04,1970-71,Boys,Varsity,Dual,,Highland Park,Niles West,L,9,33,,,,FALSE
+1970-12-05-New-Trier-East,1970-12-05,1970-71,Boys,Varsity,Dual,,New Trier East,New Trier East,W,36,12,,,,FALSE
+1970-12-11-Glenbrook-South,1970-12-11,1970-71,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,L,13,34,,,,FALSE
+1970-12-18-New-Trier-West,1970-12-18,1970-71,Boys,Varsity,Dual,,New Trier West,Niles West,L,21,25,,,,FALSE
+1971-01-01-District,1971-01-01,1970-71,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1971-01-02-East-St.-Louis,1971-01-02,1970-71,Boys,Varsity,Dual,,East St. Louis,Evanston,L,17,31,,,,FALSE
+1971-01-02-Evanston,1971-01-02,1970-71,Boys,Varsity,Dual,,Evanston,Evanston,L,23,25,,,,FALSE
+1971-01-02-Wheeling,1971-01-02,1970-71,Boys,Varsity,Dual,,Wheeling,Evanston,L,14,25,,,,FALSE
+1971-01-09-Maine-South,1971-01-09,1970-71,Boys,Varsity,Dual,,Maine South,Maine South,L,13,29,,,,FALSE
+1971-01-15-Niles-North,1971-01-15,1970-71,Boys,Varsity,Dual,,Niles North,Niles West,L,11,30,,,,FALSE
+1971-01-16-Arlington,1971-01-16,1970-71,Boys,Varsity,Dual,,Arlington,Arlington,L,6,36,,,,FALSE
+1971-01-22-Deerfield,1971-01-22,1970-71,Boys,Varsity,Dual,,Deerfield,Deerfield,L,11,34,,,,FALSE
+1971-01-29-Maine-West,1971-01-29,1970-71,Boys,Varsity,Dual,,Maine West,Maine West,W,22,20,,,,FALSE
+1971-01-30-Lake-Forest,1971-01-30,1970-71,Boys,Varsity,Dual,,Lake Forest,Niles West,W,38,11,,,,FALSE
+1971-02-03-Maine-North,1971-02-03,1970-71,Boys,Varsity,Dual,,Maine North,Maine North,L,18,24,,,,FALSE
+1971-02-05-Glenbrook-North,1971-02-05,1970-71,Boys,Varsity,Dual,,Glenbrook North,Niles West,L,8,42,,,,FALSE
+1971-12-03-Highland-Park,1971-12-03,1971-72,Boys,Varsity,Dual,,Highland Park,Niles West,L,10,33,,,,FALSE
+1971-12-04-New-Trier-East,1971-12-04,1971-72,Boys,Varsity,Dual,,New Trier East,Niles West,W,25,21,,,,FALSE
+1971-12-10-Maine-North,1971-12-10,1971-72,Boys,Varsity,Dual,,Maine North,Maine North,L,17,29,,,,FALSE
+1971-12-17-Deerfield,1971-12-17,1971-72,Boys,Varsity,Dual,,Deerfield,Niles West,W,27,18,,,,FALSE
+1971-12-31-Evanston,1971-12-31,1971-72,Boys,Varsity,Dual,,Evanston,Niles West,L,16,40,,,,FALSE
+1971-12-31-Libertyville,1971-12-31,1971-72,Boys,Varsity,Dual,,Libertyville,Niles West,W,31,21,,,,FALSE
+1971-12-31-Wheeling,1971-12-31,1971-72,Boys,Varsity,Dual,,Wheeling,Niles West,L,22,34,,,,FALSE
+1972-01-01-District,1972-01-01,1971-72,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1972-01-07-Maine-West,1972-01-07,1971-72,Boys,Varsity,Dual,,Maine West,Maine West,L,21,24,,,,FALSE
+1972-01-14-Glenbrook-South,1972-01-14,1971-72,Boys,Varsity,Dual,,Glenbrook South,Niles West,L,18,36,,,,FALSE
+1972-01-15-New-Trier-West,1972-01-15,1971-72,Boys,Varsity,Dual,,New Trier West,New Trier West,L,21,25,,,,FALSE
+1972-01-22-Maine-South,1972-01-22,1971-72,Boys,Varsity,Dual,,Maine South,Maine South,L,24,30,,,,FALSE
+1972-01-28-Niles-North,1972-01-28,1971-72,Boys,Varsity,Dual,,Niles North,Niles West,L,14,29,,,,FALSE
+1972-02-05-Glenbrook-North,1972-02-05,1971-72,Boys,Varsity,Dual,,Glenbrook North,Niles West,L,18,32,,,,FALSE
+1972-11-22-Ridgewood,1972-11-22,1972-73,Boys,Varsity,Dual,,Ridgewood,Niles West,W,30,27,,,,FALSE
+1972-12-07-Maine-North,1972-12-07,1972-73,Boys,Varsity,Dual,,Maine North,Niles West,W,27,26,,,,FALSE
+1972-12-09-Evanston,1972-12-09,1972-73,Boys,Varsity,Dual,,Evanston,Evanston,W,39,16,,,,FALSE
+1972-12-15-New-Trier-East,1972-12-15,1972-73,Boys,Varsity,Dual,,New Trier East,New Trier East,W,26,18,,,,FALSE
+1972-12-16-Glenbrook-North,1972-12-16,1972-73,Boys,Varsity,Dual,,Glenbrook North,Glenbrook North,L,19,25,,,,FALSE
+1973-01-01-District,1973-01-01,1972-73,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1973-01-05-New-Trier-West,1973-01-05,1972-73,Boys,Varsity,Dual,,New Trier West,Niles West,L,18,31,,,,FALSE
+1973-01-12-Maine-South,1973-01-12,1972-73,Boys,Varsity,Dual,,Maine South,Niles West,L,14,30,,,,FALSE
+1973-01-13-Palatine,1973-01-13,1972-73,Boys,Varsity,Dual,,Palatine,Palatine,L,18,29,,,,FALSE
+1973-01-13-Romeoville,1973-01-13,1972-73,Boys,Varsity,Dual,,Romeoville,Palatine,L,15,30,,,,FALSE
+1973-01-19-Niles-East,1973-01-19,1972-73,Boys,Varsity,Dual,,Niles East,Niles West,L,20,39,,,,FALSE
+1973-01-20-Highland-Park,1973-01-20,1972-73,Boys,Varsity,Dual,,Highland Park,Highland Park,L,24,36,,,,FALSE
+1973-01-20-Lake-Forest,1973-01-20,1972-73,Boys,Varsity,Dual,,Lake Forest,Highland Park,L,16,30,,,,FALSE
+1973-01-20-Wheeling,1973-01-20,1972-73,Boys,Varsity,Dual,,Wheeling,Highland Park,L,15,42,,,,FALSE
+1973-01-26-Maine-West,1973-01-26,1972-73,Boys,Varsity,Dual,,Maine West,Maine West,L,15,21,,,,FALSE
+1973-02-02-Niles-North,1973-02-02,1972-73,Boys,Varsity,Dual,,Niles North,Niles North,W,32,26,,,,FALSE
+1973-02-03-Notre-Dame,1973-02-03,1972-73,Boys,Varsity,Dual,,Notre Dame,Niles West,L,24,27,,,,FALSE
+1973-02-10-Deerfield,1973-02-10,1972-73,Boys,Varsity,Dual,,Deerfield,Deerfield,L,14,33,,,,FALSE
+1973-11-21-Ridgewood,1973-11-21,1973-74,Boys,Varsity,Dual,,Ridgewood,Niles West,L,22,30,,,,FALSE
+1973-12-07-New-Trier-East,1973-12-07,1973-74,Boys,Varsity,Dual,,New Trier East,Niles West,W,22,18,,,,FALSE
+1973-12-08-Maine-North,1973-12-08,1973-74,Boys,Varsity,Dual,,Maine North,Maine North,W,24,23,,,,FALSE
+1973-12-14-Evanston,1973-12-14,1973-74,Boys,Varsity,Dual,,Evanston,Evanston,L,14,38,,,,FALSE
+1973-12-15-Highland-Park,1973-12-15,1973-74,Boys,Varsity,Dual,,Highland Park,Niles West,L,18,31,,,,FALSE
+1973-12-20-Glenbrook-South,1973-12-20,1973-74,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,L,15,38,,,,FALSE
+1974-01-01-District,1974-01-01,1973-74,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1974-01-01-Sectional,1974-01-01,1973-74,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1974-01-01-State,1974-01-01,1973-74,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1974-01-05-Maine-East,1974-01-05,1973-74,Boys,Varsity,Dual,,Maine East,Maine East,L,19,26,,,,FALSE
+1974-01-11-Niles-East,1974-01-11,1973-74,Boys,Varsity,Dual,,Niles East,Niles East,W,28,16,,,,FALSE
+1974-01-12-Palatine,1974-01-12,1973-74,Boys,Varsity,Dual,,Palatine,Palatine,W,27,20,,,,FALSE
+1974-01-12-Washington,1974-01-12,1973-74,Boys,Varsity,Dual,,Washington,Palatine,L,12,46,,,,FALSE
+1974-01-18-Maine-West,1974-01-18,1973-74,Boys,Varsity,Dual,,Maine West,Niles West,L,20,26,,,,FALSE
+1974-01-19-Waukegan,1974-01-19,1973-74,Boys,Varsity,Dual,,Waukegan,Waukegan,L,13,40,,,,FALSE
+1974-01-25-Niles-North,1974-01-25,1973-74,Boys,Varsity,Dual,,Niles North,Niles West,W,51,12,,,,FALSE
+1974-02-01-Notre-Dame,1974-02-01,1973-74,Boys,Varsity,Dual,,Notre Dame,Notre Dame,L,19,35,,,,FALSE
+1974-02-02-Deerfield,1974-02-02,1973-74,Boys,Varsity,Dual,,Deerfield,Niles West,L,23,35,,,,FALSE
+1974-02-09-Maine-South,1974-02-09,1973-74,Boys,Varsity,Dual,,Maine South,Maine South,L,17,34,,,,FALSE
+1974-11-23-Lake-View,1974-11-23,1974-75,Boys,Varsity,Dual,,Lake View,Luther North,W,39,24,,,,FALSE
+1974-11-23-Luther-North,1974-11-23,1974-75,Boys,Varsity,Dual,,Luther North,Luther North,W,50,2,,,,FALSE
+1974-12-06-Highland-Park,1974-12-06,1974-75,Boys,Varsity,Dual,,Highland Park,Highland Park,L,13,36,,,,FALSE
+1974-12-13-Glenbrook-North,1974-12-13,1974-75,Boys,Varsity,Dual,,Glenbrook North,Glenbrook North,W,41,9,,,,FALSE
+1974-12-14-Glenbrook-South,1974-12-14,1974-75,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,L,12,37,,,,FALSE
+1975-01-01-District,1975-01-01,1974-75,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1975-01-04-Notre-Dame,1975-01-04,1974-75,Boys,Varsity,Dual,,Notre Dame,Niles West,L,21,28,,,,FALSE
+1975-01-08-Maine-North,1975-01-08,1974-75,Boys,Varsity,Dual,,Maine North,Maine North,W,22,20,,,,FALSE
+1975-01-10-Niles-East,1975-01-10,1974-75,Boys,Varsity,Dual,,Niles East,Niles West,L,6,32,,,,FALSE
+1975-01-11-Elmwood-Park,1975-01-11,1974-75,Boys,Varsity,Dual,,Elmwood Park,Palatine,W,49,7,,,,FALSE
+1975-01-11-Palatine,1975-01-11,1974-75,Boys,Varsity,Dual,,Palatine,Palatine,L,20,22,,,,FALSE
+1975-01-17-Niles-North,1975-01-17,1974-75,Boys,Varsity,Dual,,Niles North,Niles North,W,52,7,,,,FALSE
+1975-01-18-Maine-West,1975-01-18,1974-75,Boys,Varsity,Dual,,Maine West,Maine West,L,13,30,,,,FALSE
+1975-01-24-New-Trier-West,1975-01-24,1974-75,Boys,Varsity,Dual,,New Trier West,Niles West,L,13,31,,,,FALSE
+1975-01-25-New-Trier-East,1975-01-25,1974-75,Boys,Varsity,Dual,,New Trier East,New Trier East,L,23,24,,,,FALSE
+1975-01-30-Maine-South,1975-01-30,1974-75,Boys,Varsity,Dual,,Maine South,Niles West,L,24,26,,,,FALSE
+1975-01-31-Deerfield,1975-01-31,1974-75,Boys,Varsity,Dual,,Deerfield,Deerfield,L,9,36,,,,FALSE
+1975-02-07-Maine-East,1975-02-07,1974-75,Boys,Varsity,Dual,,Maine East,Niles West,L,14,27,,,,FALSE
+1975-11-22-Lake-Forest,1975-11-22,1975-76,Boys,Varsity,Dual,,Lake Forest,Niles West,W,41,14,,,,FALSE
+1975-11-22-Luther-North,1975-11-22,1975-76,Boys,Varsity,Dual,,Luther North,Niles West,W,36,16,,,,FALSE
+1975-12-05-Highland-Park,1975-12-05,1975-76,Boys,Varsity,Dual,,Highland Park,Niles West,L,14,35,,,,FALSE
+1975-12-06-Auburn,1975-12-06,1975-76,Boys,Varsity,Dual,,Auburn,Palatine,L,24,28,,,,FALSE
+1975-12-06-Palatine,1975-12-06,1975-76,Boys,Varsity,Dual,,Palatine,Palatine,L,15,35,,,,FALSE
+1975-12-12-Glenbrook-South,1975-12-12,1975-76,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,L,19,38,,,,FALSE
+1975-12-13-Waukegan-West,1975-12-13,1975-76,Boys,Varsity,Dual,,Waukegan West,Waukegan West,W,41,17,,,,FALSE
+1976-01-01-District,1976-01-01,1975-76,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1976-01-01-Sectional,1976-01-01,1975-76,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1976-01-01-State,1976-01-01,1975-76,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,27,,7,,,FALSE
+1976-01-10-Maine-East,1976-01-10,1975-76,Boys,Varsity,Dual,,Maine East,Niles West,W,29,26,,,,FALSE
+1976-01-16-Maine-West,1976-01-16,1975-76,Boys,Varsity,Dual,,Maine West,Maine West,L,11,41,,,,FALSE
+1976-01-17-Notre-Dame,1976-01-17,1975-76,Boys,Varsity,Dual,,Notre Dame,Notre Dame,W,33,19,,,,FALSE
+1976-01-23-Maine-North,1976-01-23,1975-76,Boys,Varsity,Dual,,Maine North,Maine North,L,21,22,,,,FALSE
+1976-01-24-New-Trier-East,1976-01-24,1975-76,Boys,Varsity,Dual,,New Trier East,Niles West,W,42,17,,,,FALSE
+1976-01-24-Niles-North,1976-01-24,1975-76,Boys,Varsity,Dual,,Niles North,Niles West,W,34,21,,,,FALSE
+1976-01-24-Wauconda,1976-01-24,1975-76,Boys,Varsity,Dual,,Wauconda,Niles West,W,31,18,,,,FALSE
+1976-01-30-Elmwood-Park,1976-01-30,1975-76,Boys,Varsity,Dual,,Elmwood Park,Elmwood Park,W,61,7,,,,FALSE
+1976-01-31-Niles-East,1976-01-31,1975-76,Boys,Varsity,Dual,,Niles East,Niles East,L,17,26,,,,FALSE
+1976-02-06-Maine-South,1976-02-06,1975-76,Boys,Varsity,Dual,,Maine South,Niles West,L,23,32,,,,FALSE
+1976-02-07-Glenbrook-North,1976-02-07,1975-76,Boys,Varsity,Dual,,Glenbrook North,Glenbrook North,L,15,31,,,,FALSE
+1976-11-20-Grant,1976-11-20,1976-77,Boys,Varsity,Dual,,Grant,Lake Forest,L,7,53,,,,FALSE
+1976-11-20-Lake-Forest,1976-11-20,1976-77,Boys,Varsity,Dual,,Lake Forest,Lake Forest,W,42,18,,,,FALSE
+1976-12-03-Highland-Park,1976-12-03,1976-77,Boys,Varsity,Dual,,Highland Park,Niles West,L,14,52,,,,FALSE
+1976-12-04-Belvidere,1976-12-04,1976-77,Boys,Varsity,Dual,,Belvidere,Palatine,T,24,24,,,,FALSE
+1976-12-04-Palatine,1976-12-04,1976-77,Boys,Varsity,Dual,,Palatine,Palatine,L,12,42,,,,FALSE
+1976-12-10-Glenbrook-South,1976-12-10,1976-77,Boys,Varsity,Dual,,Glenbrook South,Niles West,L,18,40,,,,FALSE
+1976-12-11-Notre-Dame,1976-12-11,1976-77,Boys,Varsity,Dual,,Notre Dame,Luther North,W,33,24,,,,FALSE
+1976-12-11-Lake-View,1976-12-11,1976-77,Boys,Varsity,Dual,,Lake View,Luther North,W,45,16,,,,FALSE
+1976-12-11-Luther-North,1976-12-11,1976-77,Boys,Varsity,Dual,,Luther North,Luther North,W,60,6,,,,FALSE
+1976-12-18-Loyola,1976-12-18,1976-77,Boys,Varsity,Dual,,Loyola,Niles West,W,36,18,,,,FALSE
+1977-01-01-District,1977-01-01,1976-77,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1977-01-01-Sectional,1977-01-01,1976-77,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1977-01-01-State,1977-01-01,1976-77,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1977-01-01-State,1977-01-01,1976-77,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1977-01-07-Maine-East,1977-01-07,1976-77,Boys,Varsity,Dual,,Maine East,Maine East,L,20,30,,,,FALSE
+1977-01-08-Waukegan-West,1977-01-08,1976-77,Boys,Varsity,Dual,,Waukegan West,Niles West,L,14,37,,,,FALSE
+1977-01-14-Prospect,1977-01-14,1976-77,Boys,Varsity,Dual,,Prospect,Prospect,L,22,34,,,,FALSE
+1977-01-15-Maine-West,1977-01-15,1976-77,Boys,Varsity,Dual,,Maine West,Niles West,W,34,24,,,,FALSE
+1977-01-20-Glenbrook-North,1977-01-20,1976-77,Boys,Varsity,Dual,,Glenbrook North,Niles West,L,16,30,,,,FALSE
+1977-01-21-Niles-North,1977-01-21,1976-77,Boys,Varsity,Dual,,Niles North,Niles North,W,46,13,,,,FALSE
+1977-02-04-Maine-South,1977-02-04,1976-77,Boys,Varsity,Dual,,Maine South,Maine South,L,26,34,,,,FALSE
+1977-02-04-Niles-East,1977-02-04,1976-77,Boys,Varsity,Dual,,Niles East,Niles East,L,12,37,,,,FALSE
+1977-11-18-Niles-North,1977-11-18,1977-78,Boys,Varsity,Dual,,Niles North,Niles North,L,20,29,,,,FALSE
+1977-11-19-Niles-East,1977-11-19,1977-78,Boys,Varsity,Dual,,Niles East,Niles East,L,17,36,,,,FALSE
+1977-11-19-St.-Benedict,1977-11-19,1977-78,Boys,Varsity,Dual,,St. Benedict,Niles East,W,46,10,,,,FALSE
+1977-12-02-Deerfield,1977-12-02,1977-78,Boys,Varsity,Dual,,Deerfield,Deerfield,W,36,24,,,,FALSE
+1977-12-03-Belvidere,1977-12-03,1977-78,Boys,Varsity,Dual,,Belvidere,Palatine,W,40,15,,,,FALSE
+1977-12-03-Palatine,1977-12-03,1977-78,Boys,Varsity,Dual,,Palatine,Palatine,L,7,41,,,,FALSE
+1977-12-09-Maine-South,1977-12-09,1977-78,Boys,Varsity,Dual,,Maine South,Maine South,L,17,29,,,,FALSE
+1977-12-10-Notre-Dame,1977-12-10,1977-78,Boys,Varsity,Dual,,Notre Dame,Notre Dame,L,12,39,,,,FALSE
+1977-12-10-Gordon-Tech,1977-12-10,1977-78,Boys,Varsity,Dual,,Gordon Tech,Notre Dame,L,9,41,,,,FALSE
+1977-12-17-Maine-East,1977-12-17,1977-78,Boys,Varsity,Dual,,Maine East,Niles West,L,12,40,,,,FALSE
+1978-01-01-District,1978-01-01,1977-78,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1978-01-01-Sectional,1978-01-01,1977-78,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1978-01-01-State,1978-01-01,1977-78,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1978-01-01-State,1978-01-01,1977-78,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1978-01-07-Waukegan-East,1978-01-07,1977-78,Boys,Varsity,Dual,,Waukegan East,Waukegan East,W,35,20,,,,FALSE
+1978-01-13-Maine-West,1978-01-13,1977-78,Boys,Varsity,Dual,,Maine West,Niles West,L,17,38,,,,FALSE
+1978-01-14-Evanston,1978-01-14,1977-78,Boys,Varsity,Dual,,Evanston,Evanston,L,15,40,,,,FALSE
+1978-01-14-Loyola,1978-01-14,1977-78,Boys,Varsity,Dual,,Loyola,Evanston,L,13,37,,,,FALSE
+1978-01-14-New-Trier-West,1978-01-14,1977-78,Boys,Varsity,Dual,,New Trier West,Evanston,W,44,21,,,,FALSE
+1978-01-21-Glenbrook-North,1978-01-21,1977-78,Boys,Varsity,Dual,,Glenbrook North,Glenbrook North,L,11,44,,,,FALSE
+1978-01-27-New-Trier-East,1978-01-27,1977-78,Boys,Varsity,Dual,,New Trier East,,L,20,32,,,,FALSE
+1978-02-03-Ridgewood,1978-02-03,1977-78,Boys,Varsity,Dual,,Ridgewood,Ridgewood,W,35,22,,,,FALSE
+1978-02-04-Glenbrook-South,1978-02-04,1977-78,Boys,Varsity,Dual,,Glenbrook South,Niles West,L,22,27,,,,FALSE
+1978-11-22-Niles-East,1978-11-22,1978-79,Boys,Varsity,Dual,,Niles East,Niles East,L,11,38,,,,FALSE
+1978-11-30-Niles-North,1978-11-30,1978-79,Boys,Varsity,Dual,,Niles North,Niles West,L,14,33,,,,FALSE
+1978-12-01-St.-Benedict,1978-12-01,1978-79,Boys,Varsity,Dual,,St. Benedict,St. Benedict,W,43,8,,,,FALSE
+1978-12-02-Belvidere,1978-12-02,1978-79,Boys,Varsity,Dual,,Belvidere,Palatine,W,32,25,,,,FALSE
+1978-12-02-Palatine,1978-12-02,1978-79,Boys,Varsity,Dual,,Palatine,Palatine,L,3,57,,,,FALSE
+1978-12-08-Maine-South,1978-12-08,1978-79,Boys,Varsity,Dual,,Maine South,Niles West,L,21,30,,,,FALSE
+1978-12-09-Notre-Dame,1978-12-09,1978-79,Boys,Varsity,Dual,,Notre Dame,Gordon Tech,L,18,36,,,,FALSE
+1978-12-09-Forest-View,1978-12-09,1978-79,Boys,Varsity,Dual,,Forest View,Gordon Tech,W,54,15,,,,FALSE
+1978-12-09-Gordon-Tech,1978-12-09,1978-79,Boys,Varsity,Dual,,Gordon Tech,Gordon Tech,L,7,48,,,,FALSE
+1978-12-15-Illiana,1978-12-15,1978-79,Boys,Varsity,Dual,,Illiana,Luther North,W,42,21,,,,FALSE
+1978-12-15-Luther-North,1978-12-15,1978-79,Boys,Varsity,Dual,,Luther North,Luther North,W,32,22,,,,FALSE
+1978-12-16-Maine-East,1978-12-16,1978-79,Boys,Varsity,Dual,,Maine East,Maine East,L,2,57,,,,FALSE
+1979-01-01-District,1979-01-01,1978-79,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1979-01-05-Waukegan-East,1979-01-05,1978-79,Boys,Varsity,Dual,,Waukegan East,Niles West,W,40,15,,,,FALSE
+1979-01-10-New-Trier-West,1979-01-10,1978-79,Boys,Varsity,Dual,,New Trier West,New Trier West,W,33,16,,,,FALSE
+1979-01-12-Maine-West,1979-01-12,1978-79,Boys,Varsity,Dual,,Maine West,Maine West,L,8,45,,,,FALSE
+1979-01-19-Glenbrook-North,1979-01-19,1978-79,Boys,Varsity,Dual,,Glenbrook North,Niles West,L,15,41,,,,FALSE
+1979-01-26-Ridgewood,1979-01-26,1978-79,Boys,Varsity,Dual,,Ridgewood,Ridgewood,L,12,53,,,,FALSE
+1979-01-27-New-Trier-East,1979-01-27,1978-79,Boys,Varsity,Dual,,New Trier East,New Trier East,L,11,38,,,,FALSE
+1979-02-01-Deerfield,1979-02-01,1978-79,Boys,Varsity,Dual,,Deerfield,,W,36,20,,,,FALSE
+1979-02-02-Glenbrook-South,1979-02-02,1978-79,Boys,Varsity,Dual,,Glenbrook South,,L,17,30,,,,FALSE
+1980-01-01-District,1980-01-01,1979-80,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1980-11-19-Holy-Cross,1980-11-19,1980-81,Boys,Varsity,Dual,,Holy Cross,,W,40,7,,,,FALSE
+1980-11-22-Lake-Forest,1980-11-22,1980-81,Boys,Varsity,Dual,,Lake Forest,,W,37,18,,,,FALSE
+1981-01-01-C.-O.-Feutz-Wrestling-Classic,1981-01-01,1980-81,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,,,6,,,FALSE
+1981-01-01-District,1981-01-01,1980-81,Boys,Varsity,Tournament,IHSA District Tournament,,,,143,,1,,,FALSE
+1981-01-01-Glenbrook-North,1981-01-01,1980-81,Boys,Varsity,Tournament,Glenbrook North,,Glenbrook North,,,,2,,,FALSE
+1981-01-01-Notre-Dame,1981-01-01,1980-81,Boys,Varsity,Dual,,Notre Dame,,W,31,27,,,,FALSE
+1981-01-01-Niles-West,1981-01-01,1980-81,Boys,Varsity,Tournament,Niles West,,Niles West,,,,2,,,FALSE
+1981-01-01-Sectional,1981-01-01,1980-81,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,2,,,FALSE
+1981-01-01-Notre-Dame,1981-01-01,1980-81,Boys,Varsity,Dual,,Notre Dame,,W,37,19,,,,FALSE
+1981-01-01-Addison-Trail,1981-01-01,1980-81,Boys,Varsity,Dual,,Addison Trail,,L,31,22,,,,FALSE
+1981-01-01-Deerfield,1981-01-01,1980-81,Boys,Varsity,Dual,,Deerfield,,W,51,2,,,,TRUE
+1981-01-01-Dekalb,1981-01-01,1980-81,Boys,Varsity,Dual,,Dekalb,,L,18,20,,,,FALSE
+1981-01-01-East-Leyden,1981-01-01,1980-81,Boys,Varsity,Dual,,East Leyden,,L,18,28,,,,FALSE
+1981-01-01-Evanston,1981-01-01,1980-81,Boys,Varsity,Dual,,Evanston,,W,40,14,,,,TRUE
+1981-01-01-Glenbrook-North,1981-01-01,1980-81,Boys,Varsity,Dual,,Glenbrook North,,W,36,16,,,,FALSE
+1981-01-01-Glenbrook-South,1981-01-01,1980-81,Boys,Varsity,Dual,,Glenbrook South,,W,48,9,,,,FALSE
+1981-01-01-Loyola,1981-01-01,1980-81,Boys,Varsity,Dual,,Loyola,,W,44,20,,,,FALSE
+1981-01-01-Maine-East,1981-01-01,1980-81,Boys,Varsity,Dual,,Maine East,,W,27,26,,,,FALSE
+1981-01-01-Maine-South,1981-01-01,1980-81,Boys,Varsity,Dual,,Maine South,,W,49,9,,,,TRUE
+1981-01-01-Maine-West,1981-01-01,1980-81,Boys,Varsity,Dual,,Maine West,,W,38,9,,,,FALSE
+1981-01-01-Mt.-Carmel,1981-01-01,1980-81,Boys,Varsity,Dual,,Mount Carmel High School,,W,44,9,,,,FALSE
+1981-01-01-New-Trier-East,1981-01-01,1980-81,Boys,Varsity,Dual,,New Trier East,,W,56,3,,,,TRUE
+1981-01-01-New-Trier-West,1981-01-01,1980-81,Boys,Varsity,Dual,,New Trier West,,W,61,0,,,,FALSE
+1981-01-01-Palatine,1981-01-01,1980-81,Boys,Varsity,Dual,,Palatine,,L,22,30,,,,FALSE
+1981-01-01-Proviso-East,1981-01-01,1980-81,Boys,Varsity,Dual,,Proviso East,,L,18,27,,,,FALSE
+1981-01-01-Waukegan-West,1981-01-01,1980-81,Boys,Varsity,Dual,,Waukegan West,,W,39,18,,,,TRUE
+1981-01-01-Wheeling,1981-01-01,1980-81,Boys,Varsity,Dual,,Wheeling,,W,39,17,,,,FALSE
+1981-11-21-Lake-Forest,1981-11-21,1981-82,Boys,Varsity,Dual,,Lake Forest,,W,35,15,,,,FALSE
+1981-11-21-Loyola,1981-11-21,1981-82,Boys,Varsity,Dual,,Loyola,,W,47,18,,,,FALSE
+1981-12-04-Glenbrook-South,1981-12-04,1981-82,Boys,Varsity,Dual,,Glenbrook South,,W,28,25,,,,FALSE
+1981-12-05-Dekalb,1981-12-05,1981-82,Boys,Varsity,Dual,,Dekalb,,L,12,34,,,,FALSE
+1981-12-05-Glenbard-West,1981-12-05,1981-82,Boys,Varsity,Dual,,Glenbard West,,W,38,20,,,,FALSE
+1981-12-05-Glenbrook-North,1981-12-05,1981-82,Boys,Varsity,Dual,,Glenbrook North,,W,36,20,,,,FALSE
+1981-12-11-Glenbrook-North,1981-12-11,1981-82,Boys,Varsity,Dual,,Glenbrook North,,W,49,14,,,,FALSE
+1981-12-12-Addison-Trail,1981-12-12,1981-82,Boys,Varsity,Dual,,Addison Trail,,L,21,32,,,,FALSE
+1981-12-12-Glenbard-North,1981-12-12,1981-82,Boys,Varsity,Dual,,Glenbard North,,L,15,41,,,,FALSE
+1981-12-12-Proviso-East,1981-12-12,1981-82,Boys,Varsity,Dual,,Proviso East,,L,28,31,,,,FALSE
+1981-12-18-New-Trier,1981-12-18,1981-82,Boys,Varsity,Dual,,New Trier,,W,33,20,,,,FALSE
+1981-12-19-Leyden,1981-12-19,1981-82,Boys,Varsity,Dual,,Leyden,,L,19,30,,,,FALSE
+1981-12-19-Palatine,1981-12-19,1981-82,Boys,Varsity,Dual,,Palatine,,L,18,38,,,,FALSE
+1982-01-01-C.-O.-Feutz-Wrestling-Classic,1982-01-01,1981-82,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,,,4,,,FALSE
+1982-01-01-District,1982-01-01,1981-82,Boys,Varsity,Tournament,IHSA District Tournament,,,,132,,1,,,FALSE
+1982-01-01-Glenbrook-North,1982-01-01,1981-82,Boys,Varsity,Tournament,Glenbrook North,,Glenbrook North,,,,2,,,FALSE
+1982-01-01-Leyden,1982-01-01,1981-82,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,,,,,,FALSE
+1982-01-01-Niles-West,1982-01-01,1981-82,Boys,Varsity,Tournament,Niles West,,Niles West,,,,3,,,FALSE
+1982-01-01-Sectional,1982-01-01,1981-82,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,3,,,FALSE
+1982-01-01-State,1982-01-01,1981-82,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1982-01-01-Notre-Dame,1982-01-01,1981-82,Boys,Varsity,Dual,,Notre Dame,,W,33,21,,,,FALSE
+1982-01-08-Maine-East,1982-01-08,1981-82,Boys,Varsity,Dual,,Maine East,,W,33,30,,,,FALSE
+1982-01-15-Maine-South,1982-01-15,1981-82,Boys,Varsity,Dual,,Maine South,,W,50,3,,,,FALSE
+1982-01-16-Fenton,1982-01-16,1981-82,Boys,Varsity,Dual,,Fenton,,L,18,37,,,,FALSE
+1982-01-16-St.-Charles,1982-01-16,1981-82,Boys,Varsity,Dual,,St. Charles,,W,36,13,,,,FALSE
+1982-01-22-Maine-West,1982-01-22,1981-82,Boys,Varsity,Dual,,Maine West,,W,30,22,,,,FALSE
+1982-01-23-Grant,1982-01-23,1981-82,Boys,Varsity,Dual,,Grant,,L,23,24,,,,FALSE
+1982-01-23-Holy-Cross,1982-01-23,1981-82,Boys,Varsity,Dual,,Holy Cross,,W,47,5,,,,FALSE
+1982-01-29-Evanston,1982-01-29,1981-82,Boys,Varsity,Dual,,Evanston,,W,29,23,,,,FALSE
+1982-01-30-Highland-Park,1982-01-30,1981-82,Boys,Varsity,Dual,,Highland Park,,W,42,16,,,,FALSE
+1982-01-30-Prospect,1982-01-30,1981-82,Boys,Varsity,Dual,,Prospect,,W,39,16,,,,FALSE
+1982-02-05-Waukegan-East,1982-02-05,1981-82,Boys,Varsity,Dual,,Waukegan East,,L,21,36,,,,FALSE
+1982-11-20-Lake-Forest,1982-11-20,1982-83,Boys,Varsity,Dual,,Lake Forest,,W,43,12,,,,FALSE
+1982-11-20-Loyola,1982-11-20,1982-83,Boys,Varsity,Dual,,Loyola,,W,55,3,,,,FALSE
+1982-12-03-Glenbrook-South,1982-12-03,1982-83,Boys,Varsity,Dual,,Glenbrook South,,W,40,17,,,,FALSE
+1982-12-04-Glenbrook-North,1982-12-04,1982-83,Boys,Varsity,Dual,,Glenbrook North,,W,30,21,,,,FALSE
+1982-12-04-Glenbrook-North,1982-12-04,1982-83,Boys,Varsity,Dual,,Glenbrook North,,W,28,21,,,,FALSE
+1982-12-04-Libertyville,1982-12-04,1982-83,Boys,Varsity,Dual,,Libertyville,,W,34,25,,,,FALSE
+1982-12-10-Grant,1982-12-10,1982-83,Boys,Varsity,Dual,,Grant,,W,30,22,,,,FALSE
+1982-12-11-Addison-Trail,1982-12-11,1982-83,Boys,Varsity,Dual,,Addison Trail,,W,37,15,,,,FALSE
+1982-12-11-Glenbard-North,1982-12-11,1982-83,Boys,Varsity,Dual,,Glenbard North,,L,16,32,,,,FALSE
+1982-12-11-Proviso-East,1982-12-11,1982-83,Boys,Varsity,Dual,,Proviso East,,W,33,18,,,,FALSE
+1982-12-17-New-Trier,1982-12-17,1982-83,Boys,Varsity,Dual,,New Trier,,W,36,17,,,,FALSE
+1982-12-18-Notre-Dame,1982-12-18,1982-83,Boys,Varsity,Dual,,Notre Dame,,W,27,20,,,,FALSE
+1982-12-18-Leyden,1982-12-18,1982-83,Boys,Varsity,Dual,,Leyden,,L,7,42,,,,FALSE
+1983-01-01-C.-O.-Feutz-Wrestling-Classic,1983-01-01,1982-83,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,,,4,,,FALSE
+1983-01-01-Glenbrook-North,1983-01-01,1982-83,Boys,Varsity,Tournament,Glenbrook North,,Glenbrook North,,,,1,,,FALSE
+1983-01-01-Niles-West,1983-01-01,1982-83,Boys,Varsity,Tournament,Niles West,,Niles West,,,,2,,,FALSE
+1983-01-01-Regional,1983-01-01,1982-83,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,103.5,,1,,,FALSE
+1983-01-01-Russ-Erb-Memorial-Tournament,1983-01-01,1982-83,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,,,1,,,FALSE
+1983-01-01-Sectional,1983-01-01,1982-83,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,5,,,FALSE
+1983-01-07-Maine-East,1983-01-07,1982-83,Boys,Varsity,Dual,,Maine East,,L,6,41,,,,FALSE
+1983-01-14-Maine-South,1983-01-14,1982-83,Boys,Varsity,Dual,,Maine South,,W,50,3,,,,FALSE
+1983-01-15-Fenton,1983-01-15,1982-83,Boys,Varsity,Dual,,Fenton,,L,24,30,,,,FALSE
+1983-01-15-St.-Charles,1983-01-15,1982-83,Boys,Varsity,Dual,,St. Charles,,W,35,20,,,,FALSE
+1983-01-21-Maine-West,1983-01-21,1982-83,Boys,Varsity,Dual,,Maine West,,W,27,24,,,,FALSE
+1983-01-22-Grant,1983-01-22,1982-83,Boys,Varsity,Dual,,Grant,,W,23,17,,,,FALSE
+1983-01-22-Holy-Cross,1983-01-22,1982-83,Boys,Varsity,Dual,,Holy Cross,,W,27,22,,,,FALSE
+1983-01-28-Evanston,1983-01-28,1982-83,Boys,Varsity,Dual,,Evanston,,W,40,15,,,,FALSE
+1983-01-29-Prospect,1983-01-29,1982-83,Boys,Varsity,Dual,,Prospect,,W,22,20,,,,FALSE
+1983-02-04-Waukegan-East,1983-02-04,1982-83,Boys,Varsity,Dual,,Waukegan East,,W,31,19,,,,FALSE
+1984-01-01-C.-O.-Feutz-Wrestling-Classic,1984-01-01,1983-84,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,,,6,,,FALSE
+1984-01-01-Notre-Dame,1984-01-01,1983-84,Boys,Varsity,Dual,,Notre Dame,,W,33,24,,,,FALSE
+1984-01-01-Glenbrook-North,1984-01-01,1983-84,Boys,Varsity,Tournament,Glenbrook North,,Glenbrook North,,,,2,,,FALSE
+1984-01-01-Leyden,1984-01-01,1983-84,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,,,,,,FALSE
+1984-01-01-Regional,1984-01-01,1983-84,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,212,,1,,,FALSE
+1984-01-01-Russ-Erb-Memorial-Tournament,1984-01-01,1983-84,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,,,1,,,FALSE
+1984-01-01-Sectional,1984-01-01,1983-84,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1984-01-01-State,1984-01-01,1983-84,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1984-01-01-Addison-Trail,1984-01-01,1983-84,Boys,Varsity,Dual,,Addison Trail,,W,25,23,,,,FALSE
+1984-01-01-Deerfield,1984-01-01,1983-84,Boys,Varsity,Dual,,Deerfield,,W,29,19,,,,FALSE
+1984-01-01-Evanston,1984-01-01,1983-84,Boys,Varsity,Dual,,Evanston,,W,33,19,,,,FALSE
+1984-01-01-Fenton,1984-01-01,1983-84,Boys,Varsity,Dual,,Fenton,,W,36,22,,,,FALSE
+1984-01-01-Glenbard-North,1984-01-01,1983-84,Boys,Varsity,Dual,,Glenbard North,,L,16,33,,,,FALSE
+1984-01-01-Glenbrook-North,1984-01-01,1983-84,Boys,Varsity,Dual,,Glenbrook North,,W,36,15,,,,FALSE
+1984-01-01-Glenbrook-South,1984-01-01,1983-84,Boys,Varsity,Dual,,Glenbrook South,,W,42,11,,,,FALSE
+1984-01-01-Grant,1984-01-01,1983-84,Boys,Varsity,Dual,,Grant,,L,25,27,,,,FALSE
+1984-01-01-Grant,1984-01-01,1983-84,Boys,Varsity,Dual,,Grant,,L,21,25,,,,FALSE
+1984-01-01-Highland-Park,1984-01-01,1983-84,Boys,Varsity,Dual,,Highland Park,,W,39,9,,,,FALSE
+1984-01-01-Holy-Cross,1984-01-01,1983-84,Boys,Varsity,Dual,,Holy Cross,,W,45,14,,,,FALSE
+1984-01-01-Lake-Forest,1984-01-01,1983-84,Boys,Varsity,Dual,,Lake Forest,,W,37,18,,,,FALSE
+1984-01-01-Leyden,1984-01-01,1983-84,Boys,Varsity,Dual,,Leyden,,L,17,27,,,,FALSE
+1984-01-01-Libertyville,1984-01-01,1983-84,Boys,Varsity,Dual,,Libertyville,,W,36,14,,,,FALSE
+1984-01-01-Loyola,1984-01-01,1983-84,Boys,Varsity,Dual,,Loyola,,W,66,6,,,,FALSE
+1984-01-01-Maine-East,1984-01-01,1983-84,Boys,Varsity,Dual,,Maine East,,W,28,27,,,,FALSE
+1984-01-01-Maine-East,1984-01-01,1983-84,Boys,Varsity,Dual,,Maine East,,L,25,26,,,,FALSE
+1984-01-01-Maine-West,1984-01-01,1983-84,Boys,Varsity,Dual,,Maine West,,W,25,23,,,,FALSE
+1984-01-01-Naperville-Central,1984-01-01,1983-84,Boys,Varsity,Dual,,Naperville Central,,W,39,11,,,,FALSE
+1984-01-01-New-Trier,1984-01-01,1983-84,Boys,Varsity,Dual,,New Trier,,W,54,13,,,,FALSE
+1984-01-01-Palatine,1984-01-01,1983-84,Boys,Varsity,Dual,,Palatine,,L,28,29,,,,FALSE
+1984-01-01-Proviso-East,1984-01-01,1983-84,Boys,Varsity,Dual,,Proviso East,,W,40,15,,,,FALSE
+1984-01-01-St.-Charles,1984-01-01,1983-84,Boys,Varsity,Dual,,St. Charles,,W,46,15,,,,FALSE
+1984-01-01-Waukegan-West,1984-01-01,1983-84,Boys,Varsity,Dual,,Waukegan West,,W,28,23,,,,FALSE
+1985-01-01-Notre-Dame,1985-01-01,1984-85,Boys,Varsity,Dual,,Notre Dame,,W,35,19,,,,FALSE
+1985-01-01-C.-O.-Feutz-Wrestling-Classic,1985-01-01,1984-85,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,,,4,,,FALSE
+1985-01-01-Glenbrook-North,1985-01-01,1984-85,Boys,Varsity,Tournament,Glenbrook North,,Glenbrook North,,,,3,,,FALSE
+1985-01-01-Leyden,1985-01-01,1984-85,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,,,4,,,FALSE
+1985-01-01-Regional,1985-01-01,1984-85,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,173,,1,,,FALSE
+1985-01-01-Russ-Erb-Memorial-Tournament,1985-01-01,1984-85,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,,,1,,,FALSE
+1985-01-01-Sectional,1985-01-01,1984-85,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1985-01-01-State,1985-01-01,1984-85,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1985-01-01-Addison-Trail,1985-01-01,1984-85,Boys,Varsity,Dual,,Addison Trail,,W,48,6,,,,FALSE
+1985-01-01-Barrington,1985-01-01,1984-85,Boys,Varsity,Dual,,Barrington,,W,51,17,,,,FALSE
+1985-01-01-Deerfield,1985-01-01,1984-85,Boys,Varsity,Dual,,Deerfield,,W,35,12,,,,FALSE
+1985-01-01-Dundee-Crown,1985-01-01,1984-85,Boys,Varsity,Dual,,Dundee-Crown,,L,23,27,,,,FALSE
+1985-01-01-East-Moline,1985-01-01,1984-85,Boys,Varsity,Dual,,East Moline,,W,29,26,,,,FALSE
+1985-01-01-Fenton,1985-01-01,1984-85,Boys,Varsity,Dual,,Fenton,,W,28,23,,,,FALSE
+1985-01-01-Glenbard-North,1985-01-01,1984-85,Boys,Varsity,Dual,,Glenbard North,,L,17,31,,,,FALSE
+1985-01-01-Glenbrook-South,1985-01-01,1984-85,Boys,Varsity,Dual,,Glenbrook South,,W,39,16,,,,FALSE
+1985-01-01-Grant,1985-01-01,1984-85,Boys,Varsity,Dual,,Grant,,L,18,32,,,,FALSE
+1985-01-01-Highland-Park,1985-01-01,1984-85,Boys,Varsity,Dual,,Highland Park,,W,58,3,,,,FALSE
+1985-01-01-Holy-Cross,1985-01-01,1984-85,Boys,Varsity,Dual,,Holy Cross,,W,39,16,,,,FALSE
+1985-01-01-Lake-Forest,1985-01-01,1984-85,Boys,Varsity,Dual,,Lake Forest,,W,49,6,,,,FALSE
+1985-01-01-Lake-Forest,1985-01-01,1984-85,Boys,Varsity,Dual,,Lake Forest,,W,44,12,,,,FALSE
+1985-01-01-Leyden,1985-01-01,1984-85,Boys,Varsity,Dual,,Leyden,,L,15,33,,,,FALSE
+1985-01-01-Loyola,1985-01-01,1984-85,Boys,Varsity,Dual,,Loyola,,W,48,17,,,,FALSE
+1985-01-01-Loyola,1985-01-01,1984-85,Boys,Varsity,Dual,,Loyola,,W,44,21,,,,FALSE
+1985-01-01-Maine-East,1985-01-01,1984-85,Boys,Varsity,Dual,,Maine East,,W,44,12,,,,FALSE
+1985-01-01-Maine-West,1985-01-01,1984-85,Boys,Varsity,Dual,,Maine West,,W,30,22,,,,FALSE
+1985-01-01-New-Trier,1985-01-01,1984-85,Boys,Varsity,Dual,,New Trier,,W,52,10,,,,FALSE
+1985-01-01-Palatine,1985-01-01,1984-85,Boys,Varsity,Dual,,Palatine,,W,36,19,,,,FALSE
+1985-01-01-Proviso-East,1985-01-01,1984-85,Boys,Varsity,Dual,,Proviso East,,L,21,29,,,,FALSE
+1985-01-01-St.-Patrick,1985-01-01,1984-85,Boys,Varsity,Dual,,Saint Patrick High School,,W,36,26,,,,FALSE
+1985-01-01-Waukegan-East,1985-01-01,1984-85,Boys,Varsity,Dual,,Waukegan East,,W,36,18,,,,FALSE
+1985-01-01-Waukegan-West,1985-01-01,1984-85,Boys,Varsity,Dual,,Waukegan West,,W,48,12,,,,FALSE
+1985-01-01-Wheeling,1985-01-01,1984-85,Boys,Varsity,Dual,,Wheeling,,W,23,22,,,,FALSE
+1986-01-01-C.-O.-Feutz-Wrestling-Classic,1986-01-01,1985-86,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,,,5,16,,FALSE
+1986-01-01-Leyden,1986-01-01,1985-86,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,,,5,,,FALSE
+1986-01-01-Russ-Erb-Memorial-Tournament,1986-01-01,1985-86,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,,,4,16,,FALSE
+1986-01-01-Deerfield,1986-01-01,1985-86,Boys,Varsity,Dual,,Deerfield,,W,34,19,,,,TRUE
+1986-01-01-Dundee-Crown,1986-01-01,1985-86,Boys,Varsity,Dual,,Dundee-Crown,,W,37,26,,,,FALSE
+1986-01-01-East-Moline,1986-01-01,1985-86,Boys,Varsity,Dual,,East Moline,,L,29,36,,,,FALSE
+1986-01-01-Fenton,1986-01-01,1985-86,Boys,Varsity,Dual,,Fenton,,W,50,14,,,,FALSE
+1986-01-01-Glenbard-North,1986-01-01,1985-86,Boys,Varsity,Dual,,Glenbard North,,L,18,39,,,,FALSE
+1986-01-01-Glenbrook-South,1986-01-01,1985-86,Boys,Varsity,Dual,,Glenbrook South,,W,49,18,,,,TRUE
+1986-01-01-Grant,1986-01-01,1985-86,Boys,Varsity,Dual,,Grant,,L,28,33,,,,FALSE
+1986-01-01-Grant,1986-01-01,1985-86,Boys,Varsity,Dual,,Grant,,L,20,38,,,,FALSE
+1986-01-01-Highland-Park,1986-01-01,1985-86,Boys,Varsity,Dual,,Highland Park,,L,23,34,,,,FALSE
+1986-01-01-Holy-Cross,1986-01-01,1985-86,Boys,Varsity,Dual,,Holy Cross,,W,57,6,,,,FALSE
+1986-01-01-Joliet-Central,1986-01-01,1985-86,Boys,Varsity,Dual,,Joliet Central,,L,17,34,,,,FALSE
+1986-01-01-Lake-Forest,1986-01-01,1985-86,Boys,Varsity,Dual,,Lake Forest,,W,49,12,,,,FALSE
+1986-01-01-Lake-Zurich,1986-01-01,1985-86,Boys,Varsity,Dual,,Lake Zurich,,W,61,6,,,,FALSE
+1986-01-01-Leyden,1986-01-01,1985-86,Boys,Varsity,Dual,,Leyden,,L,12,39,,,,FALSE
+1986-01-01-Loyola,1986-01-01,1985-86,Boys,Varsity,Dual,,Loyola,,W,52,9,,,,FALSE
+1986-01-01-Maine-East,1986-01-01,1985-86,Boys,Varsity,Dual,,Maine East,,W,32,24,,,,FALSE
+1986-01-01-Maine-South,1986-01-01,1985-86,Boys,Varsity,Dual,,Maine South,,W,47,16,,,,FALSE
+1986-01-01-Maine-West,1986-01-01,1985-86,Boys,Varsity,Dual,,Maine West,,W,37,24,,,,TRUE
+1986-01-01-Proviso-East,1986-01-01,1985-86,Boys,Varsity,Dual,,Proviso East,,L,12,41,,,,FALSE
+1986-01-01-St.-Patrick,1986-01-01,1985-86,Boys,Varsity,Dual,,Saint Patrick High School,,W,47,21,,,,FALSE
+1986-01-01-Waukegan-East,1986-01-01,1985-86,Boys,Varsity,Dual,,Waukegan East,,W,43,11,,,,TRUE
+1986-01-01-Waukegan-West,1986-01-01,1985-86,Boys,Varsity,Dual,,Waukegan West,,W,55,9,,,,TRUE
+1986-01-01-Wheaton-North,1986-01-01,1985-86,Boys,Varsity,Dual,,Wheaton North,,W,32,29,,,,FALSE
+1986-01-01-Regional,1986-02-15,1985-86,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,,,2,,,FALSE
+1986-01-01-Sectional,1986-02-22,1985-86,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1986-01-01-State,1986-03-01,1985-86,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1987-01-01-C.-O.-Feutz-Wrestling-Classic,1987-01-01,1986-87,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,,,7,16,,FALSE
+1987-01-01-Glenbrook-North,1987-01-01,1986-87,Boys,Varsity,Tournament,Glenbrook North,,Glenbrook North,,,,3,8,,FALSE
+1987-01-01-Leyden,1987-01-01,1986-87,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,,,3,8,,FALSE
+1987-01-01-Russ-Erb-Memorial-Tournament,1987-01-01,1986-87,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,,,4,16,,FALSE
+1987-01-01-Deerfield,1987-01-01,1986-87,Boys,Varsity,Dual,,Deerfield,,W,41,21,,,,FALSE
+1987-01-01-Fenton,1987-01-01,1986-87,Boys,Varsity,Dual,,Fenton,,L,32,33,,,,FALSE
+1987-01-01-Glenbrook-North,1987-01-01,1986-87,Boys,Varsity,Dual,,Glenbrook North,,W,56,5,,,,FALSE
+1987-01-01-Glenbrook-South,1987-01-01,1986-87,Boys,Varsity,Dual,,Glenbrook South,,W,33,27,,,,FALSE
+1987-01-01-Gordon-Tech,1987-01-01,1986-87,Boys,Varsity,Dual,,Gordon Tech,,L,18,38,,,,FALSE
+1987-01-01-Grant,1987-01-01,1986-87,Boys,Varsity,Dual,,Grant,,L,32,35,,,,FALSE
+1987-01-01-Highland-Park,1987-01-01,1986-87,Boys,Varsity,Dual,,Highland Park,,W,28,19,,,,FALSE
+1987-01-01-Libertyville,1987-01-01,1986-87,Boys,Varsity,Dual,,Libertyville,,W,33,23,,,,FALSE
+1987-01-01-Maine-South,1987-01-01,1986-87,Boys,Varsity,Dual,,Maine South,,W,51,9,,,,FALSE
+1987-01-01-Maine-West,1987-01-01,1986-87,Boys,Varsity,Dual,,Maine West,,L,23,27,,,,FALSE
+1987-01-01-New-Trier,1987-01-01,1986-87,Boys,Varsity,Dual,,New Trier,,W,57,11,,,,FALSE
+1987-01-01-Niles-North,1987-01-01,1986-87,Boys,Varsity,Dual,,Niles North,,W,54,6,,,,FALSE
+1987-01-01-Palatine,1987-01-01,1986-87,Boys,Varsity,Dual,,Palatine,,L,12,46,,,,FALSE
+1987-01-01-St.-Patrick,1987-01-01,1986-87,Boys,Varsity,Dual,,Saint Patrick High School,,L,21,42,,,,FALSE
+1987-01-01-Waukegan-East,1987-01-01,1986-87,Boys,Varsity,Dual,,Waukegan East,,W,33,13,,,,FALSE
+1987-01-01-Waukegan-West,1987-01-01,1986-87,Boys,Varsity,Dual,,Waukegan West,,W,51,5,,,,FALSE
+1987-01-01-West-Aurora,1987-01-01,1986-87,Boys,Varsity,Dual,,West Aurora,,L,18,45,,,,FALSE
+1987-01-01-Wheeling,1987-01-01,1986-87,Boys,Varsity,Dual,,Wheeling,,L,26,33,,,,FALSE
+1987-01-01-Regional,1987-02-07,1986-87,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,,,1,8,,FALSE
+1987-01-01-Sectional,1987-02-14,1986-87,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1987-01-01-State,1987-02-21,1986-87,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1988-01-01-Notre-Dame,1988-01-01,1987-88,Boys,Varsity,Dual,,Notre Dame,,W,54,9,,,,FALSE
+1988-01-01-C.-O.-Feutz-Wrestling-Classic,1988-01-01,1987-88,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,,,4,16,,FALSE
+1988-01-01-Glenbrook-North,1988-01-01,1987-88,Boys,Varsity,Tournament,Glenbrook North,,Glenbrook North,,,,3,8,,FALSE
+1988-01-01-Leyden,1988-01-01,1987-88,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,,,2,8,,FALSE
+1988-01-01-Russ-Erb-Memorial-Tournament,1988-01-01,1987-88,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,,,1,16,,FALSE
+1988-01-01-Deerfield,1988-01-01,1987-88,Boys,Varsity,Dual,,Deerfield,,W,59,12,,,,FALSE
+1988-01-01-Evanston,1988-01-01,1987-88,Boys,Varsity,Dual,,Evanston,,W,44,12,,,,FALSE
+1988-01-01-Fenton,1988-01-01,1987-88,Boys,Varsity,Dual,,Fenton,,W,36,19,,,,FALSE
+1988-01-01-Glenbrook-South,1988-01-01,1987-88,Boys,Varsity,Dual,,Glenbrook South,,W,52,10,,,,FALSE
+1988-01-01-Gordon-Tech,1988-01-01,1987-88,Boys,Varsity,Dual,,Gordon Tech,,W,39,14,,,,FALSE
+1988-01-01-Grant,1988-01-01,1987-88,Boys,Varsity,Dual,,Grant,,L,28,33,,,,FALSE
+1988-01-01-Highland-Park,1988-01-01,1987-88,Boys,Varsity,Dual,,Highland Park,,W,35,24,,,,FALSE
+1988-01-01-Hinsdale-South,1988-01-01,1987-88,Boys,Varsity,Dual,,Hinsdale South,,W,47,14,,,,FALSE
+1988-01-01-Maine-East,1988-01-01,1987-88,Boys,Varsity,Dual,,Maine East,,W,33,23,,,,FALSE
+1988-01-01-Maine-South,1988-01-01,1987-88,Boys,Varsity,Dual,,Maine South,,W,53,3,,,,FALSE
+1988-01-01-Maine-West,1988-01-01,1987-88,Boys,Varsity,Dual,,Maine West,,W,30,18,,,,FALSE
+1988-01-01-New-Trier,1988-01-01,1987-88,Boys,Varsity,Dual,,New Trier,,W,37,13,,,,FALSE
+1988-01-01-Palatine,1988-01-01,1987-88,Boys,Varsity,Dual,,Palatine,,L,15,29,,,,FALSE
+1988-01-01-Waukegan-East,1988-01-01,1987-88,Boys,Varsity,Dual,,Waukegan East,,W,29,19,,,,FALSE
+1988-01-01-Waukegan-West,1988-01-01,1987-88,Boys,Varsity,Dual,,Waukegan West,,W,44,12,,,,FALSE
+1988-01-01-West-Aurora,1988-01-01,1987-88,Boys,Varsity,Dual,,West Aurora,,W,31,30,,,,FALSE
+1988-01-01-Wheeling,1988-01-01,1987-88,Boys,Varsity,Dual,,Wheeling,,W,42,24,,,,FALSE
+1988-01-01-Wheeling,1988-01-01,1987-88,Boys,Varsity,Dual,,Wheeling,,W,38,27,,,,FALSE
+1988-01-01-Sectional,1988-02-12,1987-88,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1988-01-01-Regional,1988-02-15,1987-88,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,,,1,,,FALSE
+1988-01-01-State,1988-02-19,1987-88,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1988-11-23-Evanston,1988-11-23,1988-89,Boys,Varsity,Dual,,Evanston,Evanston,W,53,19,,,,FALSE
+1988-12-02-Maine-East,1988-12-02,1988-89,Boys,Varsity,Dual,,Maine East,Niles West,W,33,28,,,,FALSE
+1988-12-03-Glenbrook-North,1988-12-03,1988-89,Boys,Varsity,Dual,,Glenbrook North,Glenbrook North,W,49,18,,,,FALSE
+1988-12-03-Lake-Zurich,1988-12-03,1988-89,Boys,Varsity,Dual,,Lake Zurich,Glenbrook North,W,44,25,,,,FALSE
+1988-12-03-Wheeling,1988-12-03,1988-89,Boys,Varsity,Dual,,Wheeling,Glenbrook North,L,24,39,,,,FALSE
+1988-12-09-Maine-South,1988-12-09,1988-89,Boys,Varsity,Dual,,Maine South,Maine South,W,55,18,,,,FALSE
+1988-12-10-Palatine,1988-12-10,1988-89,Boys,Varsity,Dual,,Palatine,Palatine,L,30,39,,,,FALSE
+1988-12-10-Palatine,1988-12-10,1988-89,Boys,Varsity,Dual,,Palatine,Palatine,L,24,41,,,,FALSE
+1988-12-10-West-Aurora,1988-12-10,1988-89,Boys,Varsity,Dual,,West Aurora,Palatine,L,23,32,,,,FALSE
+1988-12-16-Maine-West,1988-12-16,1988-89,Boys,Varsity,Dual,,Maine West,Niles West,T,30,30,,,,FALSE
+1989-01-01-C.-O.-Feutz-Wrestling-Classic,1989-01-01,1988-89,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,81,,9,16,,FALSE
+1989-01-01-Glenbrook-North,1989-01-01,1988-89,Boys,Varsity,Tournament,Glenbrook North,,Glenbrook North,,,,3,8,,FALSE
+1989-01-01-Leyden,1989-01-01,1988-89,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,101,,6,8,,FALSE
+1989-01-01-Russ-Erb-Memorial-Tournament,1989-01-01,1988-89,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,67,,10,16,,FALSE
+1989-01-06-Deerfield,1989-01-06,1988-89,Boys,Varsity,Dual,,Deerfield,Deerfield,W,43,23,,,,FALSE
+1989-01-13-Waukegan-West,1989-01-13,1988-89,Boys,Varsity,Dual,,Waukegan West,Niles West,L,27,33,,,,FALSE
+1989-01-14-Fenton,1989-01-14,1988-89,Boys,Varsity,Dual,,Fenton,Fenton,T,31,31,,,,FALSE
+1989-01-14-St.-Patrick,1989-01-14,1988-89,Boys,Varsity,Dual,,Saint Patrick High School,Fenton,L,27,36,,,,FALSE
+1989-01-20-Highland-Park,1989-01-20,1988-89,Boys,Varsity,Dual,,Highland Park,Niles West,L,24,44,,,,FALSE
+1989-01-21-Notre-Dame,1989-01-21,1988-89,Boys,Varsity,Dual,,Notre Dame,New Trier,W,42,22,,,,FALSE
+1989-01-21-Gordon-Tech,1989-01-21,1988-89,Boys,Varsity,Dual,,Gordon Tech,New Trier,W,44,18,,,,FALSE
+1989-01-21-New-Trier,1989-01-21,1988-89,Boys,Varsity,Dual,,New Trier,New Trier,L,21,38,,,,FALSE
+1989-01-26-Waukegan-East,1989-01-26,1988-89,Boys,Varsity,Dual,,Waukegan East,Waukegan East,L,13,40,,,,FALSE
+1989-01-27-Glenbrook-South,1989-01-27,1988-89,Boys,Varsity,Dual,,Glenbrook South,Niles West,W,36,30,,,,FALSE
+1989-01-01-Regional,1989-02-04,1988-89,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,,,,,,FALSE
+1989-01-01-Sectional,1989-02-11,1988-89,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1989-11-25-C.-O.-Feutz-Wrestling-Classic,1989-11-25,1989-90,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,92.5,,7,16,,FALSE
+1989-12-01-Maine-East,1989-12-01,1989-90,Boys,Varsity,Dual,,Maine East,Niles West,L,27,42,,,,FALSE
+1989-12-02-Glenbrook-North-Dual-Team-Tournament,1989-12-02,1989-90,Boys,Varsity,Tournament,Glenbrook North Dual Team Tournament,,Glenbrook North,,,,3,8,,FALSE
+1989-12-02-Barrington,1989-12-02,1989-90,Boys,Varsity,Dual,,Barrington,Glenbrook North,W,51,22,,,,FALSE
+1989-12-02-Holy-Cross,1989-12-02,1989-90,Boys,Varsity,Dual,,Holy Cross,Glenbrook North,W,41,31,,,,FALSE
+1989-12-02-Wheeling,1989-12-02,1989-90,Boys,Varsity,Dual,,Wheeling,Glenbrook North,L,14,54,,,,FALSE
+1989-12-08-Evanston,1989-12-08,1989-90,Boys,Varsity,Dual,,Evanston,Evanston,L,9,48,,,,FALSE
+1989-12-09-Oak-Park---River-Forest,1989-12-09,1989-90,Boys,Varsity,Dual,,Oak Park and River Forest High School,Oak Park and River Forest High School,L,21,42,,,,FALSE
+1989-12-09-Palatine,1989-12-09,1989-90,Boys,Varsity,Dual,,Palatine,Oak Park - River Forest,L,26,45,,,,FALSE
+1989-12-09-West-Aurora,1989-12-09,1989-90,Boys,Varsity,Dual,,West Aurora,Oak Park - River Forest,L,18,49,,,,FALSE
+1989-12-16-Highland-Park,1989-12-16,1989-90,Boys,Varsity,Dual,,Highland Park,,L,22,32,,,,FALSE
+1989-12-23-Russ-Erb-Memorial-Tournament,1989-12-23,1989-90,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,70.5,,8,16,,FALSE
+1990-01-05-Waukegan-East,1990-01-05,1989-90,Boys,Varsity,Dual,,Waukegan East,,L,27,34,,,,FALSE
+1990-01-06-Leyden,1990-01-06,1989-90,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,84,,6,8,,FALSE
+1990-01-12-Maine-West,1990-01-12,1989-90,Boys,Varsity,Dual,,Maine West,,L,26,33,,,,FALSE
+1990-01-13-Fenton,1990-01-13,1989-90,Boys,Varsity,Dual,,Fenton,,L,29,40,,,,FALSE
+1990-01-13-St.-Patrick,1990-01-13,1989-90,Boys,Varsity,Dual,,Saint Patrick High School,,W,42,24,,,,FALSE
+1990-01-13-Wheeling,1990-01-13,1989-90,Boys,Varsity,Dual,,Wheeling,,L,23,43,,,,FALSE
+1990-01-19-Deerfield,1990-01-19,1989-90,Boys,Varsity,Dual,,Deerfield,,W,49,23,,,,FALSE
+1990-01-20-Notre-Dame,1990-01-20,1989-90,Boys,Varsity,Dual,,Notre Dame,,W,35,33,,,,FALSE
+1990-01-20-Gordon-Tech,1990-01-20,1989-90,Boys,Varsity,Dual,,Gordon Tech,,L,27,38,,,,FALSE
+1990-01-20-New-Trier,1990-01-20,1989-90,Boys,Varsity,Dual,,New Trier,,L,20,42,,,,FALSE
+1990-01-26-Waukegan-East,1990-01-26,1989-90,Boys,Varsity,Dual,,Waukegan East,,L,23,39,,,,FALSE
+1990-01-27-Glenbrook-South,1990-01-27,1989-90,Boys,Varsity,Dual,,Glenbrook South,,L,23,44,,,,FALSE
+1990-01-01-Regional,1990-02-03,1989-90,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,,,,,,FALSE
+1990-01-01-Sectional,1990-02-10,1989-90,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1990-01-01-State,1990-02-17,1989-90,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1990-11-21-Evanston,1990-11-21,1990-91,Boys,Varsity,Dual,,Evanston,Evanston,L,11,55,,,,FALSE
+1990-11-24-C.-O.-Feutz-Wrestling-Classic,1990-11-24,1990-91,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,42,,13,16,,FALSE
+1990-11-30-New-Trier,1990-11-30,1990-91,Boys,Varsity,Dual,,New Trier,Niles West,L,21,47,,,,FALSE
+1990-12-01-Glenbrook-North-Dual-Tournament,1990-12-01,1990-91,Boys,Varsity,Tournament,Glenbrook North Dual Team Tournament,,Glenbrook North,,,,5,8,,FALSE
+1990-12-01-Barrington,1990-12-01,1990-91,Boys,Varsity,Dual,,Barrington,Glenbrook North,L,12,57,,,,FALSE
+1990-12-01-Holy-Cross,1990-12-01,1990-91,Boys,Varsity,Dual,,Holy Cross,Glenbrook North,W,44,26,,,,FALSE
+1990-12-01-Simeon,1990-12-01,1990-91,Boys,Varsity,Dual,,Simeon,Glenbrook North,W,60,18,,,,FALSE
+1990-12-07-Warren,1990-12-07,1990-91,Boys,Varsity,Dual,,Warren,Niles West,L,31,32,,,,FALSE
+1990-12-08-Oak-Park---River-Forest,1990-12-08,1990-91,Boys,Varsity,Dual,,Oak Park and River Forest High School,Palatine,L,36,39,,,,FALSE
+1990-12-08-Palatine,1990-12-08,1990-91,Boys,Varsity,Dual,,Palatine,Palatine,L,24,32,,,,FALSE
+1990-12-08-West-Aurora,1990-12-08,1990-91,Boys,Varsity,Dual,,West Aurora,Palatine,L,3,66,,,,FALSE
+1990-12-14-Deerfield,1990-12-14,1990-91,Boys,Varsity,Dual,,Deerfield,Deerfield,W,45,22,,,,FALSE
+1990-12-22-Leyden,1990-12-22,1990-91,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,62.5,,6,8,,FALSE
+1991-01-12-Fenton,1991-01-12,1990-91,Boys,Varsity,Dual,,Fenton,,L,17,52,,,,FALSE
+1991-01-12-St.-Patrick,1991-01-12,1990-91,Boys,Varsity,Dual,,Saint Patrick High School,,L,20,39,,,,FALSE
+1991-01-12-Wheeling,1991-01-12,1990-91,Boys,Varsity,Dual,,Wheeling,,L,18,48,,,,FALSE
+1991-01-17-Highland-Park,1991-01-17,1990-91,Boys,Varsity,Dual,,Highland Park,Niles West,L,22,32,,,,FALSE
+1991-01-18-Glenbrook-North,1991-01-18,1990-91,Boys,Varsity,Dual,,Glenbrook North,Niles West,W,54,12,,,,FALSE
+1991-01-19-Notre-Dame,1991-01-19,1990-91,Boys,Varsity,Dual,,Notre Dame,Gordon Tech,W,37,15,,,,FALSE
+1991-01-19-Gordon-Tech,1991-01-19,1990-91,Boys,Varsity,Dual,,Gordon Tech,Gordon Tech,L,13,51,,,,FALSE
+1991-01-19-New-Trier,1991-01-19,1990-91,Boys,Varsity,Dual,,New Trier,Gordon Tech,L,18,40,,,,FALSE
+1991-01-25-Maine-West,1991-01-25,1990-91,Boys,Varsity,Dual,,Maine West,Maine West,L,21,43,,,,FALSE
+1991-01-26-Glenbrook-South,1991-01-26,1990-91,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,L,28,32,,,,FALSE
+1991-02-02-Regional,1991-02-02,1990-91,Boys,Varsity,Tournament,IHSA Regional Tournament,,Niles West,,,,,8,,FALSE
+1991-02-09-Sectional,1991-02-09,1990-91,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Leyden,,,,,,,FALSE
+1991-11-27-Weber,1991-11-27,1991-92,Boys,Varsity,Dual,,Weber,,L,24,49,,,,FALSE
+1991-11-30-C.-O.-Feutz-Wrestling-Classic,1991-11-30,1991-92,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,,,,,,FALSE
+1991-12-06-Waukegan,1991-12-06,1991-92,Boys,Varsity,Dual,,Waukegan,,L,,,,,,FALSE
+1991-12-07-Glenbrook-North-Dual-Tournament,1991-12-07,1991-92,Boys,Varsity,Tournament,Glenbrook North Dual Team Tournament,,Glenbrook North,,,,,,,FALSE
+1991-12-07-Glenbrook-North-Glenbrook-North-Dual-Tournament,1991-12-07,1991-92,Boys,Varsity,Dual,Glenbrook North Dual Tournament,Glenbrook North,Glenbrook North,L,,,,,https://www.youtube.com/watch?v=6lql4XLA-FI,FALSE
+1991-12-07-Grant-Glenbrook-North-Dual-Tournament,1991-12-07,1991-92,Boys,Varsity,Dual,Glenbrook North Dual Tournament,Grant,Glenbrook North,L,,,,,https://www.youtube.com/watch?v=pTdhcoawgng,FALSE
+1991-12-07-Unknown,1991-12-07,1991-92,Boys,Varsity,Dual,,Unknown,Glenbrook North,W,,,,,,FALSE
+1991-12-13-Maine-East,1991-12-13,1991-92,Boys,Varsity,Dual,,Maine East,Niles West,L,,,,,https://www.youtube.com/watch?v=yT-P-IdZz5Q,FALSE
+1991-12-14-Eisenhower,1991-12-14,1991-92,Boys,Varsity,Dual,,Eisenhower,Palatine,L,,,,,,FALSE
+1991-12-14-Palatine,1991-12-14,1991-92,Boys,Varsity,Dual,,Palatine,Palatine,L,6,71,,,,FALSE
+1991-12-14-West-Aurora,1991-12-14,1991-92,Boys,Varsity,Dual,,West Aurora,Palatine,L,0,77,,,,FALSE
+1991-12-19-Niles-North,1991-12-19,1991-92,Boys,Varsity,Dual,,Niles North,Niles North,L,21,46,,,,FALSE
+1991-12-21-Russ-Erb-Memorial-Tournament,1991-12-21,1991-92,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,12,,15,16,,FALSE
+1992-01-10-Highland-Park,1992-01-10,1991-92,Boys,Varsity,Dual,,Highland Park,Highland Park,L,12,49,,,,FALSE
+1992-01-11-Leyden,1992-01-11,1991-92,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,,,,,,FALSE
+1992-01-17-Glenbrook-North,1992-01-17,1991-92,Boys,Varsity,Dual,,Glenbrook North,Glenbrook North,W,42,34,,,,FALSE
+1992-01-18-Fenton,1992-01-18,1991-92,Boys,Varsity,Dual,,Fenton,Fenton,L,,,,,,FALSE
+1992-01-18-St.-Patrick,1992-01-18,1991-92,Boys,Varsity,Dual,,Saint Patrick High School,Fenton,L,,,,,,FALSE
+1992-01-18-Wheeling,1992-01-18,1991-92,Boys,Varsity,Dual,,Wheeling,Fenton,L,,,,,,FALSE
+1992-01-24-Freshman-Maine-West,1992-01-24,1991-92,Boys,Freshman,Dual,,Maine West,Niles West,,,,,,https://www.youtube.com/watch?v=lNFera15lFU,FALSE
+1992-01-24-Maine-West,1992-01-24,1991-92,Boys,Varsity,Dual,,Maine West,Niles West,L,18,48,,,https://www.youtube.com/watch?v=00vqGkqad0s,FALSE
+1992-01-25-Notre-Dame,1992-01-25,1991-92,Boys,Varsity,Dual,,Notre Dame,New Trier,L,18,43,,,https://www.youtube.com/watch?v=eC_K5pv_U6k,FALSE
+1992-01-25-Gordon-Tech-New-Trier,1992-01-25,1991-92,Boys,Varsity,Dual,,Gordon Tech,New Trier,L,9,66,,,https://www.youtube.com/watch?v=__ULNnTLOSs,FALSE
+1992-01-25-New-Trier,1992-01-25,1991-92,Boys,Varsity,Dual,,New Trier,New Trier,L,23,47,,,https://www.youtube.com/watch?v=oB_vWZQFg9w,FALSE
+1992-01-31-Deerfield,1992-01-31,1991-92,Boys,Varsity,Dual,,Deerfield,Niles West,W,45,24,,,,FALSE
+1992-02-01-Glenbrook-South,1992-02-01,1991-92,Boys,Varsity,Dual,,Glenbrook South,Niles West,L,12,61,,,,FALSE
+1992-02-08-Regional,1992-02-08,1991-92,Boys,Varsity,Tournament,IHSA Regional Tournament,,Niles West,,47,,7,8,,FALSE
+1992-02-15-Sectional,1992-02-15,1991-92,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Leyden,,,,,,,FALSE
+1992-11-25-Weber,1992-11-25,1992-93,Boys,Varsity,Dual,,Weber,,L,10,51,,,,FALSE
+1992-11-27-Barrington-Tournament,1992-11-27,1992-93,,Varsity,Tournament,Barrington Tournament,,Barrington,,15,,23,24,https://www.youtube.com/watch?v=LrpP4snmkws,FALSE
+1992-12-04-Maine-East,1992-12-04,1992-93,Boys,Varsity,Dual,,Maine East,Maine East,L,9,48,,,https://www.youtube.com/watch?v=LuboFqgJqgU,FALSE
+1992-12-04-Maine-East-JV,1992-12-04,1992-93,,JV,Dual,,Maine East,Maine East,,,,,,https://www.youtube.com/watch?v=arXUl3O_ym8,FALSE
+1992-12-05-Niles-West-Vs-Holy-Cross-At-Glenbrook-North-Tournament,1992-12-05,1992-93,,Varsity,Tournament,Glenbrook North Dual Team Tournament,Holy Cross,Glenbrook North,L,15,55,,,https://www.youtube.com/watch?v=l7w6AvXudV8,FALSE
+1992-12-05-Niles-West-Vs-Niles-North-At-Glenbrook-North-Tournament,1992-12-05,1992-93,Boys,Varsity,Tournament,Glenbrook North Dual Team Tournament,Niles North,Glenbrook North,L,27,45,,,https://www.youtube.com/watch?v=xsflMkr-MRg,FALSE
+1992-12-05-Niles-West-Vs-Wheeling-At-Glenbrook-North-Tournament,1992-12-05,1992-93,,Varsity,Tournament,Glenbrook North Dual Team Tournament,Wheeling,Glenbrook North,,,,,,https://www.youtube.com/watch?v=KfVpQCCRnmA,FALSE
+1992-12-05-Wheeling,1992-12-05,1992-93,Boys,Varsity,Dual,,Wheeling,,W,38,20,,,,FALSE
+1992-12-11-Freshman-Angle-2-From-Jv/varsity-Mat-Waukegan,1992-12-11,1992-93,,Freshman,Dual,,Waukegan,,,,,,,https://www.youtube.com/watch?v=x2ErsUYA5sQ,FALSE
+1992-12-11-Freshman-Waukegan,1992-12-11,1992-93,,Freshman,Dual,,Waukegan,,,,,,,https://www.youtube.com/watch?v=px8dnNjJe1k,FALSE
+1992-12-11-Jv-Waukegan,1992-12-11,1992-93,,JV,Dual,,Waukegan,,,,,,,https://www.youtube.com/watch?v=phvp2B8n29c,FALSE
+1992-12-11-Waukegan,1992-12-11,1992-93,Boys,Varsity,Dual,,Waukegan,,L,4,67,,,https://www.youtube.com/watch?v=kbtGHHtsXvo,FALSE
+1992-12-17-Deerfield,1992-12-17,1992-93,Boys,Varsity,Dual,,Deerfield,,W,47,24,,,https://www.youtube.com/watch?v=NBGh5WeIqdA,TRUE
+1992-12-17-Freshman-Deerfield,1992-12-17,1992-93,,Freshman,Dual,,Deerfield,Deerfield,,,,,,https://www.youtube.com/watch?v=pdCtnjbcbqM,FALSE
+1992-12-17-Jv-Deerfield,1992-12-17,1992-93,,JV,Dual,,Deerfield,Deerfield,,,,,,https://www.youtube.com/watch?v=dq7t34uHqng,FALSE
+1992-12-18-Glenbrook-South-Tournament,1992-12-18,1992-93,,Varsity,Tournament,Glenbrook South Tournament,,Glenbrook South,,11,,16,16,https://www.youtube.com/watch?v=pkYSrao_MOc,FALSE
+1993-01-02-Maine-South,1993-01-02,1992-93,Boys,Varsity,Dual,,Maine South,Maine South,L,6,68,,,https://www.youtube.com/watch?v=7Z6Oxog4wQM,FALSE
+1993-01-02-Rolling-Meadows,1993-01-02,1992-93,Boys,Varsity,Dual,,Rolling Meadows,Maine South,L,13,55,,,https://www.youtube.com/watch?v=mVZ51SP8uCk,FALSE
+1993-01-08-Freshman-Niles-North,1993-01-08,1992-93,Boys,Freshman,Dual,,Niles North,,,,,,,https://www.youtube.com/watch?v=pN0KRqBkj9Y,FALSE
+1993-01-08-Niles-North,1993-01-08,1992-93,Boys,Varsity,Dual,,Niles North,,T,33,33,,,https://www.youtube.com/watch?v=VqPeOM9HjFw,TRUE
+1993-01-09-Leyden-Tournament,1993-01-09,1992-93,,Varsity,Tournament,Leyden Tournament,,Leyden,,21,,8,8,https://www.youtube.com/watch?v=yWEnevK9EIE,FALSE
+1993-01-13-Deerfield-Tournament-Freshman,1993-01-13,1992-93,,Freshman,Tournament,Deerfield Tournament (Freshman),,Deerfield,,,,,,https://www.youtube.com/watch?v=ntaq_Kzmd-Q,FALSE
+1993-01-13-Highland-Park,1993-01-13,1992-93,Boys,Varsity,Dual,,Highland Park,,L,21,45,,,https://www.youtube.com/watch?v=-MoZ72YUJ0A,TRUE
+1993-01-16-Fenton,1993-01-16,1992-93,Boys,Varsity,Dual,,Fenton,Fenton,L,24,44,,,https://www.youtube.com/watch?v=1VEw7E5zfP0,FALSE
+1993-01-16-St-Pats,1993-01-16,1992-93,,Varsity,Dual,,Saint Patrick High School,Fenton,L,13,59,,,https://www.youtube.com/watch?v=dSX2fMAc0aA,FALSE
+1993-01-16-Wheeling,1993-01-16,1992-93,Boys,Varsity,Dual,,Wheeling,Fenton,L,0,68,,,https://www.youtube.com/watch?v=gVYrd-SQ8kQ,FALSE
+1993-01-22-Glenbrook-North,1993-01-22,1992-93,Boys,Varsity,Dual,,Glenbrook North,,W,39,24,,,https://www.youtube.com/watch?v=eitEwDe-DE0,TRUE
+1993-01-23-Lake-Park,1993-01-23,1992-93,Boys,Varsity,Dual,,Lake Park,,L,3,63,,,,FALSE
+1993-01-23-New-Trier,1993-01-23,1992-93,Boys,Varsity,Dual,,New Trier,,L,4,52,,,,FALSE
+1993-01-29-Maine-West,1993-01-29,1992-93,Boys,Varsity,Dual,,Maine West,,L,6,64,,,https://www.youtube.com/watch?v=z2pVkw9-eac,TRUE
+1993-01-30-Glenbrook-South,1993-01-30,1992-93,Boys,Varsity,Dual,,Glenbrook South,,L,14,43,,,,FALSE
+1993-02-06-Regional-Tournament-At-Niles-North,1993-02-06,1992-93,,Varsity,Tournament,IHSA Regional Tournament,,Niles North,,64,,7,7,https://www.youtube.com/watch?v=a0b9mqwRqUY,FALSE
+1993-02-13-Sectional-Tournament-At-Conant,1993-02-13,1992-93,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Conant,,,,,,https://www.youtube.com/watch?v=Jmb2crC4Jxc,FALSE
+1993-11-24-Maine-West,1993-11-24,1993-94,Boys,Varsity,Dual,,Maine West,,L,13,49,,,https://www.youtube.com/watch?v=SA1XK1YoYTY,FALSE
+1993-11-26-Barrington-Tournament,1993-11-26,1993-94,Boys,Varsity,Tournament,Barrington Tournament,,Barrington,,45,,21,28,https://www.youtube.com/watch?v=Mb6Y9KQc9cc,FALSE
+1993-12-02-Freshman,1993-12-02,1993-94,Boys,Freshman,Dual,,Highland Park,Highland Park,,,,,,https://www.youtube.com/watch?v=zew6SzEdR5c,FALSE
+1993-12-02-Highland-Park,1993-12-02,1993-94,Boys,Varsity,Dual,,Highland Park,Highland Park,W,53,17,,,https://www.youtube.com/watch?v=p5ry5jPeIg0,FALSE
+1993-12-03-Niles-North,1993-12-03,1993-94,Boys,Varsity,Dual,,Niles North,Niles West,L,28,36,,,https://www.youtube.com/watch?v=o7ZpOrYQcWI,FALSE
+1993-12-04-Niles-West-Vs-Chicago-Vocational-At-Glenbrook-North-Tournament,1993-12-04,1993-94,Boys,Varsity,Tournament,Glenbrook North Dual Team Tournament,Chicago Vocational,Glenbrook North,W,42,15,6,8,https://www.youtube.com/watch?v=acbFB-ktqps,FALSE
+1993-12-04-Niles-West-Vs-Holy-Cross-At-Glenbrook-North-Tournament,1993-12-04,1993-94,Boys,Varsity,Tournament,Glenbrook North Dual Team Tournament,Holy Cross,Glenbrook North,L,19,60,6,8,https://www.youtube.com/watch?v=pl2TT5KazX8,FALSE
+1993-12-04-Niles-West-Vs-Niles-North-At-Glenbrook-North-Tournament,1993-12-04,1993-94,Boys,Varsity,Tournament,Glenbrook North Dual Team Tournament,Niles North,Glenbrook North,L,23,51,6,8,https://www.youtube.com/watch?v=Ti9wncu5Gdk,FALSE
+1993-12-10-Glenbrook-North,1993-12-10,1993-94,Boys,Varsity,Dual,,Glenbrook North,Niles West,L,30,36,,,https://www.youtube.com/watch?v=qVmD1F7SGzY,FALSE
+1993-12-11-Marist,1993-12-11,1993-94,Boys,Varsity,Dual,,Marist,Oak Park - River Forest,L,0,70,,,https://www.youtube.com/watch?v=g3YVTiCpdDY,FALSE
+1993-12-11-Oak-Park-River-Forest,1993-12-11,1993-94,Boys,Varsity,Dual,,Oak Park and River Forest High School,Oak Park and River Forest High School,L,3,71,,,https://www.youtube.com/watch?v=ID1Djvvc1Cc,FALSE
+1993-12-11-West-Aurora,1993-12-11,1993-94,Boys,Varsity,Dual,,West Aurora,Oak Park - River Forest,L,3,59,,,https://www.youtube.com/watch?v=0svR2xpjJWE,FALSE
+1993-12-16-Glenbrook-South,1993-12-16,1993-94,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,L,23,31,,,https://www.youtube.com/watch?v=2gHU0GqHnC4,TRUE
+1993-12-17-Glenbrook-South-Tournament,1993-12-17,1993-94,Boys,Varsity,Tournament,Glenbrook South Tournament,,Glenbrook South,,25,,16,16,https://www.youtube.com/watch?v=zxDQX4Pi2C8,FALSE
+1993-12-30-Buffalo-Grove,1993-12-30,1993-94,Boys,Varsity,Dual,,Buffalo Grove,Buffalo Grove,L,26,42,,,https://www.youtube.com/watch?v=1O66F8feKps,FALSE
+1993-12-30-Crystal-Lake-Central,1993-12-30,1993-94,Boys,Varsity,Dual,,Crystal Lake Central,Buffalo Grove,W,39,35,,,https://www.youtube.com/watch?v=9-j6yGTyAi8,FALSE
+1993-12-30-Lake-Park,1993-12-30,1993-94,Boys,Varsity,Dual,,Lake Park,Buffalo Grove,L,12,56,,,https://www.youtube.com/watch?v=cBQv-Z49EQQ,FALSE
+1994-01-01-Leyden,1994-01-01,1993-94,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,45,,7,8,,FALSE
+1994-01-07-Evanston,1994-01-07,1993-94,Boys,Varsity,Dual,,Evanston,Niles West,L,16,51,,,https://www.youtube.com/watch?v=RkfIB9J8Pl4,TRUE
+1994-01-07-Jv-Evanston,1994-01-07,1993-94,Boys,JV,Dual,,Evanston,Niles West,,,,,,https://www.youtube.com/watch?v=YQTMatFcbF0,FALSE
+1994-01-08-Leyden-Tournament,1994-01-08,1993-94,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,,,,,https://www.youtube.com/watch?v=T-aPjSUwc24,FALSE
+1994-01-08-Niles-West-Freshman-Tournament-New-Trier,1994-01-08,1993-94,Boys,Freshman,Tournament,Niles West (Freshman) Tournament,New Trier,Niles West,,,,,,https://www.youtube.com/watch?v=mwQPMlvSamc,FALSE
+1994-01-08-Niles-West-Freshman-Tournament-Niles-North,1994-01-08,1993-94,Boys,Freshman,Tournament,Niles West (Freshman) Tournament,Niles North,Niles West,,,,,,https://www.youtube.com/watch?v=mwQPMlvSamc,FALSE
+1994-01-08-Niles-West-Freshman-Tournament-Unknown,1994-01-08,1993-94,Boys,Freshman,Tournament,Niles West (Freshman) Tournament,Unknown,Niles West,,,,,,https://www.youtube.com/watch?v=mwQPMlvSamc,FALSE
+1994-01-14-Freshman-Maine-East,1994-01-14,1993-94,Boys,Freshman,Dual,,Maine East,,,,,,,https://www.youtube.com/watch?v=-QV0euzs00A,FALSE
+1994-01-14-Maine-East,1994-01-14,1993-94,Boys,Varsity,Dual,,Maine East,Niles West,L,7,57,,,https://www.youtube.com/watch?v=bj3nh1dW5ZE,TRUE
+1994-01-15-Fenton,1994-01-15,1993-94,Boys,Varsity,Dual,,Fenton,Fenton,L,28,44,,,https://www.youtube.com/watch?v=OeLTnOESVoc,FALSE
+1994-01-15-St-Patrick,1994-01-15,1993-94,Boys,Varsity,Dual,,Saint Patrick High School,Fenton,L,19,45,,,https://www.youtube.com/watch?v=s6GBhnU0i9o,FALSE
+1994-01-15-Wheeling,1994-01-15,1993-94,Boys,Varsity,Dual,,Wheeling,Fenton,L,18,56,,,https://www.youtube.com/watch?v=cX4TkraFqro,FALSE
+1994-01-21-New-Trier,1994-01-21,1993-94,Boys,Varsity,Dual,,New Trier,New Trier,L,13,51,,,https://www.youtube.com/watch?v=7Tf6Qrwisjo,TRUE
+1994-01-23-Warren,1994-01-23,1993-94,Boys,Varsity,Dual,,Warren,Warren,L,25,43,,,https://www.youtube.com/watch?v=2uRqjaKY0A4,FALSE
+1994-01-28-Waukegan,1994-01-28,1993-94,Boys,Varsity,Dual,,Waukegan,Waukegan,L,10,60,,,https://www.youtube.com/watch?v=H4hBkoNpRUs,TRUE
+1994-01-29-Gordon-Tech,1994-01-29,1993-94,Boys,Varsity,Dual,,Gordon Tech,Gordon Tech,L,6,60,,,https://www.youtube.com/watch?v=NW4N_4yKuac,FALSE
+1994-01-29-York,1994-01-29,1993-94,Boys,Varsity,Dual,,York,Gordon Tech,L,3,67,,,https://www.youtube.com/watch?v=sgaFLgURvRE,FALSE
+1994-02-05-Regional-Tournament-At-Niles-North,1994-02-05,1993-94,Boys,Varsity,Tournament,IHSA Regional Tournament,,Niles North,,,,5,7,https://www.youtube.com/watch?v=-5w7soZ7Wwc,FALSE
+1994-02-11-Sectional-Tournament-At-Conant,1994-02-11,1993-94,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Conant,,,,,,https://www.youtube.com/watch?v=XYE9_BU4aIg,FALSE
+1994-11-23-Maine-South,1994-11-23,1994-95,Boys,Varsity,Dual,,Maine South,Maine South,L,12,48,,,https://www.youtube.com/watch?v=I-9a8-5_CLI,FALSE
+1994-11-23-Weber,1994-11-23,1994-95,Boys,Varsity,Dual,,Weber,Maine South,W,36,25,,,https://www.youtube.com/watch?v=bDcab2jrock,FALSE
+1994-11-25-Barrington-Tournament,1994-11-25,1994-95,,Varsity,Tournament,Barrington Tournament,,Barrington,,43,,21,,https://www.youtube.com/watch?v=2VFiVFzAtYE,FALSE
+1994-12-02-Glenbrook-North,1994-12-02,1994-95,Boys,Varsity,Dual,,Glenbrook North,Glenbrook North,L,30,42,,,https://www.youtube.com/watch?v=W-mwuJKA2G8,FALSE
+1994-12-08-Niles-North,1994-12-08,1994-95,Boys,Varsity,Dual,,Niles North,Niles North,L,0,62,,,https://www.youtube.com/watch?v=7zV3XcY2V5s,FALSE
+1994-12-09-Highland-Park,1994-12-09,1994-95,Boys,Varsity,Dual,,Highland Park,Niles West,W,38,29,,,https://www.youtube.com/watch?v=WTjP4ZsqTxM,FALSE
+1994-12-10-Marist,1994-12-10,1994-95,Boys,Varsity,Dual,,Marist,Marist,L,6,70,,,https://www.youtube.com/watch?v=xgZhQuPSamE,FALSE
+1994-12-10-Oak-Park-River-Forest,1994-12-10,1994-95,,Varsity,Dual,,Oak Park and River Forest High School,Marist,L,18,58,,,https://www.youtube.com/watch?v=9HB27uS9yo0,FALSE
+1994-12-10-West-Aurora,1994-12-10,1994-95,Boys,Varsity,Dual,,West Aurora,Marist,L,6,70,,,https://www.youtube.com/watch?v=xUn9aA77zG0,FALSE
+1994-12-15-Waukegan,1994-12-15,1994-95,Boys,Varsity,Dual,,Waukegan,Niles West,L,15,52,,,https://www.youtube.com/watch?v=WAfu6kNc-Zw,TRUE
+1994-12-16-Glenbrook-South-Tournament,1994-12-16,1994-95,,Varsity,Tournament,Glenbrook South Tournament,,Glenbrook South,,,,,,https://www.youtube.com/watch?v=5hFOgq5k9_Q,FALSE
+1994-12-20-Lake-Park-Tournament,1994-12-20,1994-95,,Varsity,Tournament,Lake Park Tournament,,Lake Park,,34,,16,,https://www.youtube.com/watch?v=1AbAGZ3tOQE,FALSE
+1994-12-30-Buffalo-Grove,1994-12-30,1994-95,Boys,Varsity,Dual,,Buffalo Grove,Buffalo Grove,L,27,47,,,https://www.youtube.com/watch?v=qeIvVD8OpIk,FALSE
+1994-12-30-Crystal-Lake-Central,1994-12-30,1994-95,Boys,Varsity,Dual,,Crystal Lake Central,Buffalo Grove,L,20,48,,,https://www.youtube.com/watch?v=PMp0kFk-A3E,FALSE
+1994-12-30-Lake-Park,1994-12-30,1994-95,Boys,Varsity,Dual,,Lake Park,Buffalo Grove,L,9,56,,,https://www.youtube.com/watch?v=c7Qi9vMFcf4,FALSE
+1995-01-06-Glenbrook-South,1995-01-06,1994-95,Boys,Varsity,Dual,,Glenbrook South,Niles West,L,34,37,,,https://www.youtube.com/watch?v=WUF5W3O5Hfw,TRUE
+1995-01-07-Leyden-Tournament,1995-01-07,1994-95,,Varsity,Tournament,Leyden Tournament,,Leyden,,66,,7,,https://www.youtube.com/watch?v=nclpP06iEsw,FALSE
+1995-01-13-Evanston,1995-01-13,1994-95,Boys,Varsity,Dual,,Evanston,Evanston,L,9,56,,,https://www.youtube.com/watch?v=ugetNZMp4AI,TRUE
+1995-01-14-Fenton-Exhibition-Matches,1995-01-14,1994-95,,Varsity,Dual,,Fenton,,,,,,,https://www.youtube.com/watch?v=LBRnUTozTeM,FALSE
+1995-01-14-St-Patrick,1995-01-14,1994-95,,Varsity,Dual,,Saint Patrick High School,Fenton,L,9,63,,,https://www.youtube.com/watch?v=5Tl62v3vwj4,FALSE
+1995-01-14-Wheeling,1995-01-14,1994-95,Boys,Varsity,Dual,,Wheeling,,L,9,63,,,https://www.youtube.com/watch?v=oiY_igRfQj4,FALSE
+1995-01-20-Freshman-Maine-East,1995-01-20,1994-95,,Freshman,Dual,,Maine East,Maine East,,,,,,https://www.youtube.com/watch?v=z7RFI5n8YBY,FALSE
+1995-01-20-Maine-East,1995-01-20,1994-95,Boys,Varsity,Dual,,Maine East,Maine East,L,6,69,,,https://www.youtube.com/watch?v=V64q8MO5o90,TRUE
+1995-01-21-Geneva,1995-01-21,1994-95,Boys,Varsity,Dual,,Geneva,Warren,W,33,29,,,https://www.youtube.com/watch?v=i7aTF1u4ULI,FALSE
+1995-01-21-Warren,1995-01-21,1994-95,Boys,Varsity,Dual,,Warren,Warren,L,5,71,,,https://www.youtube.com/watch?v=2U4hKyx33Go,FALSE
+1995-01-27-New-Trier,1995-01-27,1994-95,Boys,Varsity,Dual,,New Trier,Niles West,L,16,54,,,,TRUE
+1995-01-28-Gordon-Tech,1995-01-28,1994-95,Boys,Varsity,Dual,,Gordon Tech,Gordon Tech,L,21,49,,,,FALSE
+1995-01-28-York,1995-01-28,1994-95,Boys,Varsity,Dual,,York,Gordon Tech,L,0,77,,,,FALSE
+1995-02-05-Regional,1995-02-05,1994-95,Boys,Varsity,Tournament,IHSA Regional Tournament,,Niles North,,,,7,,,FALSE
+1995-02-11-Sectional-Tournament-At-Conant,1995-02-11,1994-95,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Conant,,,,,,https://www.youtube.com/watch?v=B9iHJvpY3yw,FALSE
+1995-12-30-Buffalo-Grove,1995-12-30,1995-96,Boys,Varsity,Dual,,Buffalo Grove,Buffalo Grove,L,16,48,,,https://www.youtube.com/watch?v=mCIviPkuPiE,FALSE
+1995-12-30-Jv-Buffalo-Grove,1995-12-30,1995-96,,JV,Dual,,Buffalo Grove,Buffalo Grove,,,,,,https://www.youtube.com/watch?v=gs8giP6yEEs,FALSE
+1996-01-01-Freshman-Tournament-Conant,1996-01-01,1995-96,,Freshman,Tournament,Freshman Tournament,Conant,Niles West,,,,,,,FALSE
+1995-12-30-Crystal-Lake-Central,1995-12-30,1995-96,Boys,Varsity,Dual,,Crystal Lake Central,Buffalo Grove,L,12,54,,,https://www.youtube.com/watch?v=mV6k3U8whv4,FALSE
+1995-12-30-Jv-Crystal-Lake-Central,1995-12-30,1995-96,,JV,Dual,,Crystal Lake Central,,,,,,,https://www.youtube.com/watch?v=EsYZ9nDR1Y4,FALSE
+1996-01-06-Elk-Grove,1996-01-06,1995-96,,Varsity,Dual,,Elk Grove,Wheeling,L,10,59,,,https://www.youtube.com/watch?v=PU3IDZFUHD0,FALSE
+1996-01-19-Evanston,1996-01-19,1995-96,Boys,Varsity,Dual,,Evanston,Niles West,L,32,33,,,https://www.youtube.com/watch?v=gWoUjwdNXGU,TRUE
+1995-12-08-Glenbrook-North,1995-12-08,1995-96,Boys,Varsity,Dual,,Glenbrook North,Glenbrook North,L,18,51,,,,FALSE
+1996-01-12-Glenbrook-South,1996-01-12,1995-96,Boys,Varsity,Dual,,Glenbrook South,Niles West,W,45,30,,,https://www.youtube.com/watch?v=bDnRXcf1w1c,TRUE
+1995-12-02-Gordon-Tech,1995-12-02,1995-96,Boys,Varsity,Dual,,Gordon Tech,Maine West,L,12,44,,,https://www.youtube.com/watch?v=rdjjiKpajH0,FALSE
+1996-01-26-Maine-East,1996-01-26,1995-96,Boys,Varsity,Dual,,Maine East,Maine East,L,6,65,,,,TRUE
+1995-11-22-Jv-Maine-South,1995-11-22,1995-96,,JV,Dual,,Maine South,Maine South,,,,,,https://www.youtube.com/watch?v=bMH8j40JG0s,FALSE
+1995-11-22-Maine-South,1995-11-22,1995-96,Boys,Varsity,Dual,,Maine South,Maine South,L,,,,,https://www.youtube.com/watch?v=-9I_cZemuds,FALSE
+1996-01-01-Freshman-Tournament-Maine-South,1996-01-01,1995-96,,Freshman,Tournament,Freshman Tournament,Maine South,Niles West,,,,,,,FALSE
+1995-12-02-Maine-West,1995-12-02,1995-96,Boys,Varsity,Dual,,Maine West,Maine West,L,6,72,,,https://www.youtube.com/watch?v=yR_aagtOero,FALSE
+1995-12-09-Marist,1995-12-09,1995-96,Boys,Varsity,Dual,,Marist,Niles West,L,13,56,,,https://www.youtube.com/watch?v=cDo3GuS84gw,FALSE
+1995-12-14-New-Trier,1995-12-14,1995-96,Boys,Varsity,Dual,,New Trier,New Trier,L,20,47,,,https://www.youtube.com/watch?v=f-HXMXo5sfM,TRUE
+1995-12-01-Freshman-Niles-North,1995-12-01,1995-96,Boys,Freshman,Dual,,Niles North,,,,,,,https://www.youtube.com/watch?v=P3M-4kbbUms,FALSE
+1995-12-01-Jv-Niles-North,1995-12-01,1995-96,Boys,JV,Dual,,Niles North,,,,,,,https://www.youtube.com/watch?v=y1oRTTSlYkE,FALSE
+1995-12-01-Niles-North,1995-12-01,1995-96,Boys,Varsity,Dual,,Niles North,Niles West,L,0,74,,,,FALSE
+1995-12-30-Jv-Notre-Dame,1995-12-30,1995-96,,JV,Dual,,Notre Dame,,,,,,,https://www.youtube.com/watch?v=5oKAOS-FFRo,FALSE
+1995-12-30-Notre-Dame,1995-12-30,1995-96,Boys,Varsity,Dual,,Notre Dame,Buffalo Grove,L,13,51,,,https://www.youtube.com/watch?v=P5RTwgYyIcQ,FALSE
+1996-01-01-Freshman-Tournament-Notre-Dame,1996-01-01,1995-96,,Freshman,Tournament,Freshman Tournament,Notre Dame,Niles West,,,,,,,FALSE
+1995-12-09-Oak-Park-River-Forest,1995-12-09,1995-96,,Varsity,Dual,,Oak Park and River Forest High School,Niles West,L,12,65,,,https://www.youtube.com/watch?v=m_aYyozuBso,FALSE
+1995-12-02-St-Laurence,1995-12-02,1995-96,,Varsity,Dual,,St. Laurence High School,Maine West,L,6,68,,,https://www.youtube.com/watch?v=SeHk_kCbq2k,FALSE
+1996-01-06-Sullivan,1996-01-06,1995-96,Boys,Varsity,Dual,,Sullivan,Wheeling,L,35,36,,,https://www.youtube.com/watch?v=J_DuveF0XqQ,FALSE
+1996-01-20-Warren,1996-01-20,1995-96,Boys,Varsity,Dual,,Warren,Warren,L,16,49,,,https://www.youtube.com/watch?v=98c7QaD6TWs,FALSE
+1996-01-05-Waukegan,1996-01-05,1995-96,Boys,Varsity,Dual,,Waukegan,Niles West,L,21,37,,,https://www.youtube.com/watch?v=xKY2kdoSjL4,TRUE
+1995-11-22-Jv-Weber,1995-11-22,1995-96,,JV,Dual,,Weber,Maine South,,,,,,https://www.youtube.com/watch?v=7nsO84rDEeQ,FALSE
+1995-11-22-Weber,1995-11-22,1995-96,Boys,Varsity,Dual,,Weber,Maine South,L,18,52,,,https://www.youtube.com/watch?v=10tQQo4FpHw,FALSE
+1995-12-09-West-Aurora,1995-12-09,1995-96,Boys,Varsity,Dual,,West Aurora,Niles West,L,0,74,,,https://www.youtube.com/watch?v=SBGt1eB0p0M,FALSE
+1996-01-06-Wheeling,1996-01-06,1995-96,,Varsity,Dual,,Wheeling,,L,15,54,,,https://www.youtube.com/watch?v=kz1n6ISw_FU,FALSE
+1995-11-24-Barrington-Tournament,1995-11-24,1995-96,,Varsity,Tournament,Barrington Tournament,,Barrington,,19,,27,28,https://www.youtube.com/watch?v=WZ7K0ddt2O4,FALSE
+1995-12-15-Glenbrook-South-Tournament,1995-12-15,1995-96,,Varsity,Tournament,Glenbrook South Tournament,,Glenbrook South,,22,,15,16,https://www.youtube.com/watch?v=mbh42zOr7TA,FALSE
+1995-12-16-Maine-East-Tournament-Sophomore,1995-12-16,1995-96,,Sophomore,Tournament,Maine East Tournament (Sophomore),,Maine East,,,,,,https://www.youtube.com/watch?v=JqBthfkJ_cE,FALSE
+1995-12-23-Lake-Park-Tournament,1995-12-23,1995-96,,Varsity,Tournament,Lake Park Tournament,,Lake Park,,,,18,18,https://www.youtube.com/watch?v=6bK6ow7ekSg,FALSE
+1996-01-05-Niles-West-Freshman-Tournament,1996-01-05,1995-96,,Freshman,Tournament,Niles West Freshman Tournament,,Niles West,,,,,,https://www.youtube.com/watch?v=jYZRHKWSaMM,FALSE
+1996-01-13-Mahomet-Seymour-Invitational,1996-01-13,1995-96,,Varsity,Tournament,Bulldog Invitational,,Mahomet-Seymour,,30,,13,14,https://www.youtube.com/watch?v=T2azGV0yNeo,FALSE
+1996-02-03-Regional-Tournament-At-New-Trier,1996-02-03,1995-96,,Varsity,Tournament,IHSA Regional Tournament,,New Trier,,75,,5,7,https://www.youtube.com/watch?v=gd7JQylBFAg,FALSE
+1996-02-10-Sectional,1996-02-10,1995-96,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Niles North,,,,,,,FALSE
+1996-11-27-Maine-South,1996-11-27,1996-97,Boys,Varsity,Dual,,Maine South,Maine South,L,6,66,,,https://www.youtube.com/watch?v=dzaDGyaLC2M,FALSE
+1996-11-27-Weber,1996-11-27,1996-97,Boys,Varsity,Dual,,Weber,Maine South,L,12,57,,,https://www.youtube.com/watch?v=c9n8ry0rH1g,FALSE
+1996-11-29-Barrington-Tournament,1996-11-29,1996-97,Boys,Varsity,Tournament,Barrington Tournament,,Barrington,,44,,21,29,https://www.youtube.com/watch?v=iElA_9ZZ0_s,FALSE
+1996-12-06-Niles-North,1996-12-06,1996-97,Boys,Varsity,Dual,,Niles North,Niles North,W,33,29,,,https://www.youtube.com/watch?v=Emysok0pZYA,FALSE
+1996-12-07-Gordon-Tech,1996-12-07,1996-97,Boys,Varsity,Dual,,Gordon Tech,Maine West,L,27,28,,,https://www.youtube.com/watch?v=M_b6o15o7nk,FALSE
+1996-12-07-Maine-West,1996-12-07,1996-97,Boys,Varsity,Dual,,Maine West,Maine West,L,0,64,,,https://www.youtube.com/watch?v=NJynIMPNC9g,FALSE
+1996-12-07-St.-Laurence,1996-12-07,1996-97,Boys,Varsity,Dual,,St. Laurence High School,Maine West,L,24,50,,,https://www.youtube.com/watch?v=5UlBhW6Qou4,FALSE
+1996-12-13-Glenbrook-North,1996-12-13,1996-97,Boys,Varsity,Dual,,Glenbrook North,Niles West,W,41,30,,,https://www.youtube.com/watch?v=lVfbPApLB5M,FALSE
+1996-12-14-Marist,1996-12-14,1996-97,Boys,Varsity,Dual,,Marist,West Aurora,L,3,65,,,https://www.youtube.com/watch?v=kYg_sd_SjK4,FALSE
+1996-12-14-Oak-Park-River-Forest,1996-12-14,1996-97,Boys,Varsity,Dual,,Oak Park and River Forest High School,West Aurora,L,11,59,,,https://www.youtube.com/watch?v=a3ftfHH_ql4,FALSE
+1996-12-14-West-Aurora,1996-12-14,1996-97,Boys,Varsity,Dual,,West Aurora,West Aurora,L,18,37,,,https://www.youtube.com/watch?v=tXMPL7ZAPTk,FALSE
+1996-12-19-Evanston,1996-12-19,1996-97,Boys,Varsity,Dual,,Evanston,Evanston,W,39,29,,,https://www.youtube.com/watch?v=aSRaICJi6s0,TRUE
+1996-12-20-33rd-Rus-Erb-Tournament-At-Glenbrook-South,1996-12-20,1996-97,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,65,,10,16,https://www.youtube.com/watch?v=ep1pf4TVLTg,FALSE
+1996-12-23-Lake-Park-Tournament,1996-12-23,1996-97,Boys,Varsity,Tournament,Lake Park Tournament,,Lake Park,,72.5,,11,16,https://www.youtube.com/watch?v=GgOwkKwYxZE,FALSE
+1996-12-29-Crystal-Lake-Central,1996-12-29,1996-97,Boys,Varsity,Dual,,Crystal Lake Central,Buffalo Grove,L,20,40,,,https://www.youtube.com/watch?v=HQ9cepphY6U,FALSE
+1997-01-04-Notre-Dame,1997-01-04,1996-97,Boys,Varsity,Dual,,Notre Dame,Buffalo Grove,L,12,54,,,,FALSE
+1997-01-04-Buffalo-Grove,1997-01-04,1996-97,Boys,Varsity,Dual,,Buffalo Grove,Buffalo Grove,L,10,51,,,,FALSE
+1997-01-10-Waukegan,1997-01-10,1996-97,Boys,Varsity,Dual,,Waukegan,Waukegan,W,,,,,,TRUE
+1997-01-11-Elk-Grove,1997-01-11,1996-97,Boys,Varsity,Dual,,Elk Grove,Wheeling,L,,,,,https://www.youtube.com/watch?v=hRxw3OLtNDo,FALSE
+1997-01-11-Sullivan,1997-01-11,1996-97,Boys,Varsity,Dual,,Sullivan,Wheeling,W,,,,,,FALSE
+1997-01-11-Wheeling,1997-01-11,1996-97,Boys,Varsity,Dual,,Wheeling,Wheeling,L,,,,,https://www.youtube.com/watch?v=Lw2SAiHgKns,FALSE
+1997-01-18-Bulldog-Invitational,1997-01-18,1996-97,Boys,Varsity,Tournament,Bulldog Invitational,,Mahomet-Seymour,,78.5,,8,15,,FALSE
+1997-01-24-New-Trier,1997-01-24,1996-97,Boys,Varsity,Dual,,New Trier,Niles West,L,32,37,,,https://www.youtube.com/watch?v=BSuzVn-Vurs,TRUE
+1997-01-25-North-Chicago,1997-01-25,1996-97,Boys,Varsity,Dual,,North Chicago,Warren,W,53,18,,,https://www.youtube.com/watch?v=UCjBIzua0YE,FALSE
+1997-01-25-Warren,1997-01-25,1996-97,Boys,Varsity,Dual,,Warren,Warren,L,34,37,,,https://www.youtube.com/watch?v=d0u7SCjEOnQ,FALSE
+1997-01-30-Glenbrook-South,1997-01-30,1996-97,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,W,42,27,,,,TRUE
+1997-01-31-Maine-East,1997-01-31,1996-97,Boys,Varsity,Dual,,Maine East,Niles West,L,6,65,,,https://www.youtube.com/watch?v=4hY5jqNccnw,TRUE
+1997-02-08-Regional,1997-02-08,1996-97,Boys,Varsity,Tournament,IHSA Regional Tournament,,Fenton,,37,,7,8,,FALSE
+1997-02-15-Sectional,1997-02-15,1996-97,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Naperville North,,,,,29,,FALSE
+1997-02-22-State,1997-02-22,1996-97,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+1997-11-26-Maine-South,1997-11-26,1997-98,Boys,Varsity,Dual,,Maine South,Maine South,L,18,51,,,https://www.youtube.com/watch?v=zV0qIzmwLNI,FALSE
+1997-11-26-Weber,1997-11-26,1997-98,Boys,Varsity,Dual,,Weber,Maine South,W,39,12,,,https://www.youtube.com/watch?v=IG5N752NJzE,FALSE
+1997-11-29-Bob-Moore-Invitational,1997-11-29,1997-98,Boys,Varsity,Tournament,Bob Moore Invitational,,Barrington,,96,,13,30,,FALSE
+1997-12-05-Maine-West,1997-12-05,1997-98,Boys,Varsity,Dual,,Maine West,Maine West,L,7,66,,,,FALSE
+1997-12-06-Crystal-Lake-Central,1997-12-06,1997-98,Boys,Varsity,Dual,,Crystal Lake Central,Warren,W,45,18,,,https://www.youtube.com/watch?v=wiiabtmMMZA,FALSE
+1997-12-06-Warren,1997-12-06,1997-98,Boys,Varsity,Dual,,Warren,Warren,L,27,40,,,https://www.youtube.com/watch?v=b5ZT130DOY0,FALSE
+1997-12-11-Hales-Franciscan,1997-12-11,1997-98,Boys,Varsity,Dual,,Hales Franciscan,Mather,W,65,6,,,,FALSE
+1997-12-11-Mather,1997-12-11,1997-98,Boys,Varsity,Dual,,Mather,Mather,W,42,26,,,,FALSE
+1997-12-12-Deerfield,1997-12-12,1997-98,Boys,Varsity,Dual,,Deerfield,Niles West,W,43,24,,,,FALSE
+1997-12-13-Marist,1997-12-13,1997-98,Boys,Varsity,Dual,,Marist,Oak Park - River Forest,L,9,56,,,,FALSE
+1997-12-13-Oak-Park---River-Forest,1997-12-13,1997-98,Boys,Varsity,Dual,,Oak Park and River Forest High School,Oak Park and River Forest High School,L,34,40,,,,FALSE
+1997-12-13-West-Aurora,1997-12-13,1997-98,Boys,Varsity,Dual,,West Aurora,Oak Park - River Forest,L,21,48,,,https://www.youtube.com/watch?v=pL0wrtDfQ9M,FALSE
+1997-12-18-Maine-East,1997-12-18,1997-98,Boys,Varsity,Dual,,Maine East,Maine East,L,22,43,,,https://www.youtube.com/watch?v=oDR2X3lPGTQ,TRUE
+1997-12-22-Lake-Park-Tournament,1997-12-22,1997-98,,Varsity,Tournament,Lake Park Tournament,,Lake Park,,70,,10,17,https://www.youtube.com/watch?v=OdLo1yNs6y4,FALSE
+1998-01-02-Gordon-Tech,1998-01-02,1997-98,Boys,Varsity,Dual,,Gordon Tech,Gordon Tech,L,,,,,,FALSE
+1998-01-03-Notre-Dame,1998-01-03,1997-98,Boys,Varsity,Dual,,Notre Dame,Buffalo Grove,L,,,,,,FALSE
+1998-01-03-Crystal-Lake-Central,1998-01-03,1997-98,Boys,Varsity,Dual,,Crystal Lake Central,Buffalo Grove,L,,,,,,FALSE
+1998-01-03-Lake-Park,1998-01-03,1997-98,Boys,Varsity,Dual,,Lake Park,Buffalo Grove,W,34,31,,,,FALSE
+1998-01-09-Evanston,1998-01-09,1997-98,Boys,Varsity,Dual,,Evanston,Niles West,W,40,30,,,,TRUE
+1998-01-10-Elk-Grove,1998-01-10,1997-98,Boys,Varsity,Dual,,Elk Grove,Elk Grove,L,,,,,https://www.youtube.com/watch?v=AZ4wgnVNm7s,FALSE
+1998-01-10-Sullivan,1998-01-10,1997-98,Boys,Varsity,Dual,,Sullivan,Elk Grove,W,,,,,https://www.youtube.com/watch?v=g6gj39bGUSM,FALSE
+1998-01-10-Wheeling,1998-01-10,1997-98,Boys,Varsity,Dual,,Wheeling,Elk Grove,L,15,45,,,https://www.youtube.com/watch?v=6PlgLnDGQE0,FALSE
+1998-01-16-Waukegan,1998-01-16,1997-98,Boys,Varsity,Dual,,Waukegan,Niles West,L,,,,,https://www.youtube.com/watch?v=d8x2kJ6Yijs,TRUE
+1998-01-17-Mahomet-Seymour-Tournament,1998-01-17,1997-98,,Varsity,Tournament,Mahomet Seymour Tournament,,Mahomet-Seymour,,90.5,,7,18,https://www.youtube.com/watch?v=9ODDcTdGwkQ,FALSE
+1998-01-23-Glenbrook-South,1998-01-23,1997-98,Boys,Varsity,Dual,,Glenbrook South,Niles West,T,31,31,,,https://www.youtube.com/watch?v=F_ervOKeJCY,TRUE
+1998-01-24-Oak-Park---River-Forest,1998-01-24,1997-98,Boys,Varsity,Tournament,Oak Park and River Forest Tournament,,Oak Park - River Forest,,101.5,,5,8,,FALSE
+1998-01-30-New-Trier,1998-01-30,1997-98,Boys,Varsity,Dual,,New Trier,New Trier,L,20,50,,,,TRUE
+1998-02-07-Regional,1998-02-07,1997-98,Boys,Varsity,Tournament,IHSA Regional Tournament,,New Trier,,133,,2,8,,FALSE
+1998-02-10-Regional-(Dual-Team),1998-02-10,1997-98,Boys,Varsity,Tournament,IHSA Regional (Dual Team Final),New Trier,New Trier,,,,2,8,,FALSE
+1998-02-10-New-Trier,1998-02-10,1997-98,Boys,Varsity,Dual,IHSA Regional (Dual Team Final),New Trier,New Trier,L,24,38,,,,FALSE
+1998-02-14-Sectional,1998-02-14,1997-98,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Barrington,,,,,32,,FALSE
+1998-02-20-Ihsa-Individual-State-Tournament-Breandan-Holmes,1998-02-20,1997-98,,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,https://www.youtube.com/watch?v=SvBRX3W7fqk,FALSE
+1998-11-25-Maine-South,1998-11-25,1998-99,Boys,Varsity,Dual,,Maine South,Maine South,L,13,58,,,,FALSE
+1998-11-27-Barrington-Tournament,1998-11-27,1998-99,,Varsity,Tournament,Barrington Tournament,,Barrington,,37.5,,21,32,https://www.youtube.com/watch?v=sOGWL91d1iY,FALSE
+1998-12-04-Maine-West,1998-12-04,1998-99,Boys,Varsity,Dual,,Maine West,Niles West,L,13,57,,,,FALSE
+1998-12-05-Glenbard-North,1998-12-05,1998-99,Boys,Varsity,Dual,,Glenbard North,Stevenson,L,21,46,,,,FALSE
+1998-12-05-Stevenson,1998-12-05,1998-99,Boys,Varsity,Dual,,Stevenson,Stevenson,L,27,48,,,,FALSE
+1998-12-11-Deerfield,1998-12-11,1998-99,Boys,Varsity,Dual,,Deerfield,Deerfield,T,36,36,,,,FALSE
+1998-12-12-Marist,1998-12-12,1998-99,Boys,Varsity,Dual,,Marist,West Aurora,L,9,57,,,https://www.youtube.com/watch?v=X4Sujv9WNm0,FALSE
+1998-12-12-Oak-Park-River-Forest,1998-12-12,1998-99,,Varsity,Dual,,Oak Park and River Forest High School,West Aurora,W,36,33,,,https://www.youtube.com/watch?v=DVdsIdu8Hgc,FALSE
+1998-12-12-West-Aurora,1998-12-12,1998-99,Boys,Varsity,Dual,,West Aurora,West Aurora,L,19,47,,,,FALSE
+1998-12-18-Maine-East,1998-12-18,1998-99,Boys,Varsity,Dual,,Maine East,Niles West,L,21,44,,,https://www.youtube.com/watch?v=S81u_x2qvqk,TRUE
+1998-12-19-Highland-Park,1998-12-19,1998-99,Boys,Varsity,Dual,,Highland Park,Highland Park,W,43,12,,,,FALSE
+1998-12-19-Mundelein,1998-12-19,1998-99,Boys,Varsity,Dual,,Mundelein,Highland Park,L,32,42,,,,FALSE
+1998-12-22-Lake-Park-Tournament,1998-12-22,1998-99,,Varsity,Tournament,Lake Park Tournament,,Lake Park,,70.5,,10,16,https://www.youtube.com/watch?v=d9hoP5tR3i4,FALSE
+1998-12-31-Notre-Dame,1998-12-31,1998-99,Boys,Varsity,Dual,,Notre Dame,Buffalo Grove,L,19,37,,,,FALSE
+1998-12-31-Buffalo-Grove,1998-12-31,1998-99,Boys,Varsity,Dual,,Buffalo Grove,Buffalo Grove,L,24,40,,,https://www.youtube.com/watch?v=ExcsAQTurgQ,FALSE
+1998-12-31-Crystal-Lake-Central,1998-12-31,1998-99,Boys,Varsity,Dual,,Crystal Lake Central,Buffalo Grove,W,52,25,,,https://www.youtube.com/watch?v=KwxBMgI6bc4,FALSE
+1999-01-01-Freshman-Challenge-Matches,1999-01-01,1998-99,,Freshman,Misc,Freshman Challenge Matches,Niles West,Niles West,,,,,,https://www.youtube.com/watch?v=d_M4M_5RT-A&t=0,FALSE
+1999-01-08-Evanston,1999-01-08,1998-99,Boys,Varsity,Dual,,Evanston,Evanston,W,41,30,,,,TRUE
+1999-01-09-Elk-Grove,1999-01-09,1998-99,Boys,Varsity,Dual,,Elk Grove,Wheeling,W,34,24,,,,FALSE
+1999-01-09-Sullivan,1999-01-09,1998-99,Boys,Varsity,Dual,,Sullivan,Wheeling,W,47,20,,,,FALSE
+1999-01-09-Wheeling,1999-01-09,1998-99,Boys,Varsity,Dual,,Wheeling,Wheeling,L,30,38,,,https://www.youtube.com/watch?v=1MrloInRJNM,FALSE
+1999-01-14-Waukegan,1999-01-14,1998-99,Boys,Varsity,Dual,,Waukegan,Waukegan,L,27,35,,,https://www.youtube.com/watch?v=SaEClJYRgV8,TRUE
+1999-01-16-Mahomet-Seymour-Tournament,1999-01-16,1998-99,,Varsity,Tournament,Mahomet Seymour Tournament,,Mahomet-Seymour,,62,,10,16,https://www.youtube.com/watch?v=0fulfS0GKzg,FALSE
+1999-01-22-Glenbrook-South,1999-01-22,1998-99,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,W,38,34,,,https://www.youtube.com/watch?v=swx6P2NsfTw,TRUE
+1999-01-23-Oak-Park-River-Forest-Tournament,1999-01-23,1998-99,,Varsity,Tournament,Oak Park and River Forest Tournament,,Oak Park - River Forest,,125.5,,4,8,https://www.youtube.com/watch?v=-NRdOHo2SJI,FALSE
+1999-01-28-Niles-North,1999-01-28,1998-99,Boys,Varsity,Dual,,Niles North,Niles North,W,43,30,,,,FALSE
+1999-01-29-New-Trier,1999-01-29,1998-99,Boys,Varsity,Dual,,New Trier,Niles West,L,26,38,,,https://www.youtube.com/watch?v=_cXRec-EUwc,TRUE
+1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,1999-02-06,1998-99,,Varsity,Tournament,IHSA Regional Tournament,,Niles North,,122,,4,7,https://www.youtube.com/watch?v=la_8AGNeh3c,FALSE
+1999-02-12-Ihsa-Sectional-Tournament-At-Argo,1999-02-12,1998-99,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Argo,,,,,30,https://www.youtube.com/watch?v=foSuyknajS8,FALSE
+1999-02-19-Ihsa-State-Tournament-Brian-Dibasilio,1999-02-19,1998-99,,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,https://www.youtube.com/watch?v=RYe1vLraeXM,FALSE
+1999-11-23-Carmel,1999-11-23,1999-00,,Varsity,Dual,,Carmel,Warren,,,,,,https://www.youtube.com/watch?v=Gfo_JPqew88,FALSE
+1999-11-23-North-Chicago,1999-11-23,1999-00,,Varsity,Dual,,North Chicago,Warren,,,,,,https://www.youtube.com/watch?v=oB1nrDRkuvs,FALSE
+1999-11-23-Warren,1999-11-23,1999-00,,Varsity,Dual,,Warren,Warren,,,,,,https://www.youtube.com/watch?v=GevES8_kC8g,FALSE
+1999-11-26-Barrington-Tournament,1999-11-26,1999-00,,Varsity,Tournament,Barrington Tournament,,Barrington,,61,,21,32,https://www.youtube.com/watch?v=QZ6VcB3FVtw,FALSE
+1999-12-03-Highland-Park,1999-12-03,1999-00,,Varsity,Dual,,Highland Park,,,,,,,https://www.youtube.com/watch?v=K_mJGkzi-LU,FALSE
+1999-12-03-Maine-West,1999-12-03,1999-00,,Varsity,Dual,,Maine West,,,,,,,https://www.youtube.com/watch?v=uXCTawQbrnY,FALSE
+1999-12-06-Glenbard-North,1999-12-06,1999-00,,Varsity,Dual,,Glenbard North,Glenbard North,,,,,,https://www.youtube.com/watch?v=zXGNK54th-s,FALSE
+1999-12-06-Stevenson,1999-12-06,1999-00,,Varsity,Dual,,Stevenson,Glenbard North,,,,,,https://www.youtube.com/watch?v=mfeXoqguzd8,FALSE
+1999-12-10-Evanston,1999-12-10,1999-00,,Varsity,Dual,,Evanston,,,,,,,https://www.youtube.com/watch?v=HHur8PKc1XE,FALSE
+1999-12-11-Marist,1999-12-11,1999-00,,Varsity,Dual,,Marist,,,,,,,https://www.youtube.com/watch?v=RYVvkzAzVGI,FALSE
+1999-12-11-Oak-Park-River-Forest,1999-12-11,1999-00,,Varsity,Dual,,Oak Park and River Forest High School,,,,,,,https://www.youtube.com/watch?v=keqC_AkoImI,FALSE
+1999-12-11-West-Aurora,1999-12-11,1999-00,,Varsity,Dual,,West Aurora,,,,,,,https://www.youtube.com/watch?v=C_rpXmRsNbw,FALSE
+1999-12-17-Waukegan,1999-12-17,1999-00,,Varsity,Dual,,Waukegan,,,,,,,https://www.youtube.com/watch?v=XZSMa1hDeLI,FALSE
+1999-12-21-Lake-Park-Tournament,1999-12-21,1999-00,,Varsity,Tournament,Lake Park Tournament,,Lake Park,,50,,14,16,https://www.youtube.com/watch?v=ujIQIPdTm2Y,FALSE
+1999-12-31-Notre-Dame,1999-12-31,1999-00,,Varsity,Dual,,Notre Dame,Buffalo Grove,W,39,22,,,https://www.youtube.com/watch?v=oxgRu92IOpA,FALSE
+1999-12-31-Buffalo-Grove,1999-12-31,1999-00,,Varsity,Dual,,Buffalo Grove,Buffalo Grove,,,,,,https://www.youtube.com/watch?v=RUQ_IyY0M_g,FALSE
+1999-12-31-Crystal-Lake-Central,1999-12-31,1999-00,,Varsity,Dual,,Crystal Lake Central,Buffalo Grove,L,31,45,,,https://www.youtube.com/watch?v=jOFKZBBumPU,FALSE
+1999-12-31-Stevenson,1999-12-31,1999-00,,Varsity,Dual,,Stevenson,Buffalo Grove,L,23,51,,,https://www.youtube.com/watch?v=onaonWukZvE,FALSE
+2000-01-07-Glenbrook-South,2000-01-07,1999-00,Boys,Varsity,Dual,,Glenbrook South,,,,,,,https://www.youtube.com/watch?v=E2vXOIDfBfk,FALSE
+2000-01-08-Elk-Grove,2000-01-08,1999-00,,Varsity,Dual,,Elk Grove,Wheeling,,,,,,https://www.youtube.com/watch?v=dE1aqX_8DYk,FALSE
+2000-01-08-Sullivan,2000-01-08,1999-00,,Varsity,Dual,,Sullivan,Wheeling,,,,,,https://www.youtube.com/watch?v=Nx7D9Yg5UOU,FALSE
+2000-01-09-Wheeling,2000-01-09,1999-00,,Varsity,Dual,,Wheeling,,,,,,,https://www.youtube.com/watch?v=3nN8P9-QJXE,FALSE
+2000-01-15-Mahomet-Seymour-Tournament,2000-01-15,1999-00,,Varsity,Tournament,Mahomet Seymour Tournament,,Mahomet-Seymour,,55,,11,16,https://www.youtube.com/watch?v=3kN7RY6bWqo,FALSE
+2000-01-15-New-Trier,2000-01-15,1999-00,,Varsity,Dual,,New Trier,,,,,,,https://www.youtube.com/watch?v=PPFF78-32CM,FALSE
+2000-01-20-Niles-North,2000-01-20,1999-00,Boys,Varsity,Dual,,Niles North,Niles North,,,,,,https://www.youtube.com/watch?v=vqj09VHcdLQ,FALSE
+2000-01-21-Maine-South,2000-01-21,1999-00,,Varsity,Dual,,Maine South,Maine South,,,,,,https://www.youtube.com/watch?v=9Az3hHnc40g,FALSE
+2000-01-24-Curie,2000-01-24,1999-00,,Varsity,Dual,,Curie,Lane Tech,,,,,,https://www.youtube.com/watch?v=0q56bFhdXd4,FALSE
+2000-01-24-Lane,2000-01-24,1999-00,,Varsity,Dual,,Lane,Lane,,,,,,https://www.youtube.com/watch?v=OKh-vwLIPcI,FALSE
+2000-01-29-Csl-Conference-Tournament-At-Waukegan,2000-01-29,1999-00,,Varsity,Tournament,Central Suburban League,,Waukegan,,62,,9,12,https://www.youtube.com/watch?v=cXWvA1mqgVg,FALSE
+2000-02-05-Regional-Tournament-At-Notre-Dame,2000-02-05,1999-00,,Varsity,Tournament,IHSA Regional Tournament,,Notre Dame,,82.5,,5,8,https://www.youtube.com/watch?v=-D0aYqm8wzc,FALSE
+2000-02-12-Sectional-Tournament-At-Leyden,2000-02-12,1999-00,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Leyden,,,,,29,https://www.youtube.com/watch?v=1FhV1tr1wwY,FALSE
+2000-02-12-Sectional-Tournament-At-Leyden-George-Horvath-Championship-Match,2000-02-12,1999-00,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Leyden,,,,,,https://www.youtube.com/watch?v=plxrD2j-ZYQ,FALSE
+2000-02-19-Ihsa-State-Tournament-Brian-Dibasilio-And-George-Horvath,2000-02-19,1999-00,,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,https://www.youtube.com/watch?v=AlMj1op7Nl4,FALSE
+2000-11-20-Mather,2000-11-20,2000-01,Boys,Varsity,Dual,,Mather,,W,55,18,,,https://www.youtube.com/watch?v=h-_3iHOfb2A,FALSE
+2000-11-21-Carmel,2000-11-21,2000-01,Boys,Varsity,Dual,,Carmel,,W,52,18,,,,FALSE
+2000-11-21-Warren,2000-11-21,2000-01,Boys,Varsity,Dual,,Warren,,L,25,40,,,,FALSE
+2000-11-22-Glenbard-North,2000-11-22,2000-01,Boys,Varsity,Dual,,Glenbard North,,L,15,57,,,https://www.youtube.com/watch?v=7Uhg4JaSsAk,FALSE
+2000-11-22-Oswego,2000-11-22,2000-01,Boys,Varsity,Dual,,Oswego,,L,18,55,,,https://www.youtube.com/watch?v=ubA1b3g5zCE,FALSE
+2000-11-24-Barrington-Tournament,2000-11-24,2000-01,,Varsity,Tournament,Barrington Tournament,,Barrington,,,,14,32,https://www.youtube.com/watch?v=jgQ4Kyvf9Eg,FALSE
+2000-12-01-Highland-Park,2000-12-01,2000-01,Boys,Varsity,Dual,,Highland Park,Maine West,W,51,24,,,,FALSE
+2000-12-01-Maine-West,2000-12-01,2000-01,Boys,Varsity,Dual,,Maine West,Maine West,L,28,48,,,https://www.youtube.com/watch?v=M_7ekRGeBO8,FALSE
+2000-12-08-Evanston,2000-12-08,2000-01,Boys,Varsity,Dual,,Evanston,Evanston,W,45,27,,,,TRUE
+2000-12-09-Evanston,2000-12-09,2000-01,,Varsity,Dual,,Evanston,Evanston,,,,,,https://www.youtube.com/watch?v=W9dUmU7SCGY,FALSE
+2000-12-09-Brother-Rice,2000-12-09,2000-01,Boys,Varsity,Dual,,Brother Rice,Marist,W,46,12,,,https://www.youtube.com/watch?v=zBcjTytA-3s,FALSE
+2000-12-09-Marist,2000-12-09,2000-01,Boys,Varsity,Dual,,Marist,Marist,L,0,65,,,,FALSE
+2000-12-09-West-Aurora,2000-12-09,2000-01,Boys,Varsity,Dual,,West Aurora,Marist,L,9,53,,,,FALSE
+2000-12-10-Marist,2000-12-10,2000-01,,Varsity,Dual,,Marist,,,,,,,https://www.youtube.com/watch?v=1BcN5uxTpFQ,FALSE
+2000-12-10-West-Aurora,2000-12-10,2000-01,,Varsity,Dual,,West Aurora,,,,,,,https://www.youtube.com/watch?v=bm-NwUb6mIo,FALSE
+2000-12-15-Waukegan,2000-12-15,2000-01,Boys,Varsity,Dual,,Waukegan,Waukegan,L,16,51,,,,TRUE
+2000-12-21-Glenbrook-South,2000-12-21,2000-01,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,L,21,42,,,,TRUE
+2000-12-24-Lake-Park-Tournament,2000-12-24,2000-01,,Varsity,Tournament,Lake Park Tournament,,Lake Park,,80,,10,16,https://www.youtube.com/watch?v=sFAutVVo02E,FALSE
+2000-12-30-Buffalo-Grove,2000-12-30,2000-01,,Varsity,Dual,,Buffalo Grove,Buffalo Grove,,,,,,https://www.youtube.com/watch?v=NASRluzcBt8,FALSE
+2000-12-30-Stevenson,2000-12-30,2000-01,,Varsity,Dual,,Stevenson,Buffalo Grove,L,20,50,,,https://www.youtube.com/watch?v=q1CKnq9yxvA,FALSE
+2000-12-30-Notre-Dame,2000-12-30,2000-01,,Varsity,Dual,,Notre Dame,Buffalo Grove,,,,,,https://www.youtube.com/watch?v=3sTRjqGBUsI,FALSE
+2001-01-06-Elk-Grove,2001-01-06,2000-01,Boys,Varsity,Dual,,Elk Grove,Glenbrook South,L,18,43,,,https://www.youtube.com/watch?v=1fmwMDrIIUk,FALSE
+2001-01-06-Wheeling,2001-01-06,2000-01,Boys,Varsity,Dual,,Wheeling,Glenbrook South,L,10,52,,,https://www.youtube.com/watch?v=kTUQ4h7SRXA,FALSE
+2001-01-12-New-Trier,2001-01-12,2000-01,Boys,Varsity,Dual,,New Trier,Niles West,L,25,43,,,https://www.youtube.com/watch?v=3g196v7KjCg,TRUE
+2001-01-13-Mahomet-Seymour-Tournament,2001-01-13,2000-01,,Varsity,Tournament,Mahomet Seymour Tournament,,Mahomet-Seymour,,,,,15,https://www.youtube.com/watch?v=mLgTLZ2T8zk,FALSE
+2001-01-18-Niles-North,2001-01-18,2000-01,Boys,Varsity,Dual,,Niles North,,W,,,,,https://www.youtube.com/watch?v=kg-QBUd_SvA,FALSE
+2001-01-19-Maine-South,2001-01-19,2000-01,Boys,Varsity,Dual,,Maine South,,L,6,57,,,https://www.youtube.com/watch?v=fwkU1nI0BIQ,TRUE
+2001-01-21-Carmel,2001-01-21,2000-01,,Varsity,Dual,,Carmel,Warren,,,,,,https://www.youtube.com/watch?v=6s1_9vDYcb0,FALSE
+2001-01-21-Warren,2001-01-21,2000-01,,Varsity,Dual,,Warren,,,,,,,https://www.youtube.com/watch?v=YnGOUtUY4pQ,FALSE
+2001-01-27-Csl-Conference-Tournament-At-Highland-Park,2001-01-27,2000-01,,Varsity,Tournament,Central Suburban League,,Highland Park,,,,,12,https://www.youtube.com/watch?v=3WDTfqZGABo,FALSE
+2001-02-03-Regional-Tournament-At-Niles-North,2001-02-03,2000-01,,Varsity,Tournament,IHSA Regional Tournament,,Niles North,,110.5,,3,8,https://www.youtube.com/watch?v=yUI3XynP4po,FALSE
+2001-02-09-Sectional-Tournament-At-Morton,2001-02-09,2000-01,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Morton,,,,,32,https://www.youtube.com/watch?v=IrIsQ7kgU9A,FALSE
+2001-02-16-Ihsa-Tournament-Chris-Ravenna,2001-02-16,2000-01,,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,https://www.youtube.com/watch?v=Ft6ARnvRuiM,FALSE
+2001-11-24-Bob-Moore---Prettyman-Tournament,2001-11-24,2001-02,Boys,Varsity,Tournament,Bob Moore - Prettyman Tournament,,Barrington,,,,,,,FALSE
+2001-12-05-Corliss,2001-12-05,2001-02,,Varsity,Dual,,Corliss,,,,,,,https://www.youtube.com/watch?v=PHHN8imQ4ys,FALSE
+2001-12-07-Evanston,2001-12-07,2001-02,,Varsity,Dual,,Evanston,,,,,,,https://www.youtube.com/watch?v=pqGPSNIS2Lg,FALSE
+2001-12-23-Lake-Park-Tournament,2001-12-23,2001-02,,Varsity,Tournament,Lake Park Tournament,,Lake Park,,,,,,https://www.youtube.com/watch?v=u3qpINWqnqg,FALSE
+2001-12-30-Stevenson,2001-12-30,2001-02,,Varsity,Dual,,Stevenson,Buffalo Grove,,,,,,https://www.youtube.com/watch?v=DQEnyT1RscU,FALSE
+2001-12-30-Notre-Dame,2001-12-30,2001-02,,Varsity,Dual,,Notre Dame,Buffalo Grove,,,,,,https://www.youtube.com/watch?v=ZiunxgO3DfI,FALSE
+2002-01-05-Elk-Grove,2002-01-05,2001-02,,Varsity,Dual,,Elk Grove,Glenbrook South,,,,,,https://www.youtube.com/watch?v=P3fH8kA25fs,FALSE
+2002-01-05-Oak-Park-River-Forest,2002-01-05,2001-02,,Varsity,Dual,,Oak Park and River Forest High School,Glenbrook South,,,,,,https://www.youtube.com/watch?v=BTetUbRGdao,FALSE
+2002-01-05-Wheeling,2002-01-05,2001-02,,Varsity,Dual,,Wheeling,Glenbrook South,,,,,,https://www.youtube.com/watch?v=7vIyEqiVmk0,FALSE
+2002-01-11-Freshman-New-Trier,2002-01-11,2001-02,,Freshman,Dual,,New Trier,,,,,,,https://www.youtube.com/watch?v=g3QE888-po0,FALSE
+2002-01-12-Bulldog-Invitational,2002-01-12,2001-02,Boys,Varsity,Tournament,Bulldog Invitational,,Mahomet-Seymour,,,,,,,FALSE
+2002-01-17-Maine-South,2002-01-17,2001-02,,Varsity,Dual,,Maine South,Maine South,,,,,,https://www.youtube.com/watch?v=yghxywJ18Lw,FALSE
+2002-01-25-Central-Suburban-League,2002-01-25,2001-02,Boys,Varsity,Tournament,Central Suburban League,,Glenbrook South,,,,,12,,FALSE
+2002-02-02-Regional,2002-02-02,2001-02,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,,,,,,FALSE
+2002-02-09-Sectional,2002-02-09,2001-02,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+2002-02-16-State,2002-02-16,2001-02,Boys,Varsity,Tournament,IHSA State Tournament,,University Of Illinois,,,,,,,FALSE
+2002-11-26-Warren,2002-11-26,2002-03,,Varsity,Dual,,Warren,Warren,,,,,,https://www.youtube.com/watch?v=oSd221rcftg,FALSE
+2002-11-26-Wauconda,2002-11-26,2002-03,,Varsity,Dual,,Wauconda,Warren,,,,,,https://www.youtube.com/watch?v=v-OU_Kvt2pU,FALSE
+2002-11-30-Barrington-Tournament,2002-11-30,2002-03,,Varsity,Tournament,Barrington Tournament,,Barrington,,,,,,https://www.youtube.com/watch?v=Rg9ksswWHBU,FALSE
+2002-12-13-Maine-South,2002-12-13,2002-03,,Varsity,Dual,,Maine South,,,,,,,https://www.youtube.com/watch?v=z_DXhTup9bQ,FALSE
+2002-12-14-Brother-Rice,2002-12-14,2002-03,,Varsity,Dual,,Brother Rice,,,,,,,https://www.youtube.com/watch?v=gL33SEob2Ag,FALSE
+2002-12-14-Reavis,2002-12-14,2002-03,,Varsity,Dual,,Reavis,,,,,,,https://www.youtube.com/watch?v=uIm2g_e52O0,FALSE
+2002-12-14-West-Aurora,2002-12-14,2002-03,,Varsity,Dual,,West Aurora,,,,,,,https://www.youtube.com/watch?v=uZalafe7b4Y,FALSE
+2002-12-19-Evanston,2002-12-19,2002-03,,Varsity,Dual,,Evanston,Evanston,,,,,,https://www.youtube.com/watch?v=3IQixhdvwvc,FALSE
+2002-12-21-Lake-Park-Tournament,2002-12-21,2002-03,,Varsity,Tournament,Lake Park Tournament,,Lake Park,,,,,,https://www.youtube.com/watch?v=2X4p3SbYNaE,FALSE
+2003-01-03-Waukegan,2003-01-03,2002-03,,Varsity,Dual,,Waukegan,Waukegan,,,,,,https://www.youtube.com/watch?v=2dqLZiTvg04,FALSE
+2003-01-04-Elk-Grove,2003-01-04,2002-03,,Varsity,Dual,,Elk Grove,,,,,,,https://www.youtube.com/watch?v=9An44Vvv0tU,FALSE
+2003-01-04-Loyola,2003-01-04,2002-03,,Varsity,Dual,,Loyola,,,,,,,https://www.youtube.com/watch?v=qXa1mCSl3eQ,FALSE
+2003-01-11-Wheeling,2003-01-11,2002-03,,Varsity,Dual,,Wheeling,Glenbrook South,,,,,,https://www.youtube.com/watch?v=RCtBhY8xi6Q,FALSE
+2003-01-18-Mahomet-Seymour-Tournament,2003-01-18,2002-03,,Varsity,Tournament,Mahomet Seymour Tournament,,Mahomet-Seymour,,,,,,https://www.youtube.com/watch?v=xCD_kAJ2Wtg,FALSE
+2003-01-23-Niles-North,2003-01-23,2002-03,Boys,Varsity,Dual,,Niles North,,,,,,,https://www.youtube.com/watch?v=RCrRUbVNNFc,FALSE
+2003-01-24-New-Trier,2003-01-24,2002-03,,Varsity,Dual,,New Trier,,,,,,,https://www.youtube.com/watch?v=uYb4UysLirg,FALSE
+2003-01-25-Cary-Grove,2003-01-25,2002-03,,Varsity,Dual,,Cary Grove,Libertyville,,,,,,https://www.youtube.com/watch?v=LuFgzEY9YlI,FALSE
+2003-01-25-Libertyville,2003-01-25,2002-03,,Varsity,Dual,,Libertyville,Libertyville,,,,,,https://www.youtube.com/watch?v=iDh7_jyAu3s,FALSE
+2003-01-25-Maine-West,2003-01-25,2002-03,,Varsity,Dual,,Maine West,Libertyville,,,,,,https://www.youtube.com/watch?v=Mjl-j0zJnvI,FALSE
+2003-02-01-Csl-Conference-Tournament-At-Niles-North,2003-02-01,2002-03,,Varsity,Tournament,Central Suburban League,,Niles North,,,,,,https://www.youtube.com/watch?v=ZZgSiu9hUF4,FALSE
+2003-02-14-Ihsa-Sectional-Tournament,2003-02-14,2002-03,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,https://www.youtube.com/watch?v=zolC7M51s48,FALSE

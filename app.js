@@ -1,0 +1,496 @@
+/* Niles West Wrestling Archive
+ * Reads the published Google Sheet tabs (CSV) and builds the whole site in the browser.
+ * Edit the Sheet → the site updates on next load. If Google can't be reached,
+ * it falls back to the snapshot CSVs in ./data/.
+ */
+const SHEET = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRTqlhxpjjeElhIYzpsOYkWxeMhPKSQrFtePVH8u8Hrnc33_oaPri88wmf8CF5IyK6QqVTHfIR77hGE/pub';
+const TABS = {
+  events:    { gid: 0,          file: 'Events.csv' },
+  matches:   { gid: 189243341,  file: 'IndividualMatches.csv' },
+  stats:     { gid: 554488905,  file: 'Season_Stats.csv' },
+  summaries: { gid: 904814565,  file: 'Season_Summaries.csv' },
+  accolades: { gid: 2031887200, file: 'Accolades.csv' },
+  roster:    { gid: 1848966924, file: 'Roster.csv' },
+};
+
+/* ---------------- helpers ---------------- */
+const $app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = x => { const v = parseFloat(String(x).replace(/,/g, '')); return isNaN(v) ? 0 : v; };
+const enc = s => encodeURIComponent(s);
+const initials = n => n.split(/\s+/).filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
+const CHEV = '<span class="chev">›</span>';
+const SEARCH_ICON = '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+function parseCSV(t) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+    else if (c !== '\r') f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  const head = (rows.shift() || []).map(s => s.trim());
+  return rows.filter(r => r.some(x => x.trim()))
+    .map(r => Object.fromEntries(head.map((k, i) => [k, (r[i] || '').trim()])));
+}
+
+async function fetchText(url, ms = 9000) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error(r.status); return await r.text(); }
+  finally { clearTimeout(t); }
+}
+async function loadTab({ gid, file }) {
+  try { return { text: await fetchText(`${SHEET}?gid=${gid}&single=true&output=csv`), live: true }; }
+  catch { return { text: await fetchText(`data/${file}`), live: false }; }
+}
+
+function normSeason(s) {               // "1961-1962" / "1961 - 62" → "1961-62"
+  const m = String(s || '').match(/^(\d{4})\s*[-–]\s*(\d{2,4})$/);
+  return m ? `${m[1]}-${m[2].slice(-2)}` : String(s || '').trim();
+}
+function parseName(key) {              // "Ryan Gonzalez (1992)" → {name, cls}
+  const m = key.match(/^(.*?)\s*\((\d{4})?\)\s*$/);
+  return m ? { name: m[1].trim(), cls: m[2] || '' } : { name: key.trim(), cls: '' };
+}
+function parseDate(s) {
+  if (!s) return null;
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return new Date(+m[1], m[2] - 1, +m[3]);
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (m) return new Date(+m[3], m[1] - 1, +m[2]);
+  return null;
+}
+const fmtDate = d => d ? `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` : '';
+const fmtTime = t => { t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
+function yt(url) {
+  if (!url) return null;
+  const id = (url.match(/[?&]v=([\w-]{11})/) || url.match(/youtu\.be\/([\w-]{11})/) || [])[1];
+  const t = num((url.match(/[?&]t=(\d+)/) || [])[1]);
+  return id ? { id, t, url } : { id: null, t: 0, url };
+}
+const watchBtn = (url, label = 'Watch') => url ? `<a class="watch" href="${esc(url)}" target="_blank" rel="noopener">${PLAY}${label}</a>` : '';
+const badge = o => o ? `<span class="badge ${'WLT'.includes(o) ? o : 'n'}">${esc(o)}</span>` : '';
+
+/* ---------------- data model ---------------- */
+const DB = { wrestlers: new Map(), events: new Map(), seasons: new Map(), matches: [], live: false };
+
+function W(key) {
+  key = (key || '').trim(); if (!key) return null;
+  let w = DB.wrestlers.get(key);
+  if (!w) { const p = parseName(key); w = { key, name: p.name, cls: p.cls, note: '', matches: [], stats: [], accolades: [] }; DB.wrestlers.set(key, w); }
+  return w;
+}
+function S(id) {
+  id = normSeason(id); if (!id) return null;
+  let s = DB.seasons.get(id);
+  if (!s) { s = { id, start: num(id), events: [], stats: [], accolades: [] }; DB.seasons.set(id, s); }
+  return s;
+}
+
+function build(t) {
+  for (const r of t.roster) {
+    const key = r['Search Name'] || `${r['Wrestler Name']} (${r['ClassOf'] || ''})`;
+    const w = W(key); if (w) { w.note = r['Career Note']; w.gender = r['BoysOrGirls']; if (r['ClassOf']) w.cls = r['ClassOf']; }
+  }
+  for (const r of t.summaries) {
+    const s = S(r['Season']); if (!s) continue;
+    Object.assign(s, { coach: r['Head Coach'], assistants: r['Assistant Coaches'], dual: r['Dual Record'], conf: r['Conference Finish'],
+      photo: r['Team Photo URL'], recap: r['Season Recap'], team: r['Team Name'] });
+  }
+  for (const r of t.events) {
+    const s = S(r['Season']);
+    const e = { id: r['Event ID'], date: parseDate(r['Date']), season: s, gender: r['BoysOrGirls'], level: r['Level'] || 'Varsity', type: r['Type'],
+      name: r['EventName'], opp: r['Opponent'], host: r['HostSite'], result: r['Result'], nw: r['NW_Score'], os: r['Opp_Score'],
+      place: r['NW_Place'], teams: r['Total Teams'], video: r['Full Video URL'], conf: r['Conference'] === 'TRUE', matches: [] };
+    DB.events.set(e.id, e); if (s) s.events.push(e);
+  }
+  for (const r of t.matches) {
+    const e = DB.events.get(r['Event_ID']);
+    const w = W(r['NW Wrestler']);
+    const m = { id: num(r['Match_ID']), event: e, w, weight: r['Weight'], opp: r['Opp_Wrestler'], oppSchool: r['Opp_School'] || e?.opp || '',
+      outcome: r['Outcome'], rtype: r['ResultType'], time: r['Time'], score: r['Score'], oscore: r['OpponentScore'],
+      video: yt(r['YouTubeLink']), mtype: r['MatchType'], round: r['BracketRound'] };
+    DB.matches.push(m); if (e) e.matches.push(m); if (w) w.matches.push(m);
+  }
+  for (const r of t.stats) {
+    const w = W(r['Wrestler']); const s = S(r['Season']); if (!w) continue;
+    const st = { w, season: s, weight: r['Weight'], level: r['Level'], grade: r['Grade'], won: num(r['Won']), lost: num(r['Lost']), tied: num(r['Tied']),
+      tp: num(r['Team Points']), falls: num(r['Falls']), ftd: num(r['First Takedown']), td: num(r['Takedowns']), esc: num(r['Escapes']), rev: num(r['Reverses']),
+      nf2: num(r['2-point Near Falls']), nf3: num(r['3-point Near Falls']), pts: num(r['Total Points']) };
+    w.stats.push(st); if (s) s.stats.push(st);
+  }
+  for (const r of t.accolades) {
+    const w = W(r['NW Wrestler']); const s = S(r['Season']); if (!w) continue;
+    const a = { w, season: s, type: r['Accolade Type'], notes: r['Notes'] };
+    w.accolades.push(a); if (s) s.accolades.push(a);
+  }
+  const byDate = (a, b) => (a.date || 0) - (b.date || 0);
+  for (const s of DB.seasons.values()) s.events.sort(byDate);
+  for (const e of DB.events.values()) e.matches.sort((a, b) => a.id - b.id);
+  for (const w of DB.wrestlers.values()) {
+    w.matches.sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0) || a.id - b.id);
+    w.stats.sort((a, b) => (a.season?.start || 0) - (b.season?.start || 0));
+    w.accolades.sort((a, b) => (a.season?.start || 0) - (b.season?.start || 0));
+    w.won = w.stats.reduce((n, s) => n + s.won, 0); w.lost = w.stats.reduce((n, s) => n + s.lost, 0); w.tied = w.stats.reduce((n, s) => n + s.tied, 0);
+    w.videos = w.matches.filter(m => m.video?.url).length;
+  }
+  DB.seasonList = [...DB.seasons.values()].sort((a, b) => a.start - b.start);
+  DB.wrestlerList = [...DB.wrestlers.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/* ---------------- shared bits ---------------- */
+const wLink = w => w ? `<a href="#/w/${enc(w.key)}">${esc(w.name)}</a>` : '';
+const sLink = s => s ? `<a href="#/s/${enc(s.id)}">${esc(s.id)}</a>` : '';
+const eTitle = e => !e ? '' : e.type === 'Dual' ? `vs. ${e.opp || 'Unknown'}` : (e.name || e.opp || 'Tournament');
+function eResult(e) {
+  if (e.type === 'Dual' && e.result) return `${badge(e.result)} ${e.nw || e.os ? `<b>${esc(e.nw)}–${esc(e.os)}</b>` : ''}`;
+  if (e.place) return `<span class="badge n">${esc(ordinal(e.place))}${e.teams ? ' of ' + esc(e.teams) : ''}</span>`;
+  return '';
+}
+const ordinal = p => { const n = parseInt(p); if (!n) return p; const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+const record = (w, l, t) => `${w}-${l}${t ? '-' + t : ''}`;
+const decadeOf = y => y ? Math.floor(y / 10) * 10 : 0;
+function crumbs(...parts) { return `<div class="crumbs">${parts.join(' › ')}</div>`; }
+
+function matchRow(m, opts = {}) {
+  const e = m.event, d = e?.date;
+  const who = opts.showWrestler ? `<div class="title">${m.w ? esc(m.w.name) : ''}${m.weight ? ` <span class="muted small">${esc(m.weight)}</span>` : ''}</div>`
+    : `<div class="title">${esc(eTitle(e))}</div>`;
+  const oppBits = [m.opp, m.oppSchool].filter(Boolean).join(', ');
+  const kind = m.mtype && m.mtype !== 'Match' ? m.mtype : m.round;
+  const sub = [opts.showWrestler ? (oppBits ? 'vs. ' + oppBits : '') : (m.opp ? 'vs. ' + m.opp : ''), kind, m.rtype, m.score && m.oscore ? `${m.score}–${m.oscore}` : '', m.time]
+    .filter(Boolean).join(' · ');
+  const href = opts.showWrestler && m.w ? `#/w/${enc(m.w.key)}` : e ? `#/e/${enc(e.id)}` : '';
+  return `<div class="row match">
+    ${d ? `<div class="when">${MONTHS[d.getMonth()]}<b>${d.getDate()}</b>${opts.year ? d.getFullYear() : ''}</div>` : ''}
+    <div class="main">${href ? `<a href="${href}" style="color:inherit">${who}</a>` : who}<div class="sub">${esc(sub) || '&nbsp;'}</div></div>
+    ${badge(m.outcome)} ${watchBtn(m.video?.url)}</div>`;
+}
+
+/* sortable responsive tables */
+function table(id, cols, rows, sortKey, dir = 'desc') {
+  return `<div class="tbl-wrap"><table class="rt" id="${id}" data-sort="${sortKey}" data-dir="${dir}">
+    <thead><tr>${cols.map(c => `<th class="${c.num ? 'num' : ''}" data-k="${c.k}">${c.h}</th>`).join('')}</tr></thead>
+    <tbody></tbody></table></div>`;
+}
+function fillTable(id, cols, rows) {
+  const tb = document.getElementById(id); if (!tb) return;
+  const draw = () => {
+    const k = tb.dataset.sort, dir = tb.dataset.dir === 'asc' ? 1 : -1, col = cols.find(c => c.k === k);
+    const sorted = [...rows].sort((a, b) => { const x = col.v(a), y = col.v(b); return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir; });
+    tb.querySelectorAll('th').forEach(th => th.dataset.k === k ? th.dataset.dir = tb.dataset.dir : delete th.dataset.dir);
+    tb.querySelector('tbody').innerHTML = sorted.map(r => `<tr>${cols.map(c => `<td class="${c.num ? 'num' : ''} ${c.cls || ''}" data-label="${c.h}">${c.html ? c.html(r) : esc(c.v(r))}</td>`).join('')}</tr>`).join('');
+  };
+  tb.querySelectorAll('th').forEach(th => th.onclick = () => {
+    if (tb.dataset.sort === th.dataset.k) tb.dataset.dir = tb.dataset.dir === 'asc' ? 'desc' : 'asc';
+    else { tb.dataset.sort = th.dataset.k; tb.dataset.dir = cols.find(c => c.k === th.dataset.k).num ? 'desc' : 'asc'; }
+    draw();
+  });
+  draw();
+}
+
+/* ---------------- search ---------------- */
+function search(q) {
+  q = q.trim().toLowerCase(); if (q.length < 2) return null;
+  const terms = q.split(/\s+/);
+  const hit = s => { s = s.toLowerCase(); return terms.every(t => s.includes(t)); };
+  const wrestlers = DB.wrestlerList.filter(w => hit(`${w.name} ${w.cls}`)).slice(0, 30);
+  const events = [...DB.events.values()].filter(e => hit(`${e.opp} ${e.name} ${e.season?.id || ''}`))
+    .sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, 25);
+  const seasons = DB.seasonList.filter(s => hit(`${s.id} ${s.coach || ''}`)).slice(0, 10);
+  const opps = DB.matches.filter(m => m.opp && hit(m.opp)).slice(0, 25);
+  return { wrestlers, events, seasons, opps };
+}
+function renderResults(r) {
+  if (!r) return '';
+  const n = r.wrestlers.length + r.events.length + r.seasons.length + r.opps.length;
+  if (!n) return '<div class="empty">No matches found.</div>';
+  let h = '';
+  if (r.wrestlers.length) h += `<h3>Wrestlers</h3><div class="list">${r.wrestlers.map(wrestlerRow).join('')}</div>`;
+  if (r.seasons.length) h += `<h3>Seasons</h3><div class="list">${r.seasons.map(s => `<a class="row" href="#/s/${enc(s.id)}"><div class="main"><div class="title">${esc(s.id)} season</div><div class="sub">${esc(s.coach || '')}</div></div>${CHEV}</a>`).join('')}</div>`;
+  if (r.events.length) h += `<h3>Meets &amp; tournaments</h3><div class="list">${r.events.map(eventRow).join('')}</div>`;
+  if (r.opps.length) h += `<h3>Opposing wrestlers</h3><div class="list">${r.opps.map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>`;
+  return h;
+}
+function wrestlerRow(w) {
+  const bits = [w.cls ? `Class of ${w.cls}` : '', w.stats.length ? `${record(w.won, w.lost, w.tied)} career` : '', w.videos ? `${w.videos} video${w.videos > 1 ? 's' : ''}` : '', w.accolades.length ? `🏅 ${w.accolades.length}` : ''].filter(Boolean).join(' · ');
+  return `<a class="row" href="#/w/${enc(w.key)}"><div class="avatar">${esc(initials(w.name))}</div><div class="main"><div class="title">${esc(w.name)}</div><div class="sub">${bits}</div></div>${CHEV}</a>`;
+}
+function eventRow(e) {
+  const d = e.date;
+  const sub = [e.type === 'Dual' ? e.name : '',e.level !== 'Varsity' ? e.level : '', e.host ? '@ ' + e.host : '', e.matches.length ? `${e.matches.length} bouts on video` : ''].filter(Boolean).join(' · ');
+  return `<a class="row" href="#/e/${enc(e.id)}">${d ? `<div class="when" style="flex:none;width:46px;text-align:center;font-size:.72rem;color:var(--muted);line-height:1.1">${MONTHS[d.getMonth()]}<b style="display:block;font-size:1.05rem;color:var(--ink)">${d.getDate()}</b>${d.getFullYear()}</div>` : ''}
+    <div class="main"><div class="title">${esc(eTitle(e))}</div><div class="sub">${esc(sub) || '&nbsp;'}</div></div>${eResult(e)}${e.video || e.matches.length ? ' <span title="Video available">🎥</span>' : ''}</a>`;
+}
+function bindSearch(input, out, syncUrl) {
+  const go = () => { out.innerHTML = renderResults(search(input.value)); if (syncUrl) history.replaceState(null, '', '#/search?q=' + enc(input.value)); };
+  let t; input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(go, 120); });
+  if (input.value) go();
+}
+const searchBox = (val = '', ph = 'Search wrestlers, opponents, schools, seasons…') =>
+  `<label class="searchbox">${SEARCH_ICON}<input id="q" type="search" autocomplete="off" placeholder="${ph}" value="${esc(val)}"></label>`;
+
+/* ---------------- pages ---------------- */
+function pageHome() {
+  const vids = DB.matches.filter(m => m.video?.url).length;
+  const first = DB.seasonList[0]?.id.slice(0, 4);
+  const decades = [...new Set(DB.seasonList.map(s => decadeOf(s.start)))];
+  $app.innerHTML = `
+  <section class="hero">
+    <h1>Niles West Wrestling</h1>
+    <p>Every season, every wrestler, every match we have on tape — since ${esc(first)}.</p>
+    ${searchBox()}
+    <div class="stats-row">
+      <div class="stat"><b>${DB.seasonList.length}</b><span>seasons</span></div>
+      <div class="stat"><b>${DB.wrestlers.size}</b><span>wrestlers</span></div>
+      <div class="stat"><b>${DB.events.size}</b><span>meets &amp; tournaments</span></div>
+      <div class="stat"><b>${vids.toLocaleString()}</b><span>matches on video</span></div>
+    </div>
+  </section>
+  <div id="results" class="results"></div>
+  <div id="home-body">
+    <div class="tiles">
+      <a class="tile" href="#/wrestlers"><b>👤</b>Find a wrestler<br><span>Career, stats &amp; videos</span></a>
+      <a class="tile" href="#/seasons"><b>📅</b>Browse seasons<br><span>Results year by year</span></a>
+      <a class="tile" href="#/records"><b>🏆</b>Record book<br><span>All-time leaders &amp; honors</span></a>
+      <a class="tile" href="#" id="rand"><b>🎲</b>Random match<br><span>Watch something from the vault</span></a>
+    </div>
+    <h2>Jump to a decade</h2>
+    <div class="chips">${decades.map(d => `<a class="chip" href="#/seasons?d=${d}">${d}s</a>`).join('')}</div>
+    <h2>Latest video additions</h2>
+    <div class="list">${latestVideoEvents(6).map(eventRow).join('')}</div>
+  </div>
+  <div class="footer">${DB.live ? 'Live from the archive spreadsheet' : 'Showing saved snapshot of the archive'} · <a href="https://www.youtube.com/results?search_query=Niles+West+Wrestling" target="_blank" rel="noopener">YouTube</a></div>`;
+  const input = document.getElementById('q'), res = document.getElementById('results'), body = document.getElementById('home-body');
+  input.addEventListener('input', () => { body.style.display = input.value.trim().length >= 2 ? 'none' : ''; });
+  bindSearch(input, res);
+  document.getElementById('rand').onclick = ev => {
+    ev.preventDefault();
+    const pool = DB.matches.filter(m => m.video?.url && m.w && (!m.mtype || m.mtype === 'Match'));
+    const m = pool[Math.floor(Math.random() * pool.length)]; if (m) location.hash = `#/w/${enc(m.w.key)}?m=${m.id}`;
+  };
+}
+function latestVideoEvents(n) {
+  return [...DB.events.values()].filter(e => e.matches.length || e.video).sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, n);
+}
+
+function pageSearch(params) {
+  $app.innerHTML = `<div class="page-search"><h1>Search</h1>${searchBox(params.get('q') || '')}<div id="results" class="results"></div></div>`;
+  const input = document.getElementById('q'); bindSearch(input, document.getElementById('results'), true);
+  if (!matchMedia('(pointer:coarse)').matches || !params.get('q')) input.focus();
+}
+
+function pageWrestlers(params) {
+  const decades = [...new Set(DB.wrestlerList.map(w => decadeOf(num(w.cls))).filter(Boolean))].sort();
+  let dec = params.get('d') || '', filt = params.get('f') || 'all', q = '';
+  $app.innerHTML = `<h1>Wrestlers</h1>
+    <label class="searchbox" style="border:1px solid var(--line);margin-bottom:10px">${SEARCH_ICON}<input id="wq" type="search" placeholder="Filter by name or class year…" autocomplete="off"></label>
+    <div class="chips" id="dec"><button class="chip" data-d="">All years</button>${decades.map(d => `<button class="chip" data-d="${d}">Class of ${d}s</button>`).join('')}</div>
+    <div class="chips" id="flt"><button class="chip" data-f="all">Everyone</button><button class="chip" data-f="video">Has video</button><button class="chip" data-f="stats">Has stats</button><button class="chip" data-f="honors">Honored</button></div>
+    <p class="muted small" id="count"></p><div class="list" id="wl"></div>`;
+  const draw = () => {
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const list = DB.wrestlerList.filter(w =>
+      (!dec || decadeOf(num(w.cls)) === +dec) &&
+      (filt === 'all' || (filt === 'video' && w.videos) || (filt === 'stats' && w.stats.length) || (filt === 'honors' && w.accolades.length)) &&
+      terms.every(t => `${w.name} ${w.cls}`.toLowerCase().includes(t)));
+    document.getElementById('count').textContent = `${list.length} wrestler${list.length === 1 ? '' : 's'}`;
+    document.getElementById('wl').innerHTML = list.slice(0, 400).map(wrestlerRow).join('') || '<div class="empty">Nobody matches those filters.</div>';
+    document.querySelectorAll('#dec .chip').forEach(c => c.classList.toggle('on', c.dataset.d === dec));
+    document.querySelectorAll('#flt .chip').forEach(c => c.classList.toggle('on', c.dataset.f === filt));
+    history.replaceState(null, '', `#/wrestlers?d=${dec}&f=${filt}`);
+  };
+  document.getElementById('dec').onclick = e => { if (e.target.dataset.d !== undefined) { dec = e.target.dataset.d; draw(); } };
+  document.getElementById('flt').onclick = e => { if (e.target.dataset.f) { filt = e.target.dataset.f; draw(); } };
+  document.getElementById('wq').oninput = e => { q = e.target.value; draw(); };
+  draw();
+}
+
+function pageWrestler(key, params) {
+  const w = DB.wrestlers.get(key);
+  if (!w) return notFound();
+  const falls = w.stats.reduce((n, s) => n + s.falls, 0), pts = w.stats.reduce((n, s) => n + s.tp, 0);
+  const known = w.matches.filter(m => 'WLT'.includes(m.outcome) && m.outcome);
+  const hl = +params.get('m');
+  const bySeason = new Map();
+  for (const m of w.matches) { const k = m.event?.season?.id || 'Unknown season'; if (!bySeason.has(k)) bySeason.set(k, []); bySeason.get(k).push(m); }
+
+  $app.innerHTML = `${crumbs('<a href="#/wrestlers">Wrestlers</a>', esc(w.name))}
+  <div class="phead"><div class="avatar">${esc(initials(w.name))}</div><div><h1>${esc(w.name)}</h1>
+    <div class="sub">${w.cls ? `Class of ${esc(w.cls)}` : 'Class year unknown'}${(() => { const wts = [...new Set(w.stats.map(s => s.weight).filter(Boolean))]; return wts.length ? ` · ${esc(wts.join(', '))} lbs` : ''; })()}</div></div></div>
+  ${w.note ? `<div class="note">${esc(w.note)}</div>` : ''}
+  <div class="tiles">
+    <div class="tile"><b>${w.stats.length ? record(w.won, w.lost, w.tied) : known.length ? record(...['W', 'L', 'T'].map(o => known.filter(m => m.outcome === o).length)) : '—'}</b><span>${w.stats.length ? 'career record' : 'record (from video)'}</span></div>
+    <div class="tile"><b>${w.stats.length ? falls : '—'}</b><span>falls</span></div>
+    <div class="tile"><b>${w.videos}</b><span>matches on video</span></div>
+    <div class="tile"><b>${w.accolades.length}</b><span>honors</span></div>
+  </div>
+  ${w.accolades.length ? `<h2>Honors</h2><div>${w.accolades.map(a => `<a class="award" href="#/s/${enc(a.season?.id || '')}">🏅 ${esc(a.type)} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div>` : ''}
+  ${w.stats.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}` : ''}
+  <h2>Matches on video</h2>
+  ${w.matches.length ? [...bySeason].map(([sid, ms]) => `<h3 style="margin-top:14px">${DB.seasons.has(sid) ? sLink(DB.seasons.get(sid)) : esc(sid)} <span class="muted small">· ${ms.length}</span></h3>
+    <div class="list">${ms.map(m => matchRow(m).replace('<div class="row match"', `<div class="row match" ${m.id === hl ? 'id="hl" style="background:var(--gold-soft)"' : ''}`)).join('')}</div>`).join('')
+    : '<div class="card empty">No match videos tagged for this wrestler yet.</div>'}`;
+
+  if (w.stats.length) fillTable('ws', [
+    { k: 'season', h: 'Season', v: r => r.season?.start || 0, html: r => sLink(r.season), cls: 'lead' },
+    { k: 'wt', h: 'Wt', v: r => num(r.weight), html: r => esc(r.weight), num: 1 },
+    { k: 'rec', h: 'Record', v: r => r.won, html: r => record(r.won, r.lost, r.tied), num: 1 },
+    { k: 'falls', h: 'Falls', v: r => r.falls, num: 1 },
+    { k: 'td', h: 'TD', v: r => r.td, num: 1 },
+    { k: 'tp', h: 'Team Pts', v: r => r.tp, num: 1 },
+    { k: 'pts', h: 'Total Pts', v: r => r.pts, num: 1, cls: 'hide-m' },
+  ], w.stats);
+  if (hl) document.getElementById('hl')?.scrollIntoView({ block: 'center' });
+}
+
+function pageSeasons(params) {
+  const decades = [...new Set(DB.seasonList.map(s => decadeOf(s.start)))];
+  let dec = params.get('d') || '';
+  $app.innerHTML = `<h1>Seasons</h1><div class="chips" id="dec"><button class="chip" data-d="">All</button>${decades.map(d => `<button class="chip" data-d="${d}">${d}s</button>`).join('')}</div><div class="grid cols-2 cols-3" id="sl"></div>`;
+  const draw = () => {
+    const list = DB.seasonList.filter(s => !dec || decadeOf(s.start) === +dec).reverse();
+    document.getElementById('sl').innerHTML = list.map(s => {
+      const duals = s.events.filter(e => e.type === 'Dual' && e.level === 'Varsity');
+      const w = duals.filter(e => e.result === 'W').length, l = duals.filter(e => e.result === 'L').length, t = duals.filter(e => e.result === 'T').length;
+      const vids = s.events.reduce((n, e) => n + e.matches.length, 0);
+      return `<a class="card season-card" href="#/s/${enc(s.id)}"><div class="yr">${esc(s.id)}</div>
+        <div class="muted small">${esc(s.coach ? 'Coach ' + s.coach : '')}</div>
+        <div style="margin-top:6px">${s.dual ? esc(s.dual) : w + l + t ? `Duals ${record(w, l, t)}` : '<span class="muted">No results yet</span>'}</div>
+        <div class="muted small" style="margin-top:4px">${[s.events.length ? s.events.length + ' events' : '', vids ? '🎥 ' + vids + ' bouts' : '', s.accolades.length ? '🏅 ' + s.accolades.length : ''].filter(Boolean).join(' · ')}</div></a>`;
+    }).join('');
+    document.querySelectorAll('#dec .chip').forEach(c => c.classList.toggle('on', c.dataset.d === dec));
+    history.replaceState(null, '', `#/seasons${dec ? '?d=' + dec : ''}`);
+  };
+  document.getElementById('dec').onclick = e => { if (e.target.dataset.d !== undefined) { dec = e.target.dataset.d; draw(); } };
+  draw();
+}
+
+function pageSeason(id) {
+  const s = DB.seasons.get(id); if (!s) return notFound();
+  const i = DB.seasonList.indexOf(s), prev = DB.seasonList[i - 1], next = DB.seasonList[i + 1];
+  const levels = [...new Set(s.events.map(e => e.level))];
+  const honors = new Map(); for (const a of s.accolades) { if (!honors.has(a.type)) honors.set(a.type, []); honors.get(a.type).push(a.w); }
+  $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', esc(s.id))}
+  <h1>${esc(s.id)} Season</h1>
+  <div class="muted">${[s.team, s.coach ? 'Head coach ' + s.coach : '', s.assistants ? 'Assistants: ' + s.assistants : ''].filter(Boolean).map(esc).join(' · ')}</div>
+  ${s.photo ? `<img src="${esc(s.photo)}" alt="${esc(s.id)} team photo" style="width:100%;border-radius:var(--radius);margin-top:12px">` : ''}
+  <div class="tiles" style="margin-top:14px">
+    <div class="tile"><b>${esc(s.dual || (() => { const d = s.events.filter(e => e.type === 'Dual' && e.level === 'Varsity'); const c = o => d.filter(e => e.result === o).length; return c('W') + c('L') + c('T') ? record(c('W'), c('L'), c('T')) : '—'; })())}</b><span>dual record</span></div>
+    <div class="tile"><b>${esc(s.conf || '—')}</b><span>conference finish</span></div>
+    <div class="tile"><b>${s.events.length}</b><span>events</span></div>
+    <div class="tile"><b>${s.events.reduce((n, e) => n + e.matches.length, 0)}</b><span>bouts on video</span></div>
+  </div>
+  ${s.recap ? `<div class="card" style="margin-top:12px">${esc(s.recap)}</div>` : ''}
+  ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3>🏅 ${esc(t)}</h3>${ws.map(wLink).join(', ')}</div>`).join('')}</div>` : ''}
+  <h2>Schedule &amp; results</h2>
+  ${levels.length > 1 ? `<div class="chips" id="lv">${levels.map((l, j) => `<button class="chip ${j ? '' : 'on'}" data-l="${esc(l)}">${esc(l)}</button>`).join('')}</div>` : ''}
+  <div class="list" id="ev"></div>
+  ${s.stats.length ? `<h2>Individual stats</h2>${table('ss', [], [], 'won')}` : ''}
+  <div class="pager">${prev ? `<a class="btn ghost" href="#/s/${enc(prev.id)}">‹ ${esc(prev.id)}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/s/${enc(next.id)}">${esc(next.id)} ›</a>` : ''}</div>`;
+  const drawEv = lvl => { const ev = s.events.filter(e => !lvl || e.level === lvl); document.getElementById('ev').innerHTML = ev.map(eventRow).join('') || '<div class="empty">No events recorded.</div>'; };
+  drawEv(levels.length > 1 ? levels[0] : null);
+  const lv = document.getElementById('lv');
+  if (lv) lv.onclick = e => { if (!e.target.dataset.l) return; lv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); drawEv(e.target.dataset.l); };
+  if (s.stats.length) fillTable('ss', [
+    { k: 'name', h: 'Wrestler', v: r => r.w.name, html: r => wLink(r.w), cls: 'lead' },
+    { k: 'wt', h: 'Wt', v: r => num(r.weight), html: r => esc(r.weight), num: 1 },
+    { k: 'won', h: 'Record', v: r => r.won, html: r => record(r.won, r.lost, r.tied), num: 1 },
+    { k: 'falls', h: 'Falls', v: r => r.falls, num: 1 },
+    { k: 'td', h: 'TD', v: r => r.td, num: 1 },
+    { k: 'tp', h: 'Team Pts', v: r => r.tp, num: 1 },
+    { k: 'pts', h: 'Total', v: r => r.pts, num: 1, cls: 'hide-m' },
+  ], s.stats);
+}
+
+function pageEvent(id) {
+  const e = DB.events.get(id); if (!e) return notFound();
+  const d = e.date;
+  $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', sLink(e.season), esc(eTitle(e)))}
+  <h1>${esc(eTitle(e))}</h1>
+  <div class="muted">${[fmtDate(d), e.type === 'Dual' && e.name ? e.name : '', e.level, e.gender, e.host ? 'at ' + e.host : '', e.conf ? 'Conference' : ''].filter(Boolean).map(esc).join(' · ')}</div>
+  <div style="margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${eResult(e)} ${e.video ? watchBtn(e.video, 'Watch full meet') : ''}</div>
+  <h2>Bouts${e.matches.length ? ` <span class="muted small">· ${e.matches.length}</span>` : ''}</h2>
+  ${e.matches.length ? `<div class="list">${e.matches.map(m => matchRow(m, { showWrestler: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : '<div class="card empty">No individual bouts recorded for this event.</div>'}`;
+}
+
+function pageRecords(params) {
+  let tab = params.get('t') || 'season';
+  const boards = [
+    { k: 'won', h: 'Wins' }, { k: 'falls', h: 'Falls (pins)' }, { k: 'td', h: 'Takedowns' },
+    { k: 'tp', h: 'Team points' }, { k: 'pts', h: 'Total points' }, { k: 'nf', h: 'Near-fall points', f: s => s.nf2 * 2 + s.nf3 * 3 },
+    { k: 'esc', h: 'Escapes' }, { k: 'rev', h: 'Reversals' },
+  ];
+  const career = [...DB.wrestlers.values()].filter(w => w.stats.length).map(w => {
+    const sum = k => w.stats.reduce((n, s) => n + s[k], 0);
+    return { w, won: sum('won'), lost: sum('lost'), falls: sum('falls'), td: sum('td'), tp: sum('tp'), pts: sum('pts'), esc: sum('esc'), rev: sum('rev'), nf2: sum('nf2'), nf3: sum('nf3'), seasons: w.stats.length };
+  });
+  const allStats = DB.seasonList.flatMap(s => s.stats);
+  const top = (rows, b, n = 10) => rows.map(r => ({ r, v: b.f ? b.f(r) : r[b.k] })).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, n);
+  const pct = rows => rows.filter(r => r.won + r.lost >= 15).map(r => ({ r, v: r.won / (r.won + r.lost) })).sort((a, b) => b.v - a.v).slice(0, 10);
+
+  const draw = () => {
+    let body = '';
+    if (tab === 'honors') {
+      const types = new Map(); for (const s of DB.seasonList) for (const a of s.accolades) { if (!types.has(a.type)) types.set(a.type, []); types.get(a.type).push(a); }
+      const order = [...types.keys()].sort((a, b) => types.get(a).length - types.get(b).length);
+      body = `<div class="grid cols-2">${order.map(t => `<div class="card board"><h3>🏅 ${esc(t)} <span class="muted small">${types.get(t).length}</span></h3><ol>${types.get(t).slice().reverse().map(a =>
+        `<li><span class="who">${wLink(a.w)}</span><span class="muted small">${sLink(a.season)}</span></li>`).join('')}</ol></div>`).join('')}</div>`;
+    } else {
+      const rows = tab === 'season' ? allStats : career;
+      const label = x => tab === 'season' ? `${wLink(x.r.w)} <span class="muted small">${esc(x.r.season?.id || '')}</span>` : `${wLink(x.r.w)} <span class="muted small">${x.r.seasons} yr${x.r.seasons > 1 ? 's' : ''}</span>`;
+      const card = (title, list, fmt = v => v) => `<div class="card board"><h3>${title}</h3><ol>${list.map((x, i) => `<li><span class="rk">${i + 1}</span><span class="who">${label(x)}</span><span class="val">${fmt(x.v)}</span></li>`).join('') || '<li class="muted">No data</li>'}</ol></div>`;
+      body = `<div class="grid cols-2 cols-3">${boards.map(b => card(b.h, top(rows, b))).join('')}${card('Win % <span class="muted small">min 15 matches</span>', pct(rows), v => (v * 100).toFixed(1) + '%')}</div>
+        <p class="muted small" style="margin-top:14px">Based on ${allStats.length} season-stat lines from ${new Set(allStats.map(s => s.season?.id)).size} seasons. Seasons without stat sheets aren't included yet.</p>`;
+    }
+    document.getElementById('rb').innerHTML = body;
+    document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+    history.replaceState(null, '', '#/records?t=' + tab);
+  };
+  $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button></div><div id="rb"></div>`;
+  document.querySelector('.seg').onclick = e => { if (e.target.dataset.t) { tab = e.target.dataset.t; draw(); } };
+  draw();
+}
+
+function notFound() { $app.innerHTML = `<div class="card empty"><h2>Not found</h2><p>That page isn't in the archive.</p><a class="btn" href="#/">Go home</a></div>`; }
+
+/* ---------------- router ---------------- */
+function route() {
+  const raw = location.hash.slice(1) || '/';
+  const [path, qs] = raw.split('?'); const params = new URLSearchParams(qs || '');
+  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+  const section = parts[0] || 'home';
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active',
+    a.dataset.nav === section || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e'))));
+  const views = {
+    home: () => pageHome(), search: () => pageSearch(params), wrestlers: () => pageWrestlers(params), w: () => pageWrestler(parts[1], params),
+    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params),
+  };
+  (views[section] || notFound)();
+  const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && parseName(parts[1]).name, seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book' }[section];
+  document.title = (t ? t + ' · ' : '') + 'Niles West Wrestling Archive';
+}
+let lastPath = '';
+window.addEventListener('hashchange', () => {
+  const p = location.hash.split('?')[0];
+  route(); if (p !== lastPath && !location.hash.includes('m=')) window.scrollTo(0, 0); lastPath = p;
+});
+
+(async function init() {
+  try {
+    const names = Object.keys(TABS);
+    const got = await Promise.all(names.map(n => loadTab(TABS[n])));
+    const t = {}; names.forEach((n, i) => t[n] = parseCSV(got[i].text));
+    DB.live = got.every(g => g.live);
+    build(t);
+    lastPath = location.hash.split('?')[0];
+    route();
+  } catch (err) {
+    console.error(err);
+    $app.innerHTML = `<div class="card empty"><h2>Couldn't load the archive</h2><p>${esc(err.message)}</p><button class="btn" onclick="location.reload()">Try again</button></div>`;
+  }
+})();
