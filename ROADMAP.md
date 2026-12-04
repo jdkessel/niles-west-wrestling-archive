@@ -76,6 +76,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — **Sheet Batch 17**: In_Memoriam Art Zygmun (1982) Died = November 27, 1993 (early Saturday of Thanksgiving weekend, per Chicago Tribune Dec 1, 1993). No cause shown on site.
 - 2026-12-04 — **Sheet Batch 16 applied**: In_Memoriam dates + obituary links for Charles Anderson (April 8, 1934 – February 18, 2026) and Bill Richardson (March 25, 1945 – April 10, 2020); no Tribute lines (John: "let the page tell the story"). New **Links** tab (gid 777000002: Name, Label, URL, Notes), first row = Anderson NWHOF Lifetime Service 2003. Site shows Links as buttons on wrestler/coach pages; " · " before Obituary; "1 event" plural fix. v=27.
 - 2026-12-04 — Small grey "In memoriam" tag next to the name in search results and wrestler/coach lists. v=26.
 - 2026-12-04 — **Sheet Batch 15 + site: In memoriam.** New tab `In_Memoriam` (gid 777000001; columns Name, Role, Died, Tribute, Link, Source) with 5 wrestlers + 3 coaches. Site: quiet "In memoriam" note on their wrestler/coach pages (shows Died / Tribute / Obituary link when filled in), new #/memoriam page linked from Record Book + footer. Snapshot data/In_Memoriam.csv added. v=25.
