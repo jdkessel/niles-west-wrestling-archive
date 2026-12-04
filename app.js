@@ -94,6 +94,7 @@ document.addEventListener('click', ev => {
 const fbLink = (text = 'Facebook group') => `<a href="${FB_GROUP}" target="_blank" rel="noopener">${text}</a>`;
 const contactFoot = () => `<div class="footer contact">Questions, corrections, photos or old results? ${mailLink('Email the archive', 'Niles West Wrestling Archive')} · Join the ${fbLink('Niles West wrestling Facebook group')}${DB.memoriam?.length ? ' · <a href="#/memoriam">In memoriam</a>' : ''}</div>`;
 
+const memTag = mem => mem ? ' <span class="mem-tag">In memoriam</span>' : '';
 const memLine = mem => !mem ? '' : `<div class="memoriam"><b>In memoriam</b>${mem.died ? ` · ${esc(mem.died)}` : ''}${mem.tribute ? `<div>${esc(mem.tribute)}</div>` : ''}${mem.link ? `<a href="${esc(mem.link)}" target="_blank" rel="noopener">Obituary</a>` : ''}</div>`;
 
 /* ---------------- data model ---------------- */
@@ -275,7 +276,7 @@ const cLink = name => name && DB.coaches.has(name.trim()) ? `<a href="#/c/${enc(
 function coachRow(c) {
   const role = c.head.length ? `Head coach · ${spans(c.head)} · ${c.head.length} season${c.head.length > 1 ? 's' : ''}` : `Assistant coach · ${spans(c.asst)}`;
   return `<a class="row" href="#/c/${enc(c.name)}"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div>
-    <div class="main"><div class="title">${esc(c.name)}</div><div class="sub">${esc(role)}</div></div>${CHEV}</a>`;
+    <div class="main"><div class="title">${esc(c.name)}${memTag(c.memorial)}</div><div class="sub">${esc(role)}</div></div>${CHEV}</a>`;
 }
 
 /* School year from class year + season: Class of 1998 in 1997-98 = Sr, 1996-97 = Jr … */
@@ -400,7 +401,7 @@ function renderResults(r) {
 }
 function wrestlerRow(w) {
   const bits = [w.cls ? `Class of ${w.cls}` : '', w.stats.length ? `${record(w.won, w.lost, w.tied)} career` : '', w.bouts ? `${w.bouts} match${w.bouts > 1 ? 'es' : ''}` : '', w.accolades.length ? `🏅 ${w.accolades.length}` : ''].filter(Boolean).join(' · ');
-  return `<a class="row" href="#/w/${enc(w.key)}"><div class="avatar">${esc(initials(w.name))}</div><div class="main"><div class="title">${esc(w.name)}</div><div class="sub">${bits}</div></div>${CHEV}</a>`;
+  return `<a class="row" href="#/w/${enc(w.key)}"><div class="avatar">${esc(initials(w.name))}</div><div class="main"><div class="title">${esc(w.name)}${memTag(w.memorial)}</div><div class="sub">${bits}</div></div>${CHEV}</a>`;
 }
 function eventRow(e) {
   const d = e.date;

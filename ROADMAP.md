@@ -74,6 +74,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — Small grey "In memoriam" tag next to the name in search results and wrestler/coach lists. v=26.
 - 2026-12-04 — **Sheet Batch 15 + site: In memoriam.** New tab `In_Memoriam` (gid 777000001; columns Name, Role, Died, Tribute, Link, Source) with 5 wrestlers + 3 coaches. Site: quiet "In memoriam" note on their wrestler/coach pages (shows Died / Tribute / Obituary link when filled in), new #/memoriam page linked from Record Book + footer. Snapshot data/In_Memoriam.csv added. v=25.
 - 2026-12-04 — **Phone search**: keyboard shows a blue **Search** key (enterkeyhint); tapping it closes the keyboard and scrolls to results; tapping the box slides it up under the top bar; the home stats tiles hide while searching so results start right under the box. Also turned off autocorrect/autocapitalize on the search box. v=24.
 - 2026-12-04 — **Contact links**: footer on every page (Email the archive · Facebook group); Help identify page points to the Facebook group and each clip has an "✉️ I know who this is" email link pre-filled with match #, meet, date and video link; wrestler pages have "Send a correction, record or photo". v=23.
