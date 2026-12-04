@@ -31,3 +31,15 @@ In this folder run `python -m http.server 8765`, then open http://localhost:8765
 ## After changing app.js or style.css
 Bump the `?v=` number on the two links in `index.html` (e.g. `?v=3` → `?v=4`) so phones load the new version instead of a cached copy.
 (Changes to the Google Sheet don't need this.)
+
+## Domain & keeping the site alive (for whoever maintains this next)
+
+- **Address:** https://nileswestwrestlingarchive.com (the old https://jdkessel.github.io/niles-west-wrestling-archive/ forwards there automatically).
+- **Domain registrar:** Porkbun, account under the archive Gmail (NWWrestlingArchive). Bought 2026-12-04; **auto-renew is ON** (~$12/year). Expires 2027-12-04 unless renewed.
+- **Hosting:** free on GitHub Pages from this repo (`main` branch, root). The `CNAME` file holds the domain name.
+- **DNS at Porkbun:** four `A` records for the root domain → 185.199.108.153, .109.153, .110.153, .111.153 (GitHub Pages); `CNAME www` → jdkessel.github.io; MX/TXT records are Porkbun's free email forwarding.
+- **Data:** everything lives in the Google Sheet "Niles West Wrestling Archive" (owned by the archive Gmail). The site reads its published CSVs live; snapshot copies are in `data/`.
+
+**If the domain is ever lost or stops renewing:** delete the `CNAME` file in this repo (and clear the custom domain in the repo's Settings → Pages). The site will come back at the github.io address within minutes.
+
+**To hand the archive to someone new:** give them access to the archive Gmail (which owns the Sheet and the Porkbun account), and add them as a collaborator on this GitHub repo — or transfer the repo to them.
