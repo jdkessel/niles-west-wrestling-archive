@@ -177,3 +177,6 @@ table.rt{width:100%;border-collapse:collapse;font-size:.92rem}
 .mob-only{display:none}
 @media (max-width:640px){.mob-only{display:block}.desk-only{display:none}}
 .lvl{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.03em;padding:1px 6px;border-radius:6px;background:#e8eefc;color:#2b4a9b;vertical-align:2px;margin-left:4px}
+
+.row .sub.ev a{color:var(--muted);text-decoration:none}
+.row .sub.ev a:hover{text-decoration:underline;color:var(--accent,inherit)}

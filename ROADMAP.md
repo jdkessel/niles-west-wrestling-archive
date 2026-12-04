@@ -72,6 +72,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — Bout lists across meets (search "Bouts vs. these schools", Opposing wrestlers, Head-to-head school pages, Moments) now show a linked line saying which meet: "🏆 IHSA State Tournament @ University Of Illinois" or "Dual meet". v=21.
 - 2026-12-04 — **Sheet Batch 14 applied**: Match 2113 (2001-01-13 Mahomet-Seymour, clip 0:00 "Gould?") → `Jack Gould (2004)` (only Gould on the 2000-01 team; Roster Status still Check Spelling until John watches); empty `Gould` Roster row deleted.
 - 2026-12-04 — Season_Stats 1965-66 `C Friedman ()` → `Chuck Friedman ()` (John confirmed: same season, 138 lbs, matches Accolades + Match 2318). **Data check now clean (0 items).** **Batch 13:** Chuck = Class of 1966 (yearbook: Charles) — Roster ClassOf + Career Note set; Season_Stats, Accolades, Match 2318 → `Chuck Friedman (1966)`.
 - 2026-12-04 — **Sheet Batch 12 applied**: 16 Season_Stats rows for 2002-03 → 2007-08 state qualifiers (Season_Stats rows 396-411; W-L-T only). Stephen Robertson 45-1 (2007-08) is the new single-season wins high; Marty Gould career 127-17. Non-qualifier teammates 2002+ still have no stats.
