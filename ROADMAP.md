@@ -12,7 +12,7 @@ _Last updated: 2026-12-03_
 Answer any time, in any order — even a one-word reply helps.
 
 1. **Sheet cleanup method:** connect the Google Sheets connector so Claude can fix the Sheet directly, or get step-by-step instructions to do it yourself?
-2. **Possible same person:** Karem / Kerem Korkmaz — John to watch & confirm: [Match 138, 12/11/1992 vs Waukegan](https://www.youtube.com/watch?v=phvp2B8n29c&t=1900) ("Karem Korkmaz?") and [Match 157, 12/17/1992 vs Deerfield](https://www.youtube.com/watch?v=dq7t34uHqng&t=429) ("Kerem Korkmaz"). Also: who is `R, Lee,` (Accolades)? Is `C Friedman` = Chuck Friedman?
+2. **Possible same person:** Who is `R, Lee,` (Accolades)? Is `C Friedman` = Chuck Friedman?
 3. **Duplicate Event IDs on Jan 1 placeholder dates:** do you know real dates for any of them, or just add `-2` suffixes? Are the two 1981 Notre Dame rows the same meet entered twice?
 4. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
 5. **Custom domain** (e.g. nileswestwrestling.com, ~$12/yr)? Want one?
@@ -22,6 +22,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- Karem / Kerem Korkmaz are probably the same person (John watched the videos) → merge into `Kerem Korkmaz`.
 - Robert Herkert 1961-62: 29-0 is correct — and he was a **state champion** (not yet in Accolades).
 - John is connecting the Google Sheets connector. **Rule: Claude lists every Sheet change and waits for approval before editing.**
 - Data convention: **blank = not recorded, 0 = actually zero.** Type 0 only when it really was zero (e.g. a truly undefeated season).
@@ -32,7 +33,8 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] Sheet changes Batch 1 (mechanical fixes) — waiting for approval
+- [ ] Sheet changes Batch 1 — **APPROVED** (#1–4, #6; #5 Robert Mueller pending John's look at the evidence). Waiting on: Sheets connector + edit link.
+- [ ] Batch 2 adds: merge Korkmaz — Match_ID 138 `Karem Korkmaz? ()` → `Kerem Korkmaz ()`, delete Roster row `Karem Korkmaz?` (needs approval)
 - [ ] John: add "New archive →" link/banner to the Google Site home page
 - [ ] Data cleanup Priority 1: fix 13 broken YouTube links; make 17 Event IDs unique
 - [ ] Data cleanup Priority 2: name consistency + Roster dropdowns (see DATA_CLEANUP.md)
