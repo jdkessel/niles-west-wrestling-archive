@@ -12,7 +12,7 @@ _Last updated: 2026-12-03_
 Answer any time, in any order — even a one-word reply helps.
 
 1. **Sheet cleanup method:** connect the Google Sheets connector so Claude can fix the Sheet directly, or get step-by-step instructions to do it yourself?
-2. **Possible same person:** Who is `R, Lee,` (Accolades)?
+2. **Possible same person:** Who is `R Lee` (1964-65 All-Conference, 95 lbs)? John to check Ancestry yearbooks when they load.
 4. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
 5. **Custom domain** (e.g. nileswestwrestling.com, ~$12/yr)? Want one?
 6. **Girls wrestling:** BoysOrGirls is blank everywhere — is there girls data coming, or drop the column?
@@ -50,7 +50,6 @@ Answer any time, in any order — even a one-word reply helps.
   - Early-80s Season_Stats vs IHSA-derived final records (1985-86 on all match): Sylvan 80-81 33-6 vs 35-6; Kahan 80-81 24-11 vs 27-12; McManamon 80-81 31-7 vs 31-6; Zygmun 80-81 34-7 vs 35-7, 81-82 35 wins vs 36-5-1; LaManna 81-82 23-7 vs 21-7, 82-83 10-1 vs 9-2-1; McCarthy 82-83 39-4 vs 38-4-1; Bravos 84-85 31-14 vs 31-13.
   - DiBasilio 1998-99 Season_Stats 27-12 = his entering record; IHSA final 27-14. Kolovic 2001-02 29-18 vs IHSA 29-17.
   - Season_Stats wins vs IHSA final record (maybe a team dual after state?): Rick Van Roeyen 1981-82 (40 vs IHSA 39-5), Bill LaManna 1983-84 (41 vs 40-3), Matt Unterberger 1984-85 (37-6 vs 35-6-2).
-  - Clip Match 2227 (2003-01-04 Loyola) is "NW Wrestler Thomas Maddex?" — probably Tommy Maddex (2005)? Confirm, then relink.
   - 1985-86 best guesses (from John's old web page order): Lake Zurich, Grant 28-33, Dundee-Crown = 12-7-85 Glenbrook North Tournament; East Moline = 1-18-86 Fenton triple dual; Grant 20-38 = 1-25-86 at Grant with Holy Cross. Confirm in Chicago Tribune archive.
   - Real dates for Jan 1 placeholder events; second "varsity" duals (see below) — Skokie library, summer 2027.
 - [ ] Optional: mine IHSA District/Sectional results? (IHSA archive has state only.)
@@ -72,6 +71,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — Match 2227 (2003-01-04 Loyola, clip 19:18) → `Tommy Maddex (2005)`, Verified (John watched it). Roster row `NW Wrestler Thomas Maddex?` now unused.
 - 2026-12-04 — Events: 28 State hosts "University Of Illinois" → "University of Illinois".
 - 2026-12-04 — Bout lists across meets (search "Bouts vs. these schools", Opposing wrestlers, Head-to-head school pages, Moments) now show a linked line saying which meet: "🏆 IHSA State Tournament @ University Of Illinois" or "Dual meet". v=21.
 - 2026-12-04 — **Sheet Batch 14 applied**: Match 2113 (2001-01-13 Mahomet-Seymour, clip 0:00 "Gould?") → `Jack Gould (2004)` (only Gould on the 2000-01 team; Roster Status still Check Spelling until John watches); empty `Gould` Roster row deleted.
