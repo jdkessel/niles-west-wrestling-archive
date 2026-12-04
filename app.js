@@ -243,7 +243,7 @@ function pageHome() {
   $app.innerHTML = `
   <section class="hero">
     <h1>Niles West Wrestling</h1>
-    <p>Seasons, wrestlers, results and match video — everything we've collected since ${esc(first)}.</p>
+    <p>Preserving Niles West wrestling history — results, stats and video since ${esc(first)}.</p>
     ${searchBox()}
     <div class="stats-row">
       <div class="stat"><b>${DB.seasonList.length}</b><span>seasons</span></div>
