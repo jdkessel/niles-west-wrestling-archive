@@ -266,7 +266,8 @@ const honorIcon = t => /champion/i.test(t) ? '🏆' : isState(t) ? '🥇' : '�
 const wLink = w => w ? `<a href="#/w/${enc(w.key)}">${esc(w.name)}</a>` : '';
 const sLink = s => s ? `<a href="#/s/${enc(s.id)}">${esc(s.id)}</a>` : '';
 const TOURN_ALIAS = { 'Bulldog Invitational': 'Mahomet-Seymour Bulldog Invitational', 'Mahomet Seymour Tournament': 'Mahomet-Seymour Bulldog Invitational',
-  'Bob Moore - Prettyman Tournament': 'Bob Moore Invitational', 'Glenbrook North': 'Glenbrook North Tournament', 'Niles West': 'Niles West Tournament' };
+  'Bob Moore - Prettyman Tournament': 'Bob Moore Invitational', 'Glenbrook North': 'Glenbrook North Tournament', 'Niles West': 'Niles West Tournament',
+  'Glenbrook South Tournament': 'Rus Erb Tournament', 'Rus Erb Memorial Tournament': 'Rus Erb Tournament' };
 const tournKey = n => TOURN_ALIAS[n.trim()] || n.trim();
 const oppName = n => (n || '').replace(/\s+High School$/i, '');
 const oLink = n => DB.opps?.has(n) ? `<a href="#/o/${enc(n)}">${esc(oppName(n))}</a>` : esc(oppName(n));

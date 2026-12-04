@@ -21,6 +21,11 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- State history from IHSA brackets: 1961-62 → 1989-90 = 33 qualifier entries; 1980-81 → 1989-90 had qualifiers 10 straight years (23 entries). Drought 1990-91 → 1995-96. New streak 1996-97 → 2009-10 (14 straight years); best year 2002-03 with 5.
+- "Glenbrook South Tournament" = Rus Erb Tournament (same event, name varies).
+- Fill blank Season_Stats W/L/T from IHSA final records ("closer than nothing"); don't overwrite existing numbers without asking.
+- Archive now extends past 2003 for state results (through 2007-08). John stopped tracking ~2003; build more now.
+- Steve Brown () is the right Steve Brown; bracket "Ed Nutting" = Eric Nutting (1986).
 - Kerem Korkmaz = Class of 1996.
 - Erik Hildebrandt (1996) is spelled with a **k**.
 - 1980-81: two real duals vs Notre Dame. 1982-83: two real duals vs Glenbrook North (GBN hosted a dual-team tournament). Other same-school pairs unknown → library research.
@@ -39,9 +44,12 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] **Sheet Batch 6 (awaiting OK) — 43 state Accolades from IHSA brackets (1962-63 → 2002-03).** Details in chat 2026-12-04. Questions: two `Steve Brown ()` Roster rows; bracket says "Ed Nutting" vs Roster "Eric Nutting"; Season_Stats wins differ from IHSA final record for Van Roeyen 81-82, LaManna 83-84, Unterberger 84-85.
+- [ ] 🔎 **Research list (John):**
+  - Season_Stats wins vs IHSA final record (maybe a team dual after state?): Rick Van Roeyen 1981-82 (40 vs IHSA 39-5), Bill LaManna 1983-84 (41 vs 40-3), Matt Unterberger 1984-85 (37-6 vs 35-6-2).
+  - Clip Match 2227 (2003-01-04 Loyola) is "NW Wrestler Thomas Maddex?" — probably Tommy Maddex (2005)? Confirm, then relink.
+  - Roster row `Gould ()` — who is it?
+  - Real dates for Jan 1 placeholder events; second "varsity" duals (see below) — Skokie library, summer 2027.
 - [ ] Optional after Batch 6: add state bouts for every qualifier (like the Porters) and fill blank losses from IHSA final records.
-- [ ] Post-2003 NW state entries (outside archive years, for later): 2004 Marc Klein, Marty Gould 5th, Jack Gould, Lewis Hutchison; 2005 Marty Gould 3rd, Lewis Hutchison, Tommy Maddex; 2006 David Robertson; 2007 David Gould; 2008 Stephen Robertson 2nd, David Gould; 2009 Jamal Johnson; 2010 Ben Rosen; 2013 Vaughn Monreal-Berner 6th; 2014 Isaac Reinemann.
 - [ ] 🔎 **Research (summer 2027, Skokie library — local newspapers, library computers only):** were these second "varsity" duals real or JV/Frosh-Soph? 1983-84 Grant, 1983-84 Maine East (W 28-27 / L 25-26), 1984-85 Lake Forest, 1984-85 Loyola, 1985-86 Grant, 1987-88 Wheeling, 1988-12-10 Palatine (same date & host). Also look for printed schedules → real dates for the Jan 1 placeholders. Yearbook & Chicago Tribune already checked — no answer.
 - [ ] John: add "New archive →" link/banner to the Google Site home page
 - [ ] Data cleanup Priority 1: fix 13 broken YouTube links; make 17 Event IDs unique
@@ -59,6 +67,8 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — **Sheet Batch 6 applied**: 43 state Accolades 1962-63 → 2002-03 + 11 for 2003-04 → 2007-08 (58 state rows total); Roster + Lewis Hutchison (2005), Tommy Maddex (2005), David Robertson (2008), David Gould (2008), Stephen Robertson (2011); blank records filled from IHSA finals: Gilbert 1969-70 25-4-1, Frazee 1973-74 18-2-0, Bob Porter 1975-76 32-4-0, Bill Porter 1975-76 31-2-2, Tadelman 1989-90 40-3-0.
+- 2026-12-04 — Tournaments: Glenbrook South Tournament merged into Rus Erb (14 seasons).
 - 2026-12-04 — **Tournaments page** (#/t, home tile, Record Book tab, search): every tournament grouped by name with NW finish each year; event pages link to "every year of" that tournament. Merged names: Bulldog Invitational + Mahomet Seymour Tournament; Bob Moore + Bob Moore-Prettyman.
 - 2026-12-04 — Mined all 55 IHSA state brackets 1960-2014 for Niles West (Niles (West) / Skokie (Niles West)).
 - 2026-12-03 — Site: wrestler pages list **all** recorded matches (not just ones with video) with a "N on video" count; JV / Frosh / Soph tag on match rows; head-to-head and search include bouts without video.
