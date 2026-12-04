@@ -14,6 +14,7 @@ const TABS = {
   memoriam:  { gid: 777000001,  file: 'In_Memoriam.csv' },
   links:     { gid: 777000002,  file: 'Links.csv' },
   staff:     { gid: 777000003,  file: 'Assistant_Coaches.csv' },
+  standings: { gid: 777000004,  file: 'Conference_Standings.csv' },
 };
 
 /* ---------------- helpers ---------------- */
@@ -97,6 +98,7 @@ const fbLink = (text = 'Facebook group') => `<a href="${FB_GROUP}" target="_blan
 const contactFoot = () => `<div class="footer contact">Questions, corrections, photos or old results? ${mailLink('Email the archive', 'Niles West Wrestling Archive')} · Join the ${fbLink('Niles West wrestling Facebook group')}${DB.memoriam?.length ? ' · <a href="#/memoriam">In memoriam</a>' : ''}</div>`;
 
 const linkBtns = links => links?.length ? `<div class="plinks">${links.map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : '';
+const confShort = n => (n || '').replace(/^Central Suburban League\s*-\s*(\w+) Division$/i, 'CSL $1');
 const memTag = mem => mem ? ' <span class="mem-tag">In memoriam</span>' : '';
 const memLine = mem => !mem ? '' : `<div class="memoriam"><b>In memoriam</b>${mem.died ? ` · ${esc(mem.died)}` : ''}${mem.tribute ? `<div>${esc(mem.tribute)}</div>` : ''}${mem.link ? ` · <a href="${esc(mem.link)}" target="_blank" rel="noopener">Obituary</a>` : ''}</div>`;
 
@@ -259,6 +261,25 @@ function build(t) {
   for (const c of DB.coaches.values()) {
     const r = c.head.map(seasonDual).reduce((t, d) => ({ w: t.w + d.w, l: t.l + d.l, t: t.t + d.t, n: t.n + (d.w + d.l + d.t ? 1 : 0) }), { w: 0, l: 0, t: 0, n: 0 });
     c.rec = r;
+  }
+  // Conference_Standings tab: who was in the conference each season and (when known) their conference W-L-T.
+  // Niles West's own conference record falls back to the Events "Conference" flags when the standings are blank.
+  for (const r of t.standings || []) {
+    const s = S(r['Season']), school = (r['School'] || '').trim(); if (!s || !school) continue;
+    s.confName = (r['Conference'] || '').trim() || s.confName;
+    (s.standings ||= []).push({ school, city: (r['City'] || '').trim(), w: nz(r['Won']), l: nz(r['Lost']), t: nz(r['Tied']) });
+  }
+  for (const s of DB.seasonList) {
+    const nw = s.standings?.find(x => x.school === 'Niles West');
+    const flagged = s.events.filter(e => e.conf && e.type === 'Dual' && e.level === 'Varsity' && /^[WLT]$/.test(e.result));
+    const cnt = o => flagged.filter(e => e.result === o).length;
+    s.confRec = nw && nw.w != null && nw.l != null ? { w: nw.w, l: nw.l, t: nw.t || 0 } : flagged.length ? { w: cnt('W'), l: cnt('L'), t: cnt('T') } : null;
+    if (s.standings) {
+      const pct = x => (x.w + (x.t || 0) / 2) / ((x.w + x.l + (x.t || 0)) || 1);
+      const full = s.standings.every(x => x.w != null && x.l != null);
+      s.standings.sort((a, b) => (b.w ?? -1) - (a.w ?? -1) || (a.l ?? 99) - (b.l ?? 99) || a.school.localeCompare(b.school));
+      if (full && nw) s.confPlace = 1 + s.standings.filter(x => pct(x) > pct(nw)).length;
+    }
   }
   // In memoriam: only people John has confirmed. Wrestlers by Search Name, coaches by their Season_Summaries name.
   DB.memoriam = [];
@@ -612,12 +633,17 @@ function pageSeason(id) {
   ${s.photo ? `<img src="${esc(s.photo)}" alt="${esc(s.id)} team photo" style="width:100%;border-radius:var(--radius);margin-top:12px">` : ''}
   <div class="tiles" style="margin-top:14px">
     <div class="tile"><b>${esc(s.dual || (() => { const d = s.events.filter(e => e.type === 'Dual' && e.level === 'Varsity'); const c = o => d.filter(e => e.result === o).length; return c('W') + c('L') + c('T') ? record(c('W'), c('L'), c('T')) : '—'; })())}</b><span>dual record</span></div>
-    <div class="tile"><b>${esc(s.conf || '—')}</b><span>conference finish</span></div>
+    <div class="tile"><b>${esc(s.conf || (s.confPlace ? `${ordinal(s.confPlace)} of ${s.standings.length}` : s.confRec ? record(s.confRec.w, s.confRec.l, s.confRec.t) : '—'))}</b><span>${s.confPlace || s.conf ? 'conference finish' : s.confRec ? 'conference record' : 'conference finish'}${s.confName ? ' · ' + esc(confShort(s.confName)) : ''}${s.confPlace && s.confRec ? ' · ' + record(s.confRec.w, s.confRec.l, s.confRec.t) : ''}</span></div>
     <div class="tile"><b>${s.events.length}</b><span>events</span></div>
     <div class="tile"><b>${s.events.reduce((n, e) => n + e.matches.length, 0)}</b><span>bouts recorded</span></div>
   </div>
   ${s.recap ? `<div class="card" style="margin-top:12px">${esc(s.recap)}</div>` : ''}
   ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3>${honorIcon(t)} ${esc(t)}</h3>${ws.map(x => wLink(x) + (schoolYr(x, s) ? ` <span class="muted small">${schoolYr(x, s)}</span>` : '')).join(', ')}</div>`).join('')}</div>` : ''}
+  ${s.standings?.length > 1 ? `<h2>Conference · ${esc(s.confName || '')}</h2>${s.standings.some(x => x.w != null) ? `<div class="list">${s.standings.map(x => {
+      const nwRow = x.school === 'Niles West', rec = nwRow && s.confRec ? s.confRec : x;
+      const name = DB.opps.has(x.school) ? `<a href="#/o/${enc(x.school)}">${esc(x.school)}</a>` : esc(x.school);
+      return `<div class="row"${nwRow ? ' style="background:var(--gold-soft)"' : ''}><div class="main"><div class="title">${nwRow ? '<b>Niles West</b>' : name}</div><div class="sub">${esc(x.city || '')}</div></div><b>${rec.w != null ? record(rec.w, rec.l, rec.t || 0) : '<span class="muted">—</span>'}</b></div>`; }).join('')}</div>`
+    : `<p class="muted">Members: ${s.standings.map(x => x.school === 'Niles West' ? '<b>Niles West</b>' : DB.opps.has(x.school) ? `<a href="#/o/${enc(x.school)}">${esc(x.school)}</a>` : esc(x.school)).join(', ')}${s.confRec ? ` · Niles West ${record(s.confRec.w, s.confRec.l, s.confRec.t)} in conference duals` : ''}</p>`}` : ''}
   <h2>Schedule &amp; results</h2>
   ${levels.length > 1 ? `<div class="chips" id="lv">${levels.map((l, j) => `<button class="chip ${j ? '' : 'on'}" data-l="${esc(l)}">${esc(l)}</button>`).join('')}</div>` : ''}
   <div class="list" id="ev"></div>
