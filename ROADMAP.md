@@ -53,7 +53,7 @@ Answer any time, in any order — even a one-word reply helps.
   - Roster row `Gould ()` — who is it?
   - 1985-86 best guesses (from John's old web page order): Lake Zurich, Grant 28-33, Dundee-Crown = 12-7-85 Glenbrook North Tournament; East Moline = 1-18-86 Fenton triple dual; Grant 20-38 = 1-25-86 at Grant with Holy Cross. Confirm in Chicago Tribune archive.
   - Real dates for Jan 1 placeholder events; second "varsity" duals (see below) — Skokie library, summer 2027.
-- [ ] **State bouts, next: 2004-08** (Klein, M. Gould, J. Gould, Hutchison, Maddex, D. Robertson, D. Gould, S. Robertson). Optional: 2002-03 Season_Stats rows from IHSA (Klein 27-11, M. Gould 27-6, J. Gould 39-6, Alzate 34-9, Kolovic 33-4).
+- [ ] **Sheet Batch 11 (awaiting OK): 2004-08 state bouts** — 32 bouts (11 entries) + 5 new State events (2004-02-20, 2005-02-18, 2006-02-17, 2007-02-16, 2008-02-15). Optional: Season_Stats rows for 2002-03 → 2007-08 qualifiers from IHSA-derived final records.
 - [ ] Optional after Batch 6: add state bouts for every qualifier (like the Porters) and fill blank losses from IHSA final records.
 - [ ] 🔎 **Research (summer 2027, Skokie library — local newspapers, library computers only):** were these second "varsity" duals real or JV/Frosh-Soph? 1983-84 Grant, 1983-84 Maine East (W 28-27 / L 25-26), 1984-85 Lake Forest, 1984-85 Loyola, 1985-86 Grant, 1987-88 Wheeling, 1988-12-10 Palatine (same date & host). Also look for printed schedules → real dates for the Jan 1 placeholders. Yearbook & Chicago Tribune already checked — no answer.
 - [ ] John: add "New archive →" link/banner to the Google Site home page
