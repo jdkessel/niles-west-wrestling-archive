@@ -179,6 +179,7 @@ function table(id, cols, rows, sortKey, dir = 'desc') {
 }
 function fillTable(id, cols, rows) {
   const tb = document.getElementById(id); if (!tb) return;
+  tb.querySelector('thead tr').innerHTML = cols.map(c => `<th class="${c.num ? 'num' : ''} ${c.cls === 'hide-m' ? 'hide-m' : ''}" data-k="${c.k}">${c.h}</th>`).join('');
   const draw = () => {
     const k = tb.dataset.sort, dir = tb.dataset.dir === 'asc' ? 1 : -1, col = cols.find(c => c.k === k);
     const sorted = [...rows].sort((a, b) => { const x = col.v(a), y = col.v(b); return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir; });
