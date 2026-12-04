@@ -17,6 +17,8 @@ const TABS = {
 const $app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const num = x => { const v = parseFloat(String(x).replace(/,/g, '')); return isNaN(v) ? 0 : v; };
+const nz = x => String(x ?? '').trim() === '' ? null : num(x);   // blank cell = unknown (null), not 0
+const sumN = (arr, k) => { const v = arr.map(o => o[k]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
 const enc = s => encodeURIComponent(s);
 const initials = n => n.split(/\s+/).filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -145,9 +147,9 @@ function build(t) {
   }
   for (const r of t.stats) {
     const w = W(canon(r['Wrestler'], 'Season_Stats')); const s = S(r['Season']); if (!w) continue;
-    const st = { w, season: s, weight: r['Weight'], level: r['Level'], grade: r['Grade'], won: num(r['Won']), lost: num(r['Lost']), tied: num(r['Tied']),
-      tp: num(r['Team Points']), falls: num(r['Falls']), ftd: num(r['First Takedown']), td: num(r['Takedowns']), esc: num(r['Escapes']), rev: num(r['Reverses']),
-      nf2: num(r['2-point Near Falls']), nf3: num(r['3-point Near Falls']), pts: num(r['Total Points']) };
+    const st = { w, season: s, weight: r['Weight'], level: r['Level'], grade: r['Grade'], won: nz(r['Won']), lost: nz(r['Lost']), tied: nz(r['Tied']),
+      tp: nz(r['Team Points']), falls: nz(r['Falls']), ftd: nz(r['First Takedown']), td: nz(r['Takedowns']), esc: nz(r['Escapes']), rev: nz(r['Reverses']),
+      nf2: nz(r['2-point Near Falls']), nf3: nz(r['3-point Near Falls']), pts: nz(r['Total Points']) };
     w.stats.push(st); if (s) s.stats.push(st);
   }
   for (const r of t.accolades) {
@@ -162,7 +164,8 @@ function build(t) {
     w.matches.sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0) || a.id - b.id);
     w.stats.sort((a, b) => (a.season?.start || 0) - (b.season?.start || 0));
     w.accolades.sort((a, b) => (a.season?.start || 0) - (b.season?.start || 0));
-    w.won = w.stats.reduce((n, s) => n + s.won, 0); w.lost = w.stats.reduce((n, s) => n + s.lost, 0); w.tied = w.stats.reduce((n, s) => n + s.tied, 0);
+    w.won = sumN(w.stats, 'won'); w.lost = sumN(w.stats, 'lost'); w.tied = sumN(w.stats, 'tied');
+    w.recIncomplete = w.stats.some(s => s.won == null || s.lost == null);
     w.videos = w.matches.filter(m => m.video?.url).length;
   }
   DB.seasonList = [...DB.seasons.values()].sort((a, b) => a.start - b.start);
@@ -221,7 +224,7 @@ function eResult(e) {
   return '';
 }
 const ordinal = p => { const n = parseInt(p); if (!n) return p; const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
-const record = (w, l, t) => `${w}-${l}${t ? '-' + t : ''}`;
+const record = (w, l, t) => `${w ?? '?'}-${l ?? '?'}${t ? '-' + t : ''}`;   // '?' = not recorded
 const decadeOf = y => y ? Math.floor(y / 10) * 10 : 0;
 function crumbs(...parts) { return `<div class="crumbs">${parts.join(' › ')}</div>`; }
 
@@ -251,9 +254,9 @@ function fillTable(id, cols, rows) {
   tb.querySelector('thead tr').innerHTML = cols.map(c => `<th class="${c.num ? 'num' : ''} ${c.cls === 'hide-m' ? 'hide-m' : ''}" data-k="${c.k}">${c.h}</th>`).join('');
   const draw = () => {
     const k = tb.dataset.sort, dir = tb.dataset.dir === 'asc' ? 1 : -1, col = cols.find(c => c.k === k);
-    const sorted = [...rows].sort((a, b) => { const x = col.v(a), y = col.v(b); return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir; });
+    const sorted = [...rows].sort((a, b) => { const x = col.v(a), y = col.v(b); if (x == null || y == null) return (x == null) - (y == null); return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir; });
     tb.querySelectorAll('th').forEach(th => th.dataset.k === k ? th.dataset.dir = tb.dataset.dir : delete th.dataset.dir);
-    tb.querySelector('tbody').innerHTML = sorted.map(r => `<tr>${cols.map(c => `<td class="${c.num ? 'num' : ''} ${c.cls || ''}" data-label="${c.h}">${c.html ? c.html(r) : esc(c.v(r))}</td>`).join('')}</tr>`).join('');
+    tb.querySelector('tbody').innerHTML = sorted.map(r => `<tr>${cols.map(c => `<td class="${c.num ? 'num' : ''} ${c.cls || ''}" data-label="${c.h}">${c.html ? c.html(r) : c.v(r) == null ? '<span class="muted">—</span>' : esc(c.v(r))}</td>`).join('')}</tr>`).join('');
   };
   tb.querySelectorAll('th').forEach(th => th.onclick = () => {
     if (tb.dataset.sort === th.dataset.k) tb.dataset.dir = tb.dataset.dir === 'asc' ? 'desc' : 'asc';
@@ -385,7 +388,8 @@ function pageWrestlers(params) {
 function pageWrestler(key, params) {
   const w = DB.wrestlers.get(key);
   if (!w) return notFound();
-  const falls = w.stats.reduce((n, s) => n + s.falls, 0), pts = w.stats.reduce((n, s) => n + s.tp, 0);
+  const falls = sumN(w.stats, 'falls');
+  const recTile = w.won != null && w.lost == null ? [w.won, 'career wins (losses not recorded)'] : [record(w.won, w.lost, w.tied), 'career record' + (w.recIncomplete ? ' (some seasons incomplete)' : '')];
   const known = w.matches.filter(m => 'WLT'.includes(m.outcome) && m.outcome);
   const hl = +params.get('m');
   const bySeason = new Map();
@@ -396,8 +400,8 @@ function pageWrestler(key, params) {
     <div class="sub">${w.cls ? `Class of ${esc(w.cls)}` : 'Class year unknown'}${(() => { const wts = [...new Set(w.stats.map(s => s.weight).filter(Boolean))]; return wts.length ? ` · ${esc(wts.join(', '))} lbs` : ''; })()}</div></div></div>
   ${w.note ? `<div class="note">${esc(w.note)}</div>` : ''}
   <div class="tiles">
-    <div class="tile"><b>${w.stats.length ? record(w.won, w.lost, w.tied) : known.length ? record(...['W', 'L', 'T'].map(o => known.filter(m => m.outcome === o).length)) : '—'}</b><span>${w.stats.length ? 'career record' : 'record (from video)'}</span></div>
-    <div class="tile"><b>${w.stats.length ? falls : '—'}</b><span>falls</span></div>
+    <div class="tile"><b>${w.stats.length ? recTile[0] : known.length ? record(...['W', 'L', 'T'].map(o => known.filter(m => m.outcome === o).length)) : '—'}</b><span>${w.stats.length ? recTile[1] : 'record (from video)'}</span></div>
+    <div class="tile"><b>${falls ?? '—'}</b><span>falls</span></div>
     <div class="tile"><b>${w.videos}</b><span>matches on video</span></div>
     <div class="tile"><b>${w.accolades.length}</b><span>honors</span></div>
   </div>
@@ -503,12 +507,12 @@ function pageRecords(params) {
     { k: 'esc', h: 'Escapes' }, { k: 'rev', h: 'Reversals' },
   ];
   const career = [...DB.wrestlers.values()].filter(w => w.stats.length).map(w => {
-    const sum = k => w.stats.reduce((n, s) => n + s[k], 0);
-    return { w, won: sum('won'), lost: sum('lost'), falls: sum('falls'), td: sum('td'), tp: sum('tp'), pts: sum('pts'), esc: sum('esc'), rev: sum('rev'), nf2: sum('nf2'), nf3: sum('nf3'), seasons: w.stats.length };
+    const sum = k => sumN(w.stats, k);
+    return { w, won: sum('won'), lost: w.stats.some(s => s.lost == null) ? null : sum('lost'), falls: sum('falls'), td: sum('td'), tp: sum('tp'), pts: sum('pts'), esc: sum('esc'), rev: sum('rev'), nf2: sum('nf2'), nf3: sum('nf3'), seasons: w.stats.length };
   });
   const allStats = DB.seasonList.flatMap(s => s.stats);
   const top = (rows, b, n = 10) => rows.map(r => ({ r, v: b.f ? b.f(r) : r[b.k] })).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, n);
-  const pct = rows => rows.filter(r => r.won + r.lost >= 15).map(r => ({ r, v: r.won / (r.won + r.lost) })).sort((a, b) => b.v - a.v).slice(0, 10);
+  const pct = rows => rows.filter(r => r.won != null && r.lost != null && r.won + r.lost >= 15).map(r => ({ r, v: r.won / (r.won + r.lost) })).sort((a, b) => b.v - a.v).slice(0, 10);
 
   const draw = () => {
     let body = '';

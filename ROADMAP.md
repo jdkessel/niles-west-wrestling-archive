@@ -22,6 +22,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- Data convention: **blank = not recorded, 0 = actually zero.** Type 0 only when it really was zero (e.g. a truly undefeated season).
 - No official logo — stay generic (school isn't involved). Brighter red applied.
 - Unidentified wrestlers will always exist → plan: Roster `ID Status` (Confirmed/Probable/Unknown) + `Best Guess`; site shows "?" badge and a "Help identify" page.
 - New site is preferred over the Google Site. Plan: add a "we've moved" banner/link on the Google Site now, keep old pages a few months, then trim it to a single link page.
@@ -36,7 +37,6 @@ Answer any time, in any order — even a one-word reply helps.
 - [ ] Site: tournament medals on wrestler pages (after Placements tab)
 
 ## 💡 Ideas backlog
-- Show "—" instead of 0 when a stat is blank in Season_Stats (blank = unknown, not zero)
 - Embedded YouTube player on match rows (watch without leaving the site)
 - Head-to-head / opponent school pages ("all-time vs. Glenbrook North")
 - Team photos + season recaps on season pages (needs Season_Summaries filled in)
@@ -45,6 +45,8 @@ Answer any time, in any order — even a one-word reply helps.
 - Simple "submit a correction" form for alumni
 
 ## ✅ Done
+- 2026-12-03 — Blank stats show "—" / "31-?" instead of 0; Win % board skips seasons with unrecorded losses
+- 2026-12-03 — Coach pages count All-Conference only (not MVP)
 - 2026-12-03 — School year (Fr/So/Jr/Sr) on wrestler + season pages, calculated from ClassOf
 - 2026-12-03 — Season schedule level buttons ordered Varsity → JV → Sophomore → Freshman, Varsity first
 - 2026-12-03 — Brighter red theme (#c8102e)
