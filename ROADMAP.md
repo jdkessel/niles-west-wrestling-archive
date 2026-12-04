@@ -49,7 +49,7 @@ Answer any time, in any order — even a one-word reply helps.
   - Clip Match 2227 (2003-01-04 Loyola) is "NW Wrestler Thomas Maddex?" — probably Tommy Maddex (2005)? Confirm, then relink.
   - Roster row `Gould ()` — who is it?
   - Real dates for Jan 1 placeholder events; second "varsity" duals (see below) — Skokie library, summer 2027.
-- [ ] **Sheet Batch 7 (awaiting OK): state bouts 1963-1976** — 22 bouts (Brown 63, Beutler 67, Gilbert 70, Frazee 74, Bob & Bill Porter 76), new Events row for 1967 State, date/host fixes for 1970/1974/1976 State, Beutler 1966-67 record 20-3-1. Next batches: 1980s (needs 1981, 1983, 1989 State events), 1997-2003, 2004-08.
+- [ ] **State bouts, next batch: 1980s** (23 entries; needs new Events rows for 1981, 1983, 1989 State). Then 1997-2003, then 2004-08.
 - [ ] Optional after Batch 6: add state bouts for every qualifier (like the Porters) and fill blank losses from IHSA final records.
 - [ ] 🔎 **Research (summer 2027, Skokie library — local newspapers, library computers only):** were these second "varsity" duals real or JV/Frosh-Soph? 1983-84 Grant, 1983-84 Maine East (W 28-27 / L 25-26), 1984-85 Lake Forest, 1984-85 Loyola, 1985-86 Grant, 1987-88 Wheeling, 1988-12-10 Palatine (same date & host). Also look for printed schedules → real dates for the Jan 1 placeholders. Yearbook & Chicago Tribune already checked — no answer.
 - [ ] John: add "New archive →" link/banner to the Google Site home page
@@ -68,6 +68,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — **Sheet Batch 7 applied**: 22 state bouts 1963-1976 (Match 2601-2622: Brown, Beutler, Gilbert, Frazee, Bob & Bill Porter); new Events row 1967-02-25-State; 1970 State host → Illinois State University, date 1970-02-27; 1974 State → 1974-03-01; 1976 State → 1976-02-27; Beutler 1966-67 → 20-3-1.
 - 2026-12-04 — **Sheet Batch 6 applied**: 43 state Accolades 1962-63 → 2002-03 + 11 for 2003-04 → 2007-08 (58 state rows total); Roster + Lewis Hutchison (2005), Tommy Maddex (2005), David Robertson (2008), David Gould (2008), Stephen Robertson (2011); blank records filled from IHSA finals: Gilbert 1969-70 25-4-1, Frazee 1973-74 18-2-0, Bob Porter 1975-76 32-4-0, Bill Porter 1975-76 31-2-2, Tadelman 1989-90 40-3-0.
 - 2026-12-04 — Tournaments: Glenbrook South Tournament merged into Rus Erb (14 seasons).
 - 2026-12-04 — **Tournaments page** (#/t, home tile, Record Book tab, search): every tournament grouped by name with NW finish each year; event pages link to "every year of" that tournament. Merged names: Bulldog Invitational + Mahomet Seymour Tournament; Bob Moore + Bob Moore-Prettyman.
