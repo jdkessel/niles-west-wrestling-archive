@@ -192,6 +192,25 @@ function build(t) {
   }
   DB.oppList = [...DB.opps.values()].sort((a, b) => a.name.localeCompare(b.name));
 
+  // Tournaments: group Type = Tournament events by (cleaned-up) EventName, then by season
+  DB.tourns = new Map();
+  for (const e of DB.events.values()) {
+    if (e.type !== 'Tournament' || !e.name) continue;
+    const key = tournKey(e.name);
+    if (!DB.tourns.has(key)) DB.tourns.set(key, { name: key, events: [], years: new Map() });
+    const t = DB.tourns.get(key); t.events.push(e); e.tourn = key;
+    const sid = e.season?.id || '?'; if (!t.years.has(sid)) t.years.set(sid, []); t.years.get(sid).push(e);
+  }
+  for (const t of DB.tourns.values()) {
+    t.events.sort(byDate);
+    t.places = t.events.map(e => parseInt(e.place)).filter(n => n > 0);
+    t.best = t.places.length ? Math.min(...t.places) : null;
+    t.wins = t.places.filter(n => n === 1).length;
+    const ss = [...t.years.keys()].filter(k => k !== '?').sort(); t.first = ss[0] || ''; t.last = ss.at(-1) || '';
+    t.ihsa = /^IHSA/i.test(t.name);
+  }
+  DB.tournList = [...DB.tourns.values()];
+
   // Coaches: built from Season_Summaries (Head Coach + comma-separated Assistant Coaches)
   DB.coaches = new Map();
   const C = name => { name = name.trim(); if (!name) return null; if (!DB.coaches.has(name)) DB.coaches.set(name, { name, head: [], asst: [] }); return DB.coaches.get(name); };
@@ -246,6 +265,9 @@ const honorIcon = t => /champion/i.test(t) ? '🏆' : isState(t) ? '🥇' : '�
 /* ---------------- shared bits ---------------- */
 const wLink = w => w ? `<a href="#/w/${enc(w.key)}">${esc(w.name)}</a>` : '';
 const sLink = s => s ? `<a href="#/s/${enc(s.id)}">${esc(s.id)}</a>` : '';
+const TOURN_ALIAS = { 'Bulldog Invitational': 'Mahomet-Seymour Bulldog Invitational', 'Mahomet Seymour Tournament': 'Mahomet-Seymour Bulldog Invitational',
+  'Bob Moore - Prettyman Tournament': 'Bob Moore Invitational', 'Glenbrook North': 'Glenbrook North Tournament', 'Niles West': 'Niles West Tournament' };
+const tournKey = n => TOURN_ALIAS[n.trim()] || n.trim();
 const oppName = n => (n || '').replace(/\s+High School$/i, '');
 const oLink = n => DB.opps?.has(n) ? `<a href="#/o/${enc(n)}">${esc(oppName(n))}</a>` : esc(oppName(n));
 const pct3 = v => v == null ? '—' : v.toFixed(3).replace(/^0/, '');
@@ -317,15 +339,17 @@ function search(q) {
     .sort((a, b) => (b.event?.date || 0) - (a.event?.date || 0));
   const coaches = DB.coachList.filter(c => hit(c.name));
   const schools = DB.oppList.filter(o => hit(o.name)).slice(0, 10);
-  return { coaches, wrestlers, events, seasons, opps, schools, vs: vsAll.slice(0, 50), vsTotal: vsAll.length };
+  const tourns = DB.tournList.filter(t => hit(t.name + ' ' + t.events.map(e => e.host || '').join(' '))).slice(0, 8);
+  return { coaches, wrestlers, events, seasons, opps, schools, tourns, vs: vsAll.slice(0, 50), vsTotal: vsAll.length };
 }
 function renderResults(r) {
   if (!r) return '';
-  const n = r.vs.length + r.schools.length + r.coaches.length + r.wrestlers.length + r.events.length + r.seasons.length + r.opps.length;
+  const n = r.tourns.length + r.vs.length + r.schools.length + r.coaches.length + r.wrestlers.length + r.events.length + r.seasons.length + r.opps.length;
   if (!n) return '<div class="empty">No matches found.</div>';
   let h = '';
   if (r.coaches.length) h += `<h3>Coaches</h3><div class="list">${r.coaches.map(coachRow).join('')}</div>`;
   if (r.schools.length) h += `<h3>Head-to-head</h3><div class="list">${r.schools.map(oppRow).join('')}</div>`;
+  if (r.tourns.length) h += `<h3>Tournaments</h3><div class="list">${r.tourns.map(tournRow).join('')}</div>`;
   if (r.wrestlers.length) h += `<h3>Wrestlers</h3><div class="list">${r.wrestlers.map(wrestlerRow).join('')}</div>`;
   if (r.seasons.length) h += `<h3>Seasons</h3><div class="list">${r.seasons.map(s => `<a class="row" href="#/s/${enc(s.id)}"><div class="main"><div class="title">${esc(s.id)} season</div><div class="sub">${esc(s.coach || '')}</div></div>${CHEV}</a>`).join('')}</div>`;
   if (r.events.length) h += `<h3>Meets &amp; tournaments</h3><div class="list">${r.events.map(eventRow).join('')}</div>`;
@@ -380,6 +404,7 @@ function pageHome() {
       <a class="tile" href="#/seasons"><b>📅</b>Browse seasons<br><span>Results year by year</span></a>
       <a class="tile" href="#/records"><b>🏆</b>Record book<br><span>All-time leaders &amp; honors</span></a>
       <a class="tile" href="#/opp"><b>🤼</b>Head-to-head<br><span>All-time dual record vs. every school</span></a>
+      <a class="tile" href="#/t"><b>🏛️</b>Tournaments<br><span>Every tournament, every year</span></a>
       <a class="tile" href="#/clips"><b>🎬</b>Moments &amp; extras<br><span>Warm-ups, intros, awards</span></a>
       <a class="tile" href="#" id="rand"><b>🎲</b>Random match<br><span>Watch something from the vault</span></a>
     </div>
@@ -544,6 +569,7 @@ function pageEvent(id) {
   <h1>${esc(eTitle(e))}</h1>
   <div class="muted">${[fmtDate(d), e.type === 'Dual' && e.name ? e.name : '', e.level, e.gender, e.host ? 'at ' + e.host : '', e.conf ? 'Conference' : ''].filter(Boolean).map(esc).join(' · ')}</div>
   <div style="margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${eResult(e)} ${e.video ? watchBtn(e.video, 'Watch full meet') : ''}
+    ${e.tourn && DB.tourns.get(e.tourn)?.years.size > 1 ? `<a class="chip" href="#/t/${enc(e.tourn)}">Every year of ${esc(e.tourn)} →</a>` : ''}
     ${e.type === 'Dual' && DB.opps.has(e.opp) ? `<a class="chip" href="#/o/${enc(e.opp)}">All-time vs. ${esc(oppName(e.opp))} · ${record(DB.opps.get(e.opp).won, DB.opps.get(e.opp).lost, DB.opps.get(e.opp).tied)}</a>` : ''}</div>
   <h2>Bouts${e.matches.length ? ` <span class="muted small">· ${e.matches.length}</span>` : ''}</h2>
   ${e.matches.length ? `<div class="list">${e.matches.map(m => matchRow(m, { showWrestler: true, noLevel: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : '<div class="card empty">No individual bouts recorded for this event.</div>'}`;
@@ -582,7 +608,7 @@ function pageRecords(params) {
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
     history.replaceState(null, '', '#/records?t=' + tab);
   };
-  $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><a href="#/opp">Head-to-head</a></div><div id="rb"></div>`;
+  $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><a href="#/opp">Head-to-head</a><a href="#/t">Tournaments</a></div><div id="rb"></div>`;
   document.querySelector('.seg').onclick = e => { if (e.target.dataset.t) { tab = e.target.dataset.t; draw(); } };
   draw();
 }
@@ -655,6 +681,46 @@ function pageOpp(name) {
     ${o.bouts.length > nb ? `<details><summary class="btn" style="margin-top:10px">Show all ${o.bouts.length}</summary><div class="list">${o.bouts.slice(nb).map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div></details>` : ''}` : ''}`;
 }
 
+/* Tournaments: every tournament Niles West entered, with its finish each year */
+function tournRow(t) {
+  const n = t.years.size;
+  return `<a class="row" href="#/t/${enc(t.name)}"><div class="avatar">${t.ihsa ? '🏛️' : '🏆'}</div><div class="main"><div class="title">${esc(t.name)}</div>
+    <div class="sub">${n} season${n > 1 ? 's' : ''} · ${esc(t.first)}${t.last !== t.first ? ' – ' + esc(t.last) : ''}${t.best ? ` · best finish ${ordinal(t.best)}` : ''}${t.wins > 1 ? ` (${t.wins}× champion)` : ''}</div></div>${CHEV}</a>`;
+}
+function pageTourns() {
+  const order = ['IHSA District Tournament', 'IHSA Regional Tournament', 'IHSA Sectional Tournament', 'IHSA State Tournament'];
+  const ihsa = DB.tournList.filter(t => t.ihsa).sort((a, b) => (order.indexOf(a.name) + 1 || 99) - (order.indexOf(b.name) + 1 || 99));
+  const rest = DB.tournList.filter(t => !t.ihsa).sort((a, b) => b.years.size - a.years.size || a.name.localeCompare(b.name));
+  $app.innerHTML = `<h1>Tournaments</h1>
+    <p class="muted">Every tournament Niles West wrestled in, with the team's finish each year. Tap one to see every year.</p>
+    <h2>IHSA postseason</h2><div class="list">${ihsa.map(tournRow).join('')}</div>
+    <h2>Invitationals &amp; holiday tournaments</h2><div class="list">${rest.map(tournRow).join('')}</div>`;
+}
+function pageTourn(name) {
+  const t = DB.tourns.get(name); if (!t) return notFound();
+  const yrs = [...t.years].sort((a, b) => b[0].localeCompare(a[0]));
+  const bouts = t.events.reduce((n, e) => n + e.matches.length, 0);
+  const isState = /State/i.test(t.name);
+  const quals = isState ? DB.matches.filter(m => m.event?.tourn === t.name && m.w).reduce((acc, m) => acc.add(m.w), new Set()) : null;
+  $app.innerHTML = `${crumbs('<a href="#/t">Tournaments</a>', esc(t.name))}
+  <h1>${esc(t.name)}</h1>
+  <div class="tiles">
+    <div class="tile"><b>${t.years.size}</b><span>seasons</span></div>
+    <div class="tile"><b>${t.best ? ordinal(t.best) : '—'}</b><span>best team finish</span></div>
+    <div class="tile"><b>${t.wins || '—'}</b><span>team titles</span></div>
+    <div class="tile"><b>${bouts}</b><span>bouts recorded</span></div>
+  </div>
+  <h2>Year by year</h2>
+  <div class="list">${yrs.map(([sid, evs]) => {
+    const e = evs[0], d = e.date, n = evs.reduce((k, x) => k + x.matches.length, 0), vid = evs.some(x => x.video || x.matches.some(m => m.video?.url));
+    const place = evs.find(x => x.place);
+    const href = evs.length === 1 ? `#/e/${enc(e.id)}` : `#/s/${enc(sid)}`;
+    return `<a class="row" href="${href}">${d ? `<div class="when" style="flex:none;width:46px;text-align:center;font-size:.72rem;color:var(--muted);line-height:1.1">${MONTHS[d.getMonth()]}<b style="display:block;font-size:1.05rem;color:var(--ink)">${d.getDate()}</b>${d.getFullYear()}</div>` : ''}
+      <div class="main"><div class="title">${esc(sid)}${lvlTag(e)}</div><div class="sub">${[e.host ? '@ ' + e.host : '', evs.length > 1 ? `${evs.length} events` : '', n ? `${n} bout${n > 1 ? 's' : ''}` : ''].filter(Boolean).map(esc).join(' · ') || '&nbsp;'}</div></div>
+      ${place ? eResult(place) : ''}${vid ? ' <span title="Video available">🎥</span>' : ''}</a>`;
+  }).join('')}</div>`;
+}
+
 /* Extras: video clips that aren't bouts (MatchType = Misc or Awards) */
 const isExtra = m => m.mtype && m.mtype !== 'Match' && m.video?.url;
 function pageClips(params) {
@@ -702,13 +768,13 @@ function route() {
   const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
   const section = parts[0] || 'home';
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active',
-    a.dataset.nav === section || (a.dataset.nav === 'opp' && section === 'o') || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e'))));
+    a.dataset.nav === section || (a.dataset.nav === 'opp' && section === 'o') || (a.dataset.nav === 'records' && section === 't') || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e'))));
   const views = {
     home: () => pageHome(), search: () => pageSearch(params), wrestlers: () => pageWrestlers(params), w: () => pageWrestler(parts[1], params),
-    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), opp: () => pageOpps(), o: () => pageOpp(parts[1]), check: () => pageCheck(), c: () => pageCoach(parts[1]),
+    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), t: () => parts[1] ? pageTourn(parts[1]) : pageTourns(), opp: () => pageOpps(), o: () => pageOpp(parts[1]), check: () => pageCheck(), c: () => pageCoach(parts[1]),
   };
   (views[section] || notFound)();
-  const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && parseName(parts[1]).name, seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check', clips: 'Moments & extras', opp: 'Head-to-head', o: parts[1] && `vs. ${oppName(parts[1])}` }[section];
+  const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && parseName(parts[1]).name, seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check', clips: 'Moments & extras', t: parts[1] || 'Tournaments', opp: 'Head-to-head', o: parts[1] && `vs. ${oppName(parts[1])}` }[section];
   document.title = (t ? t + ' · ' : '') + 'Niles West Wrestling Archive';
 }
 let lastPath = '';

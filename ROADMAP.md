@@ -13,7 +13,6 @@ Answer any time, in any order — even a one-word reply helps.
 
 1. **Sheet cleanup method:** connect the Google Sheets connector so Claude can fix the Sheet directly, or get step-by-step instructions to do it yourself?
 2. **Possible same person:** Who is `R, Lee,` (Accolades)? Is `C Friedman` = Chuck Friedman?
-8. **Tournament index?** Suggested: a Tournaments page grouping recurring tournaments (Rus Erb, Barrington, Lake Park, Mahomet-Seymour...) with NW place each year.
 4. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
 5. **Custom domain** (e.g. nileswestwrestling.com, ~$12/yr)? Want one?
 6. **Girls wrestling:** BoysOrGirls is blank everywhere — is there girls data coming, or drop the column?
@@ -40,6 +39,9 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
+- [ ] **Sheet Batch 6 (awaiting OK) — 40 state Accolades from IHSA brackets (1962-63 → 2002-03).** Details in chat 2026-12-04. Questions: two `Steve Brown ()` Roster rows; bracket says "Ed Nutting" vs Roster "Eric Nutting"; Season_Stats wins differ from IHSA final record for Van Roeyen 81-82, LaManna 83-84, Unterberger 84-85.
+- [ ] Optional after Batch 6: add state bouts for every qualifier (like the Porters) and fill blank losses from IHSA final records.
+- [ ] Post-2003 NW state entries (outside archive years, for later): 2004 Marc Klein, Marty Gould 5th, Jack Gould, Lewis Hutchison; 2005 Marty Gould 3rd, Lewis Hutchison, Tommy Maddex; 2006 David Robertson; 2007 David Gould; 2008 Stephen Robertson 2nd, David Gould; 2009 Jamal Johnson; 2010 Ben Rosen; 2013 Vaughn Monreal-Berner 6th; 2014 Isaac Reinemann.
 - [ ] 🔎 **Research (summer 2027, Skokie library — local newspapers, library computers only):** were these second "varsity" duals real or JV/Frosh-Soph? 1983-84 Grant, 1983-84 Maine East (W 28-27 / L 25-26), 1984-85 Lake Forest, 1984-85 Loyola, 1985-86 Grant, 1987-88 Wheeling, 1988-12-10 Palatine (same date & host). Also look for printed schedules → real dates for the Jan 1 placeholders. Yearbook & Chicago Tribune already checked — no answer.
 - [ ] John: add "New archive →" link/banner to the Google Site home page
 - [ ] Data cleanup Priority 1: fix 13 broken YouTube links; make 17 Event IDs unique
@@ -57,6 +59,8 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — **Tournaments page** (#/t, home tile, Record Book tab, search): every tournament grouped by name with NW finish each year; event pages link to "every year of" that tournament. Merged names: Bulldog Invitational + Mahomet Seymour Tournament; Bob Moore + Bob Moore-Prettyman.
+- 2026-12-04 — Mined all 55 IHSA state brackets 1960-2014 for Niles West (Niles (West) / Skokie (Niles West)).
 - 2026-12-03 — Site: wrestler pages list **all** recorded matches (not just ones with video) with a "N on video" count; JV / Frosh / Soph tag on match rows; head-to-head and search include bouts without video.
 - 2026-12-03 — **Sheet Batch 5 applied**: 12 Porter state bouts from IHSA brackets added to IndividualMatches (Match 2589-2600); 1977/1978 State event dates set to 1977-02-25 / 1978-02-24.
 - 2026-12-03 — **Sheet Batch 4 applied** (from IHSA brackets): Accolades + Bob Porter 1976-77 State Qualifier 105; Bill Porter 1976-77 State Placer 2nd 112; Bill Porter 1977-78 State Placer 3rd 119. Final records: Bill 34-2-0 (76-77), 36-1-0 (77-78); Bob 25-3-0 (76-77).
