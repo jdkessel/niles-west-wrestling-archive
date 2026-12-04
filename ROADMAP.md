@@ -13,7 +13,7 @@ Answer any time, in any order — even a one-word reply helps.
 
 1. **Sheet cleanup method:** connect the Google Sheets connector so Claude can fix the Sheet directly, or get step-by-step instructions to do it yourself?
 2. **Possible same person:** Who is `R, Lee,` (Accolades)? Is `C Friedman` = Chuck Friedman?
-3. **Sheet Batch 4 (awaiting OK):** add 3 state Accolades from IHSA brackets: 1976-77 Bob Porter State Qualifier 105 lbs; 1976-77 Bill Porter State Placer 2nd 112 lbs; 1977-78 Bill Porter State Placer 3rd 119 lbs. Optional: Bill Porter Season_Stats losses 1976-77 = 2, 1977-78 = 1 (final records 34-2, 36-1 per IHSA).
+3. **Sheet Batch 5 (awaiting OK):** add 12 Porter state bouts (1977 Bob x3, 1977 Bill x4, 1978 Bill x5) to IndividualMatches from IHSA brackets; optionally fix 1977/1978 State event dates to Feb 25, 1977 / Feb 24, 1978.
 8. **Tournament index?** Suggested: a Tournaments page grouping recurring tournaments (Rus Erb, Barrington, Lake Park, Mahomet-Seymour...) with NW place each year.
 4. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
 5. **Custom domain** (e.g. nileswestwrestling.com, ~$12/yr)? Want one?
@@ -49,6 +49,7 @@ Answer any time, in any order — even a one-word reply helps.
 - [ ] Site: tournament medals on wrestler pages (after Placements tab)
 
 ## 💡 Ideas backlog
+- IHSA archive has state brackets as PDFs (ihsa.org/archive/wr/PDF-Brackets/State%20Wrestling%20YYYY-AA.pdf): mine them for every NW state qualifier's bouts (search "Niles" / "Skokie").
 - Embedded YouTube player on match rows (watch without leaving the site)
 - Team photos + season recaps on season pages (needs Season_Summaries filled in)
 - "On this day" in Niles West wrestling history on the home page
@@ -57,6 +58,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-03 — **Sheet Batch 4 applied** (from IHSA brackets): Accolades + Bob Porter 1976-77 State Qualifier 105; Bill Porter 1976-77 State Placer 2nd 112; Bill Porter 1977-78 State Placer 3rd 119. Final records: Bill 34-2-0 (76-77), 36-1-0 (77-78); Bob 25-3-0 (76-77).
 - 2026-12-03 — Search: finds events by where they were held (e.g. "mahomet" → Bulldog Invitational at Mahomet-Seymour), shows bouts vs. matching schools, ignores hyphens/periods and Saint/St.
 - 2026-12-03 — Season_Stats: 3 rows `Eric Hildebrandt (1996)` → `Erik Hildebrandt (1996)` (rows 60, 159, 355). Data check down to 1 (C Friedman).
 - 2026-12-03 — **Head-to-head** (#/opp, top nav + home tile + Record Book tab): all-time varsity dual record vs. 94 schools (W/L/T, win %, streak, first/last met), matching the old Google Site report. Each school page lists every dual and every bout on video vs. that school. Event pages link to the all-time record; search finds schools.
