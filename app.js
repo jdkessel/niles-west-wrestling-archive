@@ -913,7 +913,7 @@ function pageCheck() {
       <div class="sub">${esc(i.tab)} · ${i.n} row${i.n > 1 ? 's' : ''}${i.fixed ? ` · site is using <b>${esc(i.key)}</b>` : ''}</div></div>
       ${i.fixed ? `<a class="chip" href="#/w/${enc(i.key)}">View</a>` : ''}</div>`).join('')}</div>`;
   $app.innerHTML = `<h1>Data check</h1>
-    <p class="muted">Every wrestler name in Accolades, Season_Stats and IndividualMatches should exactly match a <b>Search Name</b> on the Roster tab, e.g. <code>Barry Albach (1986)</code>. Names that don't match are listed here. When this page is empty, the data is clean.</p>
+    <p class="muted">Every wrestler name in Accolades, Season_Stats and IndividualMatches should exactly match a <b>Search Name</b> on the Roster tab (name plus class year in parentheses). Names that don't match are listed here. When this page is empty, the data is clean.</p>
     <div class="tiles"><div class="tile"><b>${fixed.length}</b><span>auto-matched</span></div><div class="tile"><b>${missing.length}</b><span>not on Roster</span></div></div>
     ${missing.length ? `<h2>Not on the Roster (${missing.length})</h2><p class="muted small">Add these people to Roster, correct the spelling, or ignore them if they aren't wrestlers. Clips that aren't matches don't get a wrestler page.</p>${rows(missing)}` : ''}
     ${fixed.length ? `<h2>Auto-matched (${fixed.length})</h2><p class="muted small">The site figured these out, but you should still change them in the Sheet to the Roster spelling shown.</p>${rows(fixed)}` : ''}
