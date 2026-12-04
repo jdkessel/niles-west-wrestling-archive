@@ -477,7 +477,7 @@ function eventRow(e) {
   const d = e.date;
   const sub = [e.type === 'Dual' ? e.name : '',e.level !== 'Varsity' ? e.level : '', e.host ? '@ ' + e.host : '', e.matches.length ? `${e.matches.length} bout${e.matches.length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
   return `<a class="row" href="#/e/${enc(e.id)}">${d ? `<div class="when" style="flex:none;width:46px;text-align:center;font-size:.72rem;color:var(--muted);line-height:1.1">${MONTHS[d.getMonth()]}<b style="display:block;font-size:1.05rem;color:var(--ink)">${d.getDate()}</b>${d.getFullYear()}</div>` : ''}
-    <div class="main"><div class="title">${esc(eTitle(e))}</div><div class="sub">${esc(sub) || '&nbsp;'}</div></div>${eResult(e)}${e.video || e.matches.length ? ' <span title="Video available">🎥</span>' : ''}</a>`;
+    <div class="main"><div class="title">${esc(eTitle(e))}</div><div class="sub">${esc(sub) || '&nbsp;'}</div></div>${eResult(e)}${e.video || e.matches.some(m => m.video?.url) ? ' <span title="Video available">🎥</span>' : ''}</a>`;
 }
 function bindSearch(input, out, syncUrl) {
   const go = () => { out.innerHTML = renderResults(search(input.value)); if (syncUrl) history.replaceState(null, '', '#/search?q=' + enc(input.value)); };
@@ -527,7 +527,7 @@ function pageHome() {
       <a class="tile" href="#/t"><b>🏛️</b>Tournaments<br><span>Every tournament, every year</span></a>
       <a class="tile" href="#/clips"><b>🎬</b>Moments &amp; extras<br><span>Warm-ups, intros, awards</span></a>
       <a class="tile" href="#/id"><b>🔎</b>Help identify<br><span>Know who's in these clips?</span></a>
-      <a class="tile" href="#" id="rand"><b>🎲</b>Random match<br><span>Watch something from the vault</span></a>
+      <a class="tile" href="#/memoriam"><b>🕯️</b>In memoriam<br><span>Remembering wrestlers &amp; coaches</span></a>
     </div>
     <h2>Jump to a decade</h2>
     <div class="chips">${decades.map(d => `<a class="chip" href="#/seasons?d=${d}">${d}s</a>`).join('')}</div>
@@ -539,14 +539,9 @@ function pageHome() {
   const stats = document.querySelector('.hero .stats-row');
   input.addEventListener('input', () => { const on = input.value.trim().length >= 2; body.style.display = on ? 'none' : ''; stats.style.display = on ? 'none' : ''; });
   bindSearch(input, res);
-  document.getElementById('rand').onclick = ev => {
-    ev.preventDefault();
-    const pool = DB.matches.filter(m => m.video?.url && m.w && (!m.mtype || m.mtype === 'Match'));
-    const m = pool[Math.floor(Math.random() * pool.length)]; if (m) location.hash = `#/w/${enc(m.w.key)}?m=${m.id}`;
-  };
 }
 function latestVideoEvents(n) {
-  return [...DB.events.values()].filter(e => e.matches.length || e.video).sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, n);
+  return [...DB.events.values()].filter(e => e.video || e.matches.some(m => m.video?.url)).sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, n);
 }
 
 function pageSearch(params) {
