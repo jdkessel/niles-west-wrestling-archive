@@ -16,18 +16,19 @@ Answer any time, in any order — even a one-word reply helps.
 3. **Possible same person:** Karem / Kerem Korkmaz? Who is `R, Lee,` (Accolades)? Is `C Friedman` = Chuck Friedman?
 4. **Duplicate Event IDs on Jan 1 placeholder dates:** do you know real dates for any of them, or just add `-2` suffixes? Are the two 1981 Notre Dame rows the same meet entered twice?
 5. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
-6. **Old Google Site:** keep it, or replace its content with a link to the new site?
 7. **Custom domain** (e.g. nileswestwrestling.com, ~$12/yr)? Want one?
 8. **Girls wrestling:** BoysOrGirls is blank everywhere — is there girls data coming, or drop the column?
-9. **"Coach Fogel and others"** is on the Roster as if it were a wrestler (it's a video clip). OK to remove it from Roster? (The clip still shows on the event page and Fogel's coach page.)
 10. **Logo:** is there an official Niles West logo/image you want in the header instead of the "NW" badge?
 
 ---
 
 ## 📝 Decisions / answers
+- New site is preferred over the Google Site. Plan: add a "we've moved" banner/link on the Google Site now, keep old pages a few months, then trim it to a single link page.
+- "Coach Fogel and others" is on Roster only because a clip needed a name. Fine to leave; once Sheets is connected, consider a Roster `Type` column (Wrestler / Coach / Clip) so the site files these correctly.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
+- [ ] John: add "New archive →" link/banner to the Google Site home page
 - [ ] Data cleanup Priority 1: fix 13 broken YouTube links; make 17 Event IDs unique
 - [ ] Data cleanup Priority 2: name consistency + Roster dropdowns (see DATA_CLEANUP.md)
 - [ ] Site: hide/label unidentified wrestlers (after Q2)
