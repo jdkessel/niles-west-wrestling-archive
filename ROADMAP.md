@@ -71,7 +71,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
-- 2026-12-04 — Match 2227 (2003-01-04 Loyola, clip 19:18) → `Tommy Maddex (2005)`, Verified (John watched it). Roster row `NW Wrestler Thomas Maddex?` now unused.
+- 2026-12-04 — Match 2227 (2003-01-04 Loyola, clip 19:18) → `Tommy Maddex (2005)`, Verified (John watched it). Unused Roster row `NW Wrestler Thomas Maddex?` deleted.
 - 2026-12-04 — Events: 28 State hosts "University Of Illinois" → "University of Illinois".
 - 2026-12-04 — Bout lists across meets (search "Bouts vs. these schools", Opposing wrestlers, Head-to-head school pages, Moments) now show a linked line saying which meet: "🏆 IHSA State Tournament @ University Of Illinois" or "Dual meet". v=21.
 - 2026-12-04 — **Sheet Batch 14 applied**: Match 2113 (2001-01-13 Mahomet-Seymour, clip 0:00 "Gould?") → `Jack Gould (2004)` (only Gould on the 2000-01 team; Roster Status still Check Spelling until John watches); empty `Gould` Roster row deleted.
