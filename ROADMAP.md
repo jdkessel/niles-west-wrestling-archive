@@ -13,7 +13,8 @@ Answer any time, in any order — even a one-word reply helps.
 
 1. **Sheet cleanup method:** connect the Google Sheets connector so Claude can fix the Sheet directly, or get step-by-step instructions to do it yourself?
 2. **Possible same person:** Who is `R, Lee,` (Accolades)? Is `C Friedman` = Chuck Friedman?
-3. **Who were the 1977 & 1978 state qualifiers?** (Will add each as State Qualifier in Accolades.)
+3. **Sheet Batch 4 (awaiting OK):** add 3 state Accolades from IHSA brackets: 1976-77 Bob Porter State Qualifier 105 lbs; 1976-77 Bill Porter State Placer 2nd 112 lbs; 1977-78 Bill Porter State Placer 3rd 119 lbs. Optional: Bill Porter Season_Stats losses 1976-77 = 2, 1977-78 = 1 (final records 34-2, 36-1 per IHSA).
+8. **Tournament index?** Suggested: a Tournaments page grouping recurring tournaments (Rus Erb, Barrington, Lake Park, Mahomet-Seymour...) with NW place each year.
 4. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
 5. **Custom domain** (e.g. nileswestwrestling.com, ~$12/yr)? Want one?
 6. **Girls wrestling:** BoysOrGirls is blank everywhere — is there girls data coming, or drop the column?
@@ -40,7 +41,6 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] **State qualifiers 1977 & 1978:** who went to state? (Add each as `State Qualifier` in Accolades once named.)
 - [ ] 🔎 **Research (summer 2027, Skokie library — local newspapers, library computers only):** were these second "varsity" duals real or JV/Frosh-Soph? 1983-84 Grant, 1983-84 Maine East (W 28-27 / L 25-26), 1984-85 Lake Forest, 1984-85 Loyola, 1985-86 Grant, 1987-88 Wheeling, 1988-12-10 Palatine (same date & host). Also look for printed schedules → real dates for the Jan 1 placeholders. Yearbook & Chicago Tribune already checked — no answer.
 - [ ] John: add "New archive →" link/banner to the Google Site home page
 - [ ] Data cleanup Priority 1: fix 13 broken YouTube links; make 17 Event IDs unique
@@ -57,6 +57,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-03 — Search: finds events by where they were held (e.g. "mahomet" → Bulldog Invitational at Mahomet-Seymour), shows bouts vs. matching schools, ignores hyphens/periods and Saint/St.
 - 2026-12-03 — Season_Stats: 3 rows `Eric Hildebrandt (1996)` → `Erik Hildebrandt (1996)` (rows 60, 159, 355). Data check down to 1 (C Friedman).
 - 2026-12-03 — **Head-to-head** (#/opp, top nav + home tile + Record Book tab): all-time varsity dual record vs. 94 schools (W/L/T, win %, streak, first/last met), matching the old Google Site report. Each school page lists every dual and every bout on video vs. that school. Event pages link to the all-time record; search finds schools.
 - 2026-12-03 — **Moments & extras page** (#/clips, linked from home): all MatchType Misc / Awards clips by season. Data check no longer flags clips → down to 2 (C Friedman, Eric/Erik Hildebrandt).

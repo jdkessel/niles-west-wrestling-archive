@@ -299,21 +299,26 @@ function fillTable(id, cols, rows) {
 
 /* ---------------- search ---------------- */
 function search(q) {
-  q = q.trim().toLowerCase(); if (q.length < 2) return null;
-  const terms = q.split(/\s+/);
-  const hit = s => { s = s.toLowerCase(); return terms.every(t => s.includes(t)); };
+  const norm = x => (x || '').toLowerCase().replace(/[-–.,']/g, ' ').replace(/\bsaint\b/g, 'st').replace(/\s+/g, ' ');
+  q = norm(q).trim(); if (q.length < 2) return null;
+  const terms = q.split(' ');
+  const hit = s => { s = norm(s); return terms.every(t => s.includes(t)); };
   const wrestlers = DB.wrestlerList.filter(w => hit(`${w.name} ${w.cls}`)).slice(0, 30);
-  const events = [...DB.events.values()].filter(e => hit(`${e.opp} ${e.name} ${e.season?.id || ''}`))
-    .sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, 25);
+  // events: opponent, event name, season, and where it was held (except home meets, so "niles" doesn't match everything)
+  const events = [...DB.events.values()].filter(e => hit(`${e.opp} ${e.name} ${e.season?.id || ''} ${e.host === 'Niles West' ? '' : e.host}`))
+    .sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, 40);
   const seasons = DB.seasonList.filter(s => hit(`${s.id} ${s.team || ''}`)).slice(0, 10);
   const opps = DB.matches.filter(m => m.opp && hit(m.opp)).slice(0, 25);
+  // bouts against a school (Opp_School), newest first — e.g. "mahomet" finds every bout vs. Mahomet-Seymour
+  const vsAll = DB.matches.filter(m => m.w && m.video?.url && m.oppSchool && hit(m.oppSchool) && !opps.includes(m))
+    .sort((a, b) => (b.event?.date || 0) - (a.event?.date || 0));
   const coaches = DB.coachList.filter(c => hit(c.name));
   const schools = DB.oppList.filter(o => hit(o.name)).slice(0, 10);
-  return { coaches, wrestlers, events, seasons, opps, schools };
+  return { coaches, wrestlers, events, seasons, opps, schools, vs: vsAll.slice(0, 50), vsTotal: vsAll.length };
 }
 function renderResults(r) {
   if (!r) return '';
-  const n = r.schools.length + r.coaches.length + r.wrestlers.length + r.events.length + r.seasons.length + r.opps.length;
+  const n = r.vs.length + r.schools.length + r.coaches.length + r.wrestlers.length + r.events.length + r.seasons.length + r.opps.length;
   if (!n) return '<div class="empty">No matches found.</div>';
   let h = '';
   if (r.coaches.length) h += `<h3>Coaches</h3><div class="list">${r.coaches.map(coachRow).join('')}</div>`;
@@ -321,6 +326,12 @@ function renderResults(r) {
   if (r.wrestlers.length) h += `<h3>Wrestlers</h3><div class="list">${r.wrestlers.map(wrestlerRow).join('')}</div>`;
   if (r.seasons.length) h += `<h3>Seasons</h3><div class="list">${r.seasons.map(s => `<a class="row" href="#/s/${enc(s.id)}"><div class="main"><div class="title">${esc(s.id)} season</div><div class="sub">${esc(s.coach || '')}</div></div>${CHEV}</a>`).join('')}</div>`;
   if (r.events.length) h += `<h3>Meets &amp; tournaments</h3><div class="list">${r.events.map(eventRow).join('')}</div>`;
+  if (r.vs.length) {
+    const one = r.schools.length === 1 ? r.schools[0] : null;
+    h += `<h3>Bouts vs. these schools <span class="muted small">· ${r.vsTotal}${r.vsTotal > r.vs.length ? `, newest ${r.vs.length} shown` : ''}</span></h3>
+      <div class="list">${r.vs.map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>
+      ${one && r.vsTotal > r.vs.length ? `<p><a class="chip" href="#/o/${enc(one.name)}">See all bouts vs. ${esc(oppName(one.name))} →</a></p>` : ''}`;
+  }
   if (r.opps.length) h += `<h3>Opposing wrestlers</h3><div class="list">${r.opps.map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>`;
   return h;
 }
