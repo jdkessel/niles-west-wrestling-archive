@@ -47,12 +47,13 @@ Answer any time, in any order — even a one-word reply helps.
 ## 🔜 Next up
 - [ ] 🔎 **Research list (John):**
   - Early-80s Season_Stats vs IHSA-derived final records (1985-86 on all match): Sylvan 80-81 33-6 vs 35-6; Kahan 80-81 24-11 vs 27-12; McManamon 80-81 31-7 vs 31-6; Zygmun 80-81 34-7 vs 35-7, 81-82 35 wins vs 36-5-1; LaManna 81-82 23-7 vs 21-7, 82-83 10-1 vs 9-2-1; McCarthy 82-83 39-4 vs 38-4-1; Bravos 84-85 31-14 vs 31-13.
+  - DiBasilio 1998-99 Season_Stats 27-12 = his entering record; IHSA final 27-14. Kolovic 2001-02 29-18 vs IHSA 29-17.
   - Season_Stats wins vs IHSA final record (maybe a team dual after state?): Rick Van Roeyen 1981-82 (40 vs IHSA 39-5), Bill LaManna 1983-84 (41 vs 40-3), Matt Unterberger 1984-85 (37-6 vs 35-6-2).
   - Clip Match 2227 (2003-01-04 Loyola) is "NW Wrestler Thomas Maddex?" — probably Tommy Maddex (2005)? Confirm, then relink.
   - Roster row `Gould ()` — who is it?
   - 1985-86 best guesses (from John's old web page order): Lake Zurich, Grant 28-33, Dundee-Crown = 12-7-85 Glenbrook North Tournament; East Moline = 1-18-86 Fenton triple dual; Grant 20-38 = 1-25-86 at Grant with Holy Cross. Confirm in Chicago Tribune archive.
   - Real dates for Jan 1 placeholder events; second "varsity" duals (see below) — Skokie library, summer 2027.
-- [ ] **State bouts, next: 1997-2003, then 2004-08.**
+- [ ] **Sheet Batch 10 (awaiting OK): 1997-2003 state bouts** — fill results on 16 existing video rows (Holmes 98, DiBasilio 99/00, Horvath 00, Ravenna 01) + 25 new bout rows (Cimmarusti 97; M. Gould, Ravenna, Kolovic 02; Klein, M. Gould, J. Gould, Alzate, Kolovic 03) + new Events row 2003-02-21-State. Optional: 2002-03 Season_Stats rows from IHSA (Klein 27-11, M. Gould 27-6, J. Gould 39-6, Alzate 34-9, Kolovic 33-4). Then 2004-08.
 - [ ] Optional after Batch 6: add state bouts for every qualifier (like the Porters) and fill blank losses from IHSA final records.
 - [ ] 🔎 **Research (summer 2027, Skokie library — local newspapers, library computers only):** were these second "varsity" duals real or JV/Frosh-Soph? 1983-84 Grant, 1983-84 Maine East (W 28-27 / L 25-26), 1984-85 Lake Forest, 1984-85 Loyola, 1985-86 Grant, 1987-88 Wheeling, 1988-12-10 Palatine (same date & host). Also look for printed schedules → real dates for the Jan 1 placeholders. Yearbook & Chicago Tribune already checked — no answer.
 - [ ] John: add "New archive →" link/banner to the Google Site home page
