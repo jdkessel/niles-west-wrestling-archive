@@ -50,6 +50,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
+- [ ] **Custom domain (in progress)**: John to buy at Porkbun under the archive Gmail (suggested nileswestwrestlingarchive.com, also .org; both were unregistered 2026-12-04), prepay multi-year + auto-renew + WHOIS privacy. Then: add CNAME to repo, DNS records, update contact/footer + old Google Site notices (all 12 pages + menu link drafted, NOT yet published — publish after domain is live). Write succession/takeover steps in README.
 - [ ] Research: LaManna mismatches vs IHSA: 1981-82 Sheet 23-7 vs IHSA 21-7; 1982-83 Sheet 10-1 vs IHSA 9-2-1.
 - [ ] Research: 1999-00 CSL South duals (Evanston, Waukegan, GBS, New Trier, Maine South) are in Events with no results and not flagged Conference. Conference membership for 1962-63 → 1991-92 and 2002+ unknown. Optional: Schools tab (103 schools + city) from Access Schools.xlsx.
 - [ ] Research: assistant coaches before 1980-81 and after 1999-00 (Access DB has none); "M. Valenzia" (1988-89 Soph) first name.
