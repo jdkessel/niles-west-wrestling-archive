@@ -35,7 +35,6 @@ Answer any time, in any order — even a one-word reply helps.
 ## 🔜 Next up
 - [ ] Batch 2 (needs approval): Korkmaz merge; Herkert State Champion accolade; delete duplicate Aaron Bendel 2001-02 All-Conference; unique IDs for 17 duplicate Event IDs; `Mark Nabong ()` / `Slava Medvin ()` in IndividualMatches → Roster spelling
 - [ ] Note: IndividualMatches Sync_ID for Match 2303–2315 still points to old video `ruCKkfsf_oU` (deleted/private). Harmless for the site; update if Sync_ID is used elsewhere.
-- [ ] Batch 2 adds: merge Korkmaz — Match_ID 138 `Karem Korkmaz? ()` → `Kerem Korkmaz ()`, delete Roster row `Karem Korkmaz?` (needs approval)
 - [ ] John: add "New archive →" link/banner to the Google Site home page
 - [ ] Data cleanup Priority 1: fix 13 broken YouTube links; make 17 Event IDs unique
 - [ ] Data cleanup Priority 2: name consistency + Roster dropdowns (see DATA_CLEANUP.md)
