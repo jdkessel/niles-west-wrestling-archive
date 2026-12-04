@@ -52,6 +52,7 @@ Answer any time, in any order — even a one-word reply helps.
 ## 🔜 Next up
 - [x] Custom domain: done (see Done log).
 - [ ] Research: LaManna mismatches vs IHSA: 1981-82 Sheet 23-7 vs IHSA 21-7; 1982-83 Sheet 10-1 vs IHSA 9-2-1.
+- [ ] Research: missing duals — 1979-80 (IHSA 7-12, none in Events), 1992-93 (2 losses), 1993-94 (1 W, 2 L); exact 2003 & 2011 Regional dates.
 - [ ] Research: 1999-00 CSL South duals (Evanston, Waukegan, GBS, New Trier, Maine South) are in Events with no results and not flagged Conference. Conference membership for 1962-63 → 1991-92 and 2002+ unknown. Optional: Schools tab (103 schools + city) from Access Schools.xlsx.
 - [ ] Research: assistant coaches before 1980-81 and after 1999-00 (Access DB has none); "M. Valenzia" (1988-89 Soph) first name.
 - [ ] Research: NWHOF bio says Charles Anderson was a Niles West **assistant for 2 years** before 3 years as head coach (likely 1959-60, 1960-61). Season_Summaries has no assistant listed for those years — confirm and add. John (Dec 2026): Niles West may have had only underclassmen in 1959-60 / 1960-61 (split with Niles East?), so those may not have been full varsity seasons — research before adding anything.
@@ -82,6 +83,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — **Batch 26 (IHSA season records)**: Season_Summaries Dual Record filled from ihsa.org/schools/records/1922 for 1975-76→1998-99 and 2003-04→2021-22 (IHSA blank for 1999-02, 2002-03 record, 2020-21). Events: 1979-80 District NW_Place=1 (IHSA District title); added IHSA Regional 1st-place rows for 2002-03 (2003-02-08) and 2010-11 (2011-02-05) — dates approximate. Head coaches all match IHSA.
 - 2026-12-04 — **Old Google Site published with redirects**: every public page (home + 11) shows "This archive has moved! Visit the new site: NilesWestWrestlingArchive.com" linking to the matching new page (#/seasons, #/wrestlers, #/opp, #/t or home); menu link "NilesWestWrestlingArchive.com" on every page. Site contact email now info@nileswestwrestlingarchive.com (Porkbun forward → archive Gmail). Hidden page "1991-92" left as is. 3 notices sit at the bottom of their page (Welcome desktop, Welcome mobile, Tournament Index) — John can drag them up if he wants.
 - 2026-12-04 — **Live at https://nileswestwrestlingarchive.com** (Porkbun, archive Gmail account, auto-renew). DNS A records → GitHub Pages; CNAME file + Pages custom domain set; HTTPS certificate approved and enforced. Old github.io address 301-redirects to the new domain. README has handoff/fallback notes. Still to do: www CNAME (John), info@ email forward (John), switch site mail links + old Google Site notices to new domain, then publish old site on OK.
 - 2026-12-04 — Home: "Random match" tile replaced with **In memoriam** tile. Fixed: "Latest video additions" and the 🎥 icon now only count events that really have video (bracket-only State events were showing). v=37.
