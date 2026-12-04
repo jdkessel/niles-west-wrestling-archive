@@ -27,3 +27,7 @@ pulls from Roster's "Search Name" column is the best way to prevent that.
 ## Preview on your own computer
 In this folder run `python -m http.server 8765`, then open http://localhost:8765
 (Opening index.html by double-clicking won't work — browsers block loading data from a file.)
+
+## After changing app.js or style.css
+Bump the `?v=` number on the two links in `index.html` (e.g. `?v=3` → `?v=4`) so phones load the new version instead of a cached copy.
+(Changes to the Google Sheet don't need this.)
