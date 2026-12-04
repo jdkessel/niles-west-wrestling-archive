@@ -39,7 +39,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] **Sheet Batch 6 (awaiting OK) — 40 state Accolades from IHSA brackets (1962-63 → 2002-03).** Details in chat 2026-12-04. Questions: two `Steve Brown ()` Roster rows; bracket says "Ed Nutting" vs Roster "Eric Nutting"; Season_Stats wins differ from IHSA final record for Van Roeyen 81-82, LaManna 83-84, Unterberger 84-85.
+- [ ] **Sheet Batch 6 (awaiting OK) — 43 state Accolades from IHSA brackets (1962-63 → 2002-03).** Details in chat 2026-12-04. Questions: two `Steve Brown ()` Roster rows; bracket says "Ed Nutting" vs Roster "Eric Nutting"; Season_Stats wins differ from IHSA final record for Van Roeyen 81-82, LaManna 83-84, Unterberger 84-85.
 - [ ] Optional after Batch 6: add state bouts for every qualifier (like the Porters) and fill blank losses from IHSA final records.
 - [ ] Post-2003 NW state entries (outside archive years, for later): 2004 Marc Klein, Marty Gould 5th, Jack Gould, Lewis Hutchison; 2005 Marty Gould 3rd, Lewis Hutchison, Tommy Maddex; 2006 David Robertson; 2007 David Gould; 2008 Stephen Robertson 2nd, David Gould; 2009 Jamal Johnson; 2010 Ben Rosen; 2013 Vaughn Monreal-Berner 6th; 2014 Isaac Reinemann.
 - [ ] 🔎 **Research (summer 2027, Skokie library — local newspapers, library computers only):** were these second "varsity" duals real or JV/Frosh-Soph? 1983-84 Grant, 1983-84 Maine East (W 28-27 / L 25-26), 1984-85 Lake Forest, 1984-85 Loyola, 1985-86 Grant, 1987-88 Wheeling, 1988-12-10 Palatine (same date & host). Also look for printed schedules → real dates for the Jan 1 placeholders. Yearbook & Chicago Tribune already checked — no answer.
