@@ -99,7 +99,7 @@ function S(id) {
  * so it shows up on the #/check page for fixing in the Sheet. */
 const ROSTER = new Set(), BY_NAME = new Map();
 DB.issues = [];
-function canon(raw, tab) {
+function canon(raw, tab, quiet) {
   raw = (raw || '').trim(); if (!raw) return '';
   if (ROSTER.has(raw)) return raw;
   let name, cls;
@@ -111,7 +111,7 @@ function canon(raw, tab) {
     const same = BY_NAME.get(name.toLowerCase()) || [];                    // same name, year missing on one side
     if (same.length === 1 && (!cls || !parseName(same[0]).cls)) key = same[0];
   }
-  DB.issues.push({ tab, raw, key, fixed: ROSTER.has(key) });
+  if (!quiet) DB.issues.push({ tab, raw, key, fixed: ROSTER.has(key) });
   return key;
 }
 
@@ -136,9 +136,10 @@ function build(t) {
   }
   for (const r of t.matches) {
     const e = DB.events.get(r['Event_ID']);
-    const key = canon(r['NW Wrestler'], 'IndividualMatches');
-    // Clips like "Introduction" or award ceremonies stay on the event page but don't get a wrestler page
+    // Clips (MatchType Misc / Awards) like "Introduction" stay on the event page and the Extras page,
+    // but don't get a wrestler page and aren't flagged on the Data check
     const isClip = r['MatchType'] && r['MatchType'] !== 'Match';
+    const key = canon(r['NW Wrestler'], 'IndividualMatches', isClip);
     const w = ROSTER.has(key) || !isClip ? W(key) : null;
     const m = { id: num(r['Match_ID']), event: e, w, label: r['NW Wrestler'], weight: r['Weight'], opp: r['Opp_Wrestler'], oppSchool: r['Opp_School'] || e?.opp || '',
       outcome: r['Outcome'], rtype: r['ResultType'], time: r['Time'], score: r['Score'], oscore: r['OpponentScore'],
@@ -345,6 +346,8 @@ function pageHome() {
     <div class="chips">${decades.map(d => `<a class="chip" href="#/seasons?d=${d}">${d}s</a>`).join('')}</div>
     <h2>Latest video additions</h2>
     <div class="list">${latestVideoEvents(6).map(eventRow).join('')}</div>
+    <h2>Extras</h2>
+    <a class="row" href="#/clips"><div class="avatar">🎬</div><div class="main"><div class="title">Moments &amp; extras</div><div class="sub">${DB.matches.filter(isExtra).length} clips — warm-ups, introductions, award ceremonies and more</div></div>${CHEV}</a>
   </div>
   <div class="footer">${DB.live ? 'Live from the archive spreadsheet' : 'Showing saved snapshot of the archive'} · <a href="https://www.youtube.com/results?search_query=Niles+West+Wrestling" target="_blank" rel="noopener">YouTube</a> · <a href="#/check">Data check</a></div>`;
   const input = document.getElementById('q'), res = document.getElementById('results'), body = document.getElementById('home-body');
@@ -566,6 +569,26 @@ function pageCoach(name) {
   ${clips.length ? `<h2>On video</h2><div class="list">${clips.map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>` : ''}`;
 }
 
+/* Extras: video clips that aren't bouts (MatchType = Misc or Awards) */
+const isExtra = m => m.mtype && m.mtype !== 'Match' && m.video?.url;
+function pageClips(params) {
+  const all = DB.matches.filter(isExtra);
+  const kinds = [...new Set(all.map(m => m.mtype))].sort();
+  const k = params.get('k') || 'All';
+  const list = all.filter(m => k === 'All' || m.mtype === k).sort((a, b) => (b.event?.date || 0) - (a.event?.date || 0) || b.id - a.id);
+  const bySeason = new Map();
+  for (const m of list) { const s = m.event?.season?.id || 'Unknown season'; if (!bySeason.has(s)) bySeason.set(s, []); bySeason.get(s).push(m); }
+  const row = m => {
+    const e = m.event, d = e?.date, title = (m.label || '').replace(/\s*\(\)\s*$/, '');
+    return `<div class="row match">${d ? `<div class="when">${MONTHS[d.getMonth()]}<b>${d.getDate()}</b>${d.getFullYear()}</div>` : ''}
+      <div class="main"><div class="title">${esc(title)}</div><div class="sub">${e ? `<a href="#/e/${enc(e.id)}">${esc(eTitle(e))}</a> · ` : ''}${esc(m.mtype)}</div></div>${watchBtn(m.video.url)}</div>`;
+  };
+  $app.innerHTML = `<h1>Moments &amp; extras</h1>
+    <p class="muted">Fun clips from the videos that aren't matches: warm-ups, introductions, award ceremonies and more. In the Sheet these are IndividualMatches rows with MatchType <b>Misc</b> or <b>Awards</b>.</p>
+    <div class="seg">${['All', ...kinds].map(x => `<a class="${x === k ? 'on' : ''}" href="#/clips${x === 'All' ? '' : '?k=' + enc(x)}">${esc(x)} (${x === 'All' ? all.length : all.filter(m => m.mtype === x).length})</a>`).join('')}</div>
+    ${[...bySeason].map(([s, ms]) => `<h2>${esc(s)}</h2><div class="list">${ms.map(row).join('')}</div>`).join('') || '<div class="card empty">No clips yet.</div>'}`;
+}
+
 /* Data check: names in other tabs that don't exactly match Roster → Search Name */
 function pageCheck() {
   const uniq = new Map();
@@ -596,10 +619,10 @@ function route() {
     a.dataset.nav === section || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e'))));
   const views = {
     home: () => pageHome(), search: () => pageSearch(params), wrestlers: () => pageWrestlers(params), w: () => pageWrestler(parts[1], params),
-    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), check: () => pageCheck(), c: () => pageCoach(parts[1]),
+    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), check: () => pageCheck(), c: () => pageCoach(parts[1]),
   };
   (views[section] || notFound)();
-  const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && parseName(parts[1]).name, seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check' }[section];
+  const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && parseName(parts[1]).name, seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check', clips: 'Moments & extras' }[section];
   document.title = (t ? t + ' · ' : '') + 'Niles West Wrestling Archive';
 }
 let lastPath = '';

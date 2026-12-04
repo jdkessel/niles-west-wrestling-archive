@@ -55,8 +55,10 @@ Answer any time, in any order — even a one-word reply helps.
 - "On this day" in Niles West wrestling history on the home page
 - Share buttons / nicer link previews when texting a wrestler's page
 - Simple "submit a correction" form for alumni
+- Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-03 — **Moments & extras page** (#/clips, linked from home): all MatchType Misc / Awards clips by season. Data check no longer flags clips → down to 2 (C Friedman, Eric/Erik Hildebrandt).
 - 2026-12-03 — **Sheet Batch 3 applied**: 15 clashing Event IDs made unique (6 tournaments → `-Tournament`, 9 second duals → `-2`). All 982 Event IDs now unique.
 - 2026-12-03 — Deleted duplicate 1977 & 1978 IHSA State Tournament rows from Events (one row per year now).
 - 2026-12-03 — **Sheet Batch 2 applied**: Kerem Korkmaz Class of 1996 + both matches linked, `Karem Korkmaz?` Roster row deleted; Herkert 1961-62 State Champion (165 lbs) added; duplicate Bendel 2001-02 All-Conference row deleted; Mark Nabong / Slava Medvin stray spellings fixed. Data check: 7 → 5 (3 video clips + Eric Hildebrandt + C Friedman).

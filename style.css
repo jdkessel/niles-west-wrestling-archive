@@ -161,8 +161,8 @@ table.rt{width:100%;border-collapse:collapse;font-size:.92rem}
 .board .who{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .board .val{font-weight:800;color:var(--brand)}
 .seg{display:inline-flex;background:#e7ebf2;border-radius:10px;padding:3px;margin-bottom:14px}
-.seg button{border:0;background:transparent;font:inherit;font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:8px;color:var(--muted);cursor:pointer}
-.seg button.on{background:#fff;color:var(--brand);box-shadow:var(--shadow)}
+.seg button,.seg a{border:0;background:transparent;font:inherit;font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:8px;color:var(--muted);cursor:pointer}
+.seg button.on,.seg a.on{background:#fff;color:var(--brand);box-shadow:var(--shadow)}
 
 /* ---------- Matches ---------- */
 .match .when{flex:none;width:46px;text-align:center;font-size:.72rem;color:var(--muted);line-height:1.1}
