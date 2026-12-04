@@ -36,6 +36,7 @@ Answer any time, in any order — even a one-word reply helps.
 - [ ] Site: tournament medals on wrestler pages (after Placements tab)
 
 ## 💡 Ideas backlog
+- Show "—" instead of 0 when a stat is blank in Season_Stats (blank = unknown, not zero)
 - Embedded YouTube player on match rows (watch without leaving the site)
 - Head-to-head / opponent school pages ("all-time vs. Glenbrook North")
 - Team photos + season recaps on season pages (needs Season_Summaries filled in)
@@ -44,6 +45,8 @@ Answer any time, in any order — even a one-word reply helps.
 - Simple "submit a correction" form for alumni
 
 ## ✅ Done
+- 2026-12-03 — School year (Fr/So/Jr/Sr) on wrestler + season pages, calculated from ClassOf
+- 2026-12-03 — Season schedule level buttons ordered Varsity → JV → Sophomore → Freshman, Varsity first
 - 2026-12-03 — Brighter red theme (#c8102e)
 - 2026-12-03 — Coach pages + "Coaches" in search (career dual record, stints, assistant years, coach videos)
 - 2026-12-03 — Built mobile-first site reading the Google Sheet live; wrestler, season, event, search, record-book pages

@@ -203,6 +203,14 @@ function coachRow(c) {
     <div class="main"><div class="title">${esc(c.name)}</div><div class="sub">${esc(role)}</div></div>${CHEV}</a>`;
 }
 
+/* School year from class year + season: Class of 1998 in 1997-98 = Sr, 1996-97 = Jr … */
+const YEARS = ['Fr', 'So', 'Jr', 'Sr'];
+function schoolYr(w, season) {
+  const c = num(w?.cls); if (!c || !season?.start) return '';
+  return YEARS[3 - (c - (season.start + 1))] || '';
+}
+const yrTag = (w, s) => { const y = schoolYr(w, s); return y ? ` <span class="badge n">${y}</span>` : ''; };
+
 /* ---------------- shared bits ---------------- */
 const wLink = w => w ? `<a href="#/w/${enc(w.key)}">${esc(w.name)}</a>` : '';
 const sLink = s => s ? `<a href="#/s/${enc(s.id)}">${esc(s.id)}</a>` : '';
@@ -396,12 +404,13 @@ function pageWrestler(key, params) {
   ${w.accolades.length ? `<h2>Honors</h2><div>${w.accolades.map(a => `<a class="award" href="#/s/${enc(a.season?.id || '')}">🏅 ${esc(a.type)} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div>` : ''}
   ${w.stats.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}` : ''}
   <h2>Matches on video</h2>
-  ${w.matches.length ? [...bySeason].map(([sid, ms]) => `<h3 style="margin-top:14px">${DB.seasons.has(sid) ? sLink(DB.seasons.get(sid)) : esc(sid)} <span class="muted small">· ${ms.length}</span></h3>
+  ${w.matches.length ? [...bySeason].map(([sid, ms]) => `<h3 style="margin-top:14px">${DB.seasons.has(sid) ? sLink(DB.seasons.get(sid)) + yrTag(w, DB.seasons.get(sid)) : esc(sid)} <span class="muted small">· ${ms.length}</span></h3>
     <div class="list">${ms.map(m => matchRow(m).replace('<div class="row match"', `<div class="row match" ${m.id === hl ? 'id="hl" style="background:var(--gold-soft)"' : ''}`)).join('')}</div>`).join('')
     : '<div class="card empty">No match videos tagged for this wrestler yet.</div>'}`;
 
   if (w.stats.length) fillTable('ws', [
     { k: 'season', h: 'Season', v: r => r.season?.start || 0, html: r => sLink(r.season), cls: 'lead' },
+    { k: 'yr', h: 'Yr', v: r => YEARS.indexOf(schoolYr(w, r.season)), html: r => schoolYr(w, r.season) || '—' },
     { k: 'wt', h: 'Wt', v: r => num(r.weight), html: r => esc(r.weight), num: 1 },
     { k: 'rec', h: 'Record', v: r => r.won, html: r => record(r.won, r.lost, r.tied), num: 1 },
     { k: 'falls', h: 'Falls', v: r => r.falls, num: 1 },
@@ -437,7 +446,9 @@ function pageSeasons(params) {
 function pageSeason(id) {
   const s = DB.seasons.get(id); if (!s) return notFound();
   const i = DB.seasonList.indexOf(s), prev = DB.seasonList[i - 1], next = DB.seasonList[i + 1];
-  const levels = [...new Set(s.events.map(e => e.level))];
+  const LEVEL_ORDER = ['Varsity', 'JV', 'Sophomore', 'Freshman'];
+  const rank = l => { const i = LEVEL_ORDER.indexOf(l); return i < 0 ? 99 : i; };
+  const levels = [...new Set(s.events.map(e => e.level))].sort((a, b) => rank(a) - rank(b));
   const honors = new Map(); for (const a of s.accolades) { if (!honors.has(a.type)) honors.set(a.type, []); honors.get(a.type).push(a.w); }
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', esc(s.id))}
   <h1>${esc(s.id)} Season</h1>
@@ -451,7 +462,7 @@ function pageSeason(id) {
     <div class="tile"><b>${s.events.reduce((n, e) => n + e.matches.length, 0)}</b><span>bouts on video</span></div>
   </div>
   ${s.recap ? `<div class="card" style="margin-top:12px">${esc(s.recap)}</div>` : ''}
-  ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3>🏅 ${esc(t)}</h3>${ws.map(wLink).join(', ')}</div>`).join('')}</div>` : ''}
+  ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3>🏅 ${esc(t)}</h3>${ws.map(x => wLink(x) + (schoolYr(x, s) ? ` <span class="muted small">${schoolYr(x, s)}</span>` : '')).join(', ')}</div>`).join('')}</div>` : ''}
   <h2>Schedule &amp; results</h2>
   ${levels.length > 1 ? `<div class="chips" id="lv">${levels.map((l, j) => `<button class="chip ${j ? '' : 'on'}" data-l="${esc(l)}">${esc(l)}</button>`).join('')}</div>` : ''}
   <div class="list" id="ev"></div>
@@ -463,6 +474,7 @@ function pageSeason(id) {
   if (lv) lv.onclick = e => { if (!e.target.dataset.l) return; lv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); drawEv(e.target.dataset.l); };
   if (s.stats.length) fillTable('ss', [
     { k: 'name', h: 'Wrestler', v: r => r.w.name, html: r => wLink(r.w), cls: 'lead' },
+    { k: 'yr', h: 'Yr', v: r => YEARS.indexOf(schoolYr(r.w, s)), html: r => schoolYr(r.w, s) || '—' },
     { k: 'wt', h: 'Wt', v: r => num(r.weight), html: r => esc(r.weight), num: 1 },
     { k: 'won', h: 'Record', v: r => r.won, html: r => record(r.won, r.lost, r.tied), num: 1 },
     { k: 'falls', h: 'Falls', v: r => r.falls, num: 1 },
