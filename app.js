@@ -15,6 +15,7 @@ const TABS = {
   links:     { gid: 777000002,  file: 'Links.csv' },
   staff:     { gid: 777000003,  file: 'Assistant_Coaches.csv' },
   standings: { gid: 777000004,  file: 'Conference_Standings.csv' },
+  placements:{ gid: 777000005,  file: 'Placements.csv' },
 };
 
 /* ---------------- helpers ---------------- */
@@ -99,6 +100,8 @@ const contactFoot = () => `<div class="footer contact">Questions, corrections, p
 
 const linkBtns = links => links?.length ? `<div class="plinks">${links.map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : '';
 const confShort = n => (n || '').replace(/^Central Suburban League\s*-\s*(\w+) Division$/i, 'CSL $1');
+const medal = p => p === 1 ? '🥇' : p === 2 ? '🥈' : p === 3 ? '🥉' : '';
+const placeTxt = p => p ? `${medal(p)} ${ordinal(p)}`.trim() : 'Placed';
 const memTag = mem => mem ? ' <span class="mem-tag">In memoriam</span>' : '';
 const memLine = mem => !mem ? '' : `<div class="memoriam"><b>In memoriam</b>${mem.died ? ` · ${esc(mem.died)}` : ''}${mem.tribute ? `<div>${esc(mem.tribute)}</div>` : ''}${mem.link ? ` · <a href="${esc(mem.link)}" target="_blank" rel="noopener">Obituary</a>` : ''}</div>`;
 
@@ -281,6 +284,15 @@ function build(t) {
       if (full && nw) s.confPlace = 1 + s.standings.filter(x => pct(x) > pct(nw)).length;
     }
   }
+  // Placements tab: individual tournament placings (from the old Access DB), linked to Events + Roster
+  DB.placings = [];
+  for (const r of t.placements || []) {
+    const e = DB.events.get((r['Event ID'] || '').trim()), w = DB.wrestlers.get(canon(r['Wrestler'], 'Placements')); if (!e || !w) continue;
+    const p = { e, w, weight: (r['Weight'] || '').trim(), place: num(r['Place']) || null };
+    DB.placings.push(p); (w.placings ||= []).push(p); (e.placings ||= []).push(p);
+  }
+  for (const w of DB.wrestlers.values()) w.placings?.sort((a, b) => (a.e.date || 0) - (b.e.date || 0));
+  for (const e of DB.events.values()) e.placings?.sort((a, b) => (a.place || 99) - (b.place || 99) || num(a.weight) - num(b.weight));
   // In memoriam: only people John has confirmed. Wrestlers by Search Name, coaches by their Season_Summaries name.
   DB.memoriam = [];
   for (const r of t.memoriam || []) {
@@ -577,6 +589,8 @@ function pageWrestler(key, params) {
     <div class="tile"><b>${w.accolades.length}</b><span>honors</span></div>
   </div>
   ${w.accolades.length ? `<h2>Honors</h2><div>${[...w.accolades].sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="#/s/${enc(a.season?.id || '')}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div>` : ''}
+  ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
+    <div class="list">${w.placings.map(p => `<a class="row" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(p.weight)}</span>` : ''}</div><div class="sub">${esc(eTitle(p.e))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
   ${w.stats.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}` : ''}
   <h2>Matches${w.matches.length ? ` <span class="muted small">· ${w.matches.length}${w.videos < w.matches.length ? ` · ${w.videos} on video` : ''}</span>` : ''}</h2>
   ${w.matches.length ? [...bySeason].map(([sid, ms]) => `<h3 style="margin-top:14px">${DB.seasons.has(sid) ? sLink(DB.seasons.get(sid)) + yrTag(w, DB.seasons.get(sid)) : esc(sid)} <span class="muted small">· ${ms.length}</span></h3>
@@ -674,6 +688,7 @@ function pageEvent(id) {
   <div style="margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${eResult(e)} ${e.video ? watchBtn(e.video, 'Watch full meet') : ''}
     ${e.tourn && DB.tourns.get(e.tourn)?.years.size > 1 ? `<a class="chip" href="#/t/${enc(e.tourn)}">Every year of ${esc(e.tourn)} →</a>` : ''}
     ${e.type === 'Dual' && DB.opps.has(e.opp) ? `<a class="chip" href="#/o/${enc(e.opp)}">All-time vs. ${esc(oppName(e.opp))} · ${record(DB.opps.get(e.opp).won, DB.opps.get(e.opp).lost, DB.opps.get(e.opp).tied)}</a>` : ''}</div>
+  ${e.placings?.length ? `<h2>Niles West placers <span class="muted small">· ${e.placings.length}</span></h2><div class="list">${e.placings.map(p => `<a class="row" href="#/w/${enc(p.w.key)}"><div class="main"><div class="title">${esc(p.w.name)}${p.weight ? ` <span class="muted small">${esc(p.weight)}</span>` : ''}</div></div><b>${placeTxt(p.place)}</b></a>`).join('')}</div>` : ''}
   <h2>Bouts${e.matches.length ? ` <span class="muted small">· ${e.matches.length}</span>` : ''}</h2>
   ${e.matches.length ? `<div class="list">${e.matches.map(m => matchRow(m, { showWrestler: true, noLevel: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : '<div class="card empty">No individual bouts recorded for this event.</div>'}`;
 }
@@ -695,7 +710,13 @@ function pageRecords(params) {
 
   const draw = () => {
     let body = '';
-    if (tab === 'honors') {
+    if (tab === 'places') {
+      const by = new Map(); for (const p of DB.placings) { if (!by.has(p.w)) by.set(p.w, []); by.get(p.w).push(p); }
+      const rows = [...by].map(([w, ps]) => ({ w, n: ps.length, t: ps.filter(p => p.place === 1).length, top3: ps.filter(p => p.place && p.place <= 3).length }));
+      const board = (title, k) => `<div class="card board"><h3>${title}</h3><ol>${rows.filter(r => r[k]).sort((a, b) => b[k] - a[k] || b.n - a.n).slice(0, 15).map((r, i) => `<li><span class="rk">${i + 1}</span><span class="who">${wLink(r.w)}</span><span class="val">${r[k]}</span></li>`).join('')}</ol></div>`;
+      body = `<div class="grid cols-2 cols-3">${board('🥇 Tournament titles', 't')}${board('🏅 Top-3 finishes', 'top3')}${board('All placings', 'n')}</div>
+        <p class="muted small" style="margin-top:14px">${DB.placings.length} individual placings from district, regional, sectional, state and invitational tournaments (from the old Access database; mostly 1961–2002).</p>`;
+    } else if (tab === 'honors') {
       const types = new Map(); for (const s of DB.seasonList) for (const a of s.accolades) { if (!types.has(a.type)) types.set(a.type, []); types.get(a.type).push(a); }
       const order = [...types.keys()].sort((a, b) => honorRank(a) - honorRank(b) || types.get(a).length - types.get(b).length);
       body = `<div class="grid cols-2">${order.map(t => `<div class="card board"><h3>${honorIcon(t)} ${esc(t)} <span class="muted small">${types.get(t).length}</span></h3><ol>${types.get(t).slice().reverse().map(a =>
@@ -711,7 +732,7 @@ function pageRecords(params) {
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
     history.replaceState(null, '', '#/records?t=' + tab);
   };
-  $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><a href="#/opp">Head-to-head</a><a href="#/t">Tournaments</a>${DB.memoriam.length ? '<a href="#/memoriam">In memoriam</a>' : ''}</div><div id="rb"></div>`;
+  $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><button data-t="places">Placings</button><a href="#/opp">Head-to-head</a><a href="#/t">Tournaments</a>${DB.memoriam.length ? '<a href="#/memoriam">In memoriam</a>' : ''}</div><div id="rb"></div>`;
   document.querySelector('.seg').onclick = e => { if (e.target.dataset.t) { tab = e.target.dataset.t; draw(); } };
   draw();
 }
