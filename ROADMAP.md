@@ -33,7 +33,8 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] Sheet changes Batch 1 — **APPROVED** (all 6 items incl. #5 Robert Mueller). Waiting on: Sheets connector + edit link.
+- [ ] Batch 2 (needs approval): Korkmaz merge; Herkert State Champion accolade; delete duplicate Aaron Bendel 2001-02 All-Conference; unique IDs for 17 duplicate Event IDs; `Mark Nabong ()` / `Slava Medvin ()` in IndividualMatches → Roster spelling
+- [ ] Note: IndividualMatches Sync_ID for Match 2303–2315 still points to old video `ruCKkfsf_oU` (deleted/private). Harmless for the site; update if Sync_ID is used elsewhere.
 - [ ] Batch 2 adds: merge Korkmaz — Match_ID 138 `Karem Korkmaz? ()` → `Kerem Korkmaz ()`, delete Roster row `Karem Korkmaz?` (needs approval)
 - [ ] John: add "New archive →" link/banner to the Google Site home page
 - [ ] Data cleanup Priority 1: fix 13 broken YouTube links; make 17 Event IDs unique
@@ -50,6 +51,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Simple "submit a correction" form for alumni
 
 ## ✅ Done
+- 2026-12-03 — **Sheet Batch 1 applied** (via Sheets connector): 13 broken YouTube links fixed (Match 2303–2315 → Emysok0pZYA&t=…), Herkert 1962 State link standardized (Match 2284), 50 Accolades names → Roster spelling, 261 Accolades seasons → YYYY-YY (stored as text), Robert Mueller () → (1965) ×3, trailing spaces trimmed (3 Opp_Wrestler cells, Damien Kulikowski on Roster + Season_Stats). Data check: 37 → 7 issues.
 - 2026-12-03 — Blank stats show "—" / "31-?" instead of 0; Win % board skips seasons with unrecorded losses
 - 2026-12-03 — Coach pages count All-Conference only (not MVP)
 - 2026-12-03 — School year (Fr/So/Jr/Sr) on wrestler + season pages, calculated from ClassOf
