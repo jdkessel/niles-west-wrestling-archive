@@ -21,6 +21,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- Larry Fogel and Howard Fogel are brothers (John, Dec 2026).
 - No "Tribute" text on In memoriam entries — let the page tell the story.
 - In memoriam: only add people John confirms. Coach Bob Porter is ALIVE (in his 90s as of Dec 2026) — the Robert E Porter Award does not mean he has died; never list him. Batch 15 applied: In_Memoriam tab with Aponte (2000), Danny Kim (1995), Art Zygmun (1982), Robert Gershbein (1985), Kraig Foyteck (1998), coaches Charles Anderson, Bill Richardson, Fred Richardi.
 - Public contact = the archive Gmail (NOT John's personal email) + the Facebook group (facebook.com/groups/nileswesthighschoolwrestling). Address is assembled in JS so it never appears whole in the source.
@@ -49,7 +50,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] Research: assistant coaches before 1980-81 and after 1999-00 (Access DB has none); "M. Valenzia" (1988-89 Soph) first name; is Larry Fogel related to Howard?
+- [ ] Research: assistant coaches before 1980-81 and after 1999-00 (Access DB has none); "M. Valenzia" (1988-89 Soph) first name.
 - [ ] Research: NWHOF bio says Charles Anderson was a Niles West **assistant for 2 years** before 3 years as head coach (likely 1959-60, 1960-61). Season_Summaries has no assistant listed for those years — confirm and add. John (Dec 2026): Niles West may have had only underclassmen in 1959-60 / 1960-61 (split with Niles East?), so those may not have been full varsity seasons — research before adding anything.
 - [ ] In_Memoriam: John to fill in Died / Tribute / obituary Link when he has them (optional).
 - [ ] 🔎 **Research list (John):**
