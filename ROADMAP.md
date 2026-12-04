@@ -14,7 +14,6 @@ Answer any time, in any order — even a one-word reply helps.
 1. **Sheet cleanup method:** connect the Google Sheets connector so Claude can fix the Sheet directly, or get step-by-step instructions to do it yourself?
 2. **Possible same person:** Who is `R, Lee,` (Accolades)? Is `C Friedman` = Chuck Friedman?
 3. **Who were the 1977 & 1978 state qualifiers?** (Will add each as State Qualifier in Accolades.)
-8. **Erik or Eric Hildebrandt (1996)?** Roster + ~60 match rows say **Erik**; 3 Season_Stats rows (1993-94, 1994-95, 1995-96) say **Eric**. Video descriptions use both. Whichever is right, the other gets fixed (Erik = 3 cells; Eric = Roster + ~60 match cells).
 4. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
 5. **Custom domain** (e.g. nileswestwrestling.com, ~$12/yr)? Want one?
 6. **Girls wrestling:** BoysOrGirls is blank everywhere — is there girls data coming, or drop the column?
@@ -24,6 +23,7 @@ Answer any time, in any order — even a one-word reply helps.
 
 ## 📝 Decisions / answers
 - Kerem Korkmaz = Class of 1996.
+- Erik Hildebrandt (1996) is spelled with a **k**.
 - 1980-81: two real duals vs Notre Dame. 1982-83: two real duals vs Glenbrook North (GBN hosted a dual-team tournament). Other same-school pairs unknown → library research.
 - The Jan 1 Event dates are placeholders for unknown dates; that's why IDs clash.
 - Sync_ID column isn't used anywhere — ignore it (safe to delete someday).
@@ -57,6 +57,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-03 — Season_Stats: 3 rows `Eric Hildebrandt (1996)` → `Erik Hildebrandt (1996)` (rows 60, 159, 355). Data check down to 1 (C Friedman).
 - 2026-12-03 — **Head-to-head** (#/opp, top nav + home tile + Record Book tab): all-time varsity dual record vs. 94 schools (W/L/T, win %, streak, first/last met), matching the old Google Site report. Each school page lists every dual and every bout on video vs. that school. Event pages link to the all-time record; search finds schools.
 - 2026-12-03 — **Moments & extras page** (#/clips, linked from home): all MatchType Misc / Awards clips by season. Data check no longer flags clips → down to 2 (C Friedman, Eric/Erik Hildebrandt).
 - 2026-12-03 — **Sheet Batch 3 applied**: 15 clashing Event IDs made unique (6 tournaments → `-Tournament`, 9 second duals → `-2`). All 982 Event IDs now unique.
