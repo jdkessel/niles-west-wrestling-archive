@@ -16,9 +16,9 @@ Answer any time, in any order — even a one-word reply helps.
 3. **Possible same person:** Karem / Kerem Korkmaz? Who is `R, Lee,` (Accolades)? Is `C Friedman` = Chuck Friedman?
 4. **Duplicate Event IDs on Jan 1 placeholder dates:** do you know real dates for any of them, or just add `-2` suffixes? Are the two 1981 Notre Dame rows the same meet entered twice?
 5. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
-7. **Custom domain** (e.g. nileswestwrestling.com, ~$12/yr)? Want one?
-8. **Girls wrestling:** BoysOrGirls is blank everywhere — is there girls data coming, or drop the column?
-10. **Logo:** is there an official Niles West logo/image you want in the header instead of the "NW" badge?
+6. **Custom domain** (e.g. nileswestwrestling.com, ~$12/yr)? Want one?
+7. **Girls wrestling:** BoysOrGirls is blank everywhere — is there girls data coming, or drop the column?
+8. **Logo:** is there an official Niles West logo/image you want in the header instead of the "NW" badge?
 
 ---
 
