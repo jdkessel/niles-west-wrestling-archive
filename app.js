@@ -183,6 +183,7 @@ function build(t) {
     if (unknown) m.label = 'Unidentified wrestler';
     // "Prev Dec" (previous decision): a bracket spot settled by an earlier result; no bout was wrestled and it isn't counted in records
     m.prevDec = /prev/i.test(m.rtype || '');
+    if (m.prevDec) m.pdTo = ((r['Raw Description Line'] || '').match(/:\s*(.+?) over /) || [])[1] || '';
     DB.matches.push(m); if (e) e.matches.push(m); if (w) w.matches.push(m);
   }
   for (const r of t.stats) {
@@ -391,7 +392,7 @@ function matchRow(m, opts = {}) {
     : `<div class="title">${esc(eTitle(e))}${lvlTag(e)}</div>`;
   const oppBits = [m.opp, m.oppSchool].filter(Boolean).join(', ');
   const kind = m.mtype && m.mtype !== 'Match' ? m.mtype : m.round;
-  if (m.prevDec) m = { ...m, rtype: 'previous decision · not wrestled, not counted', outcome: '' };
+  if (m.prevDec) m = { ...m, rtype: `previous decision${m.pdTo ? ' to ' + m.pdTo : ''} · not wrestled, not counted`, outcome: '' };
   const sub = [opts.showWrestler ? (oppBits ? 'vs. ' + oppBits : '') : (m.opp ? 'vs. ' + m.opp + (e?.type !== 'Dual' && m.oppSchool ? ' (' + oppName(m.oppSchool) + ')' : '') : ''), kind, m.rtype, m.score && m.oscore ? `${m.score}–${m.oscore}` : '', m.time]
     .filter(Boolean).join(' · ');
   const href = opts.showWrestler && m.w ? `#/w/${enc(m.w.key)}` : opts.showWrestler && m.unknown ? '#/id' : e ? `#/e/${enc(e.id)}` : '';
