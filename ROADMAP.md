@@ -76,6 +76,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-04 — **Sheet Batch 20**: In_Memoriam Fred Richardi Died = January 24, 1941 – August 1, 1998.
 - 2026-12-04 — **Sheet Batch 19**: In_Memoriam Danny Kim (1995) Died = March 1, 1998 (age 20, Univ. of Colorado student; avalanche near Berthoud Pass, CO). No cause shown on site. Could add an obituary link if one turns up.
 - 2026-12-04 — **Sheet Batch 18**: In_Memoriam Robert Gershbein (1985) Died = August 12, 1967 – May 31, 1992 (missing and presumed drowned after a May 31, 1992 canoeing accident, Kachemak Bay near Homer, Alaska; May 31 = accident date). No cause shown on site.
 - 2026-12-04 — **Sheet Batch 17**: In_Memoriam Art Zygmun (1982) Died = November 27, 1993 (early Saturday of Thanksgiving weekend, per Chicago Tribune Dec 1, 1993). No cause shown on site.
