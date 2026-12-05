@@ -11,7 +11,6 @@ _Last updated: 2026-12-03_
 ## ❓ Open questions for John
 Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-05; Claude re-surfaces this list at the end of each turn until answered.)
 
-1. **Batch 33 (proposed):** add Aaron Bendel's 2003 state bouts (missed because IHSA's bracket lists him as "Chicago (Mt. Carmel)"; went 2-2, final 31-6) + Accolades State Qualifier 140, and add **Season_Stats final records** (W-L) for the 21 state qualifiers 2002-03 → 2013-14 (entering-state record from IHSA pairings/brackets + state bouts). OK?
 2. **Season_Stats conflicts:** Brian DiBasilio 1998-99 Sheet 27-12, but IHSA had him 27-12 *entering* state and he went 0-2 → 27-14? Adil Kolovic 2001-02 Sheet 29-18 vs 29-15 entering + 0-2 = 29-17. Change, or keep the Sheet?
 3. **Non-state-qualifier season records (2002+):** IHSA only prints a W-L at regional/sectional time (not final). Use those as "record at regional", look for TrackWrestling team season data (2016+), or leave blank?
 4. **IHSA dual-team state series:** IHSA pages also list team dual playoff results (e.g. 2010-11 Lane 55, Niles West 6). Add these as Dual events?
@@ -89,6 +88,7 @@ Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-05 — **Batch 33**: Aaron Bendel 2003 state bouts (Match 3223-3226; IHSA bracket lists him as Chicago (Mt. Carmel) in error) + Accolades 2002-03 State Qualifier 140. Season_Stats +21 final W-L records for state qualifiers 2002-03 → 2013-14 (entering-state record from IHSA pairings/brackets + state bouts).
 - 2026-12-05 — Deleted duplicate Placements row (Matt Uyeno 2002 regional, Batch 29 copy of Access row).
 - 2026-12-05 — **Batch 32**: class years for all 65 Batch-31 wrestlers from FloWrestling bout pop-ups (grade → class), re-keyed in Roster/Placements/IndividualMatches; Match 3049 opponent school = Chicago (Von Steuben). New tab **Team_Scores** (gid 777000006: Event ID, Place, School, Points) with full regional standings for 24 regionals 1999-00 → 2024-25 (IHSA pages, FloWrestling, 2000 Tribune). Site v=41: tournament pages show team standings (NW highlighted) and the badge shows NW points; Awards/Misc clips moved out of the Bouts list into a "Video clips" section (event and wrestler pages) and no longer counted as bouts/matches.
 - 2026-12-05 — **Batch 31** (TrackWrestling → FloWrestling, IHSA 3A regionals & sectionals 2015-16 → 2024-25): Events +17 (team place/score/teams for regionals), Placements +43, IndividualMatches 2897-3222 (every NW bout at those events), Roster +65 (class years blank). No NW sectional top-4 → no state bouts. Merged spellings: Ghiasuddin, Sadat, Gonzalez, Daniel Ramirez, Jacob Shimanski, Nabil Saiyed. Review: batch31_review.md.
