@@ -742,6 +742,9 @@ function pageEvent(id) {
 
 function pageRecords(params) {
   let tab = params.get('t') || 'season';
+  // how many rows each leaderboard shows: 10 / 25 / 50 / all (0)
+  let n = [10, 25, 50, 0].includes(+params.get('n')) && params.get('n') !== null ? +params.get('n') : 10;
+  const cut = list => n ? list.slice(0, n) : list;
   const boards = [
     { k: 'won', h: 'Wins' }, { k: 'falls', h: 'Falls (pins)' }, { k: 'td', h: 'Takedowns' },
     { k: 'tp', h: 'Team points' }, { k: 'pts', h: 'Total points' }, { k: 'nf', h: 'Near-fall points', f: s => s.nf2 * 2 + s.nf3 * 3 },
@@ -752,15 +755,15 @@ function pageRecords(params) {
     return { w, won: sum('won'), lost: w.stats.some(s => s.lost == null) ? null : sum('lost'), falls: sum('falls'), td: sum('td'), tp: sum('tp'), pts: sum('pts'), esc: sum('esc'), rev: sum('rev'), nf2: sum('nf2'), nf3: sum('nf3'), seasons: w.stats.length };
   });
   const allStats = DB.seasonList.flatMap(s => s.stats);
-  const top = (rows, b, n = 10) => rows.map(r => ({ r, v: b.f ? b.f(r) : r[b.k] })).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, n);
-  const pct = rows => rows.filter(r => r.won != null && r.lost != null && r.won + r.lost >= 15).map(r => ({ r, v: r.won / (r.won + r.lost) })).sort((a, b) => b.v - a.v).slice(0, 10);
+  const top = (rows, b) => cut(rows.map(r => ({ r, v: b.f ? b.f(r) : r[b.k] })).filter(x => x.v > 0).sort((a, b) => b.v - a.v));
+  const pct = rows => cut(rows.filter(r => r.won != null && r.lost != null && r.won + r.lost >= 15).map(r => ({ r, v: r.won / (r.won + r.lost) })).sort((a, b) => b.v - a.v));
 
   const draw = () => {
     let body = '';
     if (tab === 'places') {
       const by = new Map(); for (const p of DB.placings) { if (!by.has(p.w)) by.set(p.w, []); by.get(p.w).push(p); }
       const rows = [...by].map(([w, ps]) => ({ w, n: ps.length, t: ps.filter(p => p.place === 1).length, top3: ps.filter(p => p.place && p.place <= 3).length }));
-      const board = (title, k) => `<div class="card board"><h3>${title}</h3><ol>${rows.filter(r => r[k]).sort((a, b) => b[k] - a[k] || b.n - a.n).slice(0, 15).map((r, i) => `<li><span class="rk">${i + 1}</span><span class="who">${wLink(r.w)}</span><span class="val">${r[k]}</span></li>`).join('')}</ol></div>`;
+      const board = (title, k) => `<div class="card board"><h3>${title}</h3><ol>${rows.filter(r => r[k]).sort((a, b) => b[k] - a[k] || b.n - a.n).slice(0, n || Infinity).map((r, i) => `<li><span class="rk">${i + 1}</span><span class="who">${wLink(r.w)}</span><span class="val">${r[k]}</span></li>`).join('')}</ol></div>`;
       body = `<div class="grid cols-2 cols-3">${board('🥇 Tournament titles', 't')}${board('🏅 Top-3 finishes', 'top3')}${board('All placings', 'n')}</div>
         <p class="muted small" style="margin-top:14px">${DB.placings.length} individual placings from district, regional, sectional, state and invitational tournaments (from the old Access database; mostly 1961–2002).</p>`;
     } else if (tab === 'honors') {
@@ -775,12 +778,14 @@ function pageRecords(params) {
       body = `<div class="grid cols-2 cols-3">${boards.map(b => card(b.h, top(rows, b))).join('')}${card('Win % <span class="muted small">min 15 matches</span>', pct(rows), v => (v * 100).toFixed(1) + '%')}</div>
         <p class="muted small" style="margin-top:14px">Based on ${allStats.length} season-stat lines from ${new Set(allStats.map(s => s.season?.id)).size} seasons. Seasons without stat sheets aren't included yet.</p>`;
     }
-    document.getElementById('rb').innerHTML = body;
+    const picker = tab === 'honors' ? '' : `<div class="chips topn" role="group" aria-label="How many to show">${[[10, 'Top 10'], [25, 'Top 25'], [50, 'Top 50'], [0, 'All']].map(([v, l]) => `<button class="chip${v === n ? ' on' : ''}" data-n="${v}">${l}</button>`).join('')}</div>`;
+    document.getElementById('rb').innerHTML = picker + body;
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
-    history.replaceState(null, '', '#/records?t=' + tab);
+    history.replaceState(null, '', '#/records?t=' + tab + (n !== 10 ? '&n=' + n : ''));
   };
   $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><button data-t="places">Placings</button><a href="#/opp">Head-to-head</a><a href="#/t">Tournaments</a>${DB.memoriam.length ? '<a href="#/memoriam">In memoriam</a>' : ''}</div><div id="rb"></div>`;
   document.querySelector('.seg').onclick = e => { if (e.target.dataset.t) { tab = e.target.dataset.t; draw(); } };
+  document.getElementById('rb').onclick = e => { const b = e.target.closest('.topn button'); if (b) { n = +b.dataset.n; draw(); } };
   draw();
 }
 
