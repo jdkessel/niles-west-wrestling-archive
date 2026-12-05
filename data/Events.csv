@@ -1053,3 +1053,6 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 2025-01-25-CSL-Conference-Tournament,2025-01-25,2024-25,Boys,Varsity,Tournament,CSL Conference Tournament,,Winnetka (New Trier),,45.5,,12,12,,FALSE
 2025-12-13-Porter-Invitational,2025-12-13,2025-26,Boys,Varsity,Tournament,Robert E. Porter Invitational,,Skokie (Niles West),,130,,19,25,,FALSE
 2026-01-24-CSL-Conference-Tournament,2026-01-24,2025-26,Boys,Varsity,Tournament,CSL Conference Tournament,,Skokie (Niles North),,34,,12,12,,FALSE
+2024-01-20-CSL-Conference-Tournament-Girls,2024-01-20,2023-24,Girls,Varsity,Tournament,CSL Conference Tournament,,Highland Park,,98,,4,11,,FALSE
+2025-01-25-CSL-Conference-Tournament-Girls,2025-01-25,2024-25,Girls,Varsity,Tournament,CSL Conference Tournament,,Winnetka (New Trier),,52,,10,12,,FALSE
+2026-01-23-CSL-Conference-Tournament-Girls,2026-01-23,2025-26,Girls,Varsity,Tournament,CSL Conference Tournament,,Skokie (Niles North),,88,,8,12,,FALSE
