@@ -650,11 +650,18 @@ function pageSeason(id) {
   const rank = l => { const i = LEVEL_ORDER.indexOf(l); return i < 0 ? 99 : i; };
   const levels = [...new Set(s.events.map(e => e.level))].sort((a, b) => rank(a) - rank(b));
   const honors = new Map(); for (const a of [...s.accolades].sort((a, b) => honorRank(a.type) - honorRank(b.type))) { if (!honors.has(a.type)) honors.set(a.type, []); honors.get(a.type).push(a.w); }
+  const TORD = ['State', 'Sectional', 'Regional', 'District'];
+  const titles = s.events.filter(e => e.level === 'Varsity' && e.type === 'Tournament' && +e.place === 1)
+    .map(e => { const m = (e.name || '').match(/IHSA (State|Sectional|Regional|District)/i); return m ? { lvl: m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(), e } : null; })
+    .filter(Boolean).sort((a, b) => TORD.indexOf(a.lvl) - TORD.indexOf(b.lvl))
+    .map(x => `<a class="title-chip" href="#/e/${enc(x.e.id)}">🏆 IHSA ${x.lvl} Champions</a>`);
+  if (s.confPlace === 1 || /^(1st|champ)/i.test(s.conf || '')) titles.push(`<span class="title-chip">🏆 ${esc(confShort(s.confName || '') || 'Conference')} Champions</span>`);
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', esc(s.id))}
   <h1>${esc(s.id)} Season</h1>
   <div class="muted">${[s.team ? esc(s.team) : '', s.coach ? 'Head coach ' + cLink(s.coach) : '',
     s.staff?.length ? s.staff.map(x => `${esc(x.level || 'Assistant')} ${cLink(x.coach.name)}`).join(' · ')
       : s.assistants ? 'Assistants: ' + s.assistants.split(/,/).map(cLink).join(', ') : ''].filter(Boolean).join(' · ')}</div>
+  ${titles.length ? `<div class="titles">${titles.join('')}</div>` : ''}
   ${s.photo ? `<img src="${esc(s.photo)}" alt="${esc(s.id)} team photo" style="width:100%;border-radius:var(--radius);margin-top:12px">` : ''}
   <div class="tiles" style="margin-top:14px">
     <div class="tile"><b>${esc(s.dual || (() => { const d = s.events.filter(e => e.type === 'Dual' && e.level === 'Varsity'); const c = o => d.filter(e => e.result === o).length; return c('W') + c('L') + c('T') ? record(c('W'), c('L'), c('T')) : '—'; })())}</b><span>dual record</span></div>

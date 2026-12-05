@@ -188,3 +188,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:.92rem}
 .memoriam b{font-weight:600;color:#3a4150}
 .mem-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#eceef3;color:#5a6274;font-size:.7rem;font-weight:500;vertical-align:middle}
 .plinks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+
+.titles{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.title-chip{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--gold-soft);color:inherit;font-weight:600;font-size:.9rem;text-decoration:none;border:1px solid rgba(0,0,0,.06)}
+a.title-chip:hover{filter:brightness(.96)}
