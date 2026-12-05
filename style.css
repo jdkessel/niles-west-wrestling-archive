@@ -179,10 +179,10 @@ table.rt{width:100%;border-collapse:collapse;font-size:.92rem}
 .lvl{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.03em;padding:1px 6px;border-radius:6px;background:#e8eefc;color:#2b4a9b;vertical-align:2px;margin-left:4px}
 
 .row .sub.ev a{color:var(--muted);text-decoration:none}
-.row .sub.ev a:hover{text-decoration:underline;color:var(--accent,inherit)}
+.row .sub.ev a:hover{text-decoration:underline;color:var(--brand)}
 .unk{font-style:italic}
 .footer.contact{margin-top:28px;padding:14px 0 6px;border-top:1px solid var(--line,#e3e6ee)}
-.row .sub a.mail{color:var(--red,#c8102e);font-weight:600;text-decoration:none}
+.row .sub a.mail{color:var(--brand);font-weight:600;text-decoration:none}
 .searchform{margin:0}
 .memoriam{margin:10px 0 4px;padding:8px 12px;border-left:3px solid #8a94a6;background:#f4f5f8;border-radius:6px;font-size:.88rem;color:#4a5263}
 .memoriam b{font-weight:600;color:#3a4150}
@@ -192,3 +192,12 @@ table.rt{width:100%;border-collapse:collapse;font-size:.92rem}
 .titles{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .title-chip{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--gold-soft);color:inherit;font-weight:600;font-size:.9rem;text-decoration:none;border:1px solid rgba(0,0,0,.06)}
 a.title-chip:hover{filter:brightness(.96)}
+/* unknown opponent: small, quiet "name them?" link next to "vs. ?" */
+.idq{font-size:.78em}
+.idq a.mail{color:var(--muted);text-decoration:underline dotted;text-underline-offset:2px}
+.idq a.mail:hover{color:var(--brand)}
+/* Boys | Girls switch in the top bar */
+.side-toggle{display:flex;flex:none;background:rgba(255,255,255,.14);border-radius:999px;padding:2px}
+.side-toggle button{border:0;background:transparent;color:#fff;font:inherit;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;cursor:pointer;opacity:.75}
+.side-toggle button.on{background:#fff;color:var(--brand);opacity:1}
+@media (max-width:420px){.side-toggle button{padding:4px 8px;font-size:.75rem}}

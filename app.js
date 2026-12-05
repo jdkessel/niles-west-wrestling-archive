@@ -403,14 +403,19 @@ function matchRow(m, opts = {}) {
   const kind = m.mtype && m.mtype !== 'Match' ? m.mtype : m.round;
   if (m.prevDec) m = { ...m, rtype: `previous decision${m.pdTo ? ' to ' + m.pdTo : ''} · not wrestled, not counted`, outcome: '' };
   const vs = isBout(m) ? 'vs. ' : '';
-  const sub = [opts.showWrestler ? (oppBits ? vs + oppBits : '') : (m.opp ? vs + m.opp + (e?.type !== 'Dual' && m.oppSchool ? ' (' + oppName(m.oppSchool) + ')' : '') : ''), kind, m.rtype, m.score && m.oscore ? `${m.score}–${m.oscore}` : '', m.time]
+  // opponent not named yet: show "vs. ?" plus a small "name them?" email link (opponents' families see the site too)
+  const unkOpp = isBout(m) && !m.opp && e && !m.prevDec;
+  const oppTxt = unkOpp ? 'vs. ?' + (m.oppSchool && (opts.showWrestler || e.type !== 'Dual') ? ' (' + oppName(m.oppSchool) + ')' : '')
+    : opts.showWrestler ? (oppBits ? vs + oppBits : '') : (m.opp ? vs + m.opp + (e?.type !== 'Dual' && m.oppSchool ? ' (' + oppName(m.oppSchool) + ')' : '') : '');
+  const sub = [oppTxt, kind, m.rtype, m.score && m.oscore ? `${m.score}–${m.oscore}` : '', m.time]
     .filter(Boolean).join(' · ');
+  const idOpp = unkOpp ? ` <span class="idq">${mailLink('name them?', `Match ${m.id}: opponent`, `Match ${m.id}\n${eTitle(e)} ${d ? fmtDate(d) : ''}\nNiles West: ${m.w ? m.w.name : m.label || ''}${m.weight ? ' (' + m.weight + ')' : ''}\n${m.oppSchool ? 'Opponent school: ' + m.oppSchool + '\n' : ''}${m.video?.url || ''}\n\nThe opponent was: `)}</span>` : '';
   const href = opts.showWrestler && m.w ? `#/w/${enc(m.w.key)}` : opts.showWrestler && m.unknown ? '#/id' : e ? `#/e/${enc(e.id)}` : '';
   // on cross-event lists (search, head-to-head, clips) say which meet the bout was at
   const evLine = opts.showWrestler && opts.year && e ? `<div class="sub ev"><a href="#/e/${enc(e.id)}">${e.type === 'Dual' ? 'Dual meet' : '🏆 ' + esc(eTitle(e))}${e.type !== 'Dual' && e.host && e.host !== 'Niles West' && !(eTitle(e) || '').includes(e.host) ? ' @ ' + esc(e.host) : ''}</a></div>` : '';
   return `<div class="row match">
     ${d ? `<div class="when">${MONTHS[d.getMonth()]}<b>${d.getDate()}</b>${opts.year ? d.getFullYear() : ''}</div>` : ''}
-    <div class="main">${href ? `<a href="${href}" style="color:inherit">${who}</a>` : who}<div class="sub">${esc(sub) || '&nbsp;'}</div>${evLine}${opts.extra ? opts.extra(m) : ''}</div>
+    <div class="main">${href ? `<a href="${href}" style="color:inherit">${who}</a>` : who}<div class="sub">${esc(sub) || '&nbsp;'}${idOpp}</div>${evLine}${opts.extra ? opts.extra(m) : ''}</div>
     ${m.prevDec ? '<span class="badge n" title="Previous decision: settled by an earlier bout, not wrestled and not counted in records">PD</span>' : badge(m.outcome)} ${watchBtn(m.video?.url)}</div>`;
 }
 
@@ -455,7 +460,9 @@ function search(q) {
     .sort((a, b) => (b.event?.date || 0) - (a.event?.date || 0));
   const coaches = DB.coachList.filter(c => hit(c.name));
   const schools = DB.oppList.filter(o => hit(o.name)).slice(0, 10);
-  const tourns = DB.tournList.filter(t => hit(t.name + ' ' + t.events.map(e => e.host || '').join(' '))).slice(0, 8);
+  // tournament series: by name, or by host only when (nearly) every year was held there — so "glenbard north" doesn't
+  // pull in the IHSA Sectional just because it rotated there once, but a school's own invitational still shows
+  const tourns = DB.tournList.filter(t => hit(t.name) || (t.events.length && t.events.filter(e => e.host && hit(e.host)).length >= 0.75 * t.events.length)).slice(0, 8);
   return { guesses, coaches, wrestlers, events, seasons, opps, schools, tourns, vs: vsAll.slice(0, 50), vsTotal: vsAll.length };
 }
 function renderResults(r) {
@@ -513,12 +520,16 @@ const searchBox = (val = '', ph = 'Search wrestlers, opponents, schools, seasons
 
 /* ---------------- pages ---------------- */
 function pageHome(params) {
+  if (SIDE === 'Girls' && !DB.events.size) {
+    $app.innerHTML = `<section class="hero"><h1>Niles West Girls Wrestling</h1><p>Girls wrestling results are being added to the archive. Check back soon, or switch to <b>Boys</b> at the top.</p></section>`;
+    return;
+  }
   const vids = DB.matches.filter(m => m.video?.url).length;
   const first = DB.seasonList[0]?.id.slice(0, 4);
   const decades = [...new Set(DB.seasonList.map(s => decadeOf(s.start)))];
   $app.innerHTML = `
   <section class="hero">
-    <h1>Niles West Wrestling</h1>
+    <h1>Niles West ${SIDE === 'Girls' ? 'Girls ' : ''}Wrestling</h1>
     <p>Preserving Niles West wrestling history — results, stats and video since ${esc(first)}.</p>
     ${searchBox(params?.get('q') || '')}
     <div class="stats-row">
@@ -980,13 +991,46 @@ window.addEventListener('hashchange', ev => {
   lastPath = p;
 });
 
+/* Boys / Girls: the whole site shows one side at a time (default Boys), so records, leaderboards and seasons never mix.
+ * An event is girls when its BoysOrGirls column says Girls; its bouts, placers and team scores go with it.
+ * Season_Stats and Accolades follow the wrestler's Roster BoysOrGirls. A girl who wrestled in boys events is Boys. */
+const SIDE = localStorage.getItem('side') === 'Girls' ? 'Girls' : 'Boys';
+const isGirls = v => (v || '').trim().toLowerCase() === 'girls';
+function sideFilter(t) {
+  const gEv = new Set(t.events.filter(r => isGirls(r['BoysOrGirls'])).map(r => r['Event ID']));
+  const gW = new Set(t.roster.filter(r => isGirls(r['BoysOrGirls'])).flatMap(r => [r['Search Name'], `${r['Wrestler Name']} (${r['ClassOf'] || ''})`].filter(Boolean)));
+  const g = SIDE === 'Girls', keep = inGirls => inGirls === g;
+  return { ...t,
+    events: t.events.filter(r => keep(gEv.has(r['Event ID']))),
+    matches: t.matches.filter(r => keep(gEv.has(r['Event_ID']))),
+    placements: (t.placements || []).filter(r => keep(gEv.has(r['Event ID']))),
+    teamscores: (t.teamscores || []).filter(r => keep(gEv.has(r['Event ID']))),
+    roster: t.roster.filter(r => keep(isGirls(r['BoysOrGirls']))),
+    stats: t.stats.filter(r => keep(gW.has((r['Wrestler'] || '').trim()))),
+    accolades: t.accolades.filter(r => keep(gW.has((r['NW Wrestler'] || '').trim()))),
+    ...(g ? { summaries: [], staff: [], standings: [], memoriam: [], links: [] } : {}) };
+}
+function sideToggle() {
+  const el = document.getElementById('side'); if (!el) return;
+  el.innerHTML = ['Boys', 'Girls'].map(s => `<button type="button" data-s="${s}" class="${s === SIDE ? 'on' : ''}" aria-pressed="${s === SIDE}">${s}</button>`).join('');
+  el.onclick = ev => {
+    const s = ev.target.closest('button')?.dataset.s; if (!s || s === SIDE) return;
+    localStorage.setItem('side', s);
+    // a boys wrestler/event/season page won't exist on the girls side (and vice versa): go to that side's home
+    if (/^#\/(w|e|s|o|c|t\/)/.test(location.hash)) location.hash = '#/';
+    location.reload();
+  };
+  document.body.classList.toggle('girls', SIDE === 'Girls');
+}
+
 (async function init() {
   try {
+    sideToggle();
     const names = Object.keys(TABS);
     const got = await Promise.all(names.map(n => loadTab(TABS[n])));
     const t = {}; names.forEach((n, i) => t[n] = parseCSV(got[i].text));
     DB.live = got.every(g => g.live);
-    build(t);
+    build(sideFilter(t));
     lastPath = location.hash.split('?')[0];
     route();
   } catch (err) {
