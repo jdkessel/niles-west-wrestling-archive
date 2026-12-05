@@ -9,14 +9,16 @@ _Last updated: 2026-12-03_
 ---
 
 ## ❓ Open questions for John
-Answer any time, in any order — even a one-word reply helps.
+Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-05; Claude re-surfaces this list at the end of each turn until answered.)
 
-1. **Sheet cleanup method:** connect the Google Sheets connector so Claude can fix the Sheet directly, or get step-by-step instructions to do it yourself?
-2. **Possible same person:** Who is `R Lee` (1964-65 All-Conference, 95 lbs)? John to check Ancestry yearbooks when they load.
-4. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
-5. **Custom domain** (e.g. nileswestwrestling.com, ~$12/yr)? Want one?
-6. **Girls wrestling:** BoysOrGirls is blank everywhere — is there girls data coming, or drop the column?
-7. **New data structure** (DATA_CLEANUP.md → "Proposed structure changes"): OK to (A) replace MatchType with ClipType = Bout / Wrestle-off / Awards / Team, (B) add a Placements tab, (C) add Roster `ID Status` + `Best Guess` columns?
+1. **Batch 33 (proposed):** add Aaron Bendel's 2003 state bouts (missed because IHSA's bracket lists him as "Chicago (Mt. Carmel)"; went 2-2, final 31-6) + Accolades State Qualifier 140, and add **Season_Stats final records** (W-L) for the 21 state qualifiers 2002-03 → 2013-14 (entering-state record from IHSA pairings/brackets + state bouts). OK?
+2. **Season_Stats conflicts:** Brian DiBasilio 1998-99 Sheet 27-12, but IHSA had him 27-12 *entering* state and he went 0-2 → 27-14? Adil Kolovic 2001-02 Sheet 29-18 vs 29-15 entering + 0-2 = 29-17. Change, or keep the Sheet?
+3. **Non-state-qualifier season records (2002+):** IHSA only prints a W-L at regional/sectional time (not final). Use those as "record at regional", look for TrackWrestling team season data (2016+), or leave blank?
+4. **IHSA dual-team state series:** IHSA pages also list team dual playoff results (e.g. 2010-11 Lane 55, Niles West 6). Add these as Dual events?
+5. **Spellings from IHSA pages:** Tom vs Thomas Williams (used Tom), Bud Hayes vs Hays (used Hayes), "Carolos" Trujillo (kept IHSA spelling) — right?
+6. **R Lee** (1964-65 All-Conference, 95 lbs) — who is it? (Ancestry yearbooks)
+7. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
+8. **Girls wrestling:** BoysOrGirls column — girls data coming, or drop it?
 
 ---
 
@@ -51,7 +53,6 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] Duplicate placement: Matt Uyeno (2002) 2001-02 regional is in Placements twice (row 368, added in Batch 29, duplicates Access row 355) — delete row 368 on John's OK.
 - [ ] 2025-26 IHSA results (new IHSA results page) not yet mined; 2014-15 state not checked (no NW qualifiers expected). 2025-26 is on IHSA's new results page. IHSA team dual state-series results not yet mined. 2009-10 regional/sectional missing on IHSA.
 - [ ] Name checks from IHSA pages: Tom vs Thomas Williams (used Tom), Bud Hayes vs Hays (used Hayes), "Carolos" Trujillo (kept IHSA spelling). Joe Melone listed as Niles West at 2004 sectional (skipped — Fenton).
 - [ ] 📚 **Skokie Library, summer 2027**: District team titles, Feb 1980 and Feb 1981. IHSA credits 1979-80 (D) but its missing-titles list says 1981 district titles are missing; Sheet has 1980-81 1st (143 pts, 3 champs) and nothing for 1979-80. Suspect IHSA's 1980 title is really 1981. Removed the 1979-80 1st place on 2026-12-04 pending proof. Find local newspaper results for both years, then maybe contact IHSA with them. Check Skokie Review / Skokie Life / Niles Bugle, Daily Herald, Sun-Times; search wrestler names (Sylvan, Rowe, McManamon). Already checked, nothing: Chicago Tribune, Pantagraph, yearbooks.
@@ -88,6 +89,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-05 — Deleted duplicate Placements row (Matt Uyeno 2002 regional, Batch 29 copy of Access row).
 - 2026-12-05 — **Batch 32**: class years for all 65 Batch-31 wrestlers from FloWrestling bout pop-ups (grade → class), re-keyed in Roster/Placements/IndividualMatches; Match 3049 opponent school = Chicago (Von Steuben). New tab **Team_Scores** (gid 777000006: Event ID, Place, School, Points) with full regional standings for 24 regionals 1999-00 → 2024-25 (IHSA pages, FloWrestling, 2000 Tribune). Site v=41: tournament pages show team standings (NW highlighted) and the badge shows NW points; Awards/Misc clips moved out of the Bouts list into a "Video clips" section (event and wrestler pages) and no longer counted as bouts/matches.
 - 2026-12-05 — **Batch 31** (TrackWrestling → FloWrestling, IHSA 3A regionals & sectionals 2015-16 → 2024-25): Events +17 (team place/score/teams for regionals), Placements +43, IndividualMatches 2897-3222 (every NW bout at those events), Roster +65 (class years blank). No NW sectional top-4 → no state bouts. Merged spellings: Ghiasuddin, Sadat, Gonzalez, Daniel Ramirez, Jacob Shimanski, Nabil Saiyed. Review: batch31_review.md.
 - 2026-12-05 — **Batch 30** (Chicago Tribune Feb 6, 2000, Notre Dame regional — from John): Match 2025-2030 filled (DiBasilio L 4-8 Martinez final; Horvath W 4-2 Noriega final; Ravenna, Rusinak, Masarsky W 3rd-place; Boldetskiy L 3rd-place to Maloney); Placements +6 for 2000-02-05 regional.
