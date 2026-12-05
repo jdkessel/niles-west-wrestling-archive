@@ -205,3 +205,280 @@ Event ID,Place,School,Points
 2025-02-08-Regional,6,Park Ridge (Maine East),74.5
 2025-02-08-Regional,7,Skokie (Niles West),56.5
 2025-02-08-Regional,8,Chicago (Mather),21
+2017-01-21-CSL-Conference-Tournament,1,Deerfield,310.5
+2017-01-21-CSL-Conference-Tournament,2,New Trier,201.5
+2017-01-21-CSL-Conference-Tournament,3,Evanston Township High School,178
+2017-01-21-CSL-Conference-Tournament,4,Maine South,159.5
+2017-01-21-CSL-Conference-Tournament,5,Glenbrook North,132.5
+2017-01-21-CSL-Conference-Tournament,6,Glenbrook South,127.5
+2017-01-21-CSL-Conference-Tournament,7,Maine West,89
+2017-01-21-CSL-Conference-Tournament,8,Vernon Hills,71
+2017-01-21-CSL-Conference-Tournament,9,Highland Park,69
+2017-01-21-CSL-Conference-Tournament,10,Niles North,66
+2017-01-21-CSL-Conference-Tournament,11,Niles West,59
+2017-01-21-CSL-Conference-Tournament,12,Maine East,27.5
+2019-01-19-CSL-Conference-Tournament,1,Park Ridge (Maine South),237
+2019-01-19-CSL-Conference-Tournament,2,Deerfield,234.5
+2019-01-19-CSL-Conference-Tournament,3,Evanston (Twp.),194.5
+2019-01-19-CSL-Conference-Tournament,4,Northbrook (Glenbrook North),173
+2019-01-19-CSL-Conference-Tournament,5,Glenview (Glenbrook South),149
+2019-01-19-CSL-Conference-Tournament,6,Des Plaines (Maine West),117
+2019-01-19-CSL-Conference-Tournament,7,Skokie (Niles West),106.5
+2019-01-19-CSL-Conference-Tournament,8,Vernon Hills,98
+2019-01-19-CSL-Conference-Tournament,9,Park Ridge (Maine East),84
+2019-01-19-CSL-Conference-Tournament,10,Winnetka (New Trier),64.5
+2019-01-19-CSL-Conference-Tournament,11,Highland Park,59.5
+2019-01-19-CSL-Conference-Tournament,12,Skokie (Niles North),30
+2019-12-21-Porter-Invitational,1,Conant,416.5
+2019-12-21-Porter-Invitational,2,Lincoln Way East,415
+2019-12-21-Porter-Invitational,3,Joliet West,349
+2019-12-21-Porter-Invitational,4,Chicago Taft,322
+2019-12-21-Porter-Invitational,5,Normal West,318
+2019-12-21-Porter-Invitational,6,Lake Zurich,317
+2019-12-21-Porter-Invitational,7,Naperville North,303.5
+2019-12-21-Porter-Invitational,8,Schaumburg,297
+2019-12-21-Porter-Invitational,9,Highland Park,286.5
+2019-12-21-Porter-Invitational,10,Bartlett,262
+2019-12-21-Porter-Invitational,11,Oswego East,245
+2019-12-21-Porter-Invitational,12,Niles West,223
+2019-12-21-Porter-Invitational,13,Grayslake Central,214.5
+2019-12-21-Porter-Invitational,14,Elk Grove,194
+2019-12-21-Porter-Invitational,15,Geneva,183.5
+2019-12-21-Porter-Invitational,16,St. Viator,165
+2019-12-21-Porter-Invitational,17,Waukegan,148.5
+2019-12-21-Porter-Invitational,18,Burlington Central,144
+2019-12-21-Porter-Invitational,19,Guerin Catholic,140.5
+2019-12-21-Porter-Invitational,20,Riverside University,99
+2019-12-21-Porter-Invitational,21,Reavis,83
+2019-12-21-Porter-Invitational,22,Maine West,77.5
+2019-12-21-Porter-Invitational,23,St. Francis,55
+2019-12-21-Porter-Invitational,24,St. Ignatius,40
+2020-01-25-CSL-Conference-Tournament,1,Glenview (Glenbrook South),235
+2020-01-25-CSL-Conference-Tournament,2,Deerfield,218
+2020-01-25-CSL-Conference-Tournament,3,Park Ridge (Maine South),214.5
+2020-01-25-CSL-Conference-Tournament,4,Winnetka (New Trier),165.5
+2020-01-25-CSL-Conference-Tournament,5,Evanston (Twp.),139
+2020-01-25-CSL-Conference-Tournament,6,Vernon Hills,85
+2020-01-25-CSL-Conference-Tournament,7,Northbrook (Glenbrook North),80
+2020-01-25-CSL-Conference-Tournament,7,Park Ridge (Maine East),80
+2020-01-25-CSL-Conference-Tournament,9,Highland Park,75
+2020-01-25-CSL-Conference-Tournament,10,Skokie (Niles West),70
+2020-01-25-CSL-Conference-Tournament,11,Des Plaines (Maine West),33
+2020-01-25-CSL-Conference-Tournament,11,Skokie (Niles North),33
+2021-12-18-Porter-Invitational,1,Lincoln Way East,489.5
+2021-12-18-Porter-Invitational,2,Lake Zurich,431.5
+2021-12-18-Porter-Invitational,3,Normal West,367
+2021-12-18-Porter-Invitational,4,Bartlett,286
+2021-12-18-Porter-Invitational,5,Chicago Taft,283.5
+2021-12-18-Porter-Invitational,6,Schaumburg,279.5
+2021-12-18-Porter-Invitational,7,Waubonsie Valley,254.5
+2021-12-18-Porter-Invitational,8,Geneva,248.5
+2021-12-18-Porter-Invitational,9,Elk Grove,242.5
+2021-12-18-Porter-Invitational,10,Notre Dame,241
+2021-12-18-Porter-Invitational,11,Grayslake Central,216.5
+2021-12-18-Porter-Invitational,12,Burlington Central,182
+2021-12-18-Porter-Invitational,13,Addison Trail,176.5
+2021-12-18-Porter-Invitational,14,Reavis,175.5
+2021-12-18-Porter-Invitational,15,Joliet West,173
+2021-12-18-Porter-Invitational,16,Oswego East,160.5
+2021-12-18-Porter-Invitational,17,Riverside University,124.5
+2021-12-18-Porter-Invitational,18,Maine West,105
+2021-12-18-Porter-Invitational,19,St. Ignatius,102
+2021-12-18-Porter-Invitational,20,Larkin,99.5
+2021-12-18-Porter-Invitational,21,St. Viator,88
+2021-12-18-Porter-Invitational,22,Niles West,53
+2021-12-18-Porter-Invitational,23,Waukegan,10
+2022-01-22-CSL-Conference-Tournament,1,Deerfield (H.S.),281.5
+2022-01-22-CSL-Conference-Tournament,2,Winnetka (New Trier),218.5
+2022-01-22-CSL-Conference-Tournament,3,Glenview (Glenbrook South),210
+2022-01-22-CSL-Conference-Tournament,4,Park Ridge (Maine South),204
+2022-01-22-CSL-Conference-Tournament,5,Evanston (Twp.),190
+2022-01-22-CSL-Conference-Tournament,6,Vernon Hills,136
+2022-01-22-CSL-Conference-Tournament,7,Highland Park,83
+2022-01-22-CSL-Conference-Tournament,8,Des Plaines (Maine West),72
+2022-01-22-CSL-Conference-Tournament,9,Park Ridge (Maine East),45
+2022-01-22-CSL-Conference-Tournament,10,Northbrook (Glenbrook North),35
+2022-01-22-CSL-Conference-Tournament,11,Skokie (Niles North),20
+2022-01-22-CSL-Conference-Tournament,12,Skokie (Niles West),9
+2018-12-15-Porter-Invitational,1,Barrington,480.5
+2018-12-15-Porter-Invitational,2,Jacobs,403
+2018-12-15-Porter-Invitational,3,Conant,367.5
+2018-12-15-Porter-Invitational,4,Warren,347
+2018-12-15-Porter-Invitational,5,Lake Zurich,334.5
+2018-12-15-Porter-Invitational,6,Chicago Taft,332.5
+2018-12-15-Porter-Invitational,7,Oswego,328
+2018-12-15-Porter-Invitational,8,Maine West,325
+2018-12-15-Porter-Invitational,9,Naperville North,297
+2018-12-15-Porter-Invitational,10,Bartlett,265.5
+2018-12-15-Porter-Invitational,11,Elk Grove,242.5
+2018-12-15-Porter-Invitational,12,Niles West,206.5
+2018-12-15-Porter-Invitational,13,Highland Park,188.5
+2018-12-15-Porter-Invitational,14,Guerin Catholic,185.5
+2018-12-15-Porter-Invitational,15,St. Francis,172
+2018-12-15-Porter-Invitational,16,Geneva,168.5
+2018-12-15-Porter-Invitational,17,Burlington Central,165
+2018-12-15-Porter-Invitational,18,Oswego East,157
+2018-12-15-Porter-Invitational,19,Riverside University,114.5
+2018-12-15-Porter-Invitational,20,Waukegan,113
+2018-12-15-Porter-Invitational,21,St. Viator,111
+2018-12-15-Porter-Invitational,22,Westinghouse,73
+2018-12-15-Porter-Invitational,23,Proviso West,58
+2018-12-15-Porter-Invitational,24,St. Ignatius,19
+2018-01-20-CSL-Conference-Tournament,1,Deerfield,245
+2018-01-20-CSL-Conference-Tournament,2,Maine South,229
+2018-01-20-CSL-Conference-Tournament,3,New Trier,222.5
+2018-01-20-CSL-Conference-Tournament,4,Evanston Township High School,205.5
+2018-01-20-CSL-Conference-Tournament,5,Glenbrook North,162
+2018-01-20-CSL-Conference-Tournament,6,Highland Park,118.5
+2018-01-20-CSL-Conference-Tournament,7,Maine West,92.5
+2018-01-20-CSL-Conference-Tournament,8,Vernon Hills,66
+2018-01-20-CSL-Conference-Tournament,9,Maine East,56.5
+2018-01-20-CSL-Conference-Tournament,10,Glenbrook South,45
+2018-01-20-CSL-Conference-Tournament,11,Niles West,38
+2018-01-20-CSL-Conference-Tournament,12,Niles North,13
+2022-12-17-Porter-Invitational,1,Joliet West,459.5
+2022-12-17-Porter-Invitational,2,Geneva,435.5
+2022-12-17-Porter-Invitational,3,Normal West,383.5
+2022-12-17-Porter-Invitational,4,Lake Zurich,376
+2022-12-17-Porter-Invitational,5,Oswego East,280.5
+2022-12-17-Porter-Invitational,6,Highland Park,271
+2022-12-17-Porter-Invitational,7,Burlington Central,253.5
+2022-12-17-Porter-Invitational,8,Grayslake Central,251
+2022-12-17-Porter-Invitational,9,Elk Grove,247
+2022-12-17-Porter-Invitational,10,Chicago Taft,231
+2022-12-17-Porter-Invitational,11,Waubonsie Valley,223
+2022-12-17-Porter-Invitational,12,Notre Dame,207.5
+2022-12-17-Porter-Invitational,13,Bartlett,206.5
+2022-12-17-Porter-Invitational,14,Reavis,202.5
+2022-12-17-Porter-Invitational,15,Riverside University,186
+2022-12-17-Porter-Invitational,16,Addison Trail,169.5
+2022-12-17-Porter-Invitational,17,Niles West,82
+2022-12-17-Porter-Invitational,18,Larkin,81.5
+2022-12-17-Porter-Invitational,19,Waukegan,74.5
+2022-12-17-Porter-Invitational,20,Maine West,64
+2022-12-17-Porter-Invitational,21,St. Viator,48
+2023-01-21-CSL-Conference-Tournament,1,Park Ridge (Maine South),293
+2023-01-21-CSL-Conference-Tournament,2,Deerfield (H.S.),227.5
+2023-01-21-CSL-Conference-Tournament,3,Glenview (Glenbrook South),226
+2023-01-21-CSL-Conference-Tournament,4,New Trier,181
+2023-01-21-CSL-Conference-Tournament,5,Evanston (Twp.),140
+2023-01-21-CSL-Conference-Tournament,6,Highland Park,102
+2023-01-21-CSL-Conference-Tournament,7,Northbrook (Glenbrook North),99
+2023-01-21-CSL-Conference-Tournament,8,Vernon Hills,96
+2023-01-21-CSL-Conference-Tournament,9,Des Plaines (Maine West),55
+2023-01-21-CSL-Conference-Tournament,10,Skokie (Niles West),53
+2023-01-21-CSL-Conference-Tournament,11,Park Ridge (Maine East),42
+2023-01-21-CSL-Conference-Tournament,12,Skokie (Niles North),30
+2023-12-16-Porter-Invitational,1,Notre Dame,370.5
+2023-12-16-Porter-Invitational,2,DePaul,338.5
+2023-12-16-Porter-Invitational,3,Elk Grove,322
+2023-12-16-Porter-Invitational,4,Normal West,311
+2023-12-16-Porter-Invitational,5,Wheaton Warrenville South,280
+2023-12-16-Porter-Invitational,6,Jacobs,270.5
+2023-12-16-Porter-Invitational,7,Geneva,265.5
+2023-12-16-Porter-Invitational,8,Burlington Central,248.5
+2023-12-16-Porter-Invitational,9,Glenbrook North,245.5
+2023-12-16-Porter-Invitational,10,Bartlett,226
+2023-12-16-Porter-Invitational,11,Addison Trail,223
+2023-12-16-Porter-Invitational,12,Cary-Grove,208
+2023-12-16-Porter-Invitational,13,Chicago Taft,206
+2023-12-16-Porter-Invitational,14,Reavis,194.5
+2023-12-16-Porter-Invitational,15,Oswego East,187.5
+2023-12-16-Porter-Invitational,16,Grayslake Central,180
+2023-12-16-Porter-Invitational,17,Riverside University,165
+2023-12-16-Porter-Invitational,18,Waubonsie Valley,152
+2023-12-16-Porter-Invitational,19,Lake Zurich,120.5
+2023-12-16-Porter-Invitational,20,St. Viator,115
+2023-12-16-Porter-Invitational,21,Highland Park,114
+2023-12-16-Porter-Invitational,22,Niles West,108
+2023-12-16-Porter-Invitational,23,Waukegan,106.5
+2023-12-16-Porter-Invitational,24,Larkin,86.5
+2023-12-16-Porter-Invitational,25,Maine West,76.5
+2023-12-16-Porter-Invitational,26,Genoa Kingston,56.5
+2024-01-20-CSL-Conference-Tournament,1,Maine South,240
+2024-01-20-CSL-Conference-Tournament,2,Deerfield,237
+2024-01-20-CSL-Conference-Tournament,3,Glenbrook South,152
+2024-01-20-CSL-Conference-Tournament,4,Glenbrook North,134
+2024-01-20-CSL-Conference-Tournament,5,New Trier,132.5
+2024-01-20-CSL-Conference-Tournament,6,Evanston,122
+2024-01-20-CSL-Conference-Tournament,7,Niles North,105
+2024-01-20-CSL-Conference-Tournament,8,Vernon Hills,81.5
+2024-01-20-CSL-Conference-Tournament,9,Maine East,77
+2024-01-20-CSL-Conference-Tournament,10,Maine West,57
+2024-01-20-CSL-Conference-Tournament,11,Highland Park,34
+2024-01-20-CSL-Conference-Tournament,12,Niles West,27.5
+2024-12-14-Porter-Invitational,1,Montini,585.5
+2024-12-14-Porter-Invitational,2,Chicago Marist,478
+2024-12-14-Porter-Invitational,3,Deerfield,370.5
+2024-12-14-Porter-Invitational,4,Notre Dame,364
+2024-12-14-Porter-Invitational,5,Hoffman Estates Conant,290
+2024-12-14-Porter-Invitational,6,Lake Zurich,273
+2024-12-14-Porter-Invitational,7,Wheaton Warrenville South,254
+2024-12-14-Porter-Invitational,8,Bartlett,242.5
+2024-12-14-Porter-Invitational,9,Geneva,240
+2024-12-14-Porter-Invitational,10,Dundee-Crown,228
+2024-12-14-Porter-Invitational,11,Normal West,213
+2024-12-14-Porter-Invitational,12,Jacobs,204
+2024-12-14-Porter-Invitational,13,Chicago Taft,188
+2024-12-14-Porter-Invitational,14,Maine West,170
+2024-12-14-Porter-Invitational,15,Burlington Central,163
+2024-12-14-Porter-Invitational,16,Waubonsie Valley,158.5
+2024-12-14-Porter-Invitational,17,Cary-Grove,151.5
+2024-12-14-Porter-Invitational,18,Chicago Sarah Goode STEM,138
+2024-12-14-Porter-Invitational,19,Larkin,135
+2024-12-14-Porter-Invitational,20,Waukegan,105
+2024-12-14-Porter-Invitational,21,Highland Park,79.5
+2024-12-14-Porter-Invitational,22,Reavis,74
+2024-12-14-Porter-Invitational,23,Chicago Golder Prep,71
+2024-12-14-Porter-Invitational,24,Niles West,59
+2024-12-14-Porter-Invitational,25,Chicago Lindblom,47
+2024-12-14-Porter-Invitational,26,Chicago King,40
+2025-01-25-CSL-Conference-Tournament,1,Maine South,234
+2025-01-25-CSL-Conference-Tournament,2,Glenbrook South,198.5
+2025-01-25-CSL-Conference-Tournament,3,Deerfield,196
+2025-01-25-CSL-Conference-Tournament,4,Maine West,147
+2025-01-25-CSL-Conference-Tournament,5,Vernon Hills,114.5
+2025-01-25-CSL-Conference-Tournament,6,Glenbrook North,114
+2025-01-25-CSL-Conference-Tournament,7,New Trier,113.5
+2025-01-25-CSL-Conference-Tournament,8,Highland Park,89.5
+2025-01-25-CSL-Conference-Tournament,9,Niles North,71
+2025-01-25-CSL-Conference-Tournament,10,Maine East,67
+2025-01-25-CSL-Conference-Tournament,11,Evanston,64.5
+2025-01-25-CSL-Conference-Tournament,12,Niles West,45.5
+2025-12-13-Porter-Invitational,1,Chicago Marist,476.5
+2025-12-13-Porter-Invitational,2,Wheaton Warrenville South,418.5
+2025-12-13-Porter-Invitational,3,Notre Dame,381.5
+2025-12-13-Porter-Invitational,4,Hoffman Estates Conant,352.5
+2025-12-13-Porter-Invitational,5,DePaul Prep,270
+2025-12-13-Porter-Invitational,6,Lake Zurich,255
+2025-12-13-Porter-Invitational,7,Maine West,247
+2025-12-13-Porter-Invitational,7,Waubonsie Valley,247
+2025-12-13-Porter-Invitational,9,Jacobs,230.5
+2025-12-13-Porter-Invitational,10,Dakota,220
+2025-12-13-Porter-Invitational,11,Cary-Grove,209.5
+2025-12-13-Porter-Invitational,12,Burlington Central,198
+2025-12-13-Porter-Invitational,13,St. Viator,190.5
+2025-12-13-Porter-Invitational,14,Bartlett,166
+2025-12-13-Porter-Invitational,15,Chicago Taft,160.5
+2025-12-13-Porter-Invitational,16,Reavis,141.5
+2025-12-13-Porter-Invitational,17,Highland Park,139.5
+2025-12-13-Porter-Invitational,18,Chicago Mather,139
+2025-12-13-Porter-Invitational,19,Niles West,130
+2025-12-13-Porter-Invitational,20,Chicago Sarah Goode STEM,96.5
+2025-12-13-Porter-Invitational,21,Chicago Golder Prep,73
+2025-12-13-Porter-Invitational,22,Geneva,67.5
+2025-12-13-Porter-Invitational,23,Waukegan,57.5
+2025-12-13-Porter-Invitational,24,Chicago Lindblom,17.5
+2025-12-13-Porter-Invitational,25,Normal West,0
+2026-01-24-CSL-Conference-Tournament,1,Deerfield (H.S.),253
+2026-01-24-CSL-Conference-Tournament,2,Glenview (Glenbrook South),177
+2026-01-24-CSL-Conference-Tournament,3,Park Ridge (Maine South),173.5
+2026-01-24-CSL-Conference-Tournament,4,Skokie (Niles North),121
+2026-01-24-CSL-Conference-Tournament,5,Northbrook (Glenbrook North),119
+2026-01-24-CSL-Conference-Tournament,6,Evanston (Twp.),113
+2026-01-24-CSL-Conference-Tournament,7,Winnetka (New Trier),100.5
+2026-01-24-CSL-Conference-Tournament,8,Vernon Hills,93.5
+2026-01-24-CSL-Conference-Tournament,9,Park Ridge (Maine East),93
+2026-01-24-CSL-Conference-Tournament,10,Des Plaines (Maine West),85
+2026-01-24-CSL-Conference-Tournament,11,Highland Park,82
+2026-01-24-CSL-Conference-Tournament,12,Skokie (Niles West),34

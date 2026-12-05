@@ -11,7 +11,8 @@ _Last updated: 2026-12-03_
 ## ❓ Open questions for John
 Answer any time, in any order — even a one-word reply helps.
 
-9. **Batch 34:** OK to apply? Oscar Nelson & Sam Missar (2019 Porter) have no class year anywhere — add with blank class? (Updated 2026-12-05; Claude re-surfaces this list at the end of each turn until answered.)
+9. **Preston Alper:** Roster says Class of 1993 but Season_Stats has a 1988-89 row (0-3) — would be 8th grade. Both were in the original Sheet. Wrong class year, wrong season, or a different Alper? Only such mismatch in the whole Sheet.
+10. **Oscar Nelson & Sam Missar** (2019 Porter): class years unknown. (Updated 2026-12-05; Claude re-surfaces this list at the end of each turn until answered.)
 
 2. **Season_Stats conflicts:** Brian DiBasilio 1998-99 Sheet 27-12, but IHSA had him 27-12 *entering* state and he went 0-2 → 27-14? Adil Kolovic 2001-02 Sheet 29-18 vs 29-15 entering + 0-2 = 29-17. Change, or keep the Sheet?
 6. **R Lee** (1964-65 All-Conference, 95 lbs) — who is it? (Ancestry yearbooks)
@@ -55,7 +56,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] **Batch 34 ready for review** (batch34_review.md): CSL Conference Tournament 2016–2026 + Robert E. Porter Invitational 2017–2025: 18 Events, 277 Team_Scores, 55 Placements, 28 Roster, 688 bouts (Match_ID 3227–3914). Waiting on John's OK.
+- [ ] **Batch 35 (next): girls brackets at the combined CSL meets** (2024, 2025 in the same FloWrestling event; 2026 as its own "Girls CSL" event). Gather girls participants, placers, bouts and girls team standings, tagged BoysOrGirls = Girls. Site must keep Girls rows out of boys stats first.
 - [ ] 2025-26 IHSA results (new IHSA results page) not yet mined; 2014-15 state not checked (no NW qualifiers expected). 2025-26 is on IHSA's new results page. IHSA team dual state-series results not yet mined. 2009-10 regional/sectional missing on IHSA.
 - [ ] 📚 **Skokie Library, summer 2027**: District team titles, Feb 1980 and Feb 1981. IHSA credits 1979-80 (D) but its missing-titles list says 1981 district titles are missing; Sheet has 1980-81 1st (143 pts, 3 champs) and nothing for 1979-80. Suspect IHSA's 1980 title is really 1981. Removed the 1979-80 1st place on 2026-12-04 pending proof. Find local newspaper results for both years, then maybe contact IHSA with them. Check Skokie Review / Skokie Life / Niles Bugle, Daily Herald, Sun-Times; search wrestler names (Sylvan, Rowe, McManamon). Already checked, nothing: Chicago Tribune, Pantagraph, yearbooks.
 - [x] Custom domain: done (see Done log).
@@ -92,6 +93,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-05 — **Batch 34 applied** (John OK'd): CSL Conference Tournament 2016–2026 + Robert E. Porter Invitational 2017–2025 from FloWrestling: 18 Events, 277 Team_Scores, 55 Placements, 28 Roster (Oscar Nelson & Sam Missar with blank class year), 688 bouts (Match_ID 3227–3914). Julie Hanson (girl, boys Porter 2019) included as Boys per John.
 - 2026-12-05 — ResultType standardized (John OK'd these only): F→Fall, Forfeit/FF→For (+Match 2053 "Default" whose description says Forfeit → For), Default/Injury Default→Inj. Added IHSA Dual Team Sectional 2011-02-22 at York: Lane 55, Niles West 6 (dual playoffs come after the individual state meet). Checked IHSA dual-team pages 2007-08 → 2023-24: only other NW mention is 2014-15 when Niles West hosted a dual sectional.
 - 2026-12-05 — **Batch 33**: Aaron Bendel 2003 state bouts (Match 3223-3226; IHSA bracket lists him as Chicago (Mt. Carmel) in error) + Accolades 2002-03 State Qualifier 140. Season_Stats +5 final W-L records (Bendel 2002-03, Johnson, Rosen, Monreal-Berner, Reinemann); 16 others already existed — accidental duplicates (checked a stale snapshot) deleted the same day.
 - 2026-12-05 — Deleted duplicate Placements row (Matt Uyeno 2002 regional, Batch 29 copy of Access row).

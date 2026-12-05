@@ -1035,3 +1035,21 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 2025-02-08-Regional,2025-02-08,2024-25,Boys,Varsity,Tournament,IHSA Regional Tournament,,Park Ridge (Maine South),,56.5,,7,8,,FALSE
 2025-02-14-Sectional,2025-02-14,2024-25,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Hoffman Estates (Conant),,,,,,,FALSE
 2011-02-22-Lane,2011-02-22,2010-11,Boys,Varsity,Dual,IHSA Dual Team Sectional,Lane,Elmhurst (York),L,6,55,,,,FALSE
+2017-01-21-CSL-Conference-Tournament,2017-01-21,2016-17,Boys,Varsity,Tournament,CSL Conference Tournament,,Park Ridge (Maine South),,59,,11,12,,FALSE
+2019-01-19-CSL-Conference-Tournament,2019-01-19,2018-19,Boys,Varsity,Tournament,CSL Conference Tournament,,Winnetka (New Trier),,106.5,,7,12,,FALSE
+2016-01-23-CSL-Conference-Tournament,2016-01-23,2015-16,Boys,Varsity,Tournament,CSL Conference Tournament,,Deerfield,,,,,,,FALSE
+2019-12-21-Porter-Invitational,2019-12-21,2019-20,Boys,Varsity,Tournament,Robert E. Porter Invitational,,Skokie (Niles West),,223,,12,24,,FALSE
+2020-01-25-CSL-Conference-Tournament,2020-01-25,2019-20,Boys,Varsity,Tournament,CSL Conference Tournament,,Park Ridge (Maine East),,70,,10,12,,FALSE
+2021-12-18-Porter-Invitational,2021-12-18,2021-22,Boys,Varsity,Tournament,Robert E. Porter Invitational,,Skokie (Niles West),,53,,22,23,,FALSE
+2022-01-22-CSL-Conference-Tournament,2022-01-22,2021-22,Boys,Varsity,Tournament,CSL Conference Tournament,,Vernon Hills,,9,,12,12,,FALSE
+2018-12-15-Porter-Invitational,2018-12-15,2018-19,Boys,Varsity,Tournament,Robert E. Porter Invitational,,Skokie (Niles West),,206.5,,12,24,,FALSE
+2017-12-16-Porter-Invitational,2017-12-16,2017-18,Boys,Varsity,Tournament,Robert E. Porter Invitational,,Skokie (Niles West),,,,,,,FALSE
+2018-01-20-CSL-Conference-Tournament,2018-01-20,2017-18,Boys,Varsity,Tournament,CSL Conference Tournament,,Des Plaines (Maine West),,38,,11,12,,FALSE
+2022-12-17-Porter-Invitational,2022-12-17,2022-23,Boys,Varsity,Tournament,Robert E. Porter Invitational,,Skokie (Niles West),,82,,17,21,,FALSE
+2023-01-21-CSL-Conference-Tournament,2023-01-21,2022-23,Boys,Varsity,Tournament,CSL Conference Tournament,,Evanston,,53,,10,12,,FALSE
+2023-12-16-Porter-Invitational,2023-12-16,2023-24,Boys,Varsity,Tournament,Robert E. Porter Invitational,,Skokie (Niles West),,108,,22,26,,FALSE
+2024-01-20-CSL-Conference-Tournament,2024-01-20,2023-24,Boys,Varsity,Tournament,CSL Conference Tournament,,Highland Park,,27.5,,12,12,,FALSE
+2024-12-14-Porter-Invitational,2024-12-14,2024-25,Boys,Varsity,Tournament,Robert E. Porter Invitational,,Skokie (Niles West),,59,,24,26,,FALSE
+2025-01-25-CSL-Conference-Tournament,2025-01-25,2024-25,Boys,Varsity,Tournament,CSL Conference Tournament,,Winnetka (New Trier),,45.5,,12,12,,FALSE
+2025-12-13-Porter-Invitational,2025-12-13,2025-26,Boys,Varsity,Tournament,Robert E. Porter Invitational,,Skokie (Niles West),,130,,19,25,,FALSE
+2026-01-24-CSL-Conference-Tournament,2026-01-24,2025-26,Boys,Varsity,Tournament,CSL Conference Tournament,,Skokie (Niles North),,34,,12,12,,FALSE
