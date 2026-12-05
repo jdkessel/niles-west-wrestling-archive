@@ -641,11 +641,11 @@ function pageSeasons(params) {
     document.getElementById('sl').innerHTML = list.map(s => {
       const duals = s.events.filter(e => e.type === 'Dual' && e.level === 'Varsity');
       const w = duals.filter(e => e.result === 'W').length, l = duals.filter(e => e.result === 'L').length, t = duals.filter(e => e.result === 'T').length;
-      const vids = s.events.reduce((n, e) => n + e.matches.length, 0);
+      const bouts = s.events.reduce((n, e) => n + eBouts(e).length, 0), vids = s.events.reduce((n, e) => n + e.matches.filter(m => isBout(m) && m.video?.url).length, 0);
       return `<a class="card season-card" href="#/s/${enc(s.id)}"><div class="yr">${esc(s.id)}</div>
         <div class="muted small">${esc(s.coach ? 'Coach ' + s.coach : '')}</div>
         <div style="margin-top:6px">${s.dual ? esc(s.dual) : w + l + t ? `Duals ${record(w, l, t)}` : '<span class="muted">No results yet</span>'}</div>
-        <div class="muted small" style="margin-top:4px">${[s.events.length ? s.events.length + (s.events.length > 1 ? ' events' : ' event') : '', vids ? '🎥 ' + vids + ' bouts' : '', s.accolades.length ? '🏅 ' + s.accolades.length : ''].filter(Boolean).join(' · ')}</div></a>`;
+        <div class="muted small" style="margin-top:4px">${[s.events.length ? s.events.length + (s.events.length > 1 ? ' events' : ' event') : '', bouts ? bouts + (bouts > 1 ? ' bouts' : ' bout') : '', vids ? `<span title="Bouts with video">🎥 ${vids}</span>` : '', s.accolades.length ? '🏅 ' + s.accolades.length : ''].filter(Boolean).join(' · ')}</div></a>`;
     }).join('');
     document.querySelectorAll('#dec .chip').forEach(c => c.classList.toggle('on', c.dataset.d === dec));
     history.replaceState(null, '', `#/seasons${dec ? '?d=' + dec : ''}`);
