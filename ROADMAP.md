@@ -51,7 +51,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] Class years for the 65 wrestlers added in Batch 31 (2016-2025) — all blank ("Name ()"). Check Brandon (2020) vs Braedon (2023) Manogura. Opponent school code "CHIC" (2019 Maine East regional, 220, Zachary Kurczak) unidentified.
+- [ ] Class years for the 65 wrestlers added in Batch 31 (2016-2025) — all blank ("Name ()"). Brandon (2020) and Braedon (2023) Manogura are separate people (John). Opponent school code "CHIC" (2019 Maine East regional, 220, Zachary Kurczak) unidentified.
 - [ ] 2025-26 IHSA results (new IHSA results page) not yet mined; 2014-15 state not checked (no NW qualifiers expected). 2025-26 is on IHSA's new results page. IHSA team dual state-series results not yet mined. 2009-10 regional/sectional missing on IHSA.
 - [ ] Name checks from IHSA pages: Tom vs Thomas Williams (used Tom), Bud Hayes vs Hays (used Hayes), "Carolos" Trujillo (kept IHSA spelling). Joe Melone listed as Niles West at 2004 sectional (skipped — Fenton).
 - [ ] 📚 **Skokie Library, summer 2027**: District team titles, Feb 1980 and Feb 1981. IHSA credits 1979-80 (D) but its missing-titles list says 1981 district titles are missing; Sheet has 1980-81 1st (143 pts, 3 champs) and nothing for 1979-80. Suspect IHSA's 1980 title is really 1981. Removed the 1979-80 1st place on 2026-12-04 pending proof. Find local newspaper results for both years, then maybe contact IHSA with them. Check Skokie Review / Skokie Life / Niles Bugle, Daily Herald, Sun-Times; search wrestler names (Sylvan, Rowe, McManamon). Already checked, nothing: Chicago Tribune, Pantagraph, yearbooks.
