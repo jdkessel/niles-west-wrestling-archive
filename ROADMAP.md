@@ -51,6 +51,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
+- [ ] 📚 **Skokie Library, summer 2027**: confirm Niles West won the 1980-81 IHSA District team title (Feb 1981). Check Skokie Review / Skokie Life / Niles Bugle, the 1981 yearbook, Daily Herald, Sun-Times; search wrestler names (Sylvan, Rowe, McManamon). Tribune and Pantagraph had nothing.
 - [x] Custom domain: done (see Done log).
 - [ ] Research: LaManna mismatches vs IHSA: 1981-82 Sheet 23-7 vs IHSA 21-7; 1982-83 Sheet 10-1 vs IHSA 9-2-1.
 - [ ] Research: missing duals — 1979-80 (IHSA 7-12, none in Events), 1992-93 (2 losses), 1993-94 (1 W, 2 L); exact 2003 & 2011 Regional dates.
