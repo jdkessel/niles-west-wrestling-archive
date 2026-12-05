@@ -490,7 +490,8 @@ function eventRow(e) {
     <div class="main"><div class="title">${esc(eTitle(e))}</div><div class="sub">${esc(sub) || '&nbsp;'}</div></div>${eResult(e)}${e.video || e.matches.some(m => m.video?.url) ? ' <span title="Video available">🎥</span>' : ''}</a>`;
 }
 function bindSearch(input, out, syncUrl) {
-  const go = () => { out.innerHTML = renderResults(search(input.value)); if (syncUrl) history.replaceState(null, '', '#/search?q=' + enc(input.value)); };
+  // syncUrl = the page's base hash ('#/search' or '#/'): the typed search is kept in the address so Back returns to it
+  const go = () => { out.innerHTML = renderResults(search(input.value)); if (syncUrl) history.replaceState(null, '', syncUrl + (input.value.trim() ? '?q=' + enc(input.value) : '')); };
   let t; input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(go, 120); });
   // Phones: the keyboard covers half the screen. The keyboard's "Search" key closes it and jumps to the results,
   // and focusing the box slides it up under the top bar so results show right below it.
@@ -511,7 +512,7 @@ const searchBox = (val = '', ph = 'Search wrestlers, opponents, schools, seasons
   `<form class="searchform" role="search" action="#"><label class="searchbox">${SEARCH_ICON}<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${ph}" value="${esc(val)}"></label></form>`;
 
 /* ---------------- pages ---------------- */
-function pageHome() {
+function pageHome(params) {
   const vids = DB.matches.filter(m => m.video?.url).length;
   const first = DB.seasonList[0]?.id.slice(0, 4);
   const decades = [...new Set(DB.seasonList.map(s => decadeOf(s.start)))];
@@ -519,7 +520,7 @@ function pageHome() {
   <section class="hero">
     <h1>Niles West Wrestling</h1>
     <p>Preserving Niles West wrestling history — results, stats and video since ${esc(first)}.</p>
-    ${searchBox()}
+    ${searchBox(params?.get('q') || '')}
     <div class="stats-row">
       <div class="stat"><b>${DB.seasonList.length}</b><span>seasons</span></div>
       <div class="stat"><b>${DB.wrestlers.size}</b><span>wrestlers</span></div>
@@ -547,8 +548,9 @@ function pageHome() {
   <div class="footer">${DB.live ? 'Live from the archive spreadsheet' : 'Showing saved snapshot of the archive'} · <a href="https://www.youtube.com/results?search_query=Niles+West+Wrestling" target="_blank" rel="noopener">YouTube</a> · <a href="#/check">Data check</a></div>`;
   const input = document.getElementById('q'), res = document.getElementById('results'), body = document.getElementById('home-body');
   const stats = document.querySelector('.hero .stats-row');
-  input.addEventListener('input', () => { const on = input.value.trim().length >= 2; body.style.display = on ? 'none' : ''; stats.style.display = on ? 'none' : ''; });
-  bindSearch(input, res);
+  const toggle = () => { const on = input.value.trim().length >= 2; body.style.display = on ? 'none' : ''; stats.style.display = on ? 'none' : ''; };
+  input.addEventListener('input', toggle); toggle();
+  bindSearch(input, res, '#/');
 }
 function latestVideoEvents(n) {
   return [...DB.events.values()].filter(e => e.video || e.matches.some(m => m.video?.url)).sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, n);
@@ -556,7 +558,7 @@ function latestVideoEvents(n) {
 
 function pageSearch(params) {
   $app.innerHTML = `<div class="page-search"><h1>Search</h1>${searchBox(params.get('q') || '')}<div id="results" class="results"></div></div>`;
-  const input = document.getElementById('q'); bindSearch(input, document.getElementById('results'), true);
+  const input = document.getElementById('q'); bindSearch(input, document.getElementById('results'), '#/search');
   if (!matchMedia('(pointer:coarse)').matches || !params.get('q')) input.focus();
 }
 
@@ -953,7 +955,7 @@ function route() {
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active',
     a.dataset.nav === section || (a.dataset.nav === 'opp' && section === 'o') || (a.dataset.nav === 'records' && section === 't') || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e'))));
   const views = {
-    home: () => pageHome(), search: () => pageSearch(params), wrestlers: () => pageWrestlers(params), w: () => pageWrestler(parts[1], params),
+    home: () => pageHome(params), search: () => pageSearch(params), wrestlers: () => pageWrestlers(params), w: () => pageWrestler(parts[1], params),
     seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), id: () => pageIdentify(), memoriam: () => pageMemoriam(), t: () => parts[1] ? pageTourn(parts[1]) : pageTourns(), opp: () => pageOpps(), o: () => pageOpp(parts[1]), check: () => pageCheck(), c: () => pageCoach(parts[1]),
   };
   (views[section] || notFound)();
@@ -961,10 +963,21 @@ function route() {
   const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && parseName(parts[1]).name, seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check', clips: 'Moments & extras', id: 'Help identify', memoriam: 'In memoriam', t: parts[1] || 'Tournaments', opp: 'Head-to-head', o: parts[1] && `vs. ${oppName(parts[1])}` }[section];
   document.title = (t ? t + ' · ' : '') + 'Niles West Wrestling Archive';
 }
-let lastPath = '';
-window.addEventListener('hashchange', () => {
-  const p = location.hash.split('?')[0];
-  route(); if (p !== lastPath && !location.hash.includes('m=')) window.scrollTo(0, 0); lastPath = p;
+// Back/forward returns to where you were on the previous page (search results, long lists); clicking a link starts at the top.
+let lastPath = '', clicked = false;
+const scrollMem = JSON.parse(sessionStorage.getItem('scrollMem') || '{}');
+const urlKey = u => (u.split('#')[1] || '/');
+document.addEventListener('click', ev => { if (ev.target.closest('a[href^="#"]')) clicked = true; }, true);
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('hashchange', ev => {
+  scrollMem[urlKey(ev.oldURL)] = window.scrollY;
+  sessionStorage.setItem('scrollMem', JSON.stringify(scrollMem));
+  const p = location.hash.split('?')[0], back = !clicked; clicked = false;
+  route();
+  const saved = scrollMem[urlKey(location.href)];
+  if (back && saved != null) window.scrollTo(0, saved);
+  else if (p !== lastPath && !location.hash.includes('m=')) window.scrollTo(0, 0);
+  lastPath = p;
 });
 
 (async function init() {
