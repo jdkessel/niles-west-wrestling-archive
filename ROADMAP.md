@@ -14,7 +14,6 @@ Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-
 2. **Season_Stats conflicts:** Brian DiBasilio 1998-99 Sheet 27-12, but IHSA had him 27-12 *entering* state and he went 0-2 → 27-14? Adil Kolovic 2001-02 Sheet 29-18 vs 29-15 entering + 0-2 = 29-17. Change, or keep the Sheet?
 3. **Non-state-qualifier season records (2002+):** IHSA only prints a W-L at regional/sectional time (not final). Use those as "record at regional", look for TrackWrestling team season data (2016+), or leave blank?
 4. **IHSA dual-team state series:** IHSA pages also list team dual playoff results (e.g. 2010-11 Lane 55, Niles West 6). Add these as Dual events?
-5. **Spellings from IHSA pages:** Tom vs Thomas Williams (used Tom), Bud Hayes vs Hays (used Hayes), "Carolos" Trujillo (kept IHSA spelling) — right?
 6. **R Lee** (1964-65 All-Conference, 95 lbs) — who is it? (Ancestry yearbooks)
 7. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
 8. **Girls wrestling:** BoysOrGirls column — girls data coming, or drop it?
@@ -22,6 +21,7 @@ Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-
 ---
 
 ## 📝 Decisions / answers
+- Spellings (John, 2026-12-05): Carlos Trujillo (IHSA had "Carolos" — fixed in Roster/Placements/matches), Tom Williams (not Thomas), Bud Hayes (not Hays).
 - 1980-81 District title stays (Sheet: 1st, 143 pts, 3 champs). IHSA's page omits it because IHSA's missing-titles list (ihsa.org/data/titles/missing.htm) has no boys wrestling district titles from 1977, 1978, 1981.
 - Larry Fogel and Howard Fogel are brothers (John, Dec 2026).
 - No "Tribute" text on In memoriam entries — let the page tell the story.
@@ -53,7 +53,6 @@ Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-
 
 ## 🔜 Next up
 - [ ] 2025-26 IHSA results (new IHSA results page) not yet mined; 2014-15 state not checked (no NW qualifiers expected). 2025-26 is on IHSA's new results page. IHSA team dual state-series results not yet mined. 2009-10 regional/sectional missing on IHSA.
-- [ ] Name checks from IHSA pages: Tom vs Thomas Williams (used Tom), Bud Hayes vs Hays (used Hayes), "Carolos" Trujillo (kept IHSA spelling). Joe Melone listed as Niles West at 2004 sectional (skipped — Fenton).
 - [ ] 📚 **Skokie Library, summer 2027**: District team titles, Feb 1980 and Feb 1981. IHSA credits 1979-80 (D) but its missing-titles list says 1981 district titles are missing; Sheet has 1980-81 1st (143 pts, 3 champs) and nothing for 1979-80. Suspect IHSA's 1980 title is really 1981. Removed the 1979-80 1st place on 2026-12-04 pending proof. Find local newspaper results for both years, then maybe contact IHSA with them. Check Skokie Review / Skokie Life / Niles Bugle, Daily Herald, Sun-Times; search wrestler names (Sylvan, Rowe, McManamon). Already checked, nothing: Chicago Tribune, Pantagraph, yearbooks.
 - [x] Custom domain: done (see Done log).
 - [ ] Research: LaManna mismatches vs IHSA: 1981-82 Sheet 23-7 vs IHSA 21-7; 1982-83 Sheet 10-1 vs IHSA 9-2-1.
