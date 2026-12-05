@@ -9,7 +9,9 @@ _Last updated: 2026-12-03_
 ---
 
 ## ❓ Open questions for John
-Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-05; Claude re-surfaces this list at the end of each turn until answered.)
+Answer any time, in any order — even a one-word reply helps.
+
+9. **Batch 34:** OK to apply? Oscar Nelson & Sam Missar (2019 Porter) have no class year anywhere — add with blank class? (Updated 2026-12-05; Claude re-surfaces this list at the end of each turn until answered.)
 
 2. **Season_Stats conflicts:** Brian DiBasilio 1998-99 Sheet 27-12, but IHSA had him 27-12 *entering* state and he went 0-2 → 27-14? Adil Kolovic 2001-02 Sheet 29-18 vs 29-15 entering + 0-2 = 29-17. Change, or keep the Sheet?
 6. **R Lee** (1964-65 All-Conference, 95 lbs) — who is it? (Ancestry yearbooks)
@@ -18,6 +20,8 @@ Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-
 ---
 
 ## 📝 Decisions / answers
+- Girls who wrestled in **boys** tournaments count in the boys archive (John, 2026-12-05). Girls in the separate girls brackets at combined meets wait for the future girls section.
+- Site: Back now returns to the search results and scroll position (2026-12-05).
 - Girls wrestling (John, 2026-12-05): no girls data yet; plan for it someday, shown **separately** from boys (own records, leaderboards, seasons). Keep the existing BoysOrGirls column on Roster/Events (all "Boys" today) — girls rows go in the same tabs tagged "Girls". See Ideas backlog.
 - Non-state-qualifier records (John, 2026-12-05): look at TrackWrestling for season data.
 - Spellings (John, 2026-12-05): Carlos Trujillo (IHSA had "Carolos" — fixed in Roster/Placements/matches), Tom Williams (not Thomas), Bud Hayes (not Hays).
@@ -51,7 +55,7 @@ Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] **Batch 34 (proposed, waiting on John's go-ahead):** regular-season tournaments on TrackWrestling → FloWrestling, none of which are in the Sheet yet. These are the CSL Conference Tournament 2016–2026 (Jan 2021 skipped) and the Robert E. Porter Invitational at Niles West, 2017–2025 (no 2020-21). Pull team standings, Niles West placers and every NW bout (same format as Batch 31). TW *Seasons* (full-season records) needs a paid login, so it's not usable; FloWrestling bout history only covers one event. Also exist: CSL JV/Freshman meets and Niles North JV/Frosh invites (lower levels, later).
+- [ ] **Batch 34 ready for review** (batch34_review.md): CSL Conference Tournament 2016–2026 + Robert E. Porter Invitational 2017–2025: 18 Events, 277 Team_Scores, 55 Placements, 28 Roster, 688 bouts (Match_ID 3227–3914). Waiting on John's OK.
 - [ ] 2025-26 IHSA results (new IHSA results page) not yet mined; 2014-15 state not checked (no NW qualifiers expected). 2025-26 is on IHSA's new results page. IHSA team dual state-series results not yet mined. 2009-10 regional/sectional missing on IHSA.
 - [ ] 📚 **Skokie Library, summer 2027**: District team titles, Feb 1980 and Feb 1981. IHSA credits 1979-80 (D) but its missing-titles list says 1981 district titles are missing; Sheet has 1980-81 1st (143 pts, 3 champs) and nothing for 1979-80. Suspect IHSA's 1980 title is really 1981. Removed the 1979-80 1st place on 2026-12-04 pending proof. Find local newspaper results for both years, then maybe contact IHSA with them. Check Skokie Review / Skokie Life / Niles Bugle, Daily Herald, Sun-Times; search wrestler names (Sylvan, Rowe, McManamon). Already checked, nothing: Chicago Tribune, Pantagraph, yearbooks.
 - [x] Custom domain: done (see Done log).
