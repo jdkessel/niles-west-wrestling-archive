@@ -12,14 +12,14 @@ _Last updated: 2026-12-03_
 Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-05; Claude re-surfaces this list at the end of each turn until answered.)
 
 2. **Season_Stats conflicts:** Brian DiBasilio 1998-99 Sheet 27-12, but IHSA had him 27-12 *entering* state and he went 0-2 → 27-14? Adil Kolovic 2001-02 Sheet 29-18 vs 29-15 entering + 0-2 = 29-17. Change, or keep the Sheet?
-3. **Non-state-qualifier season records (2002+):** IHSA only prints a W-L at regional/sectional time (not final). Use those as "record at regional", look for TrackWrestling team season data (2016+), or leave blank?
 6. **R Lee** (1964-65 All-Conference, 95 lbs) — who is it? (Ancestry yearbooks)
 7. **ResultType (rest, ask later):** fill "Dec" on 296 blank rows that have W/L + score; overtime OT/SV/RD (16 rows) → one `OT` code or Dec?
-8. **Girls wrestling:** BoysOrGirls column — girls data coming, or drop it?
 
 ---
 
 ## 📝 Decisions / answers
+- Girls wrestling (John, 2026-12-05): no girls data yet; plan for it someday, shown **separately** from boys (own records, leaderboards, seasons). Keep the existing BoysOrGirls column on Roster/Events (all "Boys" today) — girls rows go in the same tabs tagged "Girls". See Ideas backlog.
+- Non-state-qualifier records (John, 2026-12-05): look at TrackWrestling for season data.
 - Spellings (John, 2026-12-05): Carlos Trujillo (IHSA had "Carolos" — fixed in Roster/Placements/matches), Tom Williams (not Thomas), Bud Hayes (not Hays).
 - 1980-81 District title stays (Sheet: 1st, 143 pts, 3 champs). IHSA's page omits it because IHSA's missing-titles list (ihsa.org/data/titles/missing.htm) has no boys wrestling district titles from 1977, 1978, 1981.
 - Larry Fogel and Howard Fogel are brothers (John, Dec 2026).
@@ -51,6 +51,7 @@ Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
+- [ ] **Batch 34 (proposed, waiting on John's go-ahead):** regular-season tournaments on TrackWrestling → FloWrestling, none of which are in the Sheet yet. These are the CSL Conference Tournament 2016–2026 (Jan 2021 skipped) and the Robert E. Porter Invitational at Niles West, 2017–2025 (no 2020-21). Pull team standings, Niles West placers and every NW bout (same format as Batch 31). TW *Seasons* (full-season records) needs a paid login, so it's not usable; FloWrestling bout history only covers one event. Also exist: CSL JV/Freshman meets and Niles North JV/Frosh invites (lower levels, later).
 - [ ] 2025-26 IHSA results (new IHSA results page) not yet mined; 2014-15 state not checked (no NW qualifiers expected). 2025-26 is on IHSA's new results page. IHSA team dual state-series results not yet mined. 2009-10 regional/sectional missing on IHSA.
 - [ ] 📚 **Skokie Library, summer 2027**: District team titles, Feb 1980 and Feb 1981. IHSA credits 1979-80 (D) but its missing-titles list says 1981 district titles are missing; Sheet has 1980-81 1st (143 pts, 3 champs) and nothing for 1979-80. Suspect IHSA's 1980 title is really 1981. Removed the 1979-80 1st place on 2026-12-04 pending proof. Find local newspaper results for both years, then maybe contact IHSA with them. Check Skokie Review / Skokie Life / Niles Bugle, Daily Herald, Sun-Times; search wrestler names (Sylvan, Rowe, McManamon). Already checked, nothing: Chicago Tribune, Pantagraph, yearbooks.
 - [x] Custom domain: done (see Done log).
@@ -76,6 +77,7 @@ Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-
 - [ ] Site: tournament medals on wrestler pages (after Placements tab)
 
 ## 💡 Ideas backlog
+- **Girls wrestling (someday):** IHSA girls state series since 2021-22 (own regionals/sectionals/state on TrackWrestling/FloWrestling) — screen-scrape Niles West girls results the same way as Batch 31. Data: same tabs, BoysOrGirls = "Girls" (Roster, Events; matches/placements inherit from their event). Site: a Boys | Girls switch so records, leaderboards, season pages and team history stay separate; wrestler pages work for both.
 - **Family links + Geni profiles** (John likes the idea, later): small "Family" tab (Person A, Person B, Relationship) → "Brother of Howard Fogel" etc. on pages (Fogels, Porters, Goulds, Rayans, Ravennas, Robertsons, Kozlowskis…). Geni links maybe as a hidden view only John sees (e.g. a switch). Caution: anything in the *published* Sheet is publicly readable even if the site hides it — keep Geni links for living people out of published tabs (unpublished tab, or deceased only).
 - IHSA archive has state brackets as PDFs (ihsa.org/archive/wr/PDF-Brackets/State%20Wrestling%20YYYY-AA.pdf): mine them for every NW state qualifier's bouts (search "Niles" / "Skokie").
 - Embedded YouTube player on match rows (watch without leaving the site)
