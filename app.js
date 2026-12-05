@@ -797,7 +797,7 @@ function pageRecords(params) {
         `<li><span class="who">${wLink(a.w)}</span><span class="muted small">${sLink(a.season)}</span></li>`).join('')}</ol></div>`).join('')}</div>`;
     } else {
       const rows = tab === 'season' ? allStats : career;
-      const label = x => tab === 'season' ? `${wLink(x.r.w)} <span class="muted small">${esc(x.r.season?.id || '')}</span>` : `${wLink(x.r.w)} <span class="muted small">${x.r.seasons} yr${x.r.seasons > 1 ? 's' : ''}</span>`;
+      const label = x => tab === 'season' ? `${wLink(x.r.w)} <span class="muted small">${esc(x.r.season?.id || '')}</span>` : `${wLink(x.r.w)} <span class="muted small">${x.r.w.cls ? '’' + String(x.r.w.cls).slice(-2) + ' · ' : ''}${x.r.seasons} yr${x.r.seasons > 1 ? 's' : ''}</span>`;
       const card = (title, list, fmt = v => v) => `<div class="card board"><h3>${title}</h3><ol>${list.map((x, i) => `<li><span class="rk">${i + 1}</span><span class="who">${label(x)}</span><span class="val">${fmt(x.v)}</span></li>`).join('') || '<li class="muted">No data</li>'}</ol></div>`;
       body = `<div class="grid cols-2 cols-3">${boards.map(b => card(b.h, top(rows, b))).join('')}${card('Win % <span class="muted small">min 15 matches</span>', pct(rows), v => (v * 100).toFixed(1) + '%')}</div>
         <p class="muted small" style="margin-top:14px">Based on ${allStats.length} season-stat lines from ${new Set(allStats.map(s => s.season?.id)).size} seasons. Seasons without stat sheets aren't included yet.</p>`;
