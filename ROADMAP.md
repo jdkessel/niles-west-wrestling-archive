@@ -21,6 +21,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- 1980-81 District title stays (Sheet: 1st, 143 pts, 3 champs). IHSA's page omits it because IHSA's missing-titles list (ihsa.org/data/titles/missing.htm) has no boys wrestling district titles from 1977, 1978, 1981.
 - Larry Fogel and Howard Fogel are brothers (John, Dec 2026).
 - No "Tribute" text on In memoriam entries — let the page tell the story.
 - In memoriam: only add people John confirms. Coach Bob Porter is ALIVE (in his 90s as of Dec 2026) — the Robert E Porter Award does not mean he has died; never list him. Batch 15 applied: In_Memoriam tab with Aponte (2000), Danny Kim (1995), Art Zygmun (1982), Robert Gershbein (1985), Kraig Foyteck (1998), coaches Charles Anderson, Bill Richardson, Fred Richardi.
