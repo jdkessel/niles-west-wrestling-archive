@@ -308,7 +308,7 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1979-01-27-New-Trier-East,1979-01-27,1978-79,Boys,Varsity,Dual,,New Trier East,New Trier East,L,11,38,,,,FALSE
 1979-02-01-Deerfield,1979-02-01,1978-79,Boys,Varsity,Dual,,Deerfield,,W,36,20,,,,FALSE
 1979-02-02-Glenbrook-South,1979-02-02,1978-79,Boys,Varsity,Dual,,Glenbrook South,,L,17,30,,,,FALSE
-1980-01-01-District,1980-01-01,1979-80,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,1,,,FALSE
+1980-01-01-District,1980-01-01,1979-80,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
 1980-11-19-Holy-Cross,1980-11-19,1980-81,Boys,Varsity,Dual,,Holy Cross,,W,40,7,,,,FALSE
 1980-11-22-Lake-Forest,1980-11-22,1980-81,Boys,Varsity,Dual,,Lake Forest,,W,37,18,,,,FALSE
 1981-01-01-C.-O.-Feutz-Wrestling-Classic,1981-01-01,1980-81,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,,,6,,,FALSE
