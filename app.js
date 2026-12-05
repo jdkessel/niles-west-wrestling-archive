@@ -622,6 +622,7 @@ function pageWrestler(key, params) {
     <div class="tile"><b>${w.bouts}</b><span>matches${w.videos ? ` · ${w.videos} on video` : ''}</span></div>
     <div class="tile"><b>${w.accolades.length}</b><span>honors</span></div>
   </div>
+  ${(rr => rr.length ? `<h2>In the record book</h2><div class="rbranks">${rr.map(x => `<a class="award${x.rank <= 3 ? ' state' : ''}" href="#/records?t=${x.t}${x.rank > 10 ? '&n=' + (x.rank > 25 ? 50 : 25) : ''}"><b>#${x.rank}</b> ${x.t === 'career' ? 'Career' : 'Single-season'} ${esc(x.h.toLowerCase())} · ${esc(String(x.v))}${x.season ? ` <span class="muted">${esc(x.season.id)}</span>` : ''}</a>`).join('')}</div>` : '')(recordRanks(w))}
   ${w.accolades.length ? `<h2>Honors</h2><div>${[...w.accolades].sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="#/s/${enc(a.season?.id || '')}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div>` : ''}
   ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
     <div class="list">${w.placings.map(p => `<a class="row" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(p.weight)}</span>` : ''}</div><div class="sub">${esc(eTitle(p.e))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
@@ -740,23 +741,43 @@ function pageEvent(id) {
   ${clips.length ? `<h2>Video clips <span class="muted small">· ${clips.length} · awards, intros &amp; more</span></h2><div class="list">${clips.map(m => matchRow(m, { showWrestler: true, noLevel: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : ''}`;
 }
 
-function pageRecords(params) {
-  let tab = params.get('t') || 'season';
-  // how many rows each leaderboard shows: 10 / 25 / 50 / all (0)
-  let n = [10, 25, 50, 0].includes(+params.get('n')) && params.get('n') !== null ? +params.get('n') : 10;
-  const cut = list => n ? list.slice(0, n) : list;
-  const boards = [
-    { k: 'won', h: 'Wins' }, { k: 'falls', h: 'Falls (pins)' }, { k: 'td', h: 'Takedowns' },
-    { k: 'tp', h: 'Team points' }, { k: 'pts', h: 'Total points' }, { k: 'nf', h: 'Near-fall points', f: s => s.nf2 * 2 + s.nf3 * 3 },
-    { k: 'esc', h: 'Escapes' }, { k: 'rev', h: 'Reversals' },
-  ];
+/* Record Book leaderboards, shared with wrestler pages ("In the record book") so the ranks always match */
+const RB_BOARDS = [
+  { k: 'won', h: 'Wins' }, { k: 'falls', h: 'Falls (pins)' }, { k: 'td', h: 'Takedowns' },
+  { k: 'tp', h: 'Team points' }, { k: 'pts', h: 'Total points' }, { k: 'nf', h: 'Near-fall points', f: s => s.nf2 * 2 + s.nf3 * 3 },
+  { k: 'esc', h: 'Escapes' }, { k: 'rev', h: 'Reversals' },
+];
+let RB = null;
+function recordData() {
+  if (RB) return RB;
   const career = [...DB.wrestlers.values()].filter(w => w.stats.length).map(w => {
     const sum = k => sumN(w.stats, k);
     return { w, won: sum('won'), lost: w.stats.some(s => s.lost == null) ? null : sum('lost'), falls: sum('falls'), td: sum('td'), tp: sum('tp'), pts: sum('pts'), esc: sum('esc'), rev: sum('rev'), nf2: sum('nf2'), nf3: sum('nf3'), seasons: w.stats.length };
   });
   const allStats = DB.seasonList.flatMap(s => s.stats);
-  const top = (rows, b) => cut(rows.map(r => ({ r, v: b.f ? b.f(r) : r[b.k] })).filter(x => x.v > 0).sort((a, b) => b.v - a.v));
-  const pct = rows => cut(rows.filter(r => r.won != null && r.lost != null && r.won + r.lost >= 15).map(r => ({ r, v: r.won / (r.won + r.lost) })).sort((a, b) => b.v - a.v));
+  const sorted = (rows, b) => rows.map(r => ({ r, v: b.f ? b.f(r) : r[b.k] })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  const pctSorted = rows => rows.filter(r => r.won != null && r.lost != null && r.won + r.lost >= 15).map(r => ({ r, v: r.won / (r.won + r.lost) })).sort((a, b) => b.v - a.v);
+  return RB = { career, allStats, sorted, pctSorted };
+}
+// every board where this wrestler (a season of theirs, or their career) is in the top `max`
+function recordRanks(w, max = 50) {
+  const { career, allStats, sorted, pctSorted } = recordData(), out = [];
+  for (const [t, rows] of [['season', allStats], ['career', career]]) {
+    const lists = [...RB_BOARDS.map(b => [b.h, sorted(rows, b), v => v]), ['Win %', pctSorted(rows), v => (v * 100).toFixed(1) + '%']];
+    for (const [h, list, fmt] of lists) list.forEach((x, i) => { if (i < max && x.r.w === w) out.push({ t, h, rank: i + 1, v: fmt(x.v), season: t === 'season' ? x.r.season : null }); });
+  }
+  return out.sort((a, b) => a.rank - b.rank || (a.t === 'career' ? -1 : 1));
+}
+
+function pageRecords(params) {
+  let tab = params.get('t') || 'season';
+  // how many rows each leaderboard shows: 10 / 25 / 50 / all (0)
+  let n = [10, 25, 50, 0].includes(+params.get('n')) && params.get('n') !== null ? +params.get('n') : 10;
+  const cut = list => n ? list.slice(0, n) : list;
+  const boards = RB_BOARDS;
+  const { career, allStats, sorted, pctSorted } = recordData();
+  const top = (rows, b) => cut(sorted(rows, b));
+  const pct = rows => cut(pctSorted(rows));
 
   const draw = () => {
     let body = '';
