@@ -524,7 +524,7 @@ function pageHome(params) {
     $app.innerHTML = `<section class="hero"><h1>Niles West Girls Wrestling</h1><p>Girls wrestling results are being added to the archive. Check back soon, or switch to <b>Boys</b> at the top.</p></section>`;
     return;
   }
-  const vids = DB.matches.filter(m => m.video?.url).length;
+  const vids = DB.matches.filter(m => m.video?.url && isBout(m)).length;  // bouts only, not award/intro clips
   const first = DB.seasonList[0]?.id.slice(0, 4);
   const decades = [...new Set(DB.seasonList.map(s => decadeOf(s.start)))];
   $app.innerHTML = `
