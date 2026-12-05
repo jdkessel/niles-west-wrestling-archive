@@ -13,9 +13,8 @@ Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-
 
 2. **Season_Stats conflicts:** Brian DiBasilio 1998-99 Sheet 27-12, but IHSA had him 27-12 *entering* state and he went 0-2 → 27-14? Adil Kolovic 2001-02 Sheet 29-18 vs 29-15 entering + 0-2 = 29-17. Change, or keep the Sheet?
 3. **Non-state-qualifier season records (2002+):** IHSA only prints a W-L at regional/sectional time (not final). Use those as "record at regional", look for TrackWrestling team season data (2016+), or leave blank?
-4. **IHSA dual-team state series:** IHSA pages also list team dual playoff results (e.g. 2010-11 Lane 55, Niles West 6). Add these as Dual events?
 6. **R Lee** (1964-65 All-Conference, 95 lbs) — who is it? (Ancestry yearbooks)
-7. **ResultType codes:** OK to standardize to `Dec, MD, TF, Fall, For, Inj, DQ`?
+7. **ResultType (rest, ask later):** fill "Dec" on 296 blank rows that have W/L + score; overtime OT/SV/RD (16 rows) → one `OT` code or Dec?
 8. **Girls wrestling:** BoysOrGirls column — girls data coming, or drop it?
 
 ---
@@ -87,6 +86,7 @@ Answer any time, in any order — even a one-word reply helps. (Updated 2026-12-
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-05 — ResultType standardized (John OK'd these only): F→Fall, Forfeit/FF→For (+Match 2053 "Default" whose description says Forfeit → For), Default/Injury Default→Inj. Added IHSA Dual Team Sectional 2011-02-22 at York: Lane 55, Niles West 6 (dual playoffs come after the individual state meet). Checked IHSA dual-team pages 2007-08 → 2023-24: only other NW mention is 2014-15 when Niles West hosted a dual sectional.
 - 2026-12-05 — **Batch 33**: Aaron Bendel 2003 state bouts (Match 3223-3226; IHSA bracket lists him as Chicago (Mt. Carmel) in error) + Accolades 2002-03 State Qualifier 140. Season_Stats +5 final W-L records (Bendel 2002-03, Johnson, Rosen, Monreal-Berner, Reinemann); 16 others already existed — accidental duplicates (checked a stale snapshot) deleted the same day.
 - 2026-12-05 — Deleted duplicate Placements row (Matt Uyeno 2002 regional, Batch 29 copy of Access row).
 - 2026-12-05 — **Batch 32**: class years for all 65 Batch-31 wrestlers from FloWrestling bout pop-ups (grade → class), re-keyed in Roster/Placements/IndividualMatches; Match 3049 opponent school = Chicago (Von Steuben). New tab **Team_Scores** (gid 777000006: Event ID, Place, School, Points) with full regional standings for 24 regionals 1999-00 → 2024-25 (IHSA pages, FloWrestling, 2000 Tribune). Site v=41: tournament pages show team standings (NW highlighted) and the badge shows NW points; Awards/Misc clips moved out of the Bouts list into a "Video clips" section (event and wrestler pages) and no longer counted as bouts/matches.
