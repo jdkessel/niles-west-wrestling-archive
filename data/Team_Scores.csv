@@ -1,0 +1,207 @@
+Event ID,Place,School,Points
+2000-02-05-Regional-Tournament-At-Notre-Dame,1,Maine East,178.5
+2000-02-05-Regional-Tournament-At-Notre-Dame,2,Maine South,154.5
+2000-02-05-Regional-Tournament-At-Notre-Dame,3,Notre Dame,115
+2000-02-05-Regional-Tournament-At-Notre-Dame,4,New Trier,108
+2000-02-05-Regional-Tournament-At-Notre-Dame,5,Niles West,82.5
+2000-02-05-Regional-Tournament-At-Notre-Dame,6,Evanston,78
+2000-02-05-Regional-Tournament-At-Notre-Dame,7,Niles North,65
+2000-02-05-Regional-Tournament-At-Notre-Dame,8,Loyola Academy,50
+2001-02-03-Regional-Tournament-At-Niles-North,1,Maine South,231.5
+2001-02-03-Regional-Tournament-At-Niles-North,2,Niles North,116.5
+2001-02-03-Regional-Tournament-At-Niles-North,3,Niles West,110.5
+2001-02-03-Regional-Tournament-At-Niles-North,4,Maine West,95
+2001-02-03-Regional-Tournament-At-Niles-North,5,Maine East,90
+2001-02-03-Regional-Tournament-At-Niles-North,6,Evanston,89
+2001-02-03-Regional-Tournament-At-Niles-North,7,Loyola,68
+2001-02-03-Regional-Tournament-At-Niles-North,8,Niles Notre Dame,45
+2002-02-02-Regional,1,Maine South,223.5
+2002-02-02-Regional,2,Niles West,210.5
+2002-02-02-Regional,3,Maine East,119.5
+2002-02-02-Regional,4,Niles North,111
+2002-02-02-Regional,5,Notre Dame,57
+2002-02-02-Regional,6,Loyola Academy,53
+2002-02-02-Regional,7,Ridgewood,52.5
+2002-02-02-Regional,8,Evanston,50
+2003-02-08-Regional,1,Skokie (Niles West),161.5
+2003-02-08-Regional,2,Niles (Notre Dame),155.5
+2003-02-08-Regional,3,Winnetka (New Trier),154.5
+2003-02-08-Regional,4,Park Ridge (Maine South),146.5
+2003-02-08-Regional,5,Park Ridge (Maine East),121
+2003-02-08-Regional,6,Skokie (Niles North),96
+2003-02-08-Regional,7,Glenview (Glenbrook South),88.5
+2003-02-08-Regional,8,Chicago (Taft),16
+2003-02-08-Regional,9,Wilmette (Loyola Academy),15
+2004-02-07-Regional,1,Notre Dame,230.5
+2004-02-07-Regional,2,Maine West,145
+2004-02-07-Regional,3,Maine South,142.5
+2004-02-07-Regional,4,Maine East,123
+2004-02-07-Regional,5,Niles West,117
+2004-02-07-Regional,6,Glenbrook North,87.5
+2004-02-07-Regional,7,Loyola,31
+2004-02-07-Regional,7,Glenbrook South,31
+2005-02-07-Regional,1,Maine South,167.5
+2005-02-07-Regional,2,Notre Dame,166
+2005-02-07-Regional,3,Niles West,136
+2005-02-07-Regional,4,Niles North,133
+2005-02-07-Regional,5,Glenbrook North,78
+2005-02-07-Regional,6,Glenbrook South,70.5
+2005-02-07-Regional,7,Loyola,67
+2005-02-07-Regional,8,Maine East,54
+2006-02-04-Regional,1,Winnetka (New Trier),182
+2006-02-04-Regional,2,Evanston (Twp.),180
+2006-02-04-Regional,3,Skokie (Niles North),127
+2006-02-04-Regional,4,Northbrook (Glenbrook North),119.5
+2006-02-04-Regional,5,Niles (Notre Dame),114.5
+2006-02-04-Regional,6,Glenview (Glenbrook South),74
+2006-02-04-Regional,7,Skokie (Niles West),70.5
+2006-02-04-Regional,8,Park Ridge (Maine East),67.5
+2006-02-04-Regional,9,Wilmette (Loyola Academy),63.5
+2007-02-03-Regional,1,Evanston,202
+2007-02-03-Regional,2,Notre Dame,188
+2007-02-03-Regional,3,New Trier,174
+2007-02-03-Regional,4,Niles North,158.5
+2007-02-03-Regional,5,Niles West,127.5
+2007-02-03-Regional,6,Glenbrook North,120
+2007-02-03-Regional,7,Glenbrook South,96.5
+2007-02-03-Regional,8,Loyola,54
+2007-02-03-Regional,9,Maine East,43
+2008-02-02-Regional,1,"Winnetka, New Trier",190.5
+2008-02-02-Regional,2,"Evanston, Evanston Township",177
+2008-02-02-Regional,3,Skokie (Niles West),169
+2008-02-02-Regional,4,"Niles, Notre Dame",124
+2008-02-02-Regional,5,"Wilmette, Loyola",92.5
+2008-02-02-Regional,6,"Park Ridge, Maine East",81
+2008-02-02-Regional,7,"Skokie, Niles North",34
+2008-02-02-Regional,8,"Chicago, Taft",7
+2009-02-07-Regional,1,Leyden,209.5
+2009-02-07-Regional,2,St. Patrick,175
+2009-02-07-Regional,3,Maine South,157.5
+2009-02-07-Regional,4,Lane Tech,141
+2009-02-07-Regional,5,Niles West,118
+2009-02-07-Regional,6,Mather,52
+2009-02-07-Regional,7,Taft,32
+2009-02-07-Regional,8,Schurz,13
+2009-02-07-Regional,9,Northside College Prep,4
+2009-02-07-Regional,9,Von Steuben,4
+2011-02-05-Regional,1,Skokie (Niles West),195.5
+2011-02-05-Regional,2,Chicago (St. Patrick),177.5
+2011-02-05-Regional,3,Chicago (Taft),165
+2011-02-05-Regional,4,Evanston (Township),130.5
+2011-02-05-Regional,5,Chicago (Mather),106.5
+2011-02-05-Regional,6,Chicago (Northside Prep),66
+2011-02-05-Regional,7,Chicago (Schurz),31
+2011-02-05-Regional,8,Chicago (Foreman),23
+2011-02-05-Regional,9,Chicago (Von Steuben),13
+2012-02-04-Regional,1,Maine West,218.5
+2012-02-04-Regional,2,Maine South,161
+2012-02-04-Regional,3,Elk Grove,119.5
+2012-02-04-Regional,4,Rolling Meadows,109
+2012-02-04-Regional,5,Niles West,103
+2012-02-04-Regional,6,Evanston,81
+2012-02-04-Regional,7,Niles North,60
+2012-02-04-Regional,8,Maine East,46
+2013-02-02-Regional,1,Niles Notre Dame,235
+2013-02-02-Regional,2,Maine South,166.5
+2013-02-02-Regional,3,Niles West,159
+2013-02-02-Regional,4,Evanston,97
+2013-02-02-Regional,5,Lane Tech,94.5
+2013-02-02-Regional,6,Niles North,75
+2013-02-02-Regional,7,Taft,62
+2013-02-02-Regional,8,Mather,32
+2013-02-02-Regional,9,Von Steuben,10
+2013-02-02-Regional,10,Schurz,0
+2014-02-08-Regional,1,Niles (Notre Dame),224
+2014-02-08-Regional,2,Evanston (Twp.),151
+2014-02-08-Regional,3,Chicago (Taft),115
+2014-02-08-Regional,4,Skokie (Niles West),112
+2014-02-08-Regional,5,Skokie (Niles North),104
+2014-02-08-Regional,6,Chicago (Lane),92
+2014-02-08-Regional,7,Park Ridge (Maine East),62
+2014-02-08-Regional,8,Chicago (Mather),28
+2014-02-08-Regional,9,Chicago (Schurz),9
+2015-02-07-Regional,1,Evanston (Twp.),243.5
+2015-02-07-Regional,2,Niles (Notre Dame),194.5
+2015-02-07-Regional,3,Skokie (Niles North),153
+2015-02-07-Regional,4,Chicago (Taft),118
+2015-02-07-Regional,5,Park Ridge (Maine East),111
+2015-02-07-Regional,6,Skokie (Niles West),64
+2015-02-07-Regional,7,Chicago (Lane),52
+2015-02-07-Regional,8,Chicago (Mather),26
+2015-02-07-Regional,9,Chicago (Schurz),22
+2016-02-06-Regional,1,Niles (Notre Dame),197.5
+2016-02-06-Regional,2,Evanston (Twp.),157.5
+2016-02-06-Regional,3,Chicago (Taft),127.5
+2016-02-06-Regional,4,Park Ridge (Maine South),125
+2016-02-06-Regional,5,Park Ridge (Maine East),115.5
+2016-02-06-Regional,6,Skokie (Niles West),69
+2016-02-06-Regional,7,Chicago (Lane),60.5
+2016-02-06-Regional,8,Skokie (Niles North),49
+2016-02-06-Regional,9,Chicago (Mather),21
+2016-02-06-Regional,10,Chicago (Von Steuben),3
+2017-02-04-Regional,1,Niles (Notre Dame),236
+2017-02-04-Regional,2,Evanston (Twp.),187
+2017-02-04-Regional,3,Park Ridge (Maine South),171
+2017-02-04-Regional,4,Chicago (Taft),89
+2017-02-04-Regional,5,Skokie (Niles West),76.5
+2017-02-04-Regional,6,Chicago (Lane),64
+2017-02-04-Regional,7,Skokie (Niles North),56.5
+2017-02-04-Regional,8,Park Ridge (Maine East),33
+2017-02-04-Regional,9,Chicago (Von Steuben),0
+2018-02-03-Regional,1,Park Ridge (Maine South),242
+2018-02-03-Regional,2,Evanston (Twp.),215.5
+2018-02-03-Regional,3,Chicago (Taft),163
+2018-02-03-Regional,4,Des Plaines (Maine West),142
+2018-02-03-Regional,5,Skokie (Niles West),84
+2018-02-03-Regional,6,Park Ridge (Maine East),73
+2018-02-03-Regional,7,Skokie (Niles North),27
+2018-02-03-Regional,8,Chicago (Von Steuben),0
+2019-02-02-Regional,1,Park Ridge (Maine South),218
+2019-02-02-Regional,2,Chicago (Taft),161
+2019-02-02-Regional,3,Evanston (Twp.),153
+2019-02-02-Regional,4,Des Plaines (Maine West),111
+2019-02-02-Regional,5,Elk Grove Village (Elk Grove),95.5
+2019-02-02-Regional,6,Skokie (Niles West),64
+2019-02-02-Regional,7,Park Ridge (Maine East),63
+2019-02-02-Regional,8,Skokie (Niles North),32
+2019-02-02-Regional,9,Chicago (Von Steuben),4
+2020-02-08-Regional,1,Park Ridge (Maine South),222
+2020-02-08-Regional,2,Chicago (Taft),204.5
+2020-02-08-Regional,3,Chicago (Lane),149
+2020-02-08-Regional,4,Park Ridge (Maine East),110.5
+2020-02-08-Regional,5,Des Plaines (Maine West),90.5
+2020-02-08-Regional,6,Skokie (Niles West),82
+2020-02-08-Regional,7,Chicago (Schurz),17
+2020-02-08-Regional,8,Chicago (Von Steuben),0
+2022-02-05-Regional,1,Park Ridge (Maine South),210
+2022-02-05-Regional,2,Elmhurst (York),167
+2022-02-05-Regional,3,Chicago (Taft),139
+2022-02-05-Regional,4,Chicago (Lane),117
+2022-02-05-Regional,5,Franklin Park-Northlake (Leyden),88
+2022-02-05-Regional,6,Park Ridge (Maine East),55
+2022-02-05-Regional,7,Des Plaines (Maine West),53
+2022-02-05-Regional,8,Skokie (Niles West),17
+2023-02-04-Regional,1,Park Ridge (Maine South),274
+2023-02-04-Regional,2,Elk Grove Village (Elk Grove),194.5
+2023-02-04-Regional,3,Chicago (Taft),127.5
+2023-02-04-Regional,4,Evanston (Twp.),78
+2023-02-04-Regional,5,Park Ridge (Maine East),65
+2023-02-04-Regional,5,Skokie (Niles West),65
+2023-02-04-Regional,7,Des Plaines (Maine West),44
+2023-02-04-Regional,8,Chicago (Mather),19
+2024-02-03-Regional,1,Park Ridge (Maine South),243.5
+2024-02-03-Regional,2,Elk Grove Village (Elk Grove),179
+2024-02-03-Regional,3,Evanston (Twp.),159
+2024-02-03-Regional,4,Park Ridge (Maine East),96
+2024-02-03-Regional,5,Chicago (Taft),84
+2024-02-03-Regional,6,Des Plaines (Maine West),64
+2024-02-03-Regional,7,Chicago (Mather),43
+2024-02-03-Regional,8,Skokie (Niles West),39
+2025-02-08-Regional,1,Chicago (Lane),222.5
+2025-02-08-Regional,2,Park Ridge (Maine South),201
+2025-02-08-Regional,3,Des Plaines (Maine West),141.5
+2025-02-08-Regional,4,Chicago (Taft),136.5
+2025-02-08-Regional,5,Evanston (Twp.),82
+2025-02-08-Regional,6,Park Ridge (Maine East),74.5
+2025-02-08-Regional,7,Skokie (Niles West),56.5
+2025-02-08-Regional,8,Chicago (Mather),21
