@@ -194,8 +194,8 @@ table.rt{width:100%;border-collapse:collapse;font-size:.92rem}
 a.title-chip:hover{filter:brightness(.96)}
 /* unknown opponent: small, quiet "name them?" link next to "vs. ?" */
 .idq{font-size:.78em}
-.idq a.mail{color:var(--muted);text-decoration:underline dotted;text-underline-offset:2px}
-.idq a.mail:hover{color:var(--brand)}
+.row .sub .idq a.mail,.idq a.mail{font-weight:400;color:var(--muted);text-decoration:underline dotted;text-underline-offset:2px}
+.row .sub .idq a.mail:hover,.idq a.mail:hover{color:var(--brand)}
 /* Boys | Girls switch in the top bar */
 .side-toggle{display:flex;flex:none;background:rgba(255,255,255,.14);border-radius:999px;padding:2px}
 .side-toggle button{border:0;background:transparent;color:#fff;font:inherit;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;cursor:pointer;opacity:.75}

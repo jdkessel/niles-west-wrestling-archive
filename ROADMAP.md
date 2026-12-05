@@ -21,6 +21,9 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- Brad Alper is Class of 1997; Preston Alper is his brother (1988-89 stat needs research); Carson Alper (Vernon Hills, 2026) is Brad's nephew (John, 2026-12-05).
+- Terri Gawron: girl who wrestled one JV bout on the boys team (1995-12-01 vs Niles North, won by fall) — stays Boys.
+- Site (2026-12-05): Boys | Girls switch (default Boys); search shows a tournament series only on a name match or when ~all years were at that host; unknown opponents show "vs. ?" with a quiet "name them?" email link.
 - Girls who wrestled in **boys** tournaments count in the boys archive (John, 2026-12-05). Girls in the separate girls brackets at combined meets wait for the future girls section.
 - Site: Back now returns to the search results and scroll position (2026-12-05).
 - Girls wrestling (John, 2026-12-05): no girls data yet; plan for it someday, shown **separately** from boys (own records, leaderboards, seasons). Keep the existing BoysOrGirls column on Roster/Events (all "Boys" today) — girls rows go in the same tabs tagged "Girls". See Ideas backlog.
@@ -56,7 +59,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] **Batch 35 (next): girls brackets at the combined CSL meets** (2024, 2025 in the same FloWrestling event; 2026 as its own "Girls CSL" event). Gather girls participants, placers, bouts and girls team standings, tagged BoysOrGirls = Girls. Site must keep Girls rows out of boys stats first.
+- [ ] **Batch 35 ready for review** (batch35_review.md): 3 girls CSL events, 19 girls, 59 bouts, 17 placers, 35 team-score rows; plus Terri Gawron W/Fall and Brad Alper Class of 1997. Was: girls brackets at the combined CSL meets (2024, 2025 in the same FloWrestling event; 2026 as its own "Girls CSL" event). Gather girls participants, placers, bouts and girls team standings, tagged BoysOrGirls = Girls. Site must keep Girls rows out of boys stats first.
 - [ ] 2025-26 IHSA results (new IHSA results page) not yet mined; 2014-15 state not checked (no NW qualifiers expected). 2025-26 is on IHSA's new results page. IHSA team dual state-series results not yet mined. 2009-10 regional/sectional missing on IHSA.
 - [ ] 📚 **Skokie Library, summer 2027**: District team titles, Feb 1980 and Feb 1981. IHSA credits 1979-80 (D) but its missing-titles list says 1981 district titles are missing; Sheet has 1980-81 1st (143 pts, 3 champs) and nothing for 1979-80. Suspect IHSA's 1980 title is really 1981. Removed the 1979-80 1st place on 2026-12-04 pending proof. Find local newspaper results for both years, then maybe contact IHSA with them. Check Skokie Review / Skokie Life / Niles Bugle, Daily Herald, Sun-Times; search wrestler names (Sylvan, Rowe, McManamon). Already checked, nothing: Chicago Tribune, Pantagraph, yearbooks.
 - [x] Custom domain: done (see Done log).
