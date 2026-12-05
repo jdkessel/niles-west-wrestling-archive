@@ -51,7 +51,8 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] State brackets after 2014 aren't PDFs on IHSA; need another source for 2014-15 → today's NW state qualifiers.
+- [ ] IHSA results after 2014-15 are on TrackWrestling (regional/sectional/state) — scrape later. 2025-26 is on IHSA's new results page. IHSA team dual state-series results not yet mined. 2009-10 regional/sectional missing on IHSA.
+- [ ] Name checks from IHSA pages: Tom vs Thomas Williams (used Tom), Bud Hayes vs Hays (used Hayes), "Carolos" Trujillo (kept IHSA spelling). Joe Melone listed as Niles West at 2004 sectional (skipped — Fenton).
 - [ ] 📚 **Skokie Library, summer 2027**: District team titles, Feb 1980 and Feb 1981. IHSA credits 1979-80 (D) but its missing-titles list says 1981 district titles are missing; Sheet has 1980-81 1st (143 pts, 3 champs) and nothing for 1979-80. Suspect IHSA's 1980 title is really 1981. Removed the 1979-80 1st place on 2026-12-04 pending proof. Find local newspaper results for both years, then maybe contact IHSA with them. Check Skokie Review / Skokie Life / Niles Bugle, Daily Herald, Sun-Times; search wrestler names (Sylvan, Rowe, McManamon). Already checked, nothing: Chicago Tribune, Pantagraph, yearbooks.
 - [x] Custom domain: done (see Done log).
 - [ ] Research: LaManna mismatches vs IHSA: 1981-82 Sheet 23-7 vs IHSA 21-7; 1982-83 Sheet 10-1 vs IHSA 9-2-1.
@@ -86,6 +87,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-05 — **Batch 29** (IHSA archived regional & sectional results 1999-00 → 2014-15; ~760 pages crawled, 22 with Niles West): Events +20 (regionals/sectionals 2003-04 → 2014-15 with host, NW place/score/teams) and filled 2002, 2003, 2011 regionals; Roster +40; Placements +119; IndividualMatches 2759-2896 (placement bouts: finals / 3rd / 5th). Fixes: Roster Aaron Bendel Search Name `#REF!` cleared (his page key was broken); Vlad Bezuyevskiy ClassOf 2004 (+5 match rows re-keyed). Review list: batch29_review.md.
 - 2026-12-04 — **Batch 28** (IHSA 3A brackets 2009-2014, read from page images): Roster + Jamal Johnson (2009), Ben Rosen (2010), Isaac Reinemann (2014); Vaughn Monreal-Berner → (2013) in Roster/Accolades/Placements; Events + 2009-02-20, 2010-02-19, 2014-02-20 State; Accolades + 3 State Qualifiers; IndividualMatches 2748-2758 (Johnson 1, Rosen 2, Monreal-Berner 6, Reinemann 2). 2011 & 2012 brackets: no Niles West. PDF file year = tournament year (2013-3A = 2012-13 season).
 - 2026-12-04 — **Batch 27** (from IHSA medalists page ybysch7.htm): Roster + Vaughn Monreal-Berner (class year unknown); Events + 2013-02-14-State (2012-13, date approx.); Accolades + 2012-13 State Placer 6th 182; Placements + Marty Gould 2004 5th 130, 2005 3rd 135, Stephen Robertson 2008 2nd 112, Monreal-Berner 2013 6th 182 (Access-built Placements stopped at 2000). All 15 IHSA NW medalists now in Accolades + Placements. Snapshots refreshed.
 - 2026-12-04 — Season page: **🏆 title badges** under the coach line, built from Events (Varsity IHSA District/Regional/Sectional/State with NW_Place 1; links to the event) plus conference champion when the conference finish is 1st. Shows on 9 seasons (District 1980-82, Regional 1982-85, 1986-88, 2002-03, 2010-11). v=40.

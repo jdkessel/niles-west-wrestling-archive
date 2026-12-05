@@ -961,7 +961,7 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 2002-01-12-Bulldog-Invitational,2002-01-12,2001-02,Boys,Varsity,Tournament,Bulldog Invitational,,Mahomet-Seymour,,,,,,,FALSE
 2002-01-17-Maine-South,2002-01-17,2001-02,,Varsity,Dual,,Maine South,Maine South,,,,,,https://www.youtube.com/watch?v=yghxywJ18Lw,FALSE
 2002-01-25-Central-Suburban-League,2002-01-25,2001-02,Boys,Varsity,Tournament,Central Suburban League,,Glenbrook South,,,,,12,,FALSE
-2002-02-02-Regional,2002-02-02,2001-02,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,,,,,,FALSE
+2002-02-02-Regional,2002-02-02,2001-02,Boys,Varsity,Tournament,IHSA Regional Tournament,,Park Ridge (Maine East),,210.5,,2,8,,FALSE
 2002-02-09-Sectional,2002-02-09,2001-02,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
 2002-02-16-State,2002-02-16,2001-02,Boys,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,,,,,,FALSE
 2002-11-26-Warren,2002-11-26,2002-03,,Varsity,Dual,,Warren,Warren,,,,,,https://www.youtube.com/watch?v=oSd221rcftg,FALSE
@@ -991,9 +991,29 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 2006-02-17-State,2006-02-17,2005-06,Boys,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,,,,,,FALSE
 2007-02-16-State,2007-02-16,2006-07,Boys,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,,,,,,FALSE
 2008-02-15-State,2008-02-15,2007-08,Boys,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,,,,,,FALSE
-2003-02-08-Regional,2003-02-08,2002-03,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,,,1,,,FALSE
-2011-02-05-Regional,2011-02-05,2010-11,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,,,1,,,FALSE
+2003-02-08-Regional,2003-02-08,2002-03,Boys,Varsity,Tournament,IHSA Regional Tournament,,Skokie (Niles North),,161.5,,1,9,,FALSE
+2011-02-05-Regional,2011-02-05,2010-11,Boys,Varsity,Tournament,IHSA Regional Tournament,,Chicago (St. Patrick),,195.5,,1,9,,FALSE
 2013-02-14-State,2013-02-14,2012-13,Boys,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,,,,,,FALSE
 2009-02-20-State,2009-02-20,2008-09,Boys,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,,,,,,FALSE
 2010-02-19-State,2010-02-19,2009-10,Boys,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,,,,,,FALSE
 2014-02-20-State,2014-02-20,2013-14,Boys,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,,,,,,FALSE
+2004-02-07-Regional,2004-02-07,2003-04,Boys,Varsity,Tournament,IHSA Regional Tournament,,Park Ridge (Maine South),,117,,5,8,,FALSE
+2004-02-14-Sectional,2004-02-14,2003-04,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Franklin Park-Northlake (Leyden),,,,,,,FALSE
+2005-02-07-Regional,2005-02-07,2004-05,Boys,Varsity,Tournament,IHSA Regional Tournament,,Niles (Notre Dame),,136,,3,8,,FALSE
+2005-02-12-Sectional,2005-02-12,2004-05,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Franklin Park-Northlake (Leyden),,,,,,,FALSE
+2006-02-11-Sectional,2006-02-11,2005-06,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Franklin Park-Northlake (Leyden),,,,,,,FALSE
+2006-02-04-Regional,2006-02-04,2005-06,Boys,Varsity,Tournament,IHSA Regional Tournament,,Glenview (Glenbrook South),,70.5,,7,9,,FALSE
+2007-02-10-Sectional,2007-02-10,2006-07,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Barrington,,,,,,,FALSE
+2007-02-03-Regional,2007-02-03,2006-07,Boys,Varsity,Tournament,IHSA Regional Tournament,,Niles (Notre Dame),,127.5,,5,9,,FALSE
+2008-02-02-Regional,2008-02-02,2007-08,Boys,Varsity,Tournament,IHSA Regional Tournament,,Niles (Notre Dame),,169,,3,8,,FALSE
+2008-02-09-Sectional,2008-02-09,2007-08,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Bensenville (Fenton),,,,,,,FALSE
+2009-02-07-Regional,2009-02-07,2008-09,Boys,Varsity,Tournament,IHSA Regional Tournament,,Chicago (Mather),,118,,5,10,,FALSE
+2009-02-14-Sectional,2009-02-14,2008-09,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Franklin Park-Northlake (Leyden),,,,,,,FALSE
+2012-02-11-Sectional,2012-02-11,2011-12,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Carol Stream (Glenbard North),,,,,,,FALSE
+2012-02-04-Regional,2012-02-04,2011-12,Boys,Varsity,Tournament,IHSA Regional Tournament,,Skokie (Niles West),,103,,5,8,,FALSE
+2013-02-02-Regional,2013-02-02,2012-13,Boys,Varsity,Tournament,IHSA Regional Tournament,,Evanston (Twp.),,159,,3,10,,FALSE
+2013-02-09-Sectional,2013-02-09,2012-13,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Park Ridge (Maine East),,,,,,,FALSE
+2014-02-15-Sectional,2014-02-15,2013-14,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Franklin Park-Northlake (Leyden),,,,,,,FALSE
+2014-02-08-Regional,2014-02-08,2013-14,Boys,Varsity,Tournament,IHSA Regional Tournament,,Niles (Notre Dame),,112,,4,9,,FALSE
+2015-02-14-Sectional,2015-02-14,2014-15,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Carol Stream (Glenbard North),,,,,,,FALSE
+2015-02-07-Regional,2015-02-07,2014-15,Boys,Varsity,Tournament,IHSA Regional Tournament,,Evanston (Twp.),,64,,6,9,,FALSE
