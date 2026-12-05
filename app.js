@@ -617,9 +617,12 @@ function pageWrestler(key, params) {
   ${w.note ? `<div class="note">${esc(w.note)}</div>` : ''}
   <p class="small muted" style="margin:6px 0 0">Know something about ${esc(w.name)}? ${mailLink('Send a correction, record or photo', `About ${w.name}${w.cls ? ' (' + w.cls + ')' : ''}`)}</p>
   <div class="tiles">
-    <div class="tile"><b>${w.stats.length ? recTile[0] : known.length ? record(...['W', 'L', 'T'].map(o => known.filter(m => m.outcome === o).length)) : '—'}</b><span>${w.stats.length ? recTile[1] : 'record (from video)'}</span></div>
+    <div class="tile"><b>${w.stats.length ? recTile[0] : known.length ? record(...['W', 'L', 'T'].map(o => known.filter(m => m.outcome === o).length)) : '—'}</b><span>${w.stats.length ? recTile[1] : 'record (bouts on file)'}</span></div>
     <div class="tile"><b>${falls ?? '—'}</b><span>falls</span></div>
-    <div class="tile"><b>${w.bouts}</b><span>matches${w.videos ? ` · ${w.videos} on video` : ''}</span></div>
+    ${(() => { // career total from season W-L-T when we have it; the bouts on file are a subset ("5 with details")
+      const tot = w.stats.length && w.won != null && w.lost != null ? w.won + w.lost + (w.tied || 0) : 0;
+      return tot >= w.bouts && tot ? `<div class="tile"><b>${tot}</b><span>career matches${w.bouts ? ` · ${w.bouts} with details` : ''}${w.videos ? ` · ${w.videos} on video` : ''}</span></div>`
+        : `<div class="tile"><b>${w.bouts}</b><span>match${w.bouts === 1 ? '' : 'es'}${w.videos ? ` · ${w.videos} on video` : ''}</span></div>`; })()}
     <div class="tile"><b>${w.accolades.length}</b><span>honors</span></div>
   </div>
   ${(rr => rr.length ? `<h2>In the record book</h2><div class="rbranks">${rr.map(x => `<a class="award${x.rank <= 3 ? ' state' : ''}" href="#/records?t=${x.t}${x.rank > 10 ? '&n=' + (x.rank > 25 ? 50 : 25) : ''}"><b>#${x.rank}</b> ${x.t === 'career' ? 'Career' : 'Single-season'} ${esc(x.h.toLowerCase())} · ${esc(String(x.v))}${x.season ? ` <span class="muted">${esc(x.season.id)}</span>` : ''}</a>`).join('')}</div>` : '')(recordRanks(w))}
@@ -627,7 +630,7 @@ function pageWrestler(key, params) {
   ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
     <div class="list">${w.placings.map(p => `<a class="row" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(p.weight)}</span>` : ''}</div><div class="sub">${esc(eTitle(p.e))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
   ${w.stats.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}` : ''}
-  <h2>Matches${w.matches.length ? ` <span class="muted small">· ${w.matches.length}${w.videos < w.matches.length ? ` · ${w.videos} on video` : ''}</span>` : ''}</h2>
+  <h2>Matches${w.matches.length ? ` <span class="muted small">· ${w.matches.length}${(t => t > w.matches.length ? ` of ${t} on file` : '')(w.stats.length && w.won != null && w.lost != null ? w.won + w.lost + (w.tied || 0) : 0)}${w.videos && w.videos < w.matches.length ? ` · ${w.videos} on video` : ''}</span>` : ''}</h2>
   ${w.matches.length ? [...bySeason].map(([sid, ms]) => `<h3 style="margin-top:14px">${DB.seasons.has(sid) ? sLink(DB.seasons.get(sid)) + yrTag(w, DB.seasons.get(sid)) : esc(sid)} <span class="muted small">· ${ms.length}</span></h3>
     <div class="list">${ms.map(m => matchRow(m).replace('<div class="row match"', `<div class="row match" ${m.id === hl ? 'id="hl" style="background:var(--gold-soft)"' : ''}`)).join('')}</div>`).join('')
     : '<div class="card empty">No individual matches recorded for this wrestler yet.</div>'}
