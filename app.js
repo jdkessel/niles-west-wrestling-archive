@@ -527,7 +527,7 @@ function bindSearch(input, out, syncUrl) {
 }
 const topOffset = () => (document.querySelector('.topbar')?.offsetHeight || 0) + 8;
 const searchBox = (val = '', ph = 'Search wrestlers, opponents, schools, seasons…') =>
-  `<form class="searchform" role="search" action="#"><label class="searchbox">${SEARCH_ICON}<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${ph}" value="${esc(val)}"></label></form>`;
+  `<form class="searchform" role="search" action="#"><label class="searchbox">${SEARCH_ICON}<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${ph}" value="${esc(val)}"><button type="button" class="clr" aria-label="Clear search">&times;</button></label></form>`;
 
 /* ---------------- pages ---------------- */
 function pageHome(params) {
@@ -591,7 +591,7 @@ function pageWrestlers(params) {
   const decades = [...new Set(DB.wrestlerList.map(w => decadeOf(num(w.cls))).filter(Boolean))].sort();
   let dec = params.get('d') || '', filt = params.get('f') || 'all', q = '';
   $app.innerHTML = `<h1>Wrestlers</h1>
-    <label class="searchbox" style="border:1px solid var(--line);margin-bottom:10px">${SEARCH_ICON}<input id="wq" type="search" placeholder="Filter by name or class year…" autocomplete="off"></label>
+    <label class="searchbox" style="border:1px solid var(--line);margin-bottom:10px">${SEARCH_ICON}<input id="wq" type="search" placeholder="Filter by name or class year…" autocomplete="off"><button type="button" class="clr" aria-label="Clear search">&times;</button></label>
     <div class="chips" id="dec"><button class="chip" data-d="">All years</button>${decades.map(d => `<button class="chip" data-d="${d}">Class of ${d}s</button>`).join('')}</div>
     <div class="chips" id="flt"><button class="chip" data-f="all">Everyone</button><button class="chip" data-f="video">Has video</button><button class="chip" data-f="stats">Has stats</button><button class="chip" data-f="honors">Honored</button></div>
     <p class="muted small" id="count"></p><div class="list" id="wl"></div>`;
@@ -895,7 +895,7 @@ function pageOpps() {
   $app.innerHTML = `<h1>Head-to-head</h1>
     <p class="muted">Niles West's all-time <b>varsity dual meet</b> record against every opponent. Tap a school to see every meeting.</p>
     <div class="tiles"><div class="tile"><b>${record(W, L, T)}</b><span>all-time duals</span></div><div class="tile"><b>${pct3((W) / (W + L + T))}</b><span>win %</span></div><div class="tile"><b>${rows.length}</b><span>opponents</span></div></div>
-    <label class="searchbox">${SEARCH_ICON}<input id="of" type="search" autocomplete="off" placeholder="Filter schools…"></label>
+    <label class="searchbox">${SEARCH_ICON}<input id="of" type="search" autocomplete="off" placeholder="Filter schools…"><button type="button" class="clr" aria-label="Clear search">&times;</button></label>
     <div class="desk-only">${table('ot', [], [], 'won', 'desc')}</div><div id="ol" class="list mob-only"></div>`;
   const cols = [
     { k: 'name', h: 'Opponent', v: o => oppName(o.name), html: o => oLink(o.name), cls: 'lead' },
@@ -1109,6 +1109,9 @@ function sideToggle() {
   document.body.classList.toggle('girls', SIDE === 'Girls');
 }
 
+// search boxes: the × clears the box, re-runs the search and keeps the keyboard up
+document.addEventListener('click', ev => { const b = ev.target.closest('.searchbox .clr'); if (!b) return;
+  ev.preventDefault(); const i = b.parentElement.querySelector('input'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); });
 // a link into the other side (data-side="Boys"/"Girls"): switch, then open that page
 document.addEventListener('click', ev => {
   const a = ev.target.closest('a[data-side]'); if (!a || a.dataset.side === SIDE) return;
