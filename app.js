@@ -640,11 +640,17 @@ function pageWrestler(key, params) {
     <div class="list">${w.placings.map(p => `<a class="row" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(p.weight)}</span>` : ''}</div><div class="sub">${esc(eTitle(p.e))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
   ${w.stats.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}` : ''}
   <h2>Matches${w.matches.length ? ` <span class="muted small">· ${w.matches.length}${(t => t > w.matches.length ? ` of ${t} on file` : '')(w.stats.length && w.won != null && w.lost != null ? w.won + w.lost + (w.tied || 0) : 0)}${w.videos && w.videos < w.matches.length ? ` · ${w.videos} on video` : ''}</span>` : ''}</h2>
-  ${w.matches.length ? [...bySeason].map(([sid, ms]) => `<h3 style="margin-top:14px">${DB.seasons.has(sid) ? sLink(DB.seasons.get(sid)) + yrTag(w, DB.seasons.get(sid)) : esc(sid)} <span class="muted small">· ${ms.length}</span></h3>
-    <div class="list">${ms.map(m => matchRow(m).replace('<div class="row match"', `<div class="row match" ${m.id === hl ? 'id="hl" style="background:var(--gold-soft)"' : ''}`)).join('')}</div>`).join('')
+  ${bySeason.size > 1 ? `<div class="chips" id="wsel" role="group" aria-label="Show one season"><button class="chip on" data-s="">All</button>${[...bySeason].map(([sid, ms]) => { const s = DB.seasons.get(sid), y = s ? schoolYr(w, s) : ''; return `<button class="chip" data-s="${esc(sid)}">${esc(sid)}${y ? ` · ${y}` : ''} <span class="muted small">${ms.length}</span></button>`; }).join('')}</div>` : ''}
+  ${w.matches.length ? [...bySeason].map(([sid, ms]) => `<div class="sgrp" data-s="${esc(sid)}"><h3 style="margin-top:14px">${DB.seasons.has(sid) ? sLink(DB.seasons.get(sid)) + yrTag(w, DB.seasons.get(sid)) : esc(sid)} <span class="muted small">· ${ms.length}</span></h3>
+    <div class="list">${ms.map(m => matchRow(m).replace('<div class="row match"', `<div class="row match" ${m.id === hl ? 'id="hl" style="background:var(--gold-soft)"' : ''}`)).join('')}</div></div>`).join('')
     : '<div class="card empty">No individual matches recorded for this wrestler yet.</div>'}
   ${w.clips?.length ? `<h2>Video clips <span class="muted small">· ${w.clips.length} · awards &amp; more</span></h2><div class="list">${w.clips.map(m => matchRow(m)).join('')}</div>` : ''}`;
 
+  // season picker for long match lists: one season at a time, or All
+  const wsel = document.getElementById('wsel');
+  if (wsel) wsel.onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    wsel.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.sgrp').forEach(g => { g.hidden = !!b.dataset.s && g.dataset.s !== b.dataset.s; }); };
   if (w.stats.length) fillTable('ws', [
     { k: 'season', h: 'Season', v: r => r.season?.start || 0, html: r => sLink(r.season), cls: 'lead' },
     { k: 'yr', h: 'Yr', v: r => YEARS.indexOf(schoolYr(w, r.season)), html: r => schoolYr(w, r.season) || '—' },

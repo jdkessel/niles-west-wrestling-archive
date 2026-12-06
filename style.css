@@ -207,3 +207,4 @@ a.title-chip:hover{filter:brightness(.96)}
 .seg button,.seg a{white-space:nowrap}
 @media (max-width:560px){.seg button,.seg a{padding:7px 11px;font-size:.85rem}}
 .topn{margin:0 0 12px}
+.chip.on .muted{color:inherit;opacity:.8}
