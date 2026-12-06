@@ -560,6 +560,9 @@ function pageHome(params) {
       <a class="tile" href="#/id"><b>🔎</b>Help identify<br><span>Know who's in these clips?</span></a>
       <a class="tile" href="#/memoriam"><b>🕯️</b>In memoriam<br><span>Remembering wrestlers &amp; coaches</span></a>
     </div>
+    ${SIDE === 'Girls' && PIONEERS.length ? `<h2>Girls on the boys team</h2>
+    <p class="muted small" style="margin-top:-4px">Before Niles West had girls wrestling, these girls wrestled for the boys team. Their matches count on the Boys side.</p>
+    <div class="list">${PIONEERS.map((p, i) => `<a class="row" href="#/w/${enc(p.key)}" data-side="Boys"><div class="avatar">${esc(initials(p.name))}</div><div class="main"><div class="title">${esc(p.name)}${p.cls ? ` <span class="muted small">Class of ${esc(p.cls)}</span>` : ''}${i === 0 ? ' <span class="badge first">first known</span>' : ''}</div><div class="sub">${esc([p.season, p.note].filter(Boolean).join(' · '))}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
     <h2>Jump to a decade</h2>
     <div class="chips">${decades.map(d => `<a class="chip" href="#/seasons?d=${d}">${d}s</a>`).join('')}</div>
     <h2>Latest video additions</h2>
@@ -753,6 +756,8 @@ function pageSeason(id) {
 function pageEvent(id) {
   const e = DB.events.get(id); if (!e) return notFound();
   const d = e.date, bouts = eBouts(e), clips = e.matches.filter(m => !isBout(m));
+  // girls brackets held inside the boys tournament (same name, same day): one combined team standings
+  const boysTwin = isGirls(e.gender) && e.type === 'Tournament' ? BOY_EVENTS.find(b => b.date === e.id.slice(0, 10) && b.name === e.name) : null;
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', sLink(e.season), esc(eTitle(e)))}
   <h1>${esc(eTitle(e))}</h1>
   <div class="muted">${[fmtDate(d), e.type === 'Dual' && e.name ? e.name : '', e.level, e.gender, e.host ? 'at ' + e.host : '', e.conf ? 'Conference' : ''].filter(Boolean).map(esc).join(' · ')}</div>
@@ -760,8 +765,9 @@ function pageEvent(id) {
     ${ihsaPdf(e) ? `<a class="chip" href="${ihsaPdf(e)}" target="_blank" rel="noopener">📄 IHSA state bracket (PDF) ↗</a>` : ''}
     ${e.tourn && DB.tourns.get(e.tourn)?.years.size > 1 ? `<a class="chip" href="#/t/${enc(e.tourn)}">Every year of ${esc(e.tourn)} →</a>` : ''}
     ${e.type === 'Dual' && DB.opps.has(e.opp) ? `<a class="chip" href="#/o/${enc(e.opp)}">All-time vs. ${esc(oppName(e.opp))} · ${record(DB.opps.get(e.opp).won, DB.opps.get(e.opp).lost, DB.opps.get(e.opp).tied)}</a>` : ''}</div>
+  ${boysTwin ? `<p class="small" style="margin:0 0 6px">Girls wrestled their own brackets at the same tournament as the boys; the team standings were kept as one combined boys-and-girls list. <a href="#/e/${enc(boysTwin.id)}" data-side="Boys">See the boys results →</a></p>` : ''}
   ${e.placings?.length ? `<h2>Niles West placers <span class="muted small">· ${e.placings.length}</span></h2><div class="list">${e.placings.map(p => `<a class="row" href="#/w/${enc(p.w.key)}"><div class="main"><div class="title">${esc(p.w.name)}${p.weight ? ` <span class="muted small">${esc(p.weight)}</span>` : ''}</div></div><b>${placeTxt(p.place)}</b></a>`).join('')}</div>` : ''}
-  ${e.teamScores?.length ? `<h2>Team standings <span class="muted small">· ${e.teamScores.length} teams</span></h2><div class="list">${e.teamScores.map(x => {
+  ${e.teamScores?.length ? `<h2>Team standings <span class="muted small">· ${e.teamScores.length} teams${boysTwin ? ' · boys &amp; girls combined' : ''}</span></h2><div class="list">${e.teamScores.map(x => {
       const nwRow = /Niles\s*West/i.test(x.school);
       return `<div class="row"${nwRow ? ' style="background:var(--gold-soft)"' : ''}><div class="main"><div class="title">${x.place ? `<span class="muted">${esc(ordinal(x.place))}</span> ` : ''}${nwRow ? '<b>' + esc(x.school) + '</b>' : esc(x.school)}</div></div><b>${esc(x.pts)}</b></div>`; }).join('')}</div>` : ''}
   <h2>Bouts${bouts.length ? ` <span class="muted small">· ${bouts.length}</span>` : ''}</h2>
@@ -1064,7 +1070,17 @@ window.addEventListener('hashchange', ev => {
  * Season_Stats and Accolades follow the wrestler's Roster BoysOrGirls. A girl who wrestled in boys events is Boys. */
 const SIDE = localStorage.getItem('side') === 'Girls' ? 'Girls' : 'Boys';
 const isGirls = v => (v || '').trim().toLowerCase() === 'girls';
+// cross-side bits the filtered data can't see: girls who wrestled on the boys team (Roster Career Note starts
+// "Girl on the boys team"), and boys events, so a girls bracket held at the same tournament can point to them
+let PIONEERS = [], BOY_EVENTS = [];
 function sideFilter(t) {
+  const evSeason = new Map(t.events.map(r => [r['Event ID'], r['Season']]));
+  PIONEERS = t.roster.filter(r => /^girl on the boys team/i.test((r['Career Note'] || '').trim())).map(r => {
+    const key = (r['Search Name'] || '').trim() || `${r['Wrestler Name'].trim()} (${(r['ClassOf'] || '').trim()})`;
+    const seasons = t.matches.filter(m => (m['NW Wrestler'] || '').trim() === key).map(m => evSeason.get(m['Event_ID'])).filter(Boolean).sort();
+    return { key, name: r['Wrestler Name'].trim(), cls: (r['ClassOf'] || '').trim(), season: seasons[0] || '', note: r['Career Note'].trim().replace(/^girl on the boys team\s*[—–-]?\s*/i, '') };
+  }).sort((a, b) => (a.season || '9999').localeCompare(b.season || '9999'));
+  BOY_EVENTS = t.events.filter(r => !isGirls(r['BoysOrGirls'])).map(r => ({ id: r['Event ID'], date: r['Date'], name: (r['EventName'] || '').trim() }));
   const gEv = new Set(t.events.filter(r => isGirls(r['BoysOrGirls'])).map(r => r['Event ID']));
   const gW = new Set(t.roster.filter(r => isGirls(r['BoysOrGirls'])).flatMap(r => [r['Search Name'], `${r['Wrestler Name']} (${r['ClassOf'] || ''})`].filter(Boolean)));
   const g = SIDE === 'Girls', keep = inGirls => inGirls === g;
@@ -1091,6 +1107,11 @@ function sideToggle() {
   document.body.classList.toggle('girls', SIDE === 'Girls');
 }
 
+// a link into the other side (data-side="Boys"/"Girls"): switch, then open that page
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('a[data-side]'); if (!a || a.dataset.side === SIDE) return;
+  ev.preventDefault(); localStorage.setItem('side', a.dataset.side); location.hash = a.getAttribute('href'); location.reload();
+});
 (async function init() {
   try {
     sideToggle();
