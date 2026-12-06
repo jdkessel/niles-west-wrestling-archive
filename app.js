@@ -396,7 +396,8 @@ const eBouts = e => e.matches.filter(isBout);
 const eTitle = e => !e ? '' : e.type === 'Dual' ? `vs. ${e.opp || 'Unknown'}` : (e.name || e.opp || 'Tournament');
 function eResult(e) {
   if (e.type === 'Dual' && e.result) return `${badge(e.result)} ${e.nw || e.os ? `<b>${esc(e.nw)}–${esc(e.os)}</b>` : ''}`;
-  if (e.place) return `<span class="badge n">${esc(ordinal(e.place))}${e.teams ? ' of ' + esc(e.teams) : ''}${e.nw ? ' · ' + esc(e.nw) + ' pts' : ''}</span>`;
+  // place · points; on phones the points drop to a second line inside the pill (CSS .pl)
+  if (e.place) return `<span class="badge n pl">${esc(ordinal(e.place))}${e.teams ? ' of ' + esc(e.teams) : ''}${e.nw ? `<span class="pts"><span class="sep"> · </span>${esc(e.nw)} pts</span>` : ''}</span>`;
   return '';
 }
 const ordinal = p => { const n = parseInt(p); if (!n) return p; const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
