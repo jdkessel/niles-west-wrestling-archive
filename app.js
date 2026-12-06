@@ -202,7 +202,8 @@ function build(t) {
   const byDate = (a, b) => (a.date || 0) - (b.date || 0);
   for (const s of DB.seasons.values()) s.events.sort(byDate);
   const RND = ['1st round', '2nd round', 'quarter-finals', 'semi-finals', 'consolation', 'consolation semi-finals', 'consolation finals', '1st place match', '3rd place match', '5th place match'];
-  const rr = m => { const i = RND.indexOf((m.round || '').toLowerCase().trim()); return i < 0 ? 50 : i; };
+  // a bout with no round listed is treated as an early round, so it lands before semis/finals of the same tournament
+  const rr = m => { if (!m.round) return -1; const i = RND.indexOf(m.round.toLowerCase().trim()); return i < 0 ? 50 : i; };
   // bracket bouts: keep each wrestler's run together, in bracket order (so a Prev Dec added later still lands in the right spot)
   // duals: video order when every bout is timed in one video, otherwise weight order (HWT last), then Match_ID
   const wnum = m => { const n = parseFloat(m.weight); return isNaN(n) ? (/h/i.test(m.weight || '') ? 999 : 1e4) : n; };
@@ -214,10 +215,10 @@ function build(t) {
     }
     const key = m => m.unknown ? 'u' + m.id : m.label; // each unidentified bout stands alone
     const first = new Map(); for (const m of [...e.matches].sort((a, b) => a.id - b.id)) { const k = key(m); if (!first.has(k)) first.set(k, m.id); }
-    e.matches.sort((a, b) => a.round && b.round && a.label === b.label ? rr(a) - rr(b) || a.id - b.id : (first.get(key(a)) - first.get(key(b))) || a.id - b.id);
+    e.matches.sort((a, b) => (a.round || b.round) && a.label === b.label ? rr(a) - rr(b) || a.id - b.id : (first.get(key(a)) - first.get(key(b))) || a.id - b.id);
   }
   for (const w of DB.wrestlers.values()) {
-    w.matches.sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0) || (a.event === b.event && a.round && b.round ? rr(a) - rr(b) : 0) || a.id - b.id);
+    w.matches.sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0) || (a.event === b.event && (a.round || b.round) ? rr(a) - rr(b) : 0) || a.id - b.id);
     w.stats.sort((a, b) => (a.season?.start || 0) - (b.season?.start || 0));
     w.accolades.sort((a, b) => (a.season?.start || 0) - (b.season?.start || 0));
     w.won = sumN(w.stats, 'won'); w.lost = sumN(w.stats, 'lost'); w.tied = sumN(w.stats, 'tied');
