@@ -16,11 +16,11 @@ Answer any time, in any order — even a one-word reply helps.
 
 2. **Season_Stats conflicts:** Brian DiBasilio 1998-99 Sheet 27-12, but IHSA had him 27-12 *entering* state and he went 0-2 → 27-14? Adil Kolovic 2001-02 Sheet 29-18 vs 29-15 entering + 0-2 = 29-17. Change, or keep the Sheet?
 6. **R Lee** (1964-65 All-Conference, 95 lbs) — who is it? (Ancestry yearbooks)
-7. **ResultType (rest, ask later):** fill "Dec" on 296 blank rows that have W/L + score; overtime OT/SV/RD (16 rows) → one `OT` code or Dec?
 
 ---
 
 ## 📝 Decisions / answers
+- ResultType (John, 2026-12-06): **don't fill "Dec" on blank ResultType rows** — a blank means unknown, never assume a decision. **Keep SV and RD** as their own result types (don't merge into OT); use them again whenever a source shows them.
 - Girls spellings (John, 2026-12-05): **Talifa Khamraeva**, **Nicole Okzersik**, **Chinyari Parrish** (not Yari / Chiniyari). Applied to Roster, bouts and placements.
 - 2026-12-05 — **Pioneer Press Nov 14 1985 p.93:** nothing added. Old-era "All-Conference" = top wrestler at a weight in the conference based on duals (no conference tournament), so don't label anyone "conference champion" from press wording. Don't add names from preseason previews (kids quit or never make varsity) — only from actual results. Preview weight projections don't override Season_Stats.
 - Site (2026-12-05): wrestler pages show "In the record book" ranks (top 50); career matches tile uses season W-L ("74 career matches · 5 with details"); Record Book has Top 10/25/50/All, wraps tabs on phones, shows class year ('05) on career boards; home "matches on video" counts bouts only (2,527).
