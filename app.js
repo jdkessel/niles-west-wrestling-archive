@@ -892,7 +892,7 @@ function pageCoach(name) {
 /* Head-to-head: all-time varsity dual record vs. each opponent */
 function oppRow(o) {
   return `<a class="row" href="#/o/${enc(o.name)}"><div class="avatar">🤼</div><div class="main"><div class="title">${esc(oppName(o.name))}</div>
-    <div class="sub">${o.meets ? `${record(o.won, o.lost, o.tied)} all-time` : 'No varsity results recorded'} · ${esc(o.first)}${o.last !== o.first ? '–' + esc(o.last.slice(-2)) : ''}</div></div>${CHEV}</a>`;
+    <div class="sub">${o.meets ? `${record(o.won, o.lost, o.tied)} all-time` : 'No varsity results recorded'} · ${esc(o.first)}${o.last !== o.first ? ' to ' + esc(o.last) : ''}</div></div>${CHEV}</a>`;
 }
 function pageOpps() {
   const rows = DB.oppList.filter(o => o.meets);
