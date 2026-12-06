@@ -626,14 +626,14 @@ function pageWrestler(key, params) {
   <p class="small muted" style="margin:6px 0 0">Know something about ${esc(w.name)}? ${mailLink('Send a correction, record or photo', `About ${w.name}${w.cls ? ' (' + w.cls + ')' : ''}`)}</p>
   <div class="tiles">
     <div class="tile"><b>${w.stats.length ? recTile[0] : known.length ? record(...['W', 'L', 'T'].map(o => known.filter(m => m.outcome === o).length)) : '—'}</b><span>${w.stats.length ? recTile[1] : 'record (bouts on file)'}</span></div>
-    <div class="tile"><b>${falls ?? '—'}</b><span>falls</span></div>
+    <div class="tile"><b>${falls ?? (known.length ? known.filter(m => m.outcome === 'W' && m.rtype === 'Fall').length : '—')}</b><span>${falls == null && known.length ? 'falls (bouts on file)' : 'falls'}</span></div>
     ${(() => { // career total from season W-L-T when we have it; the bouts on file are a subset ("5 with details")
       const tot = w.stats.length && w.won != null && w.lost != null ? w.won + w.lost + (w.tied || 0) : 0;
       return tot >= w.bouts && tot ? `<div class="tile"><b>${tot}</b><span>career matches${w.bouts ? ` · ${w.bouts} with details` : ''}${w.videos ? ` · ${w.videos} on video` : ''}</span></div>`
         : `<div class="tile"><b>${w.bouts}</b><span>match${w.bouts === 1 ? '' : 'es'}${w.videos ? ` · ${w.videos} on video` : ''}</span></div>`; })()}
     <div class="tile"><b>${w.accolades.length}</b><span>honors</span></div>
   </div>
-  ${(rr => rr.length ? `<h2>In the record book</h2><div class="rbranks">${rr.map(x => `<a class="award${x.rank <= 3 ? ' state' : ''}" href="#/records?t=${x.t}${x.rank > 10 ? '&n=' + (x.rank > 25 ? 50 : 25) : ''}"><b>#${x.rank}</b> ${x.t === 'career' ? 'Career' : 'Single-season'} ${esc(x.h.toLowerCase())} · ${esc(String(x.v))}${x.season ? ` <span class="muted">${esc(x.season.id)}</span>` : ''}</a>`).join('')}</div>` : '')(recordRanks(w))}
+  ${(rr => rr.length ? `<h2>In the record book</h2><div class="rbranks">${rr.map(x => `<a class="award${x.rank <= 3 ? ' state' : ''}" href="#/records?t=${x.t}${x.rank > 10 ? '&n=' + (x.rank > 25 ? 50 : 25) : ''}"><b>#${x.rank}</b> ${x.t === 'career' ? 'Career' : 'Single-season'} ${esc(x.h.toLowerCase())} · ${esc(String(x.v))}${x.est ? '<span class="est" title="from bouts on file only — likely incomplete">†</span>' : ''}${x.season ? ` <span class="muted">${esc(x.season.id)}</span>` : ''}</a>`).join('')}</div>${rr.some(x => x.est) ? '<p class="muted small">† from bouts on file only — likely incomplete</p>' : ''}` : '')(recordRanks(w))}
   ${w.accolades.length ? `<h2>Honors</h2><div>${[...w.accolades].sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="#/s/${enc(a.season?.id || '')}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div>` : ''}
   ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
     <div class="list">${w.placings.map(p => `<a class="row" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(p.weight)}</span>` : ''}</div><div class="sub">${esc(eTitle(p.e))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
@@ -761,11 +761,22 @@ const RB_BOARDS = [
 let RB = null;
 function recordData() {
   if (RB) return RB;
-  const career = [...DB.wrestlers.values()].filter(w => w.stats.length).map(w => {
-    const sum = k => sumN(w.stats, k);
-    return { w, won: sum('won'), lost: w.stats.some(s => s.lost == null) ? null : sum('lost'), falls: sum('falls'), td: sum('td'), tp: sum('tp'), pts: sum('pts'), esc: sum('esc'), rev: sum('rev'), nf2: sum('nf2'), nf3: sum('nf3'), seasons: w.stats.length };
-  });
   const allStats = DB.seasonList.flatMap(s => s.stats);
+  // a varsity season with bouts on file but no Season_Stats row: count W / L / falls from those bouts (est = partial, shown with †)
+  const have = new Set(allStats.map(s => s.w.name + '|' + s.season?.id)), est = new Map();
+  for (const m of DB.matches) {
+    const s = m.event?.season;
+    if (!m.w || !s || !isBout(m) || m.prevDec || m.event.level !== 'Varsity' || !/^[WL]$/.test(m.outcome || '')) continue;
+    const k = m.w.name + '|' + s.id; if (have.has(k)) continue;
+    let r = est.get(k); if (!r) est.set(k, r = { w: m.w, season: s, won: 0, lost: 0, falls: 0, est: true });
+    if (m.outcome === 'W') { r.won++; if (m.rtype === 'Fall') r.falls++; } else r.lost++;
+  }
+  allStats.push(...est.values());
+  const byW = new Map(); for (const s of allStats) { if (!byW.has(s.w)) byW.set(s.w, []); byW.get(s.w).push(s); }
+  const career = [...byW].map(([w, ss]) => {
+    const sum = k => sumN(ss, k);
+    return { w, won: sum('won'), lost: ss.some(s => s.lost == null) ? null : sum('lost'), falls: sum('falls'), td: sum('td'), tp: sum('tp'), pts: sum('pts'), esc: sum('esc'), rev: sum('rev'), nf2: sum('nf2'), nf3: sum('nf3'), seasons: ss.length, est: ss.some(s => s.est) };
+  });
   const sorted = (rows, b) => rows.map(r => ({ r, v: b.f ? b.f(r) : r[b.k] })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
   const pctSorted = rows => rows.filter(r => r.won != null && r.lost != null && r.won + r.lost >= 15).map(r => ({ r, v: r.won / (r.won + r.lost) })).sort((a, b) => b.v - a.v);
   return RB = { career, allStats, sorted, pctSorted };
@@ -775,7 +786,7 @@ function recordRanks(w, max = 50) {
   const { career, allStats, sorted, pctSorted } = recordData(), out = [];
   for (const [t, rows] of [['season', allStats], ['career', career]]) {
     const lists = [...RB_BOARDS.map(b => [b.h, sorted(rows, b), v => v]), ['Win %', pctSorted(rows), v => (v * 100).toFixed(1) + '%']];
-    for (const [h, list, fmt] of lists) list.forEach((x, i) => { if (i < max && x.r.w === w) out.push({ t, h, rank: i + 1, v: fmt(x.v), season: t === 'season' ? x.r.season : null }); });
+    for (const [h, list, fmt] of lists) list.forEach((x, i) => { if (i < max && x.r.w === w) out.push({ t, h, rank: i + 1, v: fmt(x.v), season: t === 'season' ? x.r.season : null, est: x.r.est }); });
   }
   return out.sort((a, b) => a.rank - b.rank || (a.t === 'career' ? -1 : 1));
 }
@@ -806,9 +817,12 @@ function pageRecords(params) {
     } else {
       const rows = tab === 'season' ? allStats : career;
       const label = x => tab === 'season' ? `${wLink(x.r.w)} <span class="muted small">${esc(x.r.season?.id || '')}</span>` : `${wLink(x.r.w)} <span class="muted small">${x.r.w.cls ? '’' + String(x.r.w.cls).slice(-2) + ' · ' : ''}${x.r.seasons} yr${x.r.seasons > 1 ? 's' : ''}</span>`;
-      const card = (title, list, fmt = v => v) => `<div class="card board"><h3>${title}</h3><ol>${list.map((x, i) => `<li><span class="rk">${i + 1}</span><span class="who">${label(x)}</span><span class="val">${fmt(x.v)}</span></li>`).join('') || '<li class="muted">No data</li>'}</ol></div>`;
-      body = `<div class="grid cols-2 cols-3">${boards.map(b => card(b.h, top(rows, b))).join('')}${card('Win % <span class="muted small">min 15 matches</span>', pct(rows), v => (v * 100).toFixed(1) + '%')}</div>
-        <p class="muted small" style="margin-top:14px">Based on ${allStats.length} season-stat lines from ${new Set(allStats.map(s => s.season?.id)).size} seasons. Seasons without stat sheets aren't included yet.</p>`;
+      const card = (title, list, fmt = v => v) => `<div class="card board"><h3>${title}</h3><ol>${list.map((x, i) => `<li><span class="rk">${i + 1}</span><span class="who">${label(x)}</span><span class="val">${fmt(x.v)}${x.r.est ? '<span class="est" title="from bouts on file only — likely incomplete">†</span>' : ''}</span></li>`).join('')}</ol></div>`;
+      // boards with nothing to show are left out (e.g. takedowns on the girls side, where only bracket bouts exist)
+      const cards = [...boards.map(b => [b.h, top(rows, b)]), ['Win % <span class="muted small">min 15 matches</span>', pct(rows), v => (v * 100).toFixed(1) + '%']].filter(([, l]) => l.length);
+      const real = allStats.filter(s => !s.est), nEst = allStats.length - real.length;
+      body = `${cards.length ? `<div class="grid cols-2 cols-3">${cards.map(([h, l, f]) => card(h, l, f)).join('')}</div>` : '<div class="card empty">No records yet.</div>'}
+        <p class="muted small" style="margin-top:14px">${real.length ? `Based on ${real.length} season-stat lines from ${new Set(real.map(s => s.season?.id)).size} seasons` : 'No season stat sheets yet'}${nEst ? `${real.length ? ', plus' : ' — using'} ${nEst} season${nEst > 1 ? 's' : ''} counted from bouts on file († — likely incomplete; wins, losses and falls only)` : ''}.</p>`;
     }
     const picker = tab === 'honors' ? '' : `<div class="chips topn" role="group" aria-label="How many to show">${[[10, 'Top 10'], [25, 'Top 25'], [50, 'Top 50'], [0, 'All']].map(([v, l]) => `<button class="chip${v === n ? ' on' : ''}" data-n="${v}">${l}</button>`).join('')}</div>`;
     document.getElementById('rb').innerHTML = picker + body;

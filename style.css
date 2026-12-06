@@ -160,6 +160,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:.92rem}
 .board li:nth-child(1) .rk{background:var(--brand-2);color:#fff}
 .board .who{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .board .val{font-weight:800;color:var(--brand)}
+.est{font-weight:400;color:var(--muted,#888);margin-left:1px;cursor:help}
 .seg{display:inline-flex;background:#e7ebf2;border-radius:10px;padding:3px;margin-bottom:14px}
 .seg button,.seg a{border:0;background:transparent;font:inherit;font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:8px;color:var(--muted);cursor:pointer}
 .seg button.on,.seg a.on{background:#fff;color:var(--brand);box-shadow:var(--shadow)}
