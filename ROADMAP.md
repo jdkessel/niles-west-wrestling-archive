@@ -9,6 +9,7 @@ _Last updated: 2026-12-03_
 ---
 
 ## ❓ Open questions for John
+- **Girls name spellings:** IHSA says Talifa *Khamraeva*, Nicole *Okrzesic*, *Chiniyari* Parrish; Roster (from CSL) has Khamreava, Okzersik, Yari. Rename to IHSA spellings?
 Answer any time, in any order — even a one-word reply helps.
 
 9. **Preston Alper:** Roster says Class of 1993 but Season_Stats has a 1988-89 row (0-3) — would be 8th grade. Both were in the original Sheet. Wrong class year, wrong season, or a different Alper? Only such mismatch in the whole Sheet.
@@ -60,7 +61,6 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
-- [ ] **Batch 36 ready for review** (batch36_review.md): Niles West girls in the IHSA girls state series 2021-22 → 2025-26 — 8 Girls events, 81 bouts, 6 placements, 6 new girls, 2 State Placer accolades (Al Ghala Al Radi: 3rd 2022, 5th 2023). Open: IHSA spellings Khamraeva / Okrzesic / Chiniyari vs. CSL Khamreava / Okzersik / Yari.
 - [ ] 2025-26 IHSA results (new IHSA results page) not yet mined; 2014-15 state not checked (no NW qualifiers expected). 2025-26 is on IHSA's new results page. IHSA team dual state-series results not yet mined. 2009-10 regional/sectional missing on IHSA.
 - [ ] 📚 **Skokie Library, summer 2027**: District team titles, Feb 1980 and Feb 1981. IHSA credits 1979-80 (D) but its missing-titles list says 1981 district titles are missing; Sheet has 1980-81 1st (143 pts, 3 champs) and nothing for 1979-80. Suspect IHSA's 1980 title is really 1981. Removed the 1979-80 1st place on 2026-12-04 pending proof. Find local newspaper results for both years, then maybe contact IHSA with them. Check Skokie Review / Skokie Life / Niles Bugle, Daily Herald, Sun-Times; search wrestler names (Sylvan, Rowe, McManamon). Already checked, nothing: Chicago Tribune, Pantagraph, yearbooks.
 - [x] Custom domain: done (see Done log).
@@ -97,6 +97,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-05 — **Batch 36 applied** (John OK'd): Niles West girls in the IHSA girls state series — 8 Girls events (2022 & 2023 Evanston sectionals, 2022 & 2023 state, 2024 Round Lake regional + Evanston sectional, 2025 Round Lake regional, 2026 Grayslake Central regional), 81 bouts (Match_ID 3974–4054), 6 placements, 2 State Placer accolades for Al Ghala Al Radi (3rd 135 in 2022, 5th 140 in 2023), 6 new girls. Note: the Events append landed mid-tab (rows 481–488, rows inserted, nothing overwritten).
 - 2026-12-05 — **Batch 35 applied** (John OK'd): girls at the CSL Conference Tournament — 3 Girls events (2024, 2025 girls brackets; 2026 Girls CSL), 19 girls (Roster BoysOrGirls = Girls), 59 bouts (Match_ID 3915–3973), 17 placements, 35 team-score rows. "Sarh Al Radi" treated as Sarah Al Radi. Also: Terri Gawron Match 893 → W, Fall; Brad Alper Class of 1997 (Roster + Matches 1007/1027/1036).
 - 2026-12-05 — **Batch 34 applied** (John OK'd): CSL Conference Tournament 2016–2026 + Robert E. Porter Invitational 2017–2025 from FloWrestling: 18 Events, 277 Team_Scores, 55 Placements, 28 Roster (Oscar Nelson & Sam Missar with blank class year), 688 bouts (Match_ID 3227–3914). Julie Hanson (girl, boys Porter 2019) included as Boys per John.
 - 2026-12-05 — ResultType standardized (John OK'd these only): F→Fall, Forfeit/FF→For (+Match 2053 "Default" whose description says Forfeit → For), Default/Injury Default→Inj. Added IHSA Dual Team Sectional 2011-02-22 at York: Lane 55, Niles West 6 (dual playoffs come after the individual state meet). Checked IHSA dual-team pages 2007-08 → 2023-24: only other NW mention is 2014-15 when Niles West hosted a dual sectional.

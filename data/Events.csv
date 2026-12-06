@@ -477,7 +477,15 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1986-01-25-Grant,1986-01-25,1985-86,Boys,Varsity,Dual,,Grant,Grant,L,20,38,,,,FALSE
 1985-12-06-Highland-Park,1985-12-06,1985-86,Boys,Varsity,Dual,,Highland Park,Niles West,L,23,34,,,,FALSE
 1986-01-25-Holy-Cross,1986-01-25,1985-86,Boys,Varsity,Dual,,Holy Cross,Grant,W,57,6,,,,FALSE
-1985-12-14-Joliet-Central,1985-12-14,1985-86,Boys,Varsity,Dual,,Joliet Central,Niles West,L,17,34,,,,FALSE
+1985-12-14-Joliet-Central,1985-12-14,1985-86,Boys,Varsity,Dual,,Joliet Central,Niles West,L,17,34,,,https://www.youtube.com/watch?v=t1fXg-V7EM8,FALSE
+2022-02-11-Sectional-Girls,2022-02-11,2021-22,Girls,Varsity,Tournament,IHSA Sectional Tournament,,Evanston,,30,,21,39,,FALSE
+2022-02-25-State-Girls,2022-02-25,2021-22,Girls,Varsity,Tournament,IHSA State Tournament,,Bloomington (Grossinger Motors Arena),,,,,,,FALSE
+2023-02-10-Sectional-Girls,2023-02-10,2022-23,Girls,Varsity,Tournament,IHSA Sectional Tournament,,Evanston,,31,,23,53,,FALSE
+2024-01-26-Regional-Girls,2024-01-26,2023-24,Girls,Varsity,Tournament,IHSA Regional Tournament,,Round Lake,,51,,11,33,,FALSE
+2024-02-09-Sectional-Girls,2024-02-09,2023-24,Girls,Varsity,Tournament,IHSA Sectional Tournament,,Evanston,,,,,,,FALSE
+2025-02-01-Regional-Girls,2025-02-01,2024-25,Girls,Varsity,Tournament,IHSA Regional Tournament,,Round Lake,,12,,21,26,,FALSE
+2026-02-06-Regional-Girls,2026-02-06,2025-26,Girls,Varsity,Tournament,IHSA Regional Tournament,,Grayslake (Central),,26,,26,29,,FALSE
+2023-02-24-State-Girls,2023-02-24,2022-23,Girls,Varsity,Tournament,IHSA State Tournament,,Bloomington (Grossinger Motors Arena),,,,,,,FALSE
 1985-11-23-Lake-Forest,1985-11-23,1985-86,Boys,Varsity,Dual,,Lake Forest,Niles West,W,49,12,,,,FALSE
 1985-12-07-Lake-Zurich,1985-12-07,1985-86,Boys,Varsity,Dual,,Lake Zurich,Glenbrook North,W,61,6,,,,FALSE
 1986-02-01-Leyden,1986-02-01,1985-86,Boys,Varsity,Dual,,Leyden,Niles West,L,12,39,,,,FALSE
