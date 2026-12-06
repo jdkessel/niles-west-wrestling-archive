@@ -657,10 +657,12 @@ function pageWrestler(key, params) {
   if (hl) document.getElementById('hl')?.scrollIntoView({ block: 'center' });
 }
 
+// Seasons and Tournaments are two views of the same schedule, so they share one switch
+const seasonSeg = on => `<div class="seg"><a href="#/seasons"${on === 's' ? ' class="on"' : ''}>By season</a><a href="#/t"${on === 't' ? ' class="on"' : ''}>By tournament</a></div>`;
 function pageSeasons(params) {
   const decades = [...new Set(DB.seasonList.map(s => decadeOf(s.start)))];
   let dec = params.get('d') || '';
-  $app.innerHTML = `<h1>Seasons</h1><div class="chips" id="dec"><button class="chip" data-d="">All</button>${decades.map(d => `<button class="chip" data-d="${d}">${d}s</button>`).join('')}</div><div class="grid cols-2 cols-3" id="sl"></div>`;
+  $app.innerHTML = `<h1>Seasons</h1>${seasonSeg('s')}<div class="chips" id="dec"><button class="chip" data-d="">All</button>${decades.map(d => `<button class="chip" data-d="${d}">${d}s</button>`).join('')}</div><div class="grid cols-2 cols-3" id="sl"></div>`;
   const draw = () => {
     const list = DB.seasonList.filter(s => !dec || decadeOf(s.start) === +dec).reverse();
     document.getElementById('sl').innerHTML = list.map(s => {
@@ -829,7 +831,7 @@ function pageRecords(params) {
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
     history.replaceState(null, '', '#/records?t=' + tab + (n !== 10 ? '&n=' + n : ''));
   };
-  $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><button data-t="places">Placings</button><a href="#/opp">Head-to-head</a><a href="#/t">Tournaments</a>${DB.memoriam.length ? '<a href="#/memoriam">In memoriam</a>' : ''}</div><div id="rb"></div>`;
+  $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><button data-t="places">Placings</button></div><div id="rb"></div>`;
   document.querySelector('.seg').onclick = e => { if (e.target.dataset.t) { tab = e.target.dataset.t; draw(); } };
   document.getElementById('rb').onclick = e => { const b = e.target.closest('.topn button'); if (b) { n = +b.dataset.n; draw(); } };
   draw();
@@ -915,7 +917,7 @@ function pageTourns() {
   const order = ['IHSA District Tournament', 'IHSA Regional Tournament', 'IHSA Sectional Tournament', 'IHSA State Tournament'];
   const ihsa = DB.tournList.filter(t => t.ihsa).sort((a, b) => (order.indexOf(a.name) + 1 || 99) - (order.indexOf(b.name) + 1 || 99));
   const rest = DB.tournList.filter(t => !t.ihsa).sort((a, b) => b.years.size - a.years.size || a.name.localeCompare(b.name));
-  $app.innerHTML = `<h1>Tournaments</h1>
+  $app.innerHTML = `<h1>Seasons</h1>${seasonSeg('t')}
     <p class="muted">Every tournament Niles West wrestled in, with the team's finish each year. Tap one to see every year.</p>
     <h2>IHSA postseason</h2><div class="list">${ihsa.map(tournRow).join('')}</div>
     <h2>Invitationals &amp; holiday tournaments</h2><div class="list">${rest.map(tournRow).join('')}</div>`;
@@ -926,7 +928,7 @@ function pageTourn(name) {
   const bouts = t.events.reduce((n, e) => n + eBouts(e).length, 0);
   const isState = /State/i.test(t.name);
   const quals = isState ? DB.matches.filter(m => m.event?.tourn === t.name && m.w).reduce((acc, m) => acc.add(m.w), new Set()) : null;
-  $app.innerHTML = `${crumbs('<a href="#/t">Tournaments</a>', esc(t.name))}
+  $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', '<a href="#/t">Tournaments</a>', esc(t.name))}
   <h1>${esc(t.name)}</h1>
   <div class="tiles">
     <div class="tile"><b>${t.years.size}</b><span>seasons</span></div>
@@ -1015,7 +1017,7 @@ function route() {
   const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
   const section = parts[0] || 'home';
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active',
-    a.dataset.nav === section || (a.dataset.nav === 'opp' && section === 'o') || (a.dataset.nav === 'records' && section === 't') || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e'))));
+    a.dataset.nav === section || (a.dataset.nav === 'opp' && section === 'o') || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e' || section === 't'))));
   const views = {
     home: () => pageHome(params), search: () => pageSearch(params), wrestlers: () => pageWrestlers(params), w: () => pageWrestler(parts[1], params),
     seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), id: () => pageIdentify(), memoriam: () => pageMemoriam(), t: () => parts[1] ? pageTourn(parts[1]) : pageTourns(), opp: () => pageOpps(), o: () => pageOpp(parts[1]), check: () => pageCheck(), c: () => pageCoach(parts[1]),
