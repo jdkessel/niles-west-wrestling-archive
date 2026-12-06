@@ -646,11 +646,19 @@ function pageWrestler(key, params) {
     : '<div class="card empty">No individual matches recorded for this wrestler yet.</div>'}
   ${w.clips?.length ? `<h2>Video clips <span class="muted small">· ${w.clips.length} · awards &amp; more</span></h2><div class="list">${w.clips.map(m => matchRow(m)).join('')}</div>` : ''}`;
 
-  // season picker for long match lists: one season at a time, or All
+  // season picker for long match lists: one season at a time, or All.
+  // Opens on the most recent season, or on the season of a linked match (?m=), or the one in the URL (?y=, so Back returns to it)
   const wsel = document.getElementById('wsel');
-  if (wsel) wsel.onclick = e => { const b = e.target.closest('button'); if (!b) return;
-    wsel.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    document.querySelectorAll('.sgrp').forEach(g => { g.hidden = !!b.dataset.s && g.dataset.s !== b.dataset.s; }); };
+  if (wsel) {
+    const pick = (b, save) => {
+      wsel.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      document.querySelectorAll('.sgrp').forEach(g => { g.hidden = !!b.dataset.s && g.dataset.s !== b.dataset.s; });
+      if (save) history.replaceState(history.state, '', `#/w/${enc(w.key)}?y=${enc(b.dataset.s || 'all')}`);
+    };
+    wsel.onclick = e => { const b = e.target.closest('button'); if (b) pick(b, true); };
+    const hlSeason = hl && w.matches.find(m => m.id === hl)?.event?.season?.id, y = params.get('y'), btns = [...wsel.querySelectorAll('button')];
+    pick((hlSeason && btns.find(b => b.dataset.s === hlSeason)) || (y && btns.find(b => b.dataset.s === (y === 'all' ? '' : y))) || btns.at(-1), false);
+  }
   if (w.stats.length) fillTable('ws', [
     { k: 'season', h: 'Season', v: r => r.season?.start || 0, html: r => sLink(r.season), cls: 'lead' },
     { k: 'yr', h: 'Yr', v: r => YEARS.indexOf(schoolYr(w, r.season)), html: r => schoolYr(w, r.season) || '—' },
