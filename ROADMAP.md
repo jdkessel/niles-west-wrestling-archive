@@ -20,6 +20,8 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- 1961-62 varsity scores (John, 2026-12-06): keep the Sheet's Deerfield Jan 12 (27-17) and Palatine (12-28) even though the 1962 Spectrum says 27-14 and 12-18.
+- Bill Mitz (NW head coach 1978-79) is a Niles West alum (Stevenson HOF bio); Links row 5 added — Stevenson High School Athletic Hall of Fame, 2019 (football coach). Not on the Roster as a wrestler (unknown if he wrestled).
 - ResultType (John, 2026-12-06): **don't fill "Dec" on blank ResultType rows** — a blank means unknown, never assume a decision. **Keep SV and RD** as their own result types (don't merge into OT); use them again whenever a source shows them.
 - Girls spellings (John, 2026-12-05): **Talifa Khamraeva**, **Nicole Okzersik**, **Chinyari Parrish** (not Yari / Chiniyari). Applied to Roster, bouts and placements.
 - 2026-12-05 — **Pioneer Press Nov 14 1985 p.93:** nothing added. Old-era "All-Conference" = top wrestler at a weight in the conference based on duals (no conference tournament), so don't label anyone "conference champion" from press wording. Don't add names from preseason previews (kids quit or never make varsity) — only from actual results. Preview weight projections don't override Season_Stats.
