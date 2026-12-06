@@ -21,6 +21,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- Site (2026-12-05): wrestler pages show "In the record book" ranks (top 50); career matches tile uses season W-L ("74 career matches · 5 with details"); Record Book has Top 10/25/50/All, wraps tabs on phones, shows class year ('05) on career boards; home "matches on video" counts bouts only (2,527).
 - Brad Alper is Class of 1997; Preston Alper is his brother (1988-89 stat needs research); Carson Alper (Vernon Hills, 2026) is Brad's nephew (John, 2026-12-05).
 - Terri Gawron: girl who wrestled one JV bout on the boys team (1995-12-01 vs Niles North, won by fall) — stays Boys.
 - Site (2026-12-05): Boys | Girls switch (default Boys); search shows a tournament series only on a name match or when ~all years were at that host; unknown opponents show "vs. ?" with a quiet "name them?" email link.
@@ -59,6 +60,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Dan Kim and Danny Kim are different people (different class years) — keep both.
 
 ## 🔜 Next up
+- [ ] **Batch 36 ready for review** (batch36_review.md): Niles West girls in the IHSA girls state series 2021-22 → 2025-26 — 8 Girls events, 81 bouts, 6 placements, 6 new girls, 2 State Placer accolades (Al Ghala Al Radi: 3rd 2022, 5th 2023). Open: IHSA spellings Khamraeva / Okrzesic / Chiniyari vs. CSL Khamreava / Okzersik / Yari.
 - [ ] 2025-26 IHSA results (new IHSA results page) not yet mined; 2014-15 state not checked (no NW qualifiers expected). 2025-26 is on IHSA's new results page. IHSA team dual state-series results not yet mined. 2009-10 regional/sectional missing on IHSA.
 - [ ] 📚 **Skokie Library, summer 2027**: District team titles, Feb 1980 and Feb 1981. IHSA credits 1979-80 (D) but its missing-titles list says 1981 district titles are missing; Sheet has 1980-81 1st (143 pts, 3 champs) and nothing for 1979-80. Suspect IHSA's 1980 title is really 1981. Removed the 1979-80 1st place on 2026-12-04 pending proof. Find local newspaper results for both years, then maybe contact IHSA with them. Check Skokie Review / Skokie Life / Niles Bugle, Daily Herald, Sun-Times; search wrestler names (Sylvan, Rowe, McManamon). Already checked, nothing: Chicago Tribune, Pantagraph, yearbooks.
 - [x] Custom domain: done (see Done log).
