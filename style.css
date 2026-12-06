@@ -199,6 +199,8 @@ table.rt{width:100%;border-collapse:collapse;font-size:.92rem}
 .memoriam{margin:10px 0 4px;padding:8px 12px;border-left:3px solid #8a94a6;background:#f4f5f8;border-radius:6px;font-size:.88rem;color:#4a5263}
 .memoriam b{font-weight:600;color:#3a4150}
 .mem-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#eceef3;color:#5a6274;font-size:.7rem;font-weight:500;vertical-align:middle}
+.hof-tag{background:var(--gold-soft,#fdf3d6);color:#8a6200}
+.phead .hof-tag{margin-left:0}
 .plinks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
 
 .titles{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}

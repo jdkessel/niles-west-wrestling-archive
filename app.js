@@ -110,6 +110,8 @@ const ihsaPdf = e => {
   return `https://www.ihsa.org/archive/wr/PDF-Brackets/${encodeURIComponent(`State Wrestling ${y}${y <= 1973 ? '' : y <= 2008 ? '-AA' : '-3A'}`)}.pdf`;
 };
 const memTag = mem => mem ? ' <span class="mem-tag">In memoriam</span>' : '';
+// 🏅 tag for anyone whose Links tab entries include a Hall of Fame (e.g. National Wrestling Hall of Fame)
+const hofTag = who => who?.links?.some(l => /hall of fame/i.test(l.label)) ? ' <span class="mem-tag hof-tag">🏅 Hall of Fame</span>' : '';
 const memLine = mem => !mem ? '' : `<div class="memoriam"><b>In memoriam</b>${mem.died ? ` · ${esc(mem.died)}` : ''}${mem.tribute ? `<div>${esc(mem.tribute)}</div>` : ''}${mem.link ? ` · <a href="${esc(mem.link)}" target="_blank" rel="noopener">Obituary</a>` : ''}</div>`;
 
 /* ---------------- data model ---------------- */
@@ -361,7 +363,7 @@ const cLink = name => name && DB.coaches.has(name.trim()) ? `<a href="#/c/${enc(
 function coachRow(c) {
   const role = c.head.length ? `Head coach · ${spans(c.head)} · ${c.head.length} season${c.head.length > 1 ? 's' : ''}` : `Assistant coach · ${spans(c.asst)}`;
   return `<a class="row" href="#/c/${enc(c.name)}"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div>
-    <div class="main"><div class="title">${esc(c.name)}${memTag(c.memorial)}</div><div class="sub">${esc(role)}</div></div>${CHEV}</a>`;
+    <div class="main"><div class="title">${esc(c.name)}${memTag(c.memorial)}${hofTag(c)}</div><div class="sub">${esc(role)}</div></div>${CHEV}</a>`;
 }
 
 /* School year from class year + season: Class of 1998 in 1997-98 = Sr, 1996-97 = Jr … */
@@ -504,7 +506,7 @@ function renderResults(r) {
 }
 function wrestlerRow(w) {
   const bits = [w.cls ? `Class of ${w.cls}` : '', w.stats.length ? `${record(w.won, w.lost, w.tied)} career` : '', w.bouts ? `${w.bouts} match${w.bouts > 1 ? 'es' : ''}` : '', w.accolades.length ? `🏅 ${w.accolades.length}` : ''].filter(Boolean).join(' · ');
-  return `<a class="row" href="#/w/${enc(w.key)}"><div class="avatar">${esc(initials(w.name))}</div><div class="main"><div class="title">${esc(w.name)}${memTag(w.memorial)}</div><div class="sub">${bits}</div></div>${CHEV}</a>`;
+  return `<a class="row" href="#/w/${enc(w.key)}"><div class="avatar">${esc(initials(w.name))}</div><div class="main"><div class="title">${esc(w.name)}${memTag(w.memorial)}${hofTag(w)}</div><div class="sub">${bits}</div></div>${CHEV}</a>`;
 }
 function eventRow(e) {
   const d = e.date;
@@ -630,7 +632,7 @@ function pageWrestler(key, params) {
   for (const m of w.matches) { const k = m.event?.season?.id || 'Unknown season'; if (!bySeason.has(k)) bySeason.set(k, []); bySeason.get(k).push(m); }
 
   $app.innerHTML = `${crumbs('<a href="#/wrestlers">Wrestlers</a>', esc(w.name))}
-  <div class="phead"><div class="avatar">${esc(initials(w.name))}</div><div><h1>${esc(w.name)}</h1>
+  <div class="phead"><div class="avatar">${esc(initials(w.name))}</div><div><h1>${esc(w.name)}</h1>${hofTag(w) ? `<div>${hofTag(w).trim()}</div>` : ''}
     <div class="sub">${w.cls ? `Class of ${esc(w.cls)}` : 'Class year unknown'}${(() => { const wts = [...new Set(w.stats.map(s => s.weight).filter(Boolean))]; return wts.length ? ` · ${esc(wts.join(', '))} lbs` : ''; })()}</div></div></div>
   ${memLine(w.memorial)}${linkBtns(w.links)}
   ${w.coach ? `<p class="small" style="margin:6px 0 0">Also coached at Niles West: <a href="#/c/${enc(w.coach.name)}">${esc([...new Set(Object.values(w.coach.levels || {}))].join(' / ') || 'Assistant')} coach ${esc(spans(w.coach.asst))} →</a></p>` : ''}
@@ -871,7 +873,7 @@ function pageCoaches() {
   const head = DB.coachList.filter(c => c.head.length).sort((a, b) => a.head[0].start - b.head[0].start);
   const asst = DB.coachList.filter(c => !c.head.length).sort((a, b) => a.asst[0].start - b.asst[0].start || a.name.localeCompare(b.name));
   const row = (c, sub) => `<a class="row" href="#/c/${enc(c.name)}"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div>
-    <div class="main"><div class="title">${esc(c.name)}${memTag(c.memorial)}</div><div class="sub">${esc(sub)}</div></div>${CHEV}</a>`;
+    <div class="main"><div class="title">${esc(c.name)}${memTag(c.memorial)}${hofTag(c)}</div><div class="sub">${esc(sub)}</div></div>${CHEV}</a>`;
   const lvls = c => [...new Set(Object.values(c.levels || {}).filter(Boolean))].join(' / ');
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', 'Coaches')}<h1>Coaches</h1>
   ${head.length ? `<h2>Head coaches <span class="muted small">· ${head.length}</span></h2><div class="list">${head.map(c => row(c, [spans(c.head), `${c.head.length} season${c.head.length > 1 ? 's' : ''}`,
@@ -886,7 +888,7 @@ function pageCoach(name) {
   const clips = DB.matches.filter(m => !m.w?.stats.length && (m.label || '').toLowerCase().includes(last) && /coach/i.test(m.label || ''));
   const honors = c.head.flatMap(s => s.accolades.filter(a => /all-conf/i.test(a.type)));
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', '<a href="#/c">Coaches</a>', esc(c.name))}
-  <div class="phead"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div><div><h1>${esc(c.name)}</h1>
+  <div class="phead"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div><div><h1>${esc(c.name)}</h1>${hofTag(c) ? `<div>${hofTag(c).trim()}</div>` : ''}
     <div class="sub">${c.head.length ? `Head coach · ${esc(spans(c.head))}` : ''}${c.asst.length ? `${c.head.length ? '<br>' : ''}Assistant coach · ${esc(spans(c.asst))}` : ''}</div></div></div>
   ${memLine(c.memorial)}${linkBtns(c.links)}
   ${c.wrestler ? `<p class="small" style="margin:6px 0 0">Also wrestled for Niles West: <a href="#/w/${enc(c.wrestler.key)}">${esc(c.wrestler.name)}${c.wrestler.cls ? ', Class of ' + esc(c.wrestler.cls) : ''} →</a></p>` : ''}
