@@ -563,6 +563,7 @@ function pageHome(params) {
       <a class="tile" href="#/records"><b>🏆</b>Record book<br><span>All-time leaders &amp; honors</span></a>
       <a class="tile" href="#/opp"><b>🤼</b>Head-to-head<br><span>All-time dual record vs. every school</span></a>
       <a class="tile" href="#/t"><b>🏛️</b>Tournaments<br><span>Every tournament, every year</span></a>
+      <a class="tile" href="#/c"><b>📋</b>Coaches<br><span>Every head &amp; assistant coach</span></a>
       <a class="tile" href="#/clips"><b>🎬</b>Moments &amp; extras<br><span>Warm-ups, intros, awards</span></a>
       <a class="tile" href="#/id"><b>🔎</b>Help identify<br><span>Know who's in these clips?</span></a>
       <a class="tile" href="#/memoriam"><b>🕯️</b>In memoriam<br><span>Remembering wrestlers &amp; coaches</span></a>
@@ -865,13 +866,26 @@ function pageRecords(params) {
   draw();
 }
 
+/* Coaches: every head coach in order (years, seasons, dual record), then assistants who were never head coach */
+function pageCoaches() {
+  const head = DB.coachList.filter(c => c.head.length).sort((a, b) => a.head[0].start - b.head[0].start);
+  const asst = DB.coachList.filter(c => !c.head.length).sort((a, b) => a.asst[0].start - b.asst[0].start || a.name.localeCompare(b.name));
+  const row = (c, sub) => `<a class="row" href="#/c/${enc(c.name)}"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div>
+    <div class="main"><div class="title">${esc(c.name)}${memTag(c.memorial)}</div><div class="sub">${esc(sub)}</div></div>${CHEV}</a>`;
+  const lvls = c => [...new Set(Object.values(c.levels || {}).filter(Boolean))].join(' / ');
+  $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', 'Coaches')}<h1>Coaches</h1>
+  ${head.length ? `<h2>Head coaches <span class="muted small">· ${head.length}</span></h2><div class="list">${head.map(c => row(c, [spans(c.head), `${c.head.length} season${c.head.length > 1 ? 's' : ''}`,
+      c.rec?.n ? 'duals ' + record(c.rec.w, c.rec.l, c.rec.t) : '', c.asst.length ? 'also assistant ' + spans(c.asst) : ''].filter(Boolean).join(' · '))).join('')}</div>` : ''}
+  ${asst.length ? `<h2>Assistant coaches <span class="muted small">· ${asst.length}</span></h2><div class="list">${asst.map(c => row(c, [spans(c.asst), lvls(c)].filter(Boolean).join(' · '))).join('')}</div>` : ''}
+  ${!head.length && !asst.length ? '<div class="empty">No coaches recorded yet.</div>' : ''}`;
+}
 function pageCoach(name) {
   const c = DB.coaches.get(name); if (!c) return notFound();
   const r = c.rec, last = c.name.split(' ').pop().toLowerCase();
   // clips/videos whose label mentions the coach, e.g. "Coach Fogel and others"
   const clips = DB.matches.filter(m => !m.w?.stats.length && (m.label || '').toLowerCase().includes(last) && /coach/i.test(m.label || ''));
   const honors = c.head.flatMap(s => s.accolades.filter(a => /all-conf/i.test(a.type)));
-  $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', 'Coaches', esc(c.name))}
+  $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', '<a href="#/c">Coaches</a>', esc(c.name))}
   <div class="phead"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div><div><h1>${esc(c.name)}</h1>
     <div class="sub">${c.head.length ? `Head coach · ${esc(spans(c.head))}` : ''}${c.asst.length ? `${c.head.length ? '<br>' : ''}Assistant coach · ${esc(spans(c.asst))}` : ''}</div></div></div>
   ${memLine(c.memorial)}${linkBtns(c.links)}
@@ -1045,10 +1059,10 @@ function route() {
   const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
   const section = parts[0] || 'home';
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active',
-    a.dataset.nav === section || (a.dataset.nav === 'opp' && section === 'o') || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e' || section === 't'))));
+    a.dataset.nav === section || (a.dataset.nav === 'opp' && section === 'o') || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e' || section === 't' || section === 'c'))));
   const views = {
     home: () => pageHome(params), search: () => pageSearch(params), wrestlers: () => pageWrestlers(params), w: () => pageWrestler(parts[1], params),
-    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), id: () => pageIdentify(), memoriam: () => pageMemoriam(), t: () => parts[1] ? pageTourn(parts[1]) : pageTourns(), opp: () => pageOpps(), o: () => pageOpp(parts[1]), check: () => pageCheck(), c: () => pageCoach(parts[1]),
+    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), id: () => pageIdentify(), memoriam: () => pageMemoriam(), t: () => parts[1] ? pageTourn(parts[1]) : pageTourns(), opp: () => pageOpps(), o: () => pageOpp(parts[1]), check: () => pageCheck(), c: () => parts[1] ? pageCoach(parts[1]) : pageCoaches(),
   };
   (views[section] || notFound)();
   $app.insertAdjacentHTML('beforeend', contactFoot());
