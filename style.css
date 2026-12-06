@@ -120,6 +120,8 @@ main{max-width:1100px;margin:0 auto;padding:16px 14px 40px}
 .watch{flex:none;display:inline-flex;align-items:center;gap:5px;background:#ff0033;color:#fff;border-radius:999px;padding:7px 12px 7px 10px;font-size:.82rem;font-weight:700}
 .watch:hover{text-decoration:none;filter:brightness(1.1)}
 .watch svg{width:14px;height:14px;fill:#fff}
+/* phones (portrait): in list rows the Watch pill becomes a round play button so names and schools have room */
+@media (max-width:600px){.row .watch{font-size:0;gap:0;padding:0;width:34px;height:34px;justify-content:center}.row .watch svg{width:15px;height:15px;margin-left:2px}}
 
 /* ---------- Tiles ---------- */
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
