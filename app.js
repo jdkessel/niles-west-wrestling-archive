@@ -204,9 +204,17 @@ function build(t) {
   const RND = ['1st round', '2nd round', 'quarter-finals', 'semi-finals', 'consolation', 'consolation semi-finals', 'consolation finals', '1st place match', '3rd place match', '5th place match'];
   const rr = m => { const i = RND.indexOf((m.round || '').toLowerCase().trim()); return i < 0 ? 50 : i; };
   // bracket bouts: keep each wrestler's run together, in bracket order (so a Prev Dec added later still lands in the right spot)
+  // duals: video order when every bout is timed in one video, otherwise weight order (HWT last), then Match_ID
+  const wnum = m => { const n = parseFloat(m.weight); return isNaN(n) ? (/h/i.test(m.weight || '') ? 999 : 1e4) : n; };
   for (const e of DB.events.values()) {
-    const first = new Map(); for (const m of [...e.matches].sort((a, b) => a.id - b.id)) { const k = m.label; if (!first.has(k)) first.set(k, m.id); }
-    e.matches.sort((a, b) => a.round && b.round && a.label === b.label ? rr(a) - rr(b) || a.id - b.id : (first.get(a.label) - first.get(b.label)) || a.id - b.id);
+    if (e.type === 'Dual') {
+      const v = e.matches[0]?.video?.id, timed = v && e.matches.every(m => m.video?.id === v);
+      e.matches.sort((a, b) => (timed ? a.video.t - b.video.t : wnum(a) - wnum(b)) || a.id - b.id);
+      continue;
+    }
+    const key = m => m.unknown ? 'u' + m.id : m.label; // each unidentified bout stands alone
+    const first = new Map(); for (const m of [...e.matches].sort((a, b) => a.id - b.id)) { const k = key(m); if (!first.has(k)) first.set(k, m.id); }
+    e.matches.sort((a, b) => a.round && b.round && a.label === b.label ? rr(a) - rr(b) || a.id - b.id : (first.get(key(a)) - first.get(key(b))) || a.id - b.id);
   }
   for (const w of DB.wrestlers.values()) {
     w.matches.sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0) || (a.event === b.event && a.round && b.round ? rr(a) - rr(b) : 0) || a.id - b.id);
