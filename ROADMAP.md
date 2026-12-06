@@ -9,7 +9,6 @@ _Last updated: 2026-12-03_
 ---
 
 ## ❓ Open questions for John
-- **Girls name spellings:** IHSA says Talifa *Khamraeva*, Nicole *Okrzesic*, *Chiniyari* Parrish; Roster (from CSL) has Khamreava, Okzersik, Yari. Rename to IHSA spellings?
 Answer any time, in any order — even a one-word reply helps.
 
 9. **Preston Alper:** Roster says Class of 1993 but Season_Stats has a 1988-89 row (0-3) — would be 8th grade. Both were in the original Sheet. Wrong class year, wrong season, or a different Alper? Only such mismatch in the whole Sheet.
@@ -22,6 +21,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- Girls spellings (John, 2026-12-05): **Talifa Khamraeva**, **Nicole Okzersik**, **Chinyari Parrish** (not Yari / Chiniyari). Applied to Roster, bouts and placements.
 - Site (2026-12-05): wrestler pages show "In the record book" ranks (top 50); career matches tile uses season W-L ("74 career matches · 5 with details"); Record Book has Top 10/25/50/All, wraps tabs on phones, shows class year ('05) on career boards; home "matches on video" counts bouts only (2,527).
 - Brad Alper is Class of 1997; Preston Alper is his brother (1988-89 stat needs research); Carson Alper (Vernon Hills, 2026) is Brad's nephew (John, 2026-12-05).
 - Terri Gawron: girl who wrestled one JV bout on the boys team (1995-12-01 vs Niles North, won by fall) — stays Boys.
