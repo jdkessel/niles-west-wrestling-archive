@@ -462,7 +462,9 @@ function search(q) {
   const events = [...DB.events.values()].filter(e => hit(`${e.opp} ${e.name} ${e.season?.id || ''} ${e.host === 'Niles West' ? '' : e.host}`))
     .sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, 40);
   const seasons = DB.seasonList.filter(s => hit(`${s.id} ${s.team || ''}`)).slice(0, 10);
-  const opps = DB.matches.filter(m => m.opp && hit(m.opp)).slice(0, 25);
+  // bouts vs. an opposing wrestler, oldest first so a rivalry reads in order
+  const opps = DB.matches.filter(m => m.opp && hit(m.opp))
+    .sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0) || a.id - b.id).slice(0, 25);
   // bouts against a school (Opp_School), newest first — e.g. "mahomet" finds every bout vs. Mahomet-Seymour
   const guesses = DB.matches.filter(m => m.unknown && m.guess && hit(m.guess)).slice(0, 25);
   const vsAll = DB.matches.filter(m => (m.w || m.unknown) && (!m.mtype || m.mtype === 'Match') && m.oppSchool && hit(m.oppSchool) && !opps.includes(m))
