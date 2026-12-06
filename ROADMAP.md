@@ -20,6 +20,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- Bill Mitz: unknown whether he wrestled at Niles West (John, 2026-12-06) — watch for him in early-1970s yearbooks; if he did, add him to the Roster and link his wrestler and coach pages.
 - 1961-62 varsity scores (John, 2026-12-06): keep the Sheet's Deerfield Jan 12 (27-17) and Palatine (12-28) even though the 1962 Spectrum says 27-14 and 12-18.
 - Bill Mitz (NW head coach 1978-79) is a Niles West alum (Stevenson HOF bio); Links row 5 added — Stevenson High School Athletic Hall of Fame, 2019 (football coach). Not on the Roster as a wrestler (unknown if he wrestled).
 - ResultType (John, 2026-12-06): **don't fill "Dec" on blank ResultType rows** — a blank means unknown, never assume a decision. **Keep SV and RD** as their own result types (don't merge into OT); use them again whenever a source shows them.
@@ -77,7 +78,7 @@ Answer any time, in any order — even a one-word reply helps.
 - [ ] 🔎 **Research list (John):**
   - Early-80s Season_Stats vs IHSA-derived final records (1985-86 on all match): Sylvan 80-81 33-6 vs 35-6; Kahan 80-81 24-11 vs 27-12; McManamon 80-81 31-7 vs 31-6; Zygmun 80-81 34-7 vs 35-7, 81-82 35 wins vs 36-5-1; LaManna 81-82 23-7 vs 21-7, 82-83 10-1 vs 9-2-1; McCarthy 82-83 39-4 vs 38-4-1; Bravos 84-85 31-14 vs 31-13.
   - DiBasilio 1998-99 Season_Stats 27-12 = his entering record; IHSA final 27-14. Kolovic 2001-02 29-18 vs IHSA 29-17.
-  - Season_Stats wins vs IHSA final record (maybe a team dual after state?): Rick Van Roeyen 1981-82 (40 vs IHSA 39-5), Bill LaManna 1983-84 (41 vs 40-3), Matt Unterberger 1984-85 (37-6 vs 35-6-2).
+  - Season_Stats wins vs IHSA final record (maybe a team dual after state?): Rick Van Roeyen 1981-82 (40 vs IHSA 39-5 — Lost set to 5 on 2026-12-06 per John; wins left at 40, maybe a dual after state), Bill LaManna 1983-84 (41 vs 40-3), Matt Unterberger 1984-85 (37-6 vs 35-6-2).
   - 1985-86 best guesses (from John's old web page order): Lake Zurich, Grant 28-33, Dundee-Crown = 12-7-85 Glenbrook North Tournament; East Moline = 1-18-86 Fenton triple dual; Grant 20-38 = 1-25-86 at Grant with Holy Cross. Confirm in Chicago Tribune archive.
   - Real dates for Jan 1 placeholder events; second "varsity" duals (see below) — Skokie library, summer 2027.
 - [ ] Optional: mine IHSA District/Sectional results? (IHSA archive has state only.)
