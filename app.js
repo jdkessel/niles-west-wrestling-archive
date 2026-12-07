@@ -865,7 +865,7 @@ function pageRecords(params) {
       const types = new Map(); for (const s of DB.seasonList) for (const a of honorList(s.accolades)) { if (!types.has(a.type)) types.set(a.type, []); types.get(a.type).push(a); }
       const order = [...types.keys()].sort((a, b) => honorRank(a) - honorRank(b) || types.get(a).length - types.get(b).length);
       body = `<p class="muted small"><a href="#/awards">What each award means →</a></p><div class="grid cols-2">${order.map(t => `<div class="card board"><h3><a href="${awardHref(t)}" style="color:inherit" title="${esc(awardInfo(t)?.short || '')}">${honorIcon(t)} ${esc(t)}</a> <span class="muted small">${types.get(t).length}</span></h3><ol>${types.get(t).slice().reverse().map(a =>
-        `<li><span class="who">${wLink(a.w)}${a.n > 1 ? ` <span class="muted small">×${a.n}</span>` : ''}</span><span class="muted small">${sLink(a.season)}</span></li>`).join('')}</ol></div>`).join('')}</div>`;
+        `<li><span class="who">${wLink(a.w)}${a.n > 1 ? ` <span class="muted small">×${a.n}</span>` : ''}${isState(t) && a.notes ? ` <span class="muted small">${esc(a.notes)}</span>` : ''}</span><span class="muted small">${sLink(a.season)}</span></li>`).join('')}</ol></div>`).join('')}</div>`;
     } else {
       const rows = tab === 'season' ? allStats : career;
       const label = x => tab === 'season' ? `${wLink(x.r.w)} <span class="muted small">${esc(x.r.season?.id || '')}</span>` : `${wLink(x.r.w)} <span class="muted small">${x.r.w.cls ? '’' + String(x.r.w.cls).slice(-2) + ' · ' : ''}${x.r.seasons} yr${x.r.seasons > 1 ? 's' : ''}</span>`;
