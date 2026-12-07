@@ -20,6 +20,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- Ron Silverstein (full name J. Ronald Silverstein, per John): Links row 15 — IWCOA Hall of Fame, 1991. The HOF page says 1 year as a Niles West assistant; Sheet has 1988-89 (JV) and 1989-90 (Sophomore) — John: leave both. He died in 1991 (obituary mentions teacher, coach, former director of Camp Kawaga for boys) — not yet in In_Memoriam (needs John's OK; date unknown).
 - Banquet programs (John, 2026-12-06): Danny Kim died in **1998** (LA Times Mar 6, 1998) — Fogel's tribute saying 1999 is wrong; In_Memoriam stays. State finishes below 6th (7th, 9th) are estimates — **don't add as placements**; state qualifier is the accomplishment. 1998-99 Barrington (day 2 cancelled) results are estimates — leave as is.
 - Bill Mitz: unknown whether he wrestled at Niles West (John, 2026-12-06) — watch for him in early-1970s yearbooks; if he did, add him to the Roster and link his wrestler and coach pages.
 - 1961-62 varsity scores (John, 2026-12-06): keep the Sheet's Deerfield Jan 12 (27-17) and Palatine (12-28) even though the 1962 Spectrum says 27-14 and 12-18.
