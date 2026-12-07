@@ -722,13 +722,15 @@ function pageSeason(id) {
     .filter(Boolean).sort((a, b) => TORD.indexOf(a.lvl) - TORD.indexOf(b.lvl))
     .map(x => `<a class="title-chip" href="#/e/${enc(x.e.id)}">🏆 IHSA ${x.lvl} Champions</a>`);
   if (s.confPlace === 1 || /^(1st|champ)/i.test(s.conf || '')) titles.push(`<span class="title-chip">🏆 ${esc(confShort(s.confName || '') || 'Conference')} Champions</span>`);
+  // Team Photo URL: one photo, or several as "Varsity: photos/a.jpg; JV: photos/b.jpg" (first is shown; chips switch)
+  const photos = (s.photo || '').split(/\s*[;\n]\s*/).filter(Boolean).map((x, j) => { const m = x.match(/^([^:]{1,30}):\s*(?!\/\/)(.+)$/); return m && !/^https?$/i.test(m[1]) ? { label: m[1].trim(), url: m[2].trim() } : { label: j ? 'Photo ' + (j + 1) : 'Varsity', url: x.trim() }; });
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', esc(s.id))}
   <h1>${esc(s.id)} Season</h1>
   <div class="muted">${[s.team ? esc(s.team) : '', s.coach ? 'Head coach ' + cLink(s.coach) : '',
     s.staff?.length ? s.staff.map(x => `${esc(x.level || 'Assistant')} ${cLink(x.coach.name)}`).join(' · ')
       : s.assistants ? 'Assistants: ' + s.assistants.split(/,/).map(cLink).join(', ') : ''].filter(Boolean).join(' · ')}</div>
   ${titles.length ? `<div class="titles">${titles.join('')}</div>` : ''}
-  ${s.photo ? `<img src="${esc(s.photo)}" alt="${esc(s.id)} team photo" style="width:100%;border-radius:var(--radius);margin-top:12px">` : ''}
+  ${photos.length ? `<div class="tphotos">${photos.length > 1 ? `<div class="chips" id="ph">${photos.map((p, j) => `<button class="chip ${j ? '' : 'on'}" data-p="${j}">${esc(p.label)}</button>`).join('')}</div>` : ''}<img id="phimg" src="${esc(photos[0].url)}" alt="${esc(s.id)} ${esc(photos[0].label)} team photo"></div>` : ''}
   <div class="tiles" style="margin-top:14px">
     <div class="tile"><b>${esc(s.dual || (() => { const d = s.events.filter(e => e.type === 'Dual' && e.level === 'Varsity'); const c = o => d.filter(e => e.result === o).length; return c('W') + c('L') + c('T') ? record(c('W'), c('L'), c('T')) : '—'; })())}</b><span>dual record</span></div>
     <div class="tile"><b>${esc(s.conf || (s.confPlace ? `${ordinal(s.confPlace)} of ${s.standings.length}` : s.confRec ? record(s.confRec.w, s.confRec.l, s.confRec.t) : '—'))}</b><span>${s.confPlace || s.conf ? 'conference finish' : s.confRec ? 'conference record' : 'conference finish'}${s.confName ? ' · ' + esc(confShort(s.confName)) : ''}${s.confPlace && s.confRec ? ' · ' + record(s.confRec.w, s.confRec.l, s.confRec.t) : ''}</span></div>
@@ -749,6 +751,8 @@ function pageSeason(id) {
   <div class="pager">${prev ? `<a class="btn ghost" href="#/s/${enc(prev.id)}">‹ ${esc(prev.id)}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/s/${enc(next.id)}">${esc(next.id)} ›</a>` : ''}</div>`;
   const drawEv = lvl => { const ev = s.events.filter(e => !lvl || e.level === lvl); document.getElementById('ev').innerHTML = ev.map(eventRow).join('') || '<div class="empty">No events recorded.</div>'; };
   drawEv(levels.length > 1 ? levels[0] : null);
+  const ph = document.getElementById('ph');
+  if (ph) ph.onclick = e => { const j = e.target.dataset.p; if (j == null) return; ph.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); const img = document.getElementById('phimg'); img.src = photos[j].url; img.alt = `${s.id} ${photos[j].label} team photo`; };
   const lv = document.getElementById('lv');
   if (lv) lv.onclick = e => { if (!e.target.dataset.l) return; lv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); drawEv(e.target.dataset.l); };
   if (s.stats.length) fillTable('ss', [

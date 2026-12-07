@@ -222,3 +222,6 @@ a.title-chip:hover{filter:brightness(.96)}
 .topn{margin:0 0 12px}
 .chip.on .muted{color:inherit;opacity:.8}
 .badge.first{background:var(--gold-soft,#fdf3d6);color:#8a6200;margin-left:4px;vertical-align:middle}
+
+/* season team photos: chips (Varsity / JV …) above one photo */
+.tphotos{margin-top:12px}.tphotos .chips{margin-bottom:6px}.tphotos img{display:block;width:100%;border-radius:var(--radius);background:#eceef3}
