@@ -661,7 +661,7 @@ function pageWrestler(key, params) {
     <div class="tile"><b>${honorList(w.accolades).length}</b><span>honors</span></div>
   </div>
   ${(rr => rr.length ? `<h2>In the record book</h2><div class="rbranks">${rr.map(x => `<a class="award${x.rank <= 3 ? ' state' : ''}" href="#/records?t=${x.t}${x.rank > 10 ? '&n=' + (x.rank > 25 ? 50 : 25) : ''}"><b>#${x.rank}</b> ${x.t === 'career' ? 'Career' : 'Single-season'} ${esc(x.h.toLowerCase())} · ${esc(String(x.v))}${x.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''}${x.season ? ` <span class="muted">${esc(x.season.id)}</span>` : ''}</a>`).join('')}</div>${rr.some(x => x.est) ? '<p class="muted small">* from bouts on file only — likely incomplete</p>' : ''}` : '')(recordRanks(w))}
-  ${w.accolades.length ? `<h2>Honors</h2><div>${honorList(w.accolades).sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="#/s/${enc(a.season?.id || '')}"${a.weeks ? ` title="${esc(a.weeks.join('; '))}"` : ''}>${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div>` : ''}
+  ${w.accolades.length ? `<h2>Honors</h2><div>${honorList(w.accolades).sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="#/s/${enc(a.season?.id || '')}" title="${esc([awardInfo(a.type)?.short, a.weeks ? a.weeks.join('; ') : ''].filter(Boolean).join(' — '))}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div><p class="muted small" style="margin-top:6px"><a href="#/awards">What these honors mean →</a></p>` : ''}
   ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
     <div class="list">${w.placings.map(p => `<a class="row" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}</div><div class="sub">${esc(eTitle(p.e))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
   ${w.stats.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}` : ''}
@@ -751,7 +751,7 @@ function pageSeason(id) {
     <div class="tile"><b>${s.events.reduce((n, e) => n + eBouts(e).length, 0)}</b><span>bouts recorded</span></div>
   </div>
   ${s.recap ? `<div class="card" style="margin-top:12px">${esc(s.recap)}</div>` : ''}
-  ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3>${honorIcon(t)} ${esc(t)}</h3>${ws.map(x => wLink(x) + (x.xN ? ` <span class="muted small">×${x.xN}</span>` : '') + (schoolYr(x, s) ? ` <span class="muted small">${schoolYr(x, s)}</span>` : '')).join(', ')}</div>`).join('')}</div>` : ''}
+  ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3><a href="${awardHref(t)}" style="color:inherit" title="${esc(awardInfo(t)?.short || '')}">${honorIcon(t)} ${esc(t)}</a></h3>${ws.map(x => wLink(x) + (x.xN ? ` <span class="muted small">×${x.xN}</span>` : '') + (schoolYr(x, s) ? ` <span class="muted small">${schoolYr(x, s)}</span>` : '')).join(', ')}</div>`).join('')}</div>` : ''}
   ${s.standings?.length > 1 ? `<h2>Conference · ${esc(s.confName || '')}</h2>${s.standings.some(x => x.w != null) ? `<div class="list">${s.standings.map(x => {
       const nwRow = x.school === 'Niles West', rec = nwRow && s.confRec ? s.confRec : x;
       const name = DB.opps.has(x.school) ? `<a href="#/o/${enc(x.school)}">${esc(x.school)}</a>` : esc(x.school);
@@ -862,7 +862,7 @@ function pageRecords(params) {
     } else if (tab === 'honors') {
       const types = new Map(); for (const s of DB.seasonList) for (const a of honorList(s.accolades)) { if (!types.has(a.type)) types.set(a.type, []); types.get(a.type).push(a); }
       const order = [...types.keys()].sort((a, b) => honorRank(a) - honorRank(b) || types.get(a).length - types.get(b).length);
-      body = `<div class="grid cols-2">${order.map(t => `<div class="card board"><h3>${honorIcon(t)} ${esc(t)} <span class="muted small">${types.get(t).length}</span></h3><ol>${types.get(t).slice().reverse().map(a =>
+      body = `<p class="muted small"><a href="#/awards">What each award means →</a></p><div class="grid cols-2">${order.map(t => `<div class="card board"><h3><a href="${awardHref(t)}" style="color:inherit" title="${esc(awardInfo(t)?.short || '')}">${honorIcon(t)} ${esc(t)}</a> <span class="muted small">${types.get(t).length}</span></h3><ol>${types.get(t).slice().reverse().map(a =>
         `<li><span class="who">${wLink(a.w)}${a.n > 1 ? ` <span class="muted small">×${a.n}</span>` : ''}</span><span class="muted small">${sLink(a.season)}</span></li>`).join('')}</ol></div>`).join('')}</div>`;
     } else {
       const rows = tab === 'season' ? allStats : career;
@@ -908,6 +908,7 @@ function pageCoach(name) {
   <div class="phead"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div><div><h1>${esc(c.name)}</h1>${hofTag(c) ? `<div>${hofTag(c).trim()}</div>` : ''}
     <div class="sub">${c.head.length ? `Head coach · ${esc(spans(c.head))}` : ''}${c.asst.length ? `${c.head.length ? '<br>' : ''}Assistant coach · ${esc(spans(c.asst))}` : ''}</div></div></div>
   ${memLine(c.memorial)}${linkBtns(c.links)}
+  ${c.name === 'Bob Porter' ? `<p class="small" style="margin:6px 0 0">🏅 The <a href="${awardHref('Robert E Porter Award')}">Robert E. Porter Award</a> is named in his honor.</p>` : ''}
   ${c.wrestler ? `<p class="small" style="margin:6px 0 0">Also wrestled for Niles West: <a href="#/w/${enc(c.wrestler.key)}">${esc(c.wrestler.name)}${c.wrestler.cls ? ', Class of ' + esc(c.wrestler.cls) : ''} →</a></p>` : ''}
   ${c.head.length ? `<div class="tiles">
     <div class="tile"><b>${c.head.length}</b><span>seasons as head coach</span></div>
@@ -1069,6 +1070,62 @@ function pageCheck() {
     ${!all.length ? '<div class="card empty">✅ All names match the Roster.</div>' : ''}`;
 }
 
+/* Awards: what each honor means (Porter & Swanson text from the 2001–02 banquet programs), shown on #/awards and as hover text */
+const HONOR_INFO = {
+  'mvp': { name: 'Most Valuable Wrestler', short: "The team's top individual award, chosen each season since 1961-62.",
+    text: ["The Most Valuable Wrestler award goes to the team's top wrestler each season. Some years it was shared by two wrestlers."] },
+  'robert e porter award': { name: 'Robert E. Porter Award', short: 'Given each year since 1990-91 to the senior varsity wrestler who best shows the qualities Coach Porter valued.',
+    text: ['From 1961 until his retirement in 1989, Coach Porter taught Niles West students to be wrestlers. He served as the head coach from 1962-1978 and again from 1985-1988. During his time 51 Niles West wrestlers earned All Conference designations, 27 wrestlers were District/Regional Champs, 9 wrestlers were sectional placers and 8 wrestlers were state place winners. Two of these state place-winning wrestlers were his sons Bill (a 3 x All State wrestler) and Bob (a 2 x All State wrestler). In recognition of his outstanding achievements as a wrestling coach, Coach Porter was elected to the Illinois Wrestling Coaches and Officials Association Hall of Fame in 1990.',
+      'Each year we honor the senior varsity wrestler who demonstrates the following qualities most admired and emulated by Coach Porter: self-discipline, sound moral values, dedication, leadership, and motivation.'],
+    source: 'Niles West Wrestling banquet program, 2002', coach: 'Bob Porter' },
+  'james swanson award': { name: 'Jim Swanson Memorial Good Sportsmanship Award', short: 'A Booster Club award to one senior in each varsity sport: never a quitter, always gives his best, always pulls for the team.',
+    text: ['Mr. Jim Swanson was the Athletic Director at Niles East High School, moving to Niles West as Building Manager when Niles East closed in 1980. Mr. Swanson passed away shortly after retiring from Niles West in 1983. Each year the Niles West Booster Club gives this award to one senior athlete in each of the varsity sports.',
+      'The athlete is recognized as holding the qualities held highest by Jim Swanson: never a quitter, always gives his or her best effort, and always pulls for the team.'],
+    source: 'Niles West Wrestling banquet program, 2002' },
+  'captain': { name: 'Team Captain', short: 'Chosen team captain for the season.', text: ['Wrestlers chosen to captain the varsity team for the season.'] },
+  'all-conference': { name: 'All-Conference', short: 'Named to the conference all-star team at his weight.',
+    text: ["Wrestlers named to their conference's all-conference team. In the early years, before conference tournaments, this generally meant the top wrestler at a weight based on dual meets."] },
+  'state champion': { name: 'State Champion', short: 'Won an IHSA individual state title.', text: ['Won his or her weight class at the IHSA individual state tournament.'] },
+  'state placer': { name: 'State Placer (All-State)', short: 'Earned a medal at the IHSA state tournament.', text: ['Placed (medaled) at the IHSA individual state tournament, earning All-State honors.'] },
+  'state qualifier': { name: 'State Qualifier', short: 'Qualified for the IHSA individual state tournament.', text: ['Advanced through the regional and sectional to wrestle at the IHSA individual state tournament.'] },
+  'danny kim memorial scholarship': { name: 'Danny Kim Memorial Scholarship', short: 'A scholarship for Niles West wrestlers given in memory of Danny Kim, a 1994-95 captain.',
+    text: ['Danny Kim (Class of 1995) was a captain of the 1994-95 team and a Robert E. Porter Award winner. After he died in 1998, the Daniel Kim Foundation was established by his family to raise money for scholarships for Niles West wrestlers. The first Danny Kim Memorial Scholarship was awarded in 1999.'],
+    source: 'Niles West Wrestling banquet programs, 2001-2002' },
+  'adrian aponte memorial scholarship': { name: 'Adrian Aponte Memorial Scholarship', short: 'A scholarship for Niles West wrestlers given in memory of Julio Adrian Aponte, a 1999-2000 captain.',
+    text: ['Given in memory of Julio Adrian Aponte (Class of 2000), a three-time varsity letter winner and captain of the 1999-2000 team. It was first awarded in 2000.'],
+    source: 'Niles West Wrestling banquet programs, 2001-2002' },
+  'chief of the week': { name: 'Chief of the Week', short: "The coaches' weekly pick for outstanding wrestler (varsity, JV and freshman), 1999-2001.",
+    text: ["The coaches' choice for Outstanding Wrestler of the Week, picked at the varsity, JV and freshman levels during the 1999-2000 and 2000-01 seasons. When the team became the Wolves in 2001-02, the honor was renamed Alpha Wolf."],
+    source: 'Niles West Wrestling banquet programs, 2001-2002' },
+  'alpha wolf': { name: 'Alpha Wolf', short: "The coaches' weekly pick for outstanding wrestler (varsity, JV and freshman) once the team became the Wolves.",
+    text: ["The weekly Outstanding Wrestler honor after the team became the Wolves in 2001-02 (it had been called Chief of the Week). Picked at the varsity, JV and freshman levels."],
+    source: 'Niles West Wrestling banquet program, 2002' },
+  'desire to train award': { name: 'Desire to Train Award', short: 'Recognized for dedication in training (listed in the 2001-02 banquet programs for 1998-99).',
+    text: ['Listed in the banquet programs for the 1998-99 season. The programs do not describe it further.'], source: 'Niles West Wrestling banquet programs, 2001-2002' },
+};
+const AWARD_ORDER = ['mvp', 'robert e porter award', 'james swanson award', 'captain', 'all-conference', 'state champion', 'state placer', 'state qualifier', 'danny kim memorial scholarship', 'adrian aponte memorial scholarship', 'chief of the week', 'alpha wolf', 'desire to train award'];
+const awardKey = t => String(t || '').toLowerCase().replace(/\./g, '').trim();
+const awardInfo = t => HONOR_INFO[awardKey(t)];
+const awardSlug = t => awardKey(t).replace(/[^a-z0-9]+/g, '-');
+const awardHref = t => `#/awards?a=${awardSlug(t)}`;
+
+function pageAwards(params) {
+  const by = new Map(); for (const s of DB.seasonList) for (const a of honorList(s.accolades)) { const k = awardKey(a.type); if (!by.has(k)) by.set(k, []); by.get(k).push(a); }
+  const keys = [...AWARD_ORDER.filter(k => by.has(k) || HONOR_INFO[k]), ...[...by.keys()].filter(k => !AWARD_ORDER.includes(k))];
+  const card = k => { const info = HONOR_INFO[k] || {}, list = (by.get(k) || []).slice().reverse(), title = info.name || (list[0]?.type) || k;
+    const seasons = new Map(); for (const a of list) { const id = a.season?.id || ''; if (!seasons.has(id)) seasons.set(id, []); seasons.get(id).push(a); }
+    const winners = [...seasons].map(([id, as]) => `<li><span class="muted small">${esc(id)}</span> ${as.map(a => wLink(a.w) + (a.n > 1 ? ` <span class="muted small">×${a.n}</span>` : '')).join(', ')}</li>`).join('');
+    return `<div class="card award-card" id="aw-${awardSlug(k)}"><h2 style="margin-top:0">${honorIcon(title)} ${esc(title)} <span class="muted small">${list.length ? list.length + (list.length > 1 ? ' honors' : ' honor') : ''}</span></h2>
+      ${(info.text || []).map(p => `<p>${esc(p)}</p>`).join('')}
+      ${info.coach && DB.coaches.has(info.coach) ? `<p class="small"><a href="#/c/${enc(info.coach)}">Coach ${esc(info.coach)} →</a></p>` : ''}
+      ${info.source ? `<p class="muted small">Source: ${esc(info.source)}</p>` : ''}
+      ${list.length ? `<details${list.length <= 20 ? ' open' : ''}><summary class="small">Winners by season</summary><ul class="aw-list">${winners}</ul></details>` : ''}</div>`; };
+  $app.innerHTML = `${crumbs('<a href="#/records">Record Book</a>', 'Awards')}<h1>Awards &amp; honors</h1>
+    <p class="muted">What each Niles West wrestling award means, and everyone who has won it. Know the story behind an award, or see a name missing? ${mailLink('Let the archive know', 'Awards')}.</p>
+    ${keys.map(card).join('')}`;
+  const a = params.get('a'); if (a) { const el = document.getElementById('aw-' + a); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }
+}
+
 function notFound() { $app.innerHTML = `<div class="card empty"><h2>Not found</h2><p>That page isn't in the archive.</p><a class="btn" href="#/">Go home</a></div>`; }
 
 /* ---------------- router ---------------- */
@@ -1078,10 +1135,10 @@ function route() {
   const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
   const section = parts[0] || 'home';
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active',
-    a.dataset.nav === section || (a.dataset.nav === 'opp' && section === 'o') || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e' || section === 't' || section === 'c'))));
+    a.dataset.nav === section || (a.dataset.nav === 'opp' && section === 'o') || (a.dataset.nav === 'wrestlers' && section === 'w') || (a.dataset.nav === 'records' && section === 'awards') || (a.dataset.nav === 'seasons' && (section === 's' || section === 'e' || section === 't' || section === 'c'))));
   const views = {
     home: () => pageHome(params), search: () => pageSearch(params), wrestlers: () => pageWrestlers(params), w: () => pageWrestler(parts[1], params),
-    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), id: () => pageIdentify(), memoriam: () => pageMemoriam(), t: () => parts[1] ? pageTourn(parts[1]) : pageTourns(), opp: () => pageOpps(), o: () => pageOpp(parts[1]), check: () => pageCheck(), c: () => parts[1] ? pageCoach(parts[1]) : pageCoaches(),
+    seasons: () => pageSeasons(params), s: () => pageSeason(parts[1]), e: () => pageEvent(parts[1]), records: () => pageRecords(params), clips: () => pageClips(params), id: () => pageIdentify(), memoriam: () => pageMemoriam(), awards: () => pageAwards(params), t: () => parts[1] ? pageTourn(parts[1]) : pageTourns(), opp: () => pageOpps(), o: () => pageOpp(parts[1]), check: () => pageCheck(), c: () => parts[1] ? pageCoach(parts[1]) : pageCoaches(),
   };
   (views[section] || notFound)();
   $app.insertAdjacentHTML('beforeend', contactFoot());

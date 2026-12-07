@@ -225,3 +225,6 @@ a.title-chip:hover{filter:brightness(.96)}
 
 /* season team photos: chips (Varsity / JV …) above one photo */
 .tphotos{margin-top:12px}.tphotos .chips{margin-bottom:6px}.tphotos img{display:block;width:100%;border-radius:var(--radius);background:#eceef3}
+
+/* awards page */
+.award-card{margin-top:12px}.award-card p{line-height:1.5}.aw-list{list-style:none;padding:0;margin:8px 0 0}.aw-list li{padding:3px 0;border-top:1px solid var(--line)}.aw-list li:first-child{border-top:0}
