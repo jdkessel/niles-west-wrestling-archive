@@ -380,6 +380,19 @@ const HONOR_ORDER = ['State Champion', 'State Placer', 'State Qualifier'];
 const honorRank = t => { const i = HONOR_ORDER.findIndex(h => h.toLowerCase() === String(t).toLowerCase()); return i < 0 ? 99 : i; };
 const isState = t => /^state /i.test(t || '');
 const honorIcon = t => /champion/i.test(t) ? '🏆' : isState(t) ? '🥇' : '🏅';
+// weekly honors (Chief of the Week, Alpha Wolf…) are one Accolades row per week; show them once per wrestler per season with a count
+const WEEKLY = /^(chief of the week|alpha wolf)$/i;
+function honorList(accs) {
+  const out = [], seen = new Map();
+  for (const a of accs) {
+    if (!WEEKLY.test(a.type)) { out.push(a); continue; }
+    const k = `${a.type}|${a.season?.id}|${a.w?.key}`;
+    if (seen.has(k)) { const g = seen.get(k); g.n++; g.weeks.push(a.notes); continue; }
+    const g = { ...a, n: 1, weeks: [a.notes] }; seen.set(k, g); out.push(g);
+  }
+  for (const g of out) if (g.weeks) g.notes = g.n > 1 ? `×${g.n}` : g.weeks[0] || '';
+  return out;
+}
 
 /* ---------------- shared bits ---------------- */
 const wLink = w => w ? `<a href="#/w/${enc(w.key)}">${esc(w.name)}</a>` : '';
@@ -505,7 +518,7 @@ function renderResults(r) {
   return h;
 }
 function wrestlerRow(w) {
-  const bits = [w.cls ? `Class of ${w.cls}` : '', w.stats.length ? `${record(w.won, w.lost, w.tied)} career` : '', w.bouts ? `${w.bouts} match${w.bouts > 1 ? 'es' : ''}` : '', w.accolades.length ? `🏅 ${w.accolades.length}` : ''].filter(Boolean).join(' · ');
+  const bits = [w.cls ? `Class of ${w.cls}` : '', w.stats.length ? `${record(w.won, w.lost, w.tied)} career` : '', w.bouts ? `${w.bouts} match${w.bouts > 1 ? 'es' : ''}` : '', w.accolades.length ? `🏅 ${honorList(w.accolades).length}` : ''].filter(Boolean).join(' · ');
   return `<a class="row" href="#/w/${enc(w.key)}"><div class="avatar">${esc(initials(w.name))}</div><div class="main"><div class="title">${esc(w.name)}${memTag(w.memorial)}${hofTag(w)}</div><div class="sub">${bits}</div></div>${CHEV}</a>`;
 }
 function eventRow(e) {
@@ -645,10 +658,10 @@ function pageWrestler(key, params) {
       const tot = w.stats.length && w.won != null && w.lost != null ? w.won + w.lost + (w.tied || 0) : 0;
       return tot >= w.bouts && tot ? `<div class="tile"><b>${tot}</b><span>career matches${w.bouts ? ` · ${w.bouts} with details` : ''}${w.videos ? ` · ${w.videos} on video` : ''}</span></div>`
         : `<div class="tile"><b>${w.bouts}</b><span>match${w.bouts === 1 ? '' : 'es'}${w.videos ? ` · ${w.videos} on video` : ''}</span></div>`; })()}
-    <div class="tile"><b>${w.accolades.length}</b><span>honors</span></div>
+    <div class="tile"><b>${honorList(w.accolades).length}</b><span>honors</span></div>
   </div>
   ${(rr => rr.length ? `<h2>In the record book</h2><div class="rbranks">${rr.map(x => `<a class="award${x.rank <= 3 ? ' state' : ''}" href="#/records?t=${x.t}${x.rank > 10 ? '&n=' + (x.rank > 25 ? 50 : 25) : ''}"><b>#${x.rank}</b> ${x.t === 'career' ? 'Career' : 'Single-season'} ${esc(x.h.toLowerCase())} · ${esc(String(x.v))}${x.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''}${x.season ? ` <span class="muted">${esc(x.season.id)}</span>` : ''}</a>`).join('')}</div>${rr.some(x => x.est) ? '<p class="muted small">* from bouts on file only — likely incomplete</p>' : ''}` : '')(recordRanks(w))}
-  ${w.accolades.length ? `<h2>Honors</h2><div>${[...w.accolades].sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="#/s/${enc(a.season?.id || '')}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div>` : ''}
+  ${w.accolades.length ? `<h2>Honors</h2><div>${honorList(w.accolades).sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="#/s/${enc(a.season?.id || '')}"${a.weeks ? ` title="${esc(a.weeks.join('; '))}"` : ''}>${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div>` : ''}
   ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
     <div class="list">${w.placings.map(p => `<a class="row" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}</div><div class="sub">${esc(eTitle(p.e))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
   ${w.stats.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}` : ''}
@@ -700,7 +713,7 @@ function pageSeasons(params) {
       return `<a class="card season-card" href="#/s/${enc(s.id)}"><div class="yr">${esc(s.id)}</div>
         <div class="muted small">${esc(s.coach ? 'Coach ' + s.coach : '')}</div>
         <div style="margin-top:6px">${s.dual ? esc(s.dual) : w + l + t ? `Duals ${record(w, l, t)}` : '<span class="muted">No results yet</span>'}</div>
-        <div class="muted small" style="margin-top:4px">${[s.events.length ? s.events.length + (s.events.length > 1 ? ' events' : ' event') : '', bouts ? bouts + (bouts > 1 ? ' bouts' : ' bout') : '', vids ? `<span title="Bouts with video">🎥 ${vids}</span>` : '', s.accolades.length ? '🏅 ' + s.accolades.length : ''].filter(Boolean).join(' · ')}</div></a>`;
+        <div class="muted small" style="margin-top:4px">${[s.events.length ? s.events.length + (s.events.length > 1 ? ' events' : ' event') : '', bouts ? bouts + (bouts > 1 ? ' bouts' : ' bout') : '', vids ? `<span title="Bouts with video">🎥 ${vids}</span>` : '', s.accolades.length ? '🏅 ' + honorList(s.accolades).length : ''].filter(Boolean).join(' · ')}</div></a>`;
     }).join('');
     document.querySelectorAll('#dec .chip').forEach(c => c.classList.toggle('on', c.dataset.d === dec));
     history.replaceState(null, '', `#/seasons${dec ? '?d=' + dec : ''}`);
@@ -715,7 +728,7 @@ function pageSeason(id) {
   const LEVEL_ORDER = ['Varsity', 'JV', 'Sophomore', 'Freshman'];
   const rank = l => { const i = LEVEL_ORDER.indexOf(l); return i < 0 ? 99 : i; };
   const levels = [...new Set(s.events.map(e => e.level))].sort((a, b) => rank(a) - rank(b));
-  const honors = new Map(); for (const a of [...s.accolades].sort((a, b) => honorRank(a.type) - honorRank(b.type))) { if (!honors.has(a.type)) honors.set(a.type, []); honors.get(a.type).push(a.w); }
+  const honors = new Map(); for (const a of honorList(s.accolades).sort((a, b) => honorRank(a.type) - honorRank(b.type))) { if (!honors.has(a.type)) honors.set(a.type, []); honors.get(a.type).push(a.n > 1 ? { ...a.w, xN: a.n } : a.w); }
   const TORD = ['State', 'Sectional', 'Regional', 'District'];
   const titles = s.events.filter(e => e.level === 'Varsity' && e.type === 'Tournament' && +e.place === 1)
     .map(e => { const m = (e.name || '').match(/IHSA (State|Sectional|Regional|District)/i); return m ? { lvl: m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(), e } : null; })
@@ -738,7 +751,7 @@ function pageSeason(id) {
     <div class="tile"><b>${s.events.reduce((n, e) => n + eBouts(e).length, 0)}</b><span>bouts recorded</span></div>
   </div>
   ${s.recap ? `<div class="card" style="margin-top:12px">${esc(s.recap)}</div>` : ''}
-  ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3>${honorIcon(t)} ${esc(t)}</h3>${ws.map(x => wLink(x) + (schoolYr(x, s) ? ` <span class="muted small">${schoolYr(x, s)}</span>` : '')).join(', ')}</div>`).join('')}</div>` : ''}
+  ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3>${honorIcon(t)} ${esc(t)}</h3>${ws.map(x => wLink(x) + (x.xN ? ` <span class="muted small">×${x.xN}</span>` : '') + (schoolYr(x, s) ? ` <span class="muted small">${schoolYr(x, s)}</span>` : '')).join(', ')}</div>`).join('')}</div>` : ''}
   ${s.standings?.length > 1 ? `<h2>Conference · ${esc(s.confName || '')}</h2>${s.standings.some(x => x.w != null) ? `<div class="list">${s.standings.map(x => {
       const nwRow = x.school === 'Niles West', rec = nwRow && s.confRec ? s.confRec : x;
       const name = DB.opps.has(x.school) ? `<a href="#/o/${enc(x.school)}">${esc(x.school)}</a>` : esc(x.school);
@@ -847,10 +860,10 @@ function pageRecords(params) {
       body = `<div class="grid cols-2 cols-3">${board('🥇 Tournament titles', 't')}${board('🏅 Top-3 finishes', 'top3')}${board('All placings', 'n')}</div>
         <p class="muted small" style="margin-top:14px">${DB.placings.length} individual placings from district, regional, sectional, state and invitational tournaments (from the old Access database; mostly 1961–2002).</p>`;
     } else if (tab === 'honors') {
-      const types = new Map(); for (const s of DB.seasonList) for (const a of s.accolades) { if (!types.has(a.type)) types.set(a.type, []); types.get(a.type).push(a); }
+      const types = new Map(); for (const s of DB.seasonList) for (const a of honorList(s.accolades)) { if (!types.has(a.type)) types.set(a.type, []); types.get(a.type).push(a); }
       const order = [...types.keys()].sort((a, b) => honorRank(a) - honorRank(b) || types.get(a).length - types.get(b).length);
       body = `<div class="grid cols-2">${order.map(t => `<div class="card board"><h3>${honorIcon(t)} ${esc(t)} <span class="muted small">${types.get(t).length}</span></h3><ol>${types.get(t).slice().reverse().map(a =>
-        `<li><span class="who">${wLink(a.w)}</span><span class="muted small">${sLink(a.season)}</span></li>`).join('')}</ol></div>`).join('')}</div>`;
+        `<li><span class="who">${wLink(a.w)}${a.n > 1 ? ` <span class="muted small">×${a.n}</span>` : ''}</span><span class="muted small">${sLink(a.season)}</span></li>`).join('')}</ol></div>`).join('')}</div>`;
     } else {
       const rows = tab === 'season' ? allStats : career;
       const label = x => tab === 'season' ? `${wLink(x.r.w)} <span class="muted small">${esc(x.r.season?.id || '')}</span>` : `${wLink(x.r.w)} <span class="muted small">${x.r.w.cls ? '’' + String(x.r.w.cls).slice(-2) + ' · ' : ''}${x.r.seasons} yr${x.r.seasons > 1 ? 's' : ''}</span>`;
