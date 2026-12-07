@@ -408,9 +408,11 @@ const LVL_SHORT = { JV: 'JV', Freshman: 'Frosh', Sophomore: 'Soph' };
 const lvlTag = e => e && e.level && e.level !== 'Varsity' ? ` <span class="lvl" title="${esc(e.level)}">${esc(LVL_SHORT[e.level] || e.level)}</span>` : '';
 const isBout = m => !m.mtype || m.mtype === 'Match';
 const eBouts = e => e.matches.filter(isBout);
-const eTitle = e => !e ? '' : e.type === 'Dual' ? `vs. ${e.opp || 'Unknown'}` : (e.name || e.opp || 'Tournament');
+// a "Dual Team Tournament" event with one opponent is really a dual: show it as "vs. Holy Cross" with the tournament name underneath
+const isDualLike = e => !!e && (e.type === 'Dual' || (!!e.opp && /dual/i.test(e.name || '')));
+const eTitle = e => !e ? '' : isDualLike(e) ? `vs. ${e.opp || 'Unknown'}` : (e.name || e.opp || 'Tournament');
 function eResult(e) {
-  if (e.type === 'Dual' && e.result) return `${badge(e.result)} ${e.nw || e.os ? `<b>${esc(e.nw)}–${esc(e.os)}</b>` : ''}`;
+  if (isDualLike(e) && e.result) return `${badge(e.result)} ${e.nw || e.os ? `<b>${esc(e.nw)}–${esc(e.os)}</b>` : ''}`;
   // place · points; on phones the points drop to a second line inside the pill (CSS .pl)
   if (e.place) return `<span class="badge n pl">${esc(ordinal(e.place))}${e.teams ? ' of ' + esc(e.teams) : ''}${e.nw ? `<span class="pts"><span class="sep"> · </span>${esc(e.nw)} pts</span>` : ''}</span>`;
   return '';
@@ -523,7 +525,7 @@ function wrestlerRow(w) {
 }
 function eventRow(e) {
   const d = e.date;
-  const sub = [e.type === 'Dual' ? e.name : '',e.level !== 'Varsity' ? e.level : '', e.host ? '@ ' + e.host : '', eBouts(e).length ? `${eBouts(e).length} bout${eBouts(e).length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+  const sub = [isDualLike(e) ? e.name : '',e.level !== 'Varsity' ? e.level : '', e.host ? '@ ' + e.host : '', eBouts(e).length ? `${eBouts(e).length} bout${eBouts(e).length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
   return `<a class="row" href="#/e/${enc(e.id)}">${d ? `<div class="when" style="flex:none;width:46px;text-align:center;font-size:.72rem;color:var(--muted);line-height:1.1">${MONTHS[d.getMonth()]}<b style="display:block;font-size:1.05rem;color:var(--ink)">${d.getDate()}</b>${d.getFullYear()}</div>` : ''}
     <div class="main"><div class="title">${esc(eTitle(e))}</div><div class="sub">${esc(sub) || '&nbsp;'}</div></div>${eResult(e)}${e.video || e.matches.some(m => m.video?.url) ? ' <span title="Video available">🎥</span>' : ''}</a>`;
 }
