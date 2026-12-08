@@ -248,3 +248,7 @@ body.lb-open{overflow:hidden}
 .lb .lb-prev{left:6px;top:50%;transform:translateY(-50%)}
 .lb .lb-next{right:6px;top:50%;transform:translateY(-50%)}
 .lb button[hidden]{display:none}
+
+/* row reached from a wrestler page's 'In the record book' chip */
+.board li.rb-hit{background:#fff3b0;border-radius:6px;box-shadow:0 0 0 2px #f2c94c;animation:rbhit 2.4s ease-out}
+@keyframes rbhit{0%{background:#ffe066}100%{background:#fff3b0}}
