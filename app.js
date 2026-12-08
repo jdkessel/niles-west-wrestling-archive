@@ -678,7 +678,7 @@ function pageWrestler(key, params) {
         : `<div class="tile"><b>${w.bouts}</b><span>match${w.bouts === 1 ? '' : 'es'}${w.videos ? ` · ${w.videos} on video` : ''}</span></div>`; })()}
     <div class="tile"><b>${honorList(w.accolades).length}</b><span>honors</span></div>
   </div>
-  ${(rr => rr.length ? `<h2>In the record book</h2><div class="rbranks">${rr.map(x => `<a class="award${x.rank <= 3 ? ' state' : ''}" href="#/records?t=${x.t}${x.rank > 10 ? '&n=' + (x.rank > 25 ? 50 : 25) : ''}&h=${enc(x.h)}&r=${x.rank}"><b>#${x.rank}</b> ${x.t === 'pins' ? 'Fastest varsity pin' : `${x.t === 'career' ? 'Career' : 'Single-season'} ${esc(x.h.toLowerCase())}`} · ${esc(String(x.v))}${x.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''}${x.season ? ` <span class="muted">${esc(x.season.id)}</span>` : ''}</a>`).join('')}</div>${rr.some(x => x.est) ? '<p class="muted small">* from bouts on file only — likely incomplete</p>' : ''}` : '')(recordRanks(w))}
+  ${(rr => rr.length ? `<h2>In the record book</h2><div class="rbranks">${rr.map(x => `<a class="award${x.rank <= 3 ? ' state' : ''}" href="#/records?t=${x.t}${x.lv && x.lv !== 'Varsity' ? '&lv=' + x.lv : ''}${x.rank > 10 ? '&n=' + (x.rank > 25 ? 50 : 25) : ''}&h=${enc(x.h)}&r=${x.rank}"><b>#${x.rank}</b> ${x.t === 'pins' ? `Fastest ${esc(x.lname === 'Varsity' ? 'varsity' : x.lname === 'Freshman' ? 'freshman' : 'JV / soph')} pin` : `${x.t === 'career' ? 'Career' : 'Single-season'} ${esc(x.h.toLowerCase())}`} · ${esc(String(x.v))}${x.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''}${x.season ? ` <span class="muted">${esc(x.season.id)}</span>` : ''}</a>`).join('')}</div>${rr.some(x => x.est) ? '<p class="muted small">* from bouts on file only — likely incomplete</p>' : ''}` : '')(recordRanks(w))}
   ${w.accolades.length ? `<h2>Honors</h2><div>${honorList(w.accolades).sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="${awardHref(a.type)}" title="${esc([awardInfo(a.type)?.short, a.weeks ? a.weeks.join('; ') : ''].filter(Boolean).join(' — '))}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div><p class="muted small" style="margin-top:6px"><a href="#/awards">What these honors mean →</a></p>` : ''}
   ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
     <div class="list">${w.placings.map(p => `<a class="row" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}</div><div class="sub">${esc(eTitle(p.e))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
@@ -1015,8 +1015,11 @@ function recordRanks(w, max = 50) {
     const lists = [...RB_BOARDS.map(b => [b.h, sorted(rows, b), v => v]), ['Win %', pctSorted(rows), v => (v * 100).toFixed(1) + '%']];
     for (const [h, list, fmt] of lists) list.forEach((x, i) => { if (i < max && x.r.w === w) out.push({ t, h, rank: i + 1, v: fmt(x.v), season: t === 'season' ? x.r.season : null, est: x.r.est }); });
   }
-  const pi = fastPins().filter(x => x.lvl === 'Varsity').findIndex(x => x.w === w);
-  if (pi > -1 && pi < max) { const x = fastPins().filter(x => x.lvl === 'Varsity')[pi]; out.push({ t: 'pins', h: 'Fastest pins', rank: pi + 1, v: x.time, season: x.season }); }
+  // fastest pins: the wrestler's best spot on each level's list (Varsity, JV/Soph, Freshman)
+  for (const [lv, , lname] of PIN_LV.filter(([k]) => k !== 'all')) {
+    const list = fastPins().filter(x => x.lvl === lv), pi = list.findIndex(x => x.w === w);
+    if (pi > -1 && pi < max) out.push({ t: 'pins', lv, lname, h: 'Fastest pins', rank: pi + 1, v: list[pi].time, season: list[pi].season });
+  }
   return out.sort((a, b) => a.rank - b.rank || (a.t === 'career' ? -1 : 1));
 }
 
