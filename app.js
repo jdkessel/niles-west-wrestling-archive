@@ -727,7 +727,7 @@ function pageSeasons(params) {
 /* Yearbook / action photos shown on a season page (team photos stay in Season_Summaries "Team Photo URL").
    Files live in photos/; tap a photo to open it full size. */
 const SEASON_PHOTOS = {
-  '1961-62': { source: '1962 Spectrum yearbook', items: [
+  '1961-62': { source: '1962 Spectrum yearbook', team: '1962 Spectrum yearbook', items: [
     ['photos/1961-62-herkert-portrait.jpg', 'Bob Herkert: 165-lb state champion, 29-0'],
     ['photos/1961-62-herkert.jpg', 'State champ Bob Herkert about to register another victory'],
     ['photos/1961-62-brown.jpg', 'Heavyweight Steve Brown closes in on his Maine West opponent'],
@@ -738,7 +738,34 @@ const SEASON_PHOTOS = {
     ['photos/1961-62-thigpen.jpg', 'Ronald Thigpen vs. Gene Klausen of Maine West'],
   ] },
 };
-const seasonGallery = id => { const g = SEASON_PHOTOS[id]; return g ? `<h2>Photos</h2><div class="ygal">${g.items.map(([src, cap]) => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"><span>${esc(cap)}</span></a>`).join('')}</div><p class="muted small">From the ${esc(g.source)}. Tap a photo to see it full size.</p>` : ''; };
+const seasonGallery = id => { const g = SEASON_PHOTOS[id]; return g ? `<h2>Photos</h2><div class="ygal">${g.items.map(([src, cap]) => `<a href="${esc(src)}" data-lb data-cap="${esc(cap)}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"><span>${esc(cap)}</span></a>`).join('')}</div><p class="muted small">Photos courtesy of the ${esc(g.source)}. Tap a photo to see it full size.</p>` : ''; };
+
+/* Photo viewer: tap a [data-lb] photo to open it full screen on the page. Back (or ✕, or tapping outside) closes it;
+   ‹ › / arrow keys / swiping move between the page's photos. Opening adds one history entry so Back just closes it. */
+const lb = { el: null, list: [], i: 0 };
+function lbShow() {
+  const p = lb.list[lb.i]; if (!p) return;
+  lb.el.querySelector('img').src = p.src; lb.el.querySelector('img').alt = p.cap;
+  lb.el.querySelector('.lb-cap').textContent = p.cap + (lb.list.length > 1 ? `  (${lb.i + 1} of ${lb.list.length})` : '');
+  lb.el.querySelectorAll('.lb-nav').forEach(b => b.hidden = lb.list.length < 2);
+}
+function lbOpen(a) {
+  const all = [...document.querySelectorAll('[data-lb]')];
+  lb.list = all.map(x => ({ src: x.getAttribute('href') || x.getAttribute('src'), cap: x.dataset.cap || x.alt || '' })); lb.i = all.indexOf(a);
+  if (!lb.el) {
+    lb.el = document.createElement('div'); lb.el.className = 'lb'; lb.el.setAttribute('role', 'dialog'); lb.el.setAttribute('aria-label', 'Photo viewer');
+    lb.el.innerHTML = '<button class="lb-x" aria-label="Close">✕</button><button class="lb-nav lb-prev" aria-label="Previous photo">‹</button><figure><img alt=""><figcaption class="lb-cap"></figcaption></figure><button class="lb-nav lb-next" aria-label="Next photo">›</button>';
+    document.body.appendChild(lb.el);
+    const step = d => { lb.i = (lb.i + d + lb.list.length) % lb.list.length; lbShow(); };
+    lb.el.addEventListener('click', e => { if (e.target.closest('.lb-prev')) step(-1); else if (e.target.closest('.lb-next')) step(1); else if (!e.target.closest('img')) history.back(); });
+    let x0 = null; lb.el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.el.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50 && lb.list.length > 1) step(dx < 0 ? 1 : -1); });
+    document.addEventListener('keydown', e => { if (!document.body.classList.contains('lb-open')) return; if (e.key === 'Escape') history.back(); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); });
+  }
+  lbShow(); document.body.classList.add('lb-open'); history.pushState({ lb: 1 }, '', location.href);
+}
+document.addEventListener('click', ev => { const a = ev.target.closest('[data-lb]'); if (!a) return; ev.preventDefault(); lbOpen(a); });
+window.addEventListener('popstate', () => document.body.classList.remove('lb-open'));
 
 function pageSeason(id) {
   const s = DB.seasons.get(id); if (!s) return notFound();
@@ -761,7 +788,7 @@ function pageSeason(id) {
     s.staff?.length ? s.staff.map(x => `${esc(x.level || 'Assistant')} ${cLink(x.coach.name)}`).join(' · ')
       : s.assistants ? 'Assistants: ' + s.assistants.split(/,/).map(cLink).join(', ') : ''].filter(Boolean).join(' · ')}</div>
   ${titles.length ? `<div class="titles">${titles.join('')}</div>` : ''}
-  ${photos.length ? `<div class="tphotos">${photos.length > 1 ? `<div class="chips" id="ph">${photos.map((p, j) => `<button class="chip ${j ? '' : 'on'}" data-p="${j}">${esc(p.label)}</button>`).join('')}</div>` : ''}<img id="phimg" src="${esc(photos[0].url)}" alt="${esc(s.id)} ${esc(photos[0].label)} team photo"></div>` : ''}
+  ${photos.length ? `<div class="tphotos">${photos.length > 1 ? `<div class="chips" id="ph">${photos.map((p, j) => `<button class="chip ${j ? '' : 'on'}" data-p="${j}">${esc(p.label)}</button>`).join('')}</div>` : ''}<img id="phimg" data-lb src="${esc(photos[0].url)}" alt="${esc(s.id)} ${esc(photos[0].label)} team photo">${SEASON_PHOTOS[s.id]?.team ? `<div class="muted small" style="margin-top:4px">Team photo courtesy of the ${esc(SEASON_PHOTOS[s.id].team)} · tap to enlarge</div>` : ''}</div>` : ''}
   <div class="tiles" style="margin-top:14px">
     <div class="tile"><b>${esc(s.dual || (() => { const d = s.events.filter(e => e.type === 'Dual' && e.level === 'Varsity'); const c = o => d.filter(e => e.result === o).length; return c('W') + c('L') + c('T') ? record(c('W'), c('L'), c('T')) : '—'; })())}</b><span>dual record</span></div>
     <div class="tile"><b>${esc(s.conf || (s.confPlace ? `${ordinal(s.confPlace)} of ${s.standings.length}` : s.confRec ? record(s.confRec.w, s.confRec.l, s.confRec.t) : '—'))}</b><span>${s.confPlace || s.conf ? 'conference finish' : s.confRec ? 'conference record' : 'conference finish'}${s.confName ? ' · ' + esc(confShort(s.confName)) : ''}${s.confPlace && s.confRec ? ' · ' + record(s.confRec.w, s.confRec.l, s.confRec.t) : ''}</span></div>
