@@ -765,11 +765,23 @@ const PROFILE_PHOTOS = {
   'Andy Rudin (1987)': ['photos/pf/andy-rudin-1987-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
   'Doug St. Marie (1986)': ['photos/pf/doug-st-marie-1986-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
   'Bill Porter (1978)': ['photos/pf/bill-porter-1978-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Kaushal Patel (2001)': ['photos/pf/kaushal-patel-2001-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
+  'Matt Uyeno (2002)': ['photos/pf/matt-uyeno-2002-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
+  'Chris Ravenna (2002)': ['photos/pf/chris-ravenna-2002-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
+  'Tony Rusinak (2000)': ['photos/pf/tony-rusinak-2000-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
+  'Brian DiBasilio (2000)': ['photos/pf/brian-dibasilio-2000-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
+  'Shaun Kimura (2001)': ['photos/pf/shaun-kimura-2001-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
+  'George Horvath (2000)': ['photos/pf/george-horvath-2000-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
+  'Emmanuel Simon (2002)': ['photos/pf/emmanuel-simon-2002-2000.jpg', 'photos/1999-00-jv.jpg', 'From the 1999-00 JV team photo'],
+  'David Kramarz (2002)': ['photos/pf/david-kramarz-2002-2000.jpg', 'photos/1999-00-jv.jpg', 'From the 1999-00 JV team photo'],
 };
 const COACH_PHOTOS = {
   'Bob Porter': ['photos/pf/bob-porter-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
   'Chuck Spagnoli': ['photos/pf/chuck-spagnoli-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
   'Bill Porter': ['photos/pf/bill-porter-1978-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Chuck Corrigan': ['photos/pf/chuck-corrigan-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
+  'Howard Fogel': ['photos/pf/howard-fogel-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
+  'Mario Faso': ['photos/pf/mario-faso-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
 };
 
 /* Yearbook / action photos shown on a season page (team photos stay in Season_Summaries "Team Photo URL").
