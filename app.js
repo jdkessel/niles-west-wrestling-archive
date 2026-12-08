@@ -799,6 +799,13 @@ function pageSeason(id) {
     .map(x => `<a class="title-chip" href="#/e/${enc(x.e.id)}">🏆 IHSA ${x.lvl} Champions</a>`);
   if (s.confPlace === 1 || /^(1st|champ)/i.test(s.conf || '')) titles.push(`<span class="title-chip">🏆 ${esc(confShort(s.confName || '') || 'Conference')} Champions</span>`);
   // Team Photo URL: one photo, or several as "Varsity: photos/a.jpg; JV: photos/b.jpg" (first is shown; chips switch)
+  // individual stats: Season_Stats rows; a blank row (no record) or a varsity wrestler with bouts but no row gets a partial record from bouts on file (*)
+  const boutWt = w => { const c = new Map(); for (const m of w.matches) if (m.event?.season === s && m.event.level === 'Varsity' && m.weight) c.set(m.weight, (c.get(m.weight) || 0) + 1); return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || ''; };
+  const statRows = s.stats.map(r => { if (!blankStat(r)) return r; const t = boutTally(r.w, s); return t.n ? { ...r, weight: r.weight || boutWt(r.w), won: t.won, lost: t.lost, tied: t.tied || null, falls: t.falls, est: true } : r; });
+  const listed = new Set(s.stats.map(r => r.w));
+  for (const w of new Set(s.events.filter(e => e.level === 'Varsity').flatMap(e => e.matches.map(m => m.w)).filter(w => w && !listed.has(w)))) {
+    const t = boutTally(w, s); if (t.n) statRows.push({ w, season: s, weight: boutWt(w), won: t.won, lost: t.lost, tied: t.tied || null, falls: t.falls, est: true });
+  }
   const photos = (s.photo || '').split(/\s*[;\n]\s*/).filter(Boolean).map((x, j) => { const m = x.match(/^([^:]{1,30}):\s*(?!\/\/)(.+)$/); return m && !/^https?$/i.test(m[1]) ? { label: m[1].trim(), url: m[2].trim() } : { label: j ? 'Photo ' + (j + 1) : 'Varsity', url: x.trim() }; });
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', esc(s.id))}
   <h1>${esc(s.id)} Season</h1>
@@ -824,7 +831,7 @@ function pageSeason(id) {
   <h2>Schedule &amp; results</h2>
   ${levels.length > 1 ? `<div class="chips" id="lv">${levels.map((l, j) => `<button class="chip ${j ? '' : 'on'}" data-l="${esc(l)}">${esc(l)}</button>`).join('')}</div>` : ''}
   <div class="list" id="ev"></div>
-  ${s.stats.length ? `<h2>Individual stats</h2>${table('ss', [], [], 'won')}` : ''}
+  ${statRows.length ? `<h2>Individual stats</h2>${table('ss', [], [], 'won')}${statRows.some(r => r.est) ? '<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only (newspaper and other sources), so likely incomplete. Not an official season record.</p>' : ''}` : ''}
   <div class="pager">${prev ? `<a class="btn ghost" href="#/s/${enc(prev.id)}">‹ ${esc(prev.id)}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/s/${enc(next.id)}">${esc(next.id)} ›</a>` : ''}</div>`;
   const drawEv = lvl => { const ev = s.events.filter(e => !lvl || e.level === lvl); document.getElementById('ev').innerHTML = ev.map(eventRow).join('') || '<div class="empty">No events recorded.</div>'; };
   drawEv(levels.length > 1 ? levels[0] : null);
@@ -832,16 +839,16 @@ function pageSeason(id) {
   if (ph) ph.onclick = e => { const j = e.target.dataset.p; if (j == null) return; ph.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); const img = document.getElementById('phimg'); img.src = photos[j].url; img.alt = `${s.id} ${photos[j].label} team photo`; };
   const lv = document.getElementById('lv');
   if (lv) lv.onclick = e => { if (!e.target.dataset.l) return; lv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); drawEv(e.target.dataset.l); };
-  if (s.stats.length) fillTable('ss', [
+  if (statRows.length) fillTable('ss', [
     { k: 'name', h: 'Wrestler', v: r => r.w.name, html: r => wLink(r.w), cls: 'lead' },
     { k: 'yr', h: 'Yr', v: r => YEARS.indexOf(schoolYr(r.w, s)), html: r => schoolYr(r.w, s) || '—' },
     { k: 'wt', h: 'Wt', v: r => num(r.weight), html: r => esc(r.weight), num: 1 },
-    { k: 'won', h: 'Record', v: r => r.won, html: r => record(r.won, r.lost, r.tied), num: 1 },
-    { k: 'falls', h: 'Falls', v: r => r.falls, num: 1 },
+    { k: 'won', h: 'Record', v: r => r.won, html: r => record(r.won, r.lost, r.tied) + (r.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''), num: 1 },
+    { k: 'falls', h: 'Falls', v: r => r.falls, html: r => r.falls == null ? '' : r.falls + (r.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''), num: 1 },
     { k: 'td', h: 'TD', v: r => r.td, num: 1 },
     { k: 'tp', h: 'Team Pts', v: r => r.tp, num: 1 },
     { k: 'pts', h: 'Total', v: r => r.pts, num: 1, cls: 'hide-m' },
-  ], s.stats);
+  ], statRows);
 }
 
 function pageEvent(id) {
@@ -873,11 +880,23 @@ const RB_BOARDS = [
   { k: 'esc', h: 'Escapes' }, { k: 'rev', h: 'Reversals' },
 ];
 let RB = null;
+// a Season_Stats row with no won / lost / tied filled in (wrestler listed, record unknown)
+const blankStat = s => s.won == null && s.lost == null && s.tied == null;
+// one wrestler's varsity record in a season, counted from the bouts on file (partial)
+function boutTally(w, s) {
+  const r = { won: 0, lost: 0, tied: 0, falls: 0, n: 0 };
+  for (const m of w.matches) {
+    if (m.event?.season !== s || !isBout(m) || m.prevDec || m.event.level !== 'Varsity' || !/^[WLT]$/.test(m.outcome || '')) continue;
+    r.n++; if (m.outcome === 'W') { r.won++; if (m.rtype === 'Fall') r.falls++; } else if (m.outcome === 'L') r.lost++; else r.tied++;
+  }
+  return r;
+}
 function recordData() {
   if (RB) return RB;
-  const allStats = DB.seasonList.flatMap(s => s.stats);
-  // a varsity season with bouts on file but no Season_Stats row: count W / L / falls from those bouts (est = partial, shown with *)
-  const have = new Set(allStats.map(s => s.w.name + '|' + s.season?.id)), est = new Map();
+  let allStats = DB.seasonList.flatMap(s => s.stats);
+  // a varsity season with bouts on file but no Season_Stats record (no row, or a row with W/L left blank):
+  // count W / L / falls from those bouts (est = partial, shown with *)
+  const have = new Set(allStats.filter(s => !blankStat(s)).map(s => s.w.name + '|' + s.season?.id)), est = new Map();
   for (const m of DB.matches) {
     const s = m.event?.season;
     if (!m.w || !s || !isBout(m) || m.prevDec || m.event.level !== 'Varsity' || !/^[WL]$/.test(m.outcome || '')) continue;
@@ -885,6 +904,7 @@ function recordData() {
     let r = est.get(k); if (!r) est.set(k, r = { w: m.w, season: s, won: 0, lost: 0, falls: 0, est: true });
     if (m.outcome === 'W') { r.won++; if (m.rtype === 'Fall') r.falls++; } else r.lost++;
   }
+  allStats = allStats.filter(s => !(blankStat(s) && est.has(s.w.name + '|' + s.season?.id)));
   allStats.push(...est.values());
   const byW = new Map(); for (const s of allStats) { if (!byW.has(s.w)) byW.set(s.w, []); byW.get(s.w).push(s); }
   const career = [...byW].map(([w, ss]) => {
