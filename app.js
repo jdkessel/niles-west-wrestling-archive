@@ -1030,7 +1030,7 @@ function pageRecords(params) {
       const f = focus; focus = null;
       const board = [...document.querySelectorAll('#rb .board')].find(c => c.dataset.h === f.h);
       const li = board && (board.querySelectorAll('li')[f.r - 1] || board);
-      if (li) { li.classList.add('rb-hit'); requestAnimationFrame(() => setTimeout(() => li.scrollIntoView({ block: 'center' }), 120)); }
+      if (li) { li.classList.add('rb-hit'); window.rbFocusT = setTimeout(() => li.scrollIntoView({ block: 'center' }), 120); }
     }
   };
   $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><button data-t="places">Placings</button></div><div id="rb"></div>`;
@@ -1303,16 +1303,35 @@ function route() {
 let lastPath = '', clicked = false;
 const scrollMem = JSON.parse(sessionStorage.getItem('scrollMem') || '{}');
 const urlKey = u => (u.split('#')[1] || '/');
-document.addEventListener('click', ev => { if (ev.target.closest('a[href^="#"]')) clicked = true; }, true);
+// Remember the position continuously while you scroll (not at the moment you leave): phone browsers can move the page
+// during a Back before the site hears about it, which used to save the wrong spot.
+let curKey = urlKey(location.href), memT = 0;
+// pages tidy their own URL with history.replaceState (filters, tabs, search box): keep tracking under the new address
+const _replace = history.replaceState.bind(history);
+history.replaceState = (...args) => { const was = curKey; _replace(...args); if (was !== null) { curKey = urlKey(location.href); if (scrollMem[was] != null) scrollMem[curKey] = window.scrollY; } };
+window.addEventListener('scroll', () => {
+  if (urlKey(location.href) !== curKey) return;            // mid-navigation: don't credit this page with another's scroll
+  scrollMem[curKey] = window.scrollY;
+  clearTimeout(memT); memT = setTimeout(() => sessionStorage.setItem('scrollMem', JSON.stringify(scrollMem)), 150);
+}, { passive: true });
+document.addEventListener('click', ev => { if (ev.target.closest('a[href^="#"]')) { clicked = true; if (curKey && urlKey(location.href) === curKey) scrollMem[curKey] = window.scrollY; } }, true);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-window.addEventListener('hashchange', ev => {
-  scrollMem[urlKey(ev.oldURL)] = window.scrollY;
+let restoreT = [];
+window.addEventListener('hashchange', () => {
   sessionStorage.setItem('scrollMem', JSON.stringify(scrollMem));
+  restoreT.forEach(clearTimeout); restoreT = []; clearTimeout(window.rbFocusT);
   const p = location.hash.split('?')[0], back = !clicked; clicked = false;
+  curKey = null;                                           // ignore scrolls until the new page is drawn and placed
   route();
-  const saved = scrollMem[urlKey(location.href)];
-  if (back && saved != null) window.scrollTo(0, saved);
-  else if (p !== lastPath && !location.hash.includes('m=')) window.scrollTo(0, 0);
+  const key = urlKey(location.href), saved = scrollMem[key];
+  const place = y => { window.scrollTo(0, y); curKey = key; };
+  if (back && saved != null) {
+    place(saved);
+    // re-apply once the browser has finished its own Back handling (iPhone Safari can nudge it)
+    requestAnimationFrame(() => { if (window.scrollY !== saved) window.scrollTo(0, saved); });
+    restoreT = [80, 300].map(ms => setTimeout(() => { if (Math.abs(window.scrollY - saved) > 2 && urlKey(location.href) === key) window.scrollTo(0, saved); }, ms));
+  } else if (p !== lastPath && !location.hash.includes('m=')) place(0);
+  else curKey = key;
   lastPath = p;
 });
 
