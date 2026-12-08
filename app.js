@@ -330,7 +330,7 @@ function build(t) {
     const e = DB.events.get((r['Event_ID'] || '').trim()) || null;
     return { w: DB.wrestlers.get(key) || null, label: parseName(r['Wrestler'] || '').name, weight: (r['Weight'] || '').trim(), time: (r['Time'] || '').trim(),
       level: (r['Level'] || '').trim(), school: (r['Opponent School'] || '').trim(), e, date: parseDate(r['Date']) || e?.date || null,
-      season: DB.seasons.get(normSeason(r['Season'])) || e?.season || null, old: true }; });
+      season: DB.seasons.get(normSeason(r['Season'])) || e?.season || null, seasonTxt: normSeason(r['Season']), old: true }; });
   for (const e of DB.events.values()) e.teamScores?.sort((a, b) => (a.place || 99) - (b.place || 99));
   for (const e of DB.events.values()) e.placings?.sort((a, b) => (a.place || 99) - (b.place || 99) || num(a.weight) - num(b.weight));
   // In memoriam: only people John has confirmed. Wrestlers by Search Name, coaches by their Season_Summaries name.
@@ -998,12 +998,12 @@ function fastPins() {
   for (const m of DB.matches) {
     if (m.outcome !== 'W' || !/^fall$/i.test(m.rtype || '') || !m.w) continue;
     const s = pinSecs(m.time); if (s == null) continue;
-    out.push({ s, time: m.time.trim(), w: m.w, label: m.w.name, weight: m.weight, lvl: pinLvl(m.event?.level), opp: m.opp, school: m.oppSchool, e: m.event, date: m.event?.date, season: m.event?.season, video: m.video });
+    out.push({ s, time: m.time.trim(), w: m.w, label: m.w.name, weight: m.weight, lvl: pinLvl(m.event?.level), lraw: m.event?.level || '', opp: m.opp, school: m.oppSchool, e: m.event, date: m.event?.date, season: m.event?.season, video: m.video });
   }
   for (const q of DB.quickPins || []) {
     const s = pinSecs(q.time); if (s == null) continue;
     if (out.some(x => x.s === s && x.w && x.w === q.w && x.e && x.e === q.e)) continue;   // same pin already in the bouts
-    out.push({ ...q, s, lvl: pinLvl(q.level) });
+    out.push({ ...q, s, lvl: pinLvl(q.level), lraw: q.level });
   }
   return (PINS = out.sort((a, b) => a.s - b.s || (a.date || 0) - (b.date || 0)));
 }
@@ -1042,9 +1042,9 @@ function pageRecords(params) {
       const wts = [...new Set(atLv.map(wk))].filter(k => k !== '?').sort((a, b) => pinWtKey(a) - pinWtKey(b));
       if (wt && !wts.includes(wt)) wt = '';
       const all = wt ? atLv.filter(x => wk(x) === wt) : atLv;
-      const lvTag = x => lv === 'all' && x.lvl !== 'Varsity' ? ` <span class="lvl">${x.lvl === 'JV' ? 'JV' : 'Frosh'}</span>` : '';
+      const lvTag = x => lv === 'all' && x.lvl !== 'Varsity' ? ` <span class="lvl">${x.lvl === 'Freshman' ? 'Frosh' : /^soph/i.test(x.lraw || '') ? 'Soph' : 'JV'}</span>` : '';
       const who = x => x.w ? wLink(x.w) : esc(x.label);
-      const when = x => { const d = x.date ? fmtDate(x.date) : x.season?.id || ''; return x.e ? `<a href="#/e/${enc(x.e.id)}">${esc(d || 'event')}</a>` : esc(d); };
+      const when = x => { const d = x.date ? fmtDate(x.date) : x.season?.id || x.seasonTxt || ''; return x.e ? `<a href="#/e/${enc(x.e.id)}">${esc(d || 'event')}</a>` : esc(d); };
       const sub = (x, wt = true) => [wt && x.weight ? esc(wtTxt(x.weight)) : '', x.school ? 'vs. ' + esc(x.opp ? `${x.opp}, ${x.school}` : x.school) : '', when(x)].filter(Boolean).join(' · ');
       const vid = x => x.video?.url ? ` <a class="pin-vid" href="${esc(x.video.url)}" target="_blank" rel="noopener" title="Watch">${PLAY}</a>` : '';
       const row = (x, rk, wt) => `<li><span class="rk">${rk}</span><span class="who">${who(x)}${lvTag(x)}<span class="pin-sub">${sub(x, !wt)}</span></span><span class="val">${esc(x.time)}${vid(x)}</span></li>`;
@@ -1057,7 +1057,7 @@ function pageRecords(params) {
         <div class="card board pins" data-h="Fastest pins"><h3><span>⚡ Fastest pins${wt ? ` · ${esc(wtTxt(wLbl(wt)))}` : ''}</span><span class="bd-tab">${esc(tabLbl)}</span></h3><ol>${all.slice(0, n || Infinity).map((x, i) => wt ? row(x, i + 1, true) : row(x, i + 1)).join('')}</ol>${wt && n && all.length > n ? `<p class="muted small" style="margin:8px 0 0">${all.length} pins at this weight. Tap All above to see every one.</p>` : ''}</div>
         ${wt ? '' : `<div class="card board pins wt" data-h="By weight"><h3><span>Fastest at each weight</span><span class="bd-tab">${esc(tabLbl)}</span></h3><ol>${byWt.map(([k, x]) => row(x, `<button class="wt-go" data-wt="${esc(k)}" title="All pins at ${esc(wLbl(k))}">${esc(wLbl(k))}</button>`, true)).join('')}</ol><p class="muted small" style="margin:8px 0 0">Tap a weight to see every pin at that weight.</p></div>`}
       </div>` : '<div class="card empty">No pin times recorded at this level yet.</div>') +
-        `<p class="muted small" style="margin-top:14px">${fastPins().length} pins with a recorded time: wins by fall from the bouts on file, plus the old team website's quickest-pins lists for 1995-96 and 1996-97. Many pins, especially older ones, have no time recorded, so this list is far from complete. Weight classes changed over the years, so the weight list groups by the number on file. Know a faster one? ${mailLink('Send it in', 'Fastest pin')}.</p>`;
+        `<p class="muted small" style="margin-top:14px">${fastPins().length} pins with a recorded time, from three sources: wins by fall with a pin time in the bout records on file; the old Niles West wrestling website's quickest-pins lists for 1995-96 and 1996-97; and a 1983 paper pin record sheet (1980-81 to 1982-83, saved on that website's all-time page). Many pins, especially older ones, have no time recorded, so this list is far from complete. Weight classes changed over the years, so the weight list groups by the number on file. Know a faster one? ${mailLink('Send it in', 'Fastest pin')}.</p>`;
     } else if (tab === 'places') {
       const by = new Map(); for (const p of DB.placings) { if (!by.has(p.w)) by.set(p.w, []); by.get(p.w).push(p); }
       const rows = [...by].map(([w, ps]) => ({ w, n: ps.length, t: ps.filter(p => p.place === 1).length, top3: ps.filter(p => p.place && p.place <= 3).length }));
