@@ -740,7 +740,7 @@ const SEASON_PHOTOS = {
   ] },
   '1985-86': { source: 'Life newspaper, Jan. 16, 1986 (photos by Al Martinez)', items: [
     ['photos/1985-86-wiltgen.jpg', 'Mike Wiltgen beat John Widule of Hillcrest 19-3 at the Leyden Invitational on his way to 2nd at 145'],
-    ['photos/1985-86-nutting.jpg', 'Eric Nutting vs. Jim Palazzo of Glenbrook North at 138, Leyden Invitational'],
+    ['photos/1985-86-nutting.jpg', 'Eric Nutting vs. Jim Palazzo of Glenbard North at 138, Leyden Invitational'],
     ['photos/1985-86-bravos.jpg', 'Dean Bravos (on top) beat Leo Alongi of Leyden 14-3 at 126, Leyden Invitational'],
   ] },
 };
