@@ -989,6 +989,8 @@ function recordData() {
 /* Fastest pins: every win by fall with a pin time (IndividualMatches Time) plus the Quick_Pins tab.
  * Levels fold into Varsity / JV (JV + sophomore) / Freshman. */
 const pinSecs = t => { const m = /^(\d{1,2}):(\d\d)$/.exec(String(t || '').trim()); return m ? +m[1] * 60 + +m[2] : null; };
+// Niles West vs. Niles West bouts (e.g. two NW entries in one bracket) don't count: too easy to set up (John, 2026-12-08)
+const nwVsNw = school => /^niles west\b/i.test(String(school || '').trim());
 const pinLvl = l => /fresh|frosh/i.test(l || '') ? 'Freshman' : /jv|soph/i.test(l || '') ? 'JV' : 'Varsity';
 const PIN_LV = [['Varsity', 'Varsity', 'Varsity'], ['JV', 'JV/Soph', 'JV / Soph'], ['Freshman', 'Frosh', 'Freshman'], ['all', 'All', 'All levels']];
 let PINS = null;
@@ -996,12 +998,12 @@ function fastPins() {
   if (PINS) return PINS;
   const out = [];
   for (const m of DB.matches) {
-    if (m.outcome !== 'W' || !/^fall$/i.test(m.rtype || '') || !m.w) continue;
+    if (m.outcome !== 'W' || !/^fall$/i.test(m.rtype || '') || !m.w || nwVsNw(m.oppSchool)) continue;
     const s = pinSecs(m.time); if (s == null) continue;
     out.push({ s, time: m.time.trim(), w: m.w, label: m.w.name, weight: m.weight, lvl: pinLvl(m.event?.level), lraw: m.event?.level || '', opp: m.opp, school: m.oppSchool, e: m.event, date: m.event?.date, season: m.event?.season, video: m.video });
   }
   for (const q of DB.quickPins || []) {
-    const s = pinSecs(q.time); if (s == null) continue;
+    const s = pinSecs(q.time); if (s == null || nwVsNw(q.school)) continue;
     if (out.some(x => x.s === s && x.w && x.w === q.w && x.e && x.e === q.e)) continue;   // same pin already in the bouts
     out.push({ ...q, s, lvl: pinLvl(q.level), lraw: q.level });
   }
@@ -1060,7 +1062,7 @@ function pageRecords(params) {
         <div class="card board pins" data-h="Fastest pins"><h3><span>⚡ Fastest pins${wt ? ` · ${esc(wtTxt(wLbl(wt)))}` : ''}</span><span class="bd-tab">${esc(tabLbl)}</span></h3><ol>${all.slice(0, n || Infinity).map((x, i) => wt ? row(x, i + 1, true) : row(x, i + 1)).join('')}</ol>${wt && n && all.length > n ? `<p class="muted small" style="margin:8px 0 0">${all.length} pins at this weight. Tap All above to see every one.</p>` : ''}</div>
         ${wt ? '' : `<div class="card board pins wt" data-h="By weight"><h3><span>Fastest at each weight</span><span class="bd-tab">${esc(tabLbl)}</span></h3><ol>${byWt.map(([k, x]) => row(x, `<button class="wt-go" data-wt="${esc(k)}" title="All pins at ${esc(wLbl(k))}">${esc(wLbl(k))}</button>`, true)).join('')}</ol><p class="muted small" style="margin:8px 0 0">Tap a weight to see every pin at that weight.</p></div>`}
       </div>` : '<div class="card empty">No pin times recorded at this level yet.</div>') +
-        `<p class="muted small" style="margin-top:14px">${fastPins().length} pins with a recorded time, from three sources: wins by fall with a pin time in the bout records on file; the old Niles West wrestling website's quickest-pins lists for 1995-96 and 1996-97; and a 1983 paper pin record sheet (1980-81 to 1982-83, saved on that website's all-time page). Many pins, especially older ones, have no time recorded, so this list is far from complete. Weight classes changed over the years, so the weight list groups by the number on file. Know a faster one? ${mailLink('Send it in', 'Fastest pin')}.</p>`;
+        `<p class="muted small" style="margin-top:14px">${fastPins().length} pins with a recorded time, from three sources: wins by fall with a pin time in the bout records on file; the old Niles West wrestling website's quickest-pins lists for 1995-96 and 1996-97; and a 1983 paper pin record sheet (1980-81 to 1982-83, saved on that website's all-time page). Many pins, especially older ones, have no time recorded, so this list is far from complete. Weight classes changed over the years, so the weight list groups by the number on file. Bouts between two Niles West wrestlers aren't counted. Know a faster one? ${mailLink('Send it in', 'Fastest pin')}.</p>`;
     } else if (tab === 'places') {
       const by = new Map(); for (const p of DB.placings) { if (!by.has(p.w)) by.set(p.w, []); by.get(p.w).push(p); }
       const rows = [...by].map(([w, ps]) => ({ w, n: ps.length, t: ps.filter(p => p.place === 1).length, top3: ps.filter(p => p.place && p.place <= 3).length }));
