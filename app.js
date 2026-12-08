@@ -736,9 +736,21 @@ const SEASON_PHOTOS = {
     ['photos/1961-62-feigenbaum.jpg', 'Barry Feigenbaum adds five to the Indian score'],
     ['photos/1961-62-kummerow.jpg', 'Walt Kummerow works to escape'],
     ['photos/1961-62-thigpen.jpg', 'Ronald Thigpen vs. Gene Klausen of Maine West'],
+    ['photos/1961-62-herkert-tribune.jpg', 'Bob Herkert, 165-lb state champion', 'Chicago Tribune, March 8, 1962'],
+  ] },
+  '1985-86': { source: 'Life newspaper, Jan. 16, 1986 (photos by Al Martinez)', items: [
+    ['photos/1985-86-wiltgen.jpg', 'Mike Wiltgen beat John Widule of Hillcrest 19-3 at the Leyden Invitational on his way to 2nd at 145'],
+    ['photos/1985-86-nutting.jpg', 'Eric Nutting vs. Jim Palazzo of Glenbrook North at 138, Leyden Invitational'],
+    ['photos/1985-86-bravos.jpg', 'Dean Bravos (on top) beat Leo Alongi of Leyden 14-3 at 126, Leyden Invitational'],
   ] },
 };
-const seasonGallery = id => { const g = SEASON_PHOTOS[id]; return g ? `<h2>Photos</h2><div class="ygal">${g.items.map(([src, cap]) => `<a href="${esc(src)}" data-lb data-cap="${esc(cap)}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"><span>${esc(cap)}</span></a>`).join('')}</div><p class="muted small">Photos courtesy of the ${esc(g.source)}. Tap a photo to see it full size.</p>` : ''; };
+// each photo: [file, caption, credit (optional, defaults to the season's source)]
+const seasonGallery = id => {
+  const g = SEASON_PHOTOS[id]; if (!g) return '';
+  const cr = it => it[2] || g.source, credits = [...new Set(g.items.map(cr))];
+  return `<h2>Photos</h2><div class="ygal">${g.items.map(it => `<a href="${esc(it[0])}" data-lb data-cap="${esc(it[1] + ' · ' + cr(it))}"><img src="${esc(it[0])}" alt="${esc(it[1])}" loading="lazy"><span>${esc(it[1])}</span></a>`).join('')}</div>
+    <p class="muted small">Photos courtesy of ${credits.map(c => esc(/^\d{4}/.test(c) ? 'the ' + c : c)).join('; ')}. Tap a photo to see it full size.</p>`;
+};
 
 /* Photo viewer: tap a [data-lb] photo to open it full screen on the page. Back (or ✕, or tapping outside) closes it;
    ‹ › / arrow keys / swiping move between the page's photos. Opening adds one history entry so Back just closes it. */
