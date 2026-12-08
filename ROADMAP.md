@@ -13,6 +13,7 @@ Answer any time, in any order — even a one-word reply helps.
 
 9. **Preston Alper:** Roster says Class of 1993 but Season_Stats has a 1988-89 row (0-3) — would be 8th grade. Both were in the original Sheet. Wrong class year, wrong season, or a different Alper? Only such mismatch in the whole Sheet.
 10. **Oscar Nelson & Sam Missar** (2019 Porter): class years unknown. (Updated 2026-12-05; Claude re-surfaces this list at the end of each turn until answered.)
+11. **Fastest pin 0:04:** Oscar Nelson pinned Daniel Arnautu (opponent school listed as Niles West) at the 2019 Porter Invitational; it's now #1 on the Fastest pins list. Is 0:04 right, and should NW-vs-NW bouts count?
 
 2. **Season_Stats conflicts:** Brian DiBasilio 1998-99 Sheet 27-12, but IHSA had him 27-12 *entering* state and he went 0-2 → 27-14? Adil Kolovic 2001-02 Sheet 29-18 vs 29-15 entering + 0-2 = 29-17. Change, or keep the Sheet?
 6. **R Lee** (1964-65 All-Conference, 95 lbs) — who is it? (Ancestry yearbooks)
@@ -30,6 +31,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Bill Mitz (NW head coach 1978-79) is a Niles West alum (Stevenson HOF bio); Links row 5 added — Stevenson High School Athletic Hall of Fame, 2019 (football coach). Not on the Roster as a wrestler (unknown if he wrestled).
 - ResultType (John, 2026-12-06): **don't fill "Dec" on blank ResultType rows** — a blank means unknown, never assume a decision. **Keep SV and RD** as their own result types (don't merge into OT); use them again whenever a source shows them.
 - Girls spellings (John, 2026-12-05): **Talifa Khamraeva**, **Nicole Okzersik**, **Chinyari Parrish** (not Yari / Chiniyari). Applied to Roster, bouts and placements.
+- 2026-12-08 — **Fastest pins** tab in the Record Book (#/records?t=pins): all-time fastest list + fastest at each weight, filter Varsity / JV-Soph / Frosh / All; built from Fall wins with a Time in IndividualMatches plus the Quick_Pins tab. Wrestler pages get a 'Fastest varsity pin' chip when they're in the top 50.
 - 2026-12-08 — Eric Bataller → **Erik Bataller** (1987) per John (1986 Spectrum spelling): Roster A101, Season_Stats A303. Site: profile photos (1962/1986 Spectrum and 1999-00 team photos) on wrestler and coach pages, lists and search; record-book chips jump to the row; sticky Record Book list titles.
 - 2026-12-05 — **Pioneer Press Nov 14 1985 p.93:** nothing added. Old-era "All-Conference" = top wrestler at a weight in the conference based on duals (no conference tournament), so don't label anyone "conference champion" from press wording. Don't add names from preseason previews (kids quit or never make varsity) — only from actual results. Preview weight projections don't override Season_Stats.
 - Site (2026-12-05): wrestler pages show "In the record book" ranks (top 50); career matches tile uses season W-L ("74 career matches · 5 with details"); Record Book has Top 10/25/50/All, wraps tabs on phones, shows class year ('05) on career boards; home "matches on video" counts bouts only (2,527).
@@ -106,7 +108,6 @@ Answer any time, in any order — even a one-word reply helps.
 - [ ] Site: tournament medals on wrestler pages (after Placements tab)
 
 ## 💡 Ideas backlog
-- **Fastest Falls page** — build from the new Quick_Pins tab (1995-97 so far) plus fall times in IndividualMatches: quickest pins by weight / level / all-time. John: 'put it on the roadmap to build a page for fastest falls'.
 - **Offseason wrestling** (freestyle/Greco IWF state places, Cadet/Junior National teams) — data gathered from the 2001/2002 programs; kept separately for now (off-topic for the main pages). Decide later where it fits.
 - **Scholar-athlete honors** (CSL Scholar Athlete, NIAAA Scholar Athlete, IHSA Scholastic Achievement, B'nai B'rith Scholar Athlete) — data gathered from the programs; consider a section on wrestler pages.
 - **Season team totals** from the programs (team bout record, team points, takedowns, match points, falls per season 1994-95 → 2001-02) — could be tiles on season pages.

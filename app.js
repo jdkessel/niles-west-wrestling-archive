@@ -17,6 +17,7 @@ const TABS = {
   standings: { gid: 777000004,  file: 'Conference_Standings.csv' },
   placements:{ gid: 777000005,  file: 'Placements.csv' },
   teamscores:{ gid: 777000006,  file: 'Team_Scores.csv' },
+  quickpins: { gid: 1695993402, file: 'Quick_Pins.csv' },
 };
 
 /* ---------------- helpers ---------------- */
@@ -324,6 +325,12 @@ function build(t) {
     const e = DB.events.get((r['Event ID'] || '').trim()); if (!e) continue;
     (e.teamScores ||= []).push({ place: num(r['Place']) || null, school: (r['School'] || '').trim(), pts: (r['Points'] || '').trim() });
   }
+  // Quick_Pins tab: the old team website's "quickest pins" lists (1995-97): time, level, weight, opponent school, date
+  DB.quickPins = (t.quickpins || []).map(r => { const key = canon(r['Wrestler'], 'Quick_Pins', true);
+    const e = DB.events.get((r['Event_ID'] || '').trim()) || null;
+    return { w: DB.wrestlers.get(key) || null, label: parseName(r['Wrestler'] || '').name, weight: (r['Weight'] || '').trim(), time: (r['Time'] || '').trim(),
+      level: (r['Level'] || '').trim(), school: (r['Opponent School'] || '').trim(), e, date: parseDate(r['Date']) || e?.date || null,
+      season: DB.seasons.get(normSeason(r['Season'])) || e?.season || null, old: true }; });
   for (const e of DB.events.values()) e.teamScores?.sort((a, b) => (a.place || 99) - (b.place || 99));
   for (const e of DB.events.values()) e.placings?.sort((a, b) => (a.place || 99) - (b.place || 99) || num(a.weight) - num(b.weight));
   // In memoriam: only people John has confirmed. Wrestlers by Search Name, coaches by their Season_Summaries name.
@@ -671,7 +678,7 @@ function pageWrestler(key, params) {
         : `<div class="tile"><b>${w.bouts}</b><span>match${w.bouts === 1 ? '' : 'es'}${w.videos ? ` · ${w.videos} on video` : ''}</span></div>`; })()}
     <div class="tile"><b>${honorList(w.accolades).length}</b><span>honors</span></div>
   </div>
-  ${(rr => rr.length ? `<h2>In the record book</h2><div class="rbranks">${rr.map(x => `<a class="award${x.rank <= 3 ? ' state' : ''}" href="#/records?t=${x.t}${x.rank > 10 ? '&n=' + (x.rank > 25 ? 50 : 25) : ''}&h=${enc(x.h)}&r=${x.rank}"><b>#${x.rank}</b> ${x.t === 'career' ? 'Career' : 'Single-season'} ${esc(x.h.toLowerCase())} · ${esc(String(x.v))}${x.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''}${x.season ? ` <span class="muted">${esc(x.season.id)}</span>` : ''}</a>`).join('')}</div>${rr.some(x => x.est) ? '<p class="muted small">* from bouts on file only — likely incomplete</p>' : ''}` : '')(recordRanks(w))}
+  ${(rr => rr.length ? `<h2>In the record book</h2><div class="rbranks">${rr.map(x => `<a class="award${x.rank <= 3 ? ' state' : ''}" href="#/records?t=${x.t}${x.rank > 10 ? '&n=' + (x.rank > 25 ? 50 : 25) : ''}&h=${enc(x.h)}&r=${x.rank}"><b>#${x.rank}</b> ${x.t === 'pins' ? 'Fastest varsity pin' : `${x.t === 'career' ? 'Career' : 'Single-season'} ${esc(x.h.toLowerCase())}`} · ${esc(String(x.v))}${x.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''}${x.season ? ` <span class="muted">${esc(x.season.id)}</span>` : ''}</a>`).join('')}</div>${rr.some(x => x.est) ? '<p class="muted small">* from bouts on file only — likely incomplete</p>' : ''}` : '')(recordRanks(w))}
   ${w.accolades.length ? `<h2>Honors</h2><div>${honorList(w.accolades).sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="${awardHref(a.type)}" title="${esc([awardInfo(a.type)?.short, a.weeks ? a.weeks.join('; ') : ''].filter(Boolean).join(' — '))}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div><p class="muted small" style="margin-top:6px"><a href="#/awards">What these honors mean →</a></p>` : ''}
   ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
     <div class="list">${w.placings.map(p => `<a class="row" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}</div><div class="sub">${esc(eTitle(p.e))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
@@ -979,12 +986,37 @@ function recordData() {
   return RB = { career, allStats, sorted, pctSorted };
 }
 // every board where this wrestler (a season of theirs, or their career) is in the top `max`
+/* Fastest pins: every win by fall with a pin time (IndividualMatches Time) plus the Quick_Pins tab.
+ * Levels fold into Varsity / JV (JV + sophomore) / Freshman. */
+const pinSecs = t => { const m = /^(\d{1,2}):(\d\d)$/.exec(String(t || '').trim()); return m ? +m[1] * 60 + +m[2] : null; };
+const pinLvl = l => /fresh|frosh/i.test(l || '') ? 'Freshman' : /jv|soph/i.test(l || '') ? 'JV' : 'Varsity';
+const PIN_LV = [['Varsity', 'Varsity', 'Varsity'], ['JV', 'JV/Soph', 'JV / Soph'], ['Freshman', 'Frosh', 'Freshman'], ['all', 'All', 'All levels']];
+let PINS = null;
+function fastPins() {
+  if (PINS) return PINS;
+  const out = [];
+  for (const m of DB.matches) {
+    if (m.outcome !== 'W' || !/^fall$/i.test(m.rtype || '') || !m.w) continue;
+    const s = pinSecs(m.time); if (s == null) continue;
+    out.push({ s, time: m.time.trim(), w: m.w, label: m.w.name, weight: m.weight, lvl: pinLvl(m.event?.level), opp: m.opp, school: m.oppSchool, e: m.event, date: m.event?.date, season: m.event?.season, video: m.video });
+  }
+  for (const q of DB.quickPins || []) {
+    const s = pinSecs(q.time); if (s == null) continue;
+    if (out.some(x => x.s === s && x.w && x.w === q.w && x.e && x.e === q.e)) continue;   // same pin already in the bouts
+    out.push({ ...q, s, lvl: pinLvl(q.level) });
+  }
+  return (PINS = out.sort((a, b) => a.s - b.s || (a.date || 0) - (b.date || 0)));
+}
+const pinWtKey = w => /^\d/.test(String(w || '')) ? num(w) : /h/i.test(w || '') ? 999 : 1000;
+
 function recordRanks(w, max = 50) {
   const { career, allStats, sorted, pctSorted } = recordData(), out = [];
   for (const [t, rows] of [['season', allStats], ['career', career]]) {
     const lists = [...RB_BOARDS.map(b => [b.h, sorted(rows, b), v => v]), ['Win %', pctSorted(rows), v => (v * 100).toFixed(1) + '%']];
     for (const [h, list, fmt] of lists) list.forEach((x, i) => { if (i < max && x.r.w === w) out.push({ t, h, rank: i + 1, v: fmt(x.v), season: t === 'season' ? x.r.season : null, est: x.r.est }); });
   }
+  const pi = fastPins().filter(x => x.lvl === 'Varsity').findIndex(x => x.w === w);
+  if (pi > -1 && pi < max) { const x = fastPins().filter(x => x.lvl === 'Varsity')[pi]; out.push({ t: 'pins', h: 'Fastest pins', rank: pi + 1, v: x.time, season: x.season }); }
   return out.sort((a, b) => a.rank - b.rank || (a.t === 'career' ? -1 : 1));
 }
 
@@ -994,6 +1026,7 @@ function pageRecords(params) {
   let n = [10, 25, 50, 0].includes(+params.get('n')) && params.get('n') !== null ? +params.get('n') : 10;
   const cut = list => n ? list.slice(0, n) : list;
   const boards = RB_BOARDS;
+  let lv = PIN_LV.some(([k]) => k === params.get('lv')) ? params.get('lv') : 'Varsity';
   let focus = params.get('h') ? { h: params.get('h'), r: +params.get('r') || 0 } : null;
   const { career, allStats, sorted, pctSorted } = recordData();
   const top = (rows, b) => cut(sorted(rows, b));
@@ -1001,7 +1034,24 @@ function pageRecords(params) {
 
   const draw = () => {
     let body = '';
-    if (tab === 'places') {
+    if (tab === 'pins') {
+      const all = fastPins().filter(x => lv === 'all' || x.lvl === lv);
+      const lvTag = x => lv === 'all' && x.lvl !== 'Varsity' ? ` <span class="lvl">${x.lvl === 'JV' ? 'JV' : 'Frosh'}</span>` : '';
+      const who = x => x.w ? wLink(x.w) : esc(x.label);
+      const when = x => { const d = x.date ? fmtDate(x.date) : x.season?.id || ''; return x.e ? `<a href="#/e/${enc(x.e.id)}">${esc(d || 'event')}</a>` : esc(d); };
+      const sub = (x, wt = true) => [wt && x.weight ? esc(wtTxt(x.weight)) : '', x.school ? 'vs. ' + esc(x.opp ? `${x.opp}, ${x.school}` : x.school) : '', when(x)].filter(Boolean).join(' · ');
+      const vid = x => x.video?.url ? ` <a class="pin-vid" href="${esc(x.video.url)}" target="_blank" rel="noopener" title="Watch">${PLAY}</a>` : '';
+      const row = (x, rk, wt) => `<li><span class="rk">${rk}</span><span class="who">${who(x)}${lvTag(x)}<span class="pin-sub">${sub(x, !wt)}</span></span><span class="val">${esc(x.time)}${vid(x)}</span></li>`;
+      const tabLbl = (PIN_LV.find(([k]) => k === lv) || [])[2];
+      const best = new Map(); for (const x of all) { const k = String(x.weight || '?').toUpperCase(); if (!best.has(k)) best.set(k, x); }
+      const byWt = [...best].sort((a, b) => pinWtKey(a[0]) - pinWtKey(b[0]));
+      const lvChips = `<div class="chips topn" role="group" aria-label="Level">${PIN_LV.map(([k, l]) => `<button class="chip${k === lv ? ' on' : ''}" data-lv="${k}">${l}</button>`).join('')}</div>`;
+      body = lvChips + (all.length ? `<div class="grid cols-2">
+        <div class="card board pins" data-h="Fastest pins"><h3><span>⚡ Fastest pins</span><span class="bd-tab">${esc(tabLbl)}</span></h3><ol>${all.slice(0, n || Infinity).map((x, i) => row(x, i + 1)).join('')}</ol></div>
+        <div class="card board pins wt" data-h="By weight"><h3><span>Fastest at each weight</span><span class="bd-tab">${esc(tabLbl)}</span></h3><ol>${byWt.map(([k, x]) => row(x, esc(k === 'HWT' || k === 'HVY' ? 'Hwt' : k), true)).join('')}</ol></div>
+      </div>` : '<div class="card empty">No pin times recorded at this level yet.</div>') +
+        `<p class="muted small" style="margin-top:14px">${fastPins().length} pins with a recorded time: wins by fall from the bouts on file, plus the old team website's quickest-pins lists for 1995-96 and 1996-97. Many pins, especially older ones, have no time recorded, so this list is far from complete. Weight classes changed over the years, so the weight list groups by the number on file. Know a faster one? ${mailLink('Send it in', 'Fastest pin')}.</p>`;
+    } else if (tab === 'places') {
       const by = new Map(); for (const p of DB.placings) { if (!by.has(p.w)) by.set(p.w, []); by.get(p.w).push(p); }
       const rows = [...by].map(([w, ps]) => ({ w, n: ps.length, t: ps.filter(p => p.place === 1).length, top3: ps.filter(p => p.place && p.place <= 3).length }));
       const board = (title, k) => `<div class="card board"><h3>${title}</h3><ol>${rows.filter(r => r[k]).sort((a, b) => b[k] - a[k] || b.n - a.n).slice(0, n || Infinity).map((r, i) => `<li><span class="rk">${i + 1}</span><span class="who">${wLink(r.w)}</span><span class="val">${r[k]}</span></li>`).join('')}</ol></div>`;
@@ -1025,7 +1075,7 @@ function pageRecords(params) {
     const picker = tab === 'honors' ? '' : `<div class="chips topn" role="group" aria-label="How many to show">${[[10, 'Top 10'], [25, 'Top 25'], [50, 'Top 50'], [0, 'All']].map(([v, l]) => `<button class="chip${v === n ? ' on' : ''}" data-n="${v}">${l}</button>`).join('')}</div>`;
     document.getElementById('rb').innerHTML = picker + body;
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
-    history.replaceState(null, '', '#/records?t=' + tab + (n !== 10 ? '&n=' + n : ''));
+    history.replaceState(null, '', '#/records?t=' + tab + (n !== 10 ? '&n=' + n : '') + (tab === 'pins' && lv !== 'Varsity' ? '&lv=' + lv : ''));
     if (focus) {
       const f = focus; focus = null;
       const board = [...document.querySelectorAll('#rb .board')].find(c => c.dataset.h === f.h);
@@ -1033,9 +1083,9 @@ function pageRecords(params) {
       if (li) { li.classList.add('rb-hit'); window.rbFocusT = setTimeout(() => li.scrollIntoView({ block: 'center' }), 120); }
     }
   };
-  $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><button data-t="places">Placings</button></div><div id="rb"></div>`;
+  $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><button data-t="places">Placings</button><button data-t="pins">Fastest pins</button></div><div id="rb"></div>`;
   document.querySelector('.seg').onclick = e => { if (e.target.dataset.t) { tab = e.target.dataset.t; draw(); } };
-  document.getElementById('rb').onclick = e => { const b = e.target.closest('.topn button'); if (b) { n = +b.dataset.n; draw(); } };
+  document.getElementById('rb').onclick = e => { const b = e.target.closest('.topn button'); if (!b) return; if (b.dataset.lv) lv = b.dataset.lv; else n = +b.dataset.n; draw(); };
   draw();
 }
 
@@ -1362,7 +1412,7 @@ function sideFilter(t) {
     roster: t.roster.filter(r => keep(isGirls(r['BoysOrGirls']))),
     stats: t.stats.filter(r => keep(gW.has((r['Wrestler'] || '').trim()))),
     accolades: t.accolades.filter(r => keep(gW.has((r['NW Wrestler'] || '').trim()))),
-    ...(g ? { summaries: [], staff: [], standings: [], memoriam: [], links: [] } : {}) };
+    ...(g ? { summaries: [], staff: [], standings: [], memoriam: [], links: [], quickpins: [] } : {}) };
 }
 function sideToggle() {
   const el = document.getElementById('side'); if (!el) return;
