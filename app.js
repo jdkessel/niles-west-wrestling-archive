@@ -749,6 +749,8 @@ const PROFILE_PHOTOS = {
   'Jerry Kahn ()': ['photos/pf/jerry-kahn-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
   'Walter Kummerow (1964)': ['photos/pf/walter-kummerow-1964-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
   'Russ Lain (1964)': ['photos/pf/russ-lain-1964-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'Gary Lindemann ()': ['photos/pf/gary-lindemann-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'Jim Yardley ()': ['photos/pf/jim-yardley-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
   'Howard Simon ()': ['photos/pf/howard-simon-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
   'Charlie Chang ()': ['photos/pf/charlie-chang-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
   'D. Baumhart ()': ['photos/pf/d-baumhart-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
