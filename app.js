@@ -724,6 +724,22 @@ function pageSeasons(params) {
   draw();
 }
 
+/* Yearbook / action photos shown on a season page (team photos stay in Season_Summaries "Team Photo URL").
+   Files live in photos/; tap a photo to open it full size. */
+const SEASON_PHOTOS = {
+  '1961-62': { source: '1962 Spectrum yearbook', items: [
+    ['photos/1961-62-herkert-portrait.jpg', 'Bob Herkert: 165-lb state champion, 29-0'],
+    ['photos/1961-62-herkert.jpg', 'State champ Bob Herkert about to register another victory'],
+    ['photos/1961-62-brown.jpg', 'Heavyweight Steve Brown closes in on his Maine West opponent'],
+    ['photos/1961-62-hoffenberg.jpg', 'Earl Hoffenberg scores two'],
+    ['photos/1961-62-shipka.jpg', 'Steve Shipka brings his man up and over'],
+    ['photos/1961-62-feigenbaum.jpg', 'Barry Feigenbaum adds five to the Indian score'],
+    ['photos/1961-62-kummerow.jpg', 'Walt Kummerow works to escape'],
+    ['photos/1961-62-thigpen.jpg', 'Ronald Thigpen vs. Gene Klausen of Maine West'],
+  ] },
+};
+const seasonGallery = id => { const g = SEASON_PHOTOS[id]; return g ? `<h2>Photos</h2><div class="ygal">${g.items.map(([src, cap]) => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"><span>${esc(cap)}</span></a>`).join('')}</div><p class="muted small">From the ${esc(g.source)}. Tap a photo to see it full size.</p>` : ''; };
+
 function pageSeason(id) {
   const s = DB.seasons.get(id); if (!s) return notFound();
   const i = DB.seasonList.indexOf(s), prev = DB.seasonList[i - 1], next = DB.seasonList[i + 1];
@@ -754,6 +770,7 @@ function pageSeason(id) {
   </div>
   ${s.recap ? `<div class="card" style="margin-top:12px">${esc(s.recap)}</div>` : ''}
   ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3><a href="${awardHref(t)}" style="color:inherit" title="${esc(awardInfo(t)?.short || '')}">${honorIcon(t)} ${esc(t)}</a></h3>${ws.map(x => wLink(x) + (x.xN ? ` <span class="muted small">×${x.xN}</span>` : '') + (schoolYr(x, s) ? ` <span class="muted small">${schoolYr(x, s)}</span>` : '')).join(', ')}</div>`).join('')}</div>` : ''}
+  ${seasonGallery(s.id)}
   ${s.standings?.length > 1 ? `<h2>Conference · ${esc(s.confName || '')}</h2>${s.standings.some(x => x.w != null) ? `<div class="list">${s.standings.map(x => {
       const nwRow = x.school === 'Niles West', rec = nwRow && s.confRec ? s.confRec : x;
       const name = DB.opps.has(x.school) ? `<a href="#/o/${enc(x.school)}">${esc(x.school)}</a>` : esc(x.school);
