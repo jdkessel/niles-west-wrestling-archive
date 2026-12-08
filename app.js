@@ -656,7 +656,7 @@ function pageWrestler(key, params) {
   const EST = '<span class="est" title="from bouts on file only — likely incomplete">*</span>';
 
   $app.innerHTML = `${crumbs('<a href="#/wrestlers">Wrestlers</a>', esc(w.name))}
-  <div class="phead">${PROFILE_PHOTOS[w.key] ? `<a class="avatar pphoto" href="${esc(PROFILE_PHOTOS[w.key][1])}" data-lb data-cap="${esc(w.name + ' · ' + PROFILE_PHOTOS[w.key][2])}"><img src="${esc(PROFILE_PHOTOS[w.key][0])}" alt="${esc(w.name)}"></a>` : `<div class="avatar">${esc(initials(w.name))}</div>`}<div><h1>${esc(w.name)}</h1>${hofTag(w) ? `<div>${hofTag(w).trim()}</div>` : ''}
+  <div class="phead">${photoAvatar(PROFILE_PHOTOS[w.key], w.name, `<div class="avatar">${esc(initials(w.name))}</div>`)}<div><h1>${esc(w.name)}</h1>${hofTag(w) ? `<div>${hofTag(w).trim()}</div>` : ''}
     <div class="sub">${w.cls ? `Class of ${esc(w.cls)}` : 'Class year unknown'}${(() => { const wts = [...new Set(w.stats.map(s => s.weight).filter(Boolean))]; return wts.length ? ` · ${esc(wts.join(', '))} lbs` : ''; })()}</div></div></div>
   ${memLine(w.memorial)}${linkBtns(w.links)}
   ${w.coach ? `<p class="small" style="margin:6px 0 0">Also coached at Niles West: <a href="#/c/${enc(w.coach.name)}">${esc([...new Set(Object.values(w.coach.levels || {}))].join(' / ') || 'Assistant')} coach ${esc(spans(w.coach.asst))} →</a></p>` : ''}
@@ -734,8 +734,42 @@ function pageSeasons(params) {
 }
 
 /* Profile photos on wrestler pages, keyed "Name (ClassOf)": [square crop, full-size photo, credit]. Tap to enlarge. */
+const photoAvatar = (p, name, fallback) => p ? `<a class="avatar pphoto" href="${esc(p[1])}" data-lb data-cap="${esc(name + ' · ' + p[2])}"><img src="${esc(p[0])}" alt="${esc(name)}"></a>` : fallback;
 const PROFILE_PHOTOS = {
   'Robert Herkert (1962)': ['photos/herkert-profile.jpg', 'photos/1961-62-herkert-portrait.jpg', 'Photo courtesy of the 1962 Spectrum yearbook'],
+
+  'Jerry Kahn ()': ['photos/pf/jerry-kahn-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'Walter Kummerow (1964)': ['photos/pf/walter-kummerow-1964-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'Howard Simon ()': ['photos/pf/howard-simon-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'Charlie Chang ()': ['photos/pf/charlie-chang-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'D. Baumhart ()': ['photos/pf/d-baumhart-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'Steve Shipka ()': ['photos/pf/steve-shipka-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'Ron Thigpen ()': ['photos/pf/ron-thigpen-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'Glenn Masten ()': ['photos/pf/glenn-masten-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'Dennis Herkert ()': ['photos/pf/dennis-herkert-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'T. Forsberg ()': ['photos/pf/t-forsberg-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'Lyle Mink ()': ['photos/pf/lyle-mink-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'Joe Pitzer ()': ['photos/pf/joe-pitzer-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'Dean Bravos (1986)': ['photos/pf/dean-bravos-1986-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Mike Wiltgen (1986)': ['photos/pf/mike-wiltgen-1986-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Scott Binstock (1986)': ['photos/pf/scott-binstock-1986-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Eric Nutting (1986)': ['photos/pf/eric-nutting-1986-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'George Santillan (1988)': ['photos/pf/george-santillan-1988-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'John Lee (1988)': ['photos/pf/john-lee-1988-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Ed Mirkovic (1986)': ['photos/pf/ed-mirkovic-1986-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Craig Brabec (1986)': ['photos/pf/craig-brabec-1986-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Barry Albach (1986)': ['photos/pf/barry-albach-1986-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Theodore George (1986)': ['photos/pf/theodore-george-1986-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Joseph Hansen (1986)': ['photos/pf/joseph-hansen-1986-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'JJ McCulloh (1987)': ['photos/pf/jj-mcculloh-1987-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Andy Rudin (1987)': ['photos/pf/andy-rudin-1987-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Doug St. Marie (1986)': ['photos/pf/doug-st-marie-1986-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Bill Porter (1978)': ['photos/pf/bill-porter-1978-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+};
+const COACH_PHOTOS = {
+  'Bob Porter': ['photos/pf/bob-porter-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Chuck Spagnoli': ['photos/pf/chuck-spagnoli-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
+  'Bill Porter': ['photos/pf/bill-porter-1978-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
 };
 
 /* Yearbook / action photos shown on a season page (team photos stay in Season_Summaries "Team Photo URL").
@@ -1003,7 +1037,7 @@ function pageCoach(name) {
   const clips = DB.matches.filter(m => !m.w?.stats.length && (m.label || '').toLowerCase().includes(last) && /coach/i.test(m.label || ''));
   const honors = c.head.flatMap(s => s.accolades.filter(a => /all-conf/i.test(a.type)));
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', '<a href="#/c">Coaches</a>', esc(c.name))}
-  <div class="phead"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div><div><h1>${esc(c.name)}</h1>${hofTag(c) ? `<div>${hofTag(c).trim()}</div>` : ''}
+  <div class="phead">${photoAvatar(COACH_PHOTOS[c.name], c.name, `<div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div>`)}<div><h1>${esc(c.name)}</h1>${hofTag(c) ? `<div>${hofTag(c).trim()}</div>` : ''}
     <div class="sub">${c.head.length ? `Head coach · ${esc(spans(c.head))}` : ''}${c.asst.length ? `${c.head.length ? '<br>' : ''}Assistant coach · ${esc(spans(c.asst))}` : ''}</div></div></div>
   ${memLine(c.memorial)}${linkBtns(c.links)}
   ${c.name === 'Bob Porter' ? `<p class="small" style="margin:6px 0 0">🏅 The <a href="${awardHref('Robert E Porter Award')}">Robert E. Porter Award</a> is named in his honor.</p>` : ''}
