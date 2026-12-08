@@ -745,7 +745,6 @@ const SEASON_PHOTOS = {
     ['photos/1985-86-bataller.jpg', 'Junior Erik Bataller puts his opponent in an awkward position'],
     ['photos/1985-86-lochner.jpg', 'Sophomore Kevin Lochner charges in like a ram'],
     ['photos/1985-86-santillan.jpg', 'Sophomore George Santillan straddles his opponent and puts on the pressure'],
-    ['photos/1985-86-bench.jpg', 'Niles West wrestlers watch from the edge of the mat'],
     ['photos/1985-86-wiltgen.jpg', 'Mike Wiltgen beat John Widule of Hillcrest 19-3 at the Leyden Invitational on his way to 2nd at 145', 'Life newspaper, Jan. 16, 1986 (photos by Al Martinez)'],
     ['photos/1985-86-nutting.jpg', 'Eric Nutting vs. Jim Palazzo of Glenbard North at 138, Leyden Invitational', 'Life newspaper, Jan. 16, 1986 (photos by Al Martinez)'],
     ['photos/1985-86-bravos.jpg', 'Dean Bravos (on top) beat Leo Alongi of Leyden 14-3 at 126, Leyden Invitational', 'Life newspaper, Jan. 16, 1986 (photos by Al Martinez)'],
