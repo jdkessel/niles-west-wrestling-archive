@@ -263,3 +263,5 @@ body.lb-open{overflow:hidden}
 .board.pins.wt .rk{width:auto;min-width:34px;padding:0 6px;border-radius:12px;font-size:.7rem}
 .board.pins.wt li:nth-child(1) .rk{background:#eef1f6;color:var(--muted)}
 .board.pins .lvl{margin-left:4px}
+.board.pins .wt-go{all:unset;cursor:pointer;width:100%;text-align:center;text-decoration:underline;text-decoration-color:rgba(0,0,0,.2)}
+.wtchips .chip{min-width:44px;justify-content:center}

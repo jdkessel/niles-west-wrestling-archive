@@ -1026,6 +1026,7 @@ function pageRecords(params) {
   let n = [10, 25, 50, 0].includes(+params.get('n')) && params.get('n') !== null ? +params.get('n') : 10;
   const cut = list => n ? list.slice(0, n) : list;
   const boards = RB_BOARDS;
+  let wt = (params.get('wt') || '').toUpperCase();
   let lv = PIN_LV.some(([k]) => k === params.get('lv')) ? params.get('lv') : 'Varsity';
   let focus = params.get('h') ? { h: params.get('h'), r: +params.get('r') || 0 } : null;
   const { career, allStats, sorted, pctSorted } = recordData();
@@ -1035,7 +1036,12 @@ function pageRecords(params) {
   const draw = () => {
     let body = '';
     if (tab === 'pins') {
-      const all = fastPins().filter(x => lv === 'all' || x.lvl === lv);
+      const wk = x => { const k = String(x.weight || '?').trim().toUpperCase(); return /^H/.test(k) ? 'HWT' : k; };
+      const wLbl = k => k === 'HWT' ? 'Hwt' : k;
+      const atLv = fastPins().filter(x => lv === 'all' || x.lvl === lv);
+      const wts = [...new Set(atLv.map(wk))].filter(k => k !== '?').sort((a, b) => pinWtKey(a) - pinWtKey(b));
+      if (wt && !wts.includes(wt)) wt = '';
+      const all = wt ? atLv.filter(x => wk(x) === wt) : atLv;
       const lvTag = x => lv === 'all' && x.lvl !== 'Varsity' ? ` <span class="lvl">${x.lvl === 'JV' ? 'JV' : 'Frosh'}</span>` : '';
       const who = x => x.w ? wLink(x.w) : esc(x.label);
       const when = x => { const d = x.date ? fmtDate(x.date) : x.season?.id || ''; return x.e ? `<a href="#/e/${enc(x.e.id)}">${esc(d || 'event')}</a>` : esc(d); };
@@ -1043,12 +1049,13 @@ function pageRecords(params) {
       const vid = x => x.video?.url ? ` <a class="pin-vid" href="${esc(x.video.url)}" target="_blank" rel="noopener" title="Watch">${PLAY}</a>` : '';
       const row = (x, rk, wt) => `<li><span class="rk">${rk}</span><span class="who">${who(x)}${lvTag(x)}<span class="pin-sub">${sub(x, !wt)}</span></span><span class="val">${esc(x.time)}${vid(x)}</span></li>`;
       const tabLbl = (PIN_LV.find(([k]) => k === lv) || [])[2];
-      const best = new Map(); for (const x of all) { const k = String(x.weight || '?').toUpperCase(); if (!best.has(k)) best.set(k, x); }
+      const best = new Map(); for (const x of all) { const k = wk(x); if (!best.has(k)) best.set(k, x); }
       const byWt = [...best].sort((a, b) => pinWtKey(a[0]) - pinWtKey(b[0]));
       const lvChips = `<div class="chips topn" role="group" aria-label="Level">${PIN_LV.map(([k, l]) => `<button class="chip${k === lv ? ' on' : ''}" data-lv="${k}">${l}</button>`).join('')}</div>`;
-      body = lvChips + (all.length ? `<div class="grid cols-2">
-        <div class="card board pins" data-h="Fastest pins"><h3><span>⚡ Fastest pins</span><span class="bd-tab">${esc(tabLbl)}</span></h3><ol>${all.slice(0, n || Infinity).map((x, i) => row(x, i + 1)).join('')}</ol></div>
-        <div class="card board pins wt" data-h="By weight"><h3><span>Fastest at each weight</span><span class="bd-tab">${esc(tabLbl)}</span></h3><ol>${byWt.map(([k, x]) => row(x, esc(k === 'HWT' || k === 'HVY' ? 'Hwt' : k), true)).join('')}</ol></div>
+      const wtChips = `<div class="chips topn wtchips" role="group" aria-label="Weight class"><button class="chip${!wt ? ' on' : ''}" data-wt="">All weights</button>${wts.map(k => `<button class="chip${k === wt ? ' on' : ''}" data-wt="${esc(k)}">${esc(wLbl(k))}</button>`).join('')}</div>`;
+      body = lvChips + wtChips + (all.length ? `<div class="grid cols-2">
+        <div class="card board pins" data-h="Fastest pins"><h3><span>⚡ Fastest pins${wt ? ` · ${esc(wtTxt(wLbl(wt)))}` : ''}</span><span class="bd-tab">${esc(tabLbl)}</span></h3><ol>${all.slice(0, n || Infinity).map((x, i) => wt ? row(x, i + 1, true) : row(x, i + 1)).join('')}</ol>${wt && n && all.length > n ? `<p class="muted small" style="margin:8px 0 0">${all.length} pins at this weight. Tap All above to see every one.</p>` : ''}</div>
+        ${wt ? '' : `<div class="card board pins wt" data-h="By weight"><h3><span>Fastest at each weight</span><span class="bd-tab">${esc(tabLbl)}</span></h3><ol>${byWt.map(([k, x]) => row(x, `<button class="wt-go" data-wt="${esc(k)}" title="All pins at ${esc(wLbl(k))}">${esc(wLbl(k))}</button>`, true)).join('')}</ol><p class="muted small" style="margin:8px 0 0">Tap a weight to see every pin at that weight.</p></div>`}
       </div>` : '<div class="card empty">No pin times recorded at this level yet.</div>') +
         `<p class="muted small" style="margin-top:14px">${fastPins().length} pins with a recorded time: wins by fall from the bouts on file, plus the old team website's quickest-pins lists for 1995-96 and 1996-97. Many pins, especially older ones, have no time recorded, so this list is far from complete. Weight classes changed over the years, so the weight list groups by the number on file. Know a faster one? ${mailLink('Send it in', 'Fastest pin')}.</p>`;
     } else if (tab === 'places') {
@@ -1074,8 +1081,9 @@ function pageRecords(params) {
     }
     const picker = tab === 'honors' ? '' : `<div class="chips topn" role="group" aria-label="How many to show">${[[10, 'Top 10'], [25, 'Top 25'], [50, 'Top 50'], [0, 'All']].map(([v, l]) => `<button class="chip${v === n ? ' on' : ''}" data-n="${v}">${l}</button>`).join('')}</div>`;
     document.getElementById('rb').innerHTML = picker + body;
+    { const c = document.querySelector('.wtchips'), on = c?.querySelector('.on'); if (on) c.scrollLeft = on.offsetLeft - c.offsetLeft - c.clientWidth / 2 + on.offsetWidth / 2; }
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
-    history.replaceState(null, '', '#/records?t=' + tab + (n !== 10 ? '&n=' + n : '') + (tab === 'pins' && lv !== 'Varsity' ? '&lv=' + lv : ''));
+    history.replaceState(null, '', '#/records?t=' + tab + (n !== 10 ? '&n=' + n : '') + (tab === 'pins' && lv !== 'Varsity' ? '&lv=' + lv : '') + (tab === 'pins' && wt ? '&wt=' + enc(wt) : ''));
     if (focus) {
       const f = focus; focus = null;
       const board = [...document.querySelectorAll('#rb .board')].find(c => c.dataset.h === f.h);
@@ -1085,7 +1093,7 @@ function pageRecords(params) {
   };
   $app.innerHTML = `<h1>Record Book</h1><div class="seg"><button data-t="season">Single season</button><button data-t="career">Career</button><button data-t="honors">Honors</button><button data-t="places">Placings</button><button data-t="pins">Fastest pins</button></div><div id="rb"></div>`;
   document.querySelector('.seg').onclick = e => { if (e.target.dataset.t) { tab = e.target.dataset.t; draw(); } };
-  document.getElementById('rb').onclick = e => { const b = e.target.closest('.topn button'); if (!b) return; if (b.dataset.lv) lv = b.dataset.lv; else n = +b.dataset.n; draw(); };
+  document.getElementById('rb').onclick = e => { const b = e.target.closest('.topn button, .wt-go'); if (!b) return; if (b.dataset.wt != null) { wt = b.dataset.wt; draw(); if (b.classList.contains('wt-go')) document.getElementById('rb').scrollIntoView(); return; } if (b.dataset.lv) lv = b.dataset.lv; else n = +b.dataset.n; draw(); };
   draw();
 }
 
