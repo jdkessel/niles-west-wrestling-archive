@@ -362,7 +362,7 @@ function spans(seasons) {
 const cLink = name => name && DB.coaches.has(name.trim()) ? `<a href="#/c/${enc(name.trim())}">${esc(name.trim())}</a>` : esc(name);
 function coachRow(c) {
   const role = c.head.length ? `Head coach · ${spans(c.head)} · ${c.head.length} season${c.head.length > 1 ? 's' : ''}` : `Assistant coach · ${spans(c.asst)}`;
-  return `<a class="row" href="#/c/${enc(c.name)}"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div>
+  return `<a class="row" href="#/c/${enc(c.name)}">${listAvatar(COACH_PHOTOS[c.name], c.name, ' style="background:var(--brand);color:#fff"')}
     <div class="main"><div class="title">${esc(c.name)}${memTag(c.memorial)}${hofTag(c)}</div><div class="sub">${esc(role)}</div></div>${CHEV}</a>`;
 }
 
@@ -521,7 +521,7 @@ function renderResults(r) {
 }
 function wrestlerRow(w) {
   const bits = [w.cls ? `Class of ${w.cls}` : '', w.stats.length ? `${record(w.won, w.lost, w.tied)} career` : '', w.bouts ? `${w.bouts} match${w.bouts > 1 ? 'es' : ''}` : '', w.accolades.length ? `🏅 ${honorList(w.accolades).length}` : ''].filter(Boolean).join(' · ');
-  return `<a class="row" href="#/w/${enc(w.key)}"><div class="avatar">${esc(initials(w.name))}</div><div class="main"><div class="title">${esc(w.name)}${memTag(w.memorial)}${hofTag(w)}</div><div class="sub">${bits}</div></div>${CHEV}</a>`;
+  return `<a class="row" href="#/w/${enc(w.key)}">${listAvatar(PROFILE_PHOTOS[w.key], w.name)}<div class="main"><div class="title">${esc(w.name)}${memTag(w.memorial)}${hofTag(w)}</div><div class="sub">${bits}</div></div>${CHEV}</a>`;
 }
 function eventRow(e) {
   const d = e.date;
@@ -587,7 +587,7 @@ function pageHome(params) {
     </div>
     ${SIDE === 'Girls' && PIONEERS.length ? `<h2>Girls on the boys team</h2>
     <p class="muted small" style="margin-top:-4px">Before Niles West had girls wrestling, these girls wrestled for the boys team. Their matches count on the Boys side.</p>
-    <div class="list">${PIONEERS.map((p, i) => `<a class="row" href="#/w/${enc(p.key)}" data-side="Boys"><div class="avatar">${esc(initials(p.name))}</div><div class="main"><div class="title">${esc(p.name)}${p.cls ? ` <span class="muted small">Class of ${esc(p.cls)}</span>` : ''}${i === 0 ? ' <span class="badge first">first known</span>' : ''}</div><div class="sub">${esc([p.season, p.note].filter(Boolean).join(' · '))}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
+    <div class="list">${PIONEERS.map((p, i) => `<a class="row" href="#/w/${enc(p.key)}" data-side="Boys">${listAvatar(PROFILE_PHOTOS[p.key], p.name)}<div class="main"><div class="title">${esc(p.name)}${p.cls ? ` <span class="muted small">Class of ${esc(p.cls)}</span>` : ''}${i === 0 ? ' <span class="badge first">first known</span>' : ''}</div><div class="sub">${esc([p.season, p.note].filter(Boolean).join(' · '))}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
     <h2>Jump to a decade</h2>
     <div class="chips">${decades.map(d => `<a class="chip" href="#/seasons?d=${d}">${d}s</a>`).join('')}</div>
     <h2>Latest video additions</h2>
@@ -734,6 +734,7 @@ function pageSeasons(params) {
 }
 
 /* Profile photos on wrestler pages, keyed "Name (ClassOf)": [square crop, full-size photo, credit]. Tap to enlarge. */
+const listAvatar = (p, name, style = '') => p ? `<div class="avatar lphoto"><img src="${esc(p[0])}" alt="" loading="lazy"></div>` : `<div class="avatar"${style}>${esc(initials(name))}</div>`;
 const photoAvatar = (p, name, fallback) => p ? `<a class="avatar pphoto" href="${esc(p[1])}" data-lb data-cap="${esc(name + ' · ' + p[2])}"><img src="${esc(p[0])}" alt="${esc(name)}"></a>` : fallback;
 const PROFILE_PHOTOS = {
   'Robert Herkert (1962)': ['photos/herkert-profile.jpg', 'photos/1961-62-herkert-portrait.jpg', 'Photo courtesy of the 1962 Spectrum yearbook'],
@@ -776,6 +777,7 @@ const PROFILE_PHOTOS = {
   'David Kramarz (2002)': ['photos/pf/david-kramarz-2002-2000.jpg', 'photos/1999-00-jv.jpg', 'From the 1999-00 JV team photo'],
 };
 const COACH_PHOTOS = {
+  'Charles Anderson': ['photos/pf/charles-anderson-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
   'Bob Porter': ['photos/pf/bob-porter-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
   'Chuck Spagnoli': ['photos/pf/chuck-spagnoli-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
   'Bill Porter': ['photos/pf/bill-porter-1978-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
@@ -1033,7 +1035,7 @@ function pageRecords(params) {
 function pageCoaches() {
   const head = DB.coachList.filter(c => c.head.length).sort((a, b) => a.head[0].start - b.head[0].start);
   const asst = DB.coachList.filter(c => !c.head.length).sort((a, b) => a.asst[0].start - b.asst[0].start || a.name.localeCompare(b.name));
-  const row = (c, sub) => `<a class="row" href="#/c/${enc(c.name)}"><div class="avatar" style="background:var(--brand);color:#fff">${esc(initials(c.name))}</div>
+  const row = (c, sub) => `<a class="row" href="#/c/${enc(c.name)}">${listAvatar(COACH_PHOTOS[c.name], c.name, ' style="background:var(--brand);color:#fff"')}
     <div class="main"><div class="title">${esc(c.name)}${memTag(c.memorial)}${hofTag(c)}</div><div class="sub">${esc(sub)}</div></div>${CHEV}</a>`;
   const lvls = c => [...new Set(Object.values(c.levels || {}).filter(Boolean))].join(' / ');
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', 'Coaches')}<h1>Coaches</h1>
