@@ -656,7 +656,7 @@ function pageWrestler(key, params) {
   const EST = '<span class="est" title="from bouts on file only — likely incomplete">*</span>';
 
   $app.innerHTML = `${crumbs('<a href="#/wrestlers">Wrestlers</a>', esc(w.name))}
-  <div class="phead"><div class="avatar">${esc(initials(w.name))}</div><div><h1>${esc(w.name)}</h1>${hofTag(w) ? `<div>${hofTag(w).trim()}</div>` : ''}
+  <div class="phead">${PROFILE_PHOTOS[w.key] ? `<a class="avatar pphoto" href="${esc(PROFILE_PHOTOS[w.key][1])}" data-lb data-cap="${esc(w.name + ' · ' + PROFILE_PHOTOS[w.key][2])}"><img src="${esc(PROFILE_PHOTOS[w.key][0])}" alt="${esc(w.name)}"></a>` : `<div class="avatar">${esc(initials(w.name))}</div>`}<div><h1>${esc(w.name)}</h1>${hofTag(w) ? `<div>${hofTag(w).trim()}</div>` : ''}
     <div class="sub">${w.cls ? `Class of ${esc(w.cls)}` : 'Class year unknown'}${(() => { const wts = [...new Set(w.stats.map(s => s.weight).filter(Boolean))]; return wts.length ? ` · ${esc(wts.join(', '))} lbs` : ''; })()}</div></div></div>
   ${memLine(w.memorial)}${linkBtns(w.links)}
   ${w.coach ? `<p class="small" style="margin:6px 0 0">Also coached at Niles West: <a href="#/c/${enc(w.coach.name)}">${esc([...new Set(Object.values(w.coach.levels || {}))].join(' / ') || 'Assistant')} coach ${esc(spans(w.coach.asst))} →</a></p>` : ''}
@@ -732,6 +732,11 @@ function pageSeasons(params) {
   document.getElementById('dec').onclick = e => { if (e.target.dataset.d !== undefined) { dec = e.target.dataset.d; draw(); } };
   draw();
 }
+
+/* Profile photos on wrestler pages, keyed "Name (ClassOf)": [square crop, full-size photo, credit]. Tap to enlarge. */
+const PROFILE_PHOTOS = {
+  'Robert Herkert (1962)': ['photos/herkert-profile.jpg', 'photos/1961-62-herkert-portrait.jpg', 'Photo courtesy of the 1962 Spectrum yearbook'],
+};
 
 /* Yearbook / action photos shown on a season page (team photos stay in Season_Summaries "Team Photo URL").
    Files live in photos/; tap a photo to open it full size. */

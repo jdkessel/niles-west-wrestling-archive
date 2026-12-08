@@ -136,6 +136,8 @@ a.tile:hover{text-decoration:none;outline:2px solid var(--brand-2)}
 /* ---------- Page header ---------- */
 .phead{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
 .phead .avatar{width:58px;height:58px;font-size:1.2rem}
+.phead .pphoto{width:84px;height:84px;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 2px var(--accent-soft)}
+.phead .pphoto img{width:100%;height:100%;object-fit:cover;display:block}
 .phead .sub{color:var(--muted)}
 .pager{display:flex;justify-content:space-between;gap:8px;margin:18px 0 0}
 
