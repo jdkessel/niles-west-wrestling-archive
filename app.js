@@ -738,10 +738,17 @@ const SEASON_PHOTOS = {
     ['photos/1961-62-thigpen.jpg', 'Ronald Thigpen vs. Gene Klausen of Maine West'],
     ['photos/1961-62-herkert-tribune.jpg', 'Bob Herkert, 165-lb state champion', 'Chicago Tribune, March 8, 1962'],
   ] },
-  '1985-86': { source: 'Life newspaper, Jan. 16, 1986 (photos by Al Martinez)', items: [
-    ['photos/1985-86-wiltgen.jpg', 'Mike Wiltgen beat John Widule of Hillcrest 19-3 at the Leyden Invitational on his way to 2nd at 145'],
-    ['photos/1985-86-nutting.jpg', 'Eric Nutting vs. Jim Palazzo of Glenbard North at 138, Leyden Invitational'],
-    ['photos/1985-86-bravos.jpg', 'Dean Bravos (on top) beat Leo Alongi of Leyden 14-3 at 126, Leyden Invitational'],
+  '1985-86': { source: '1986 Spectrum yearbook', team: '1986 Spectrum yearbook', items: [
+    ['photos/1985-86-bravos-porter.jpg', 'Senior Dean Bravos struggles for position as Coach Porter and teammates look on'],
+    ['photos/1985-86-hansen.jpg', 'Senior Jay Hansen lifts his foe high for the body slam'],
+    ['photos/1985-86-cattern.jpg', 'Junior Pat Cattern takes total control of the match'],
+    ['photos/1985-86-bataller.jpg', 'Junior Erik Bataller puts his opponent in an awkward position'],
+    ['photos/1985-86-lochner.jpg', 'Sophomore Kevin Lochner charges in like a ram'],
+    ['photos/1985-86-santillan.jpg', 'Sophomore George Santillan straddles his opponent and puts on the pressure'],
+    ['photos/1985-86-bench.jpg', 'Niles West wrestlers watch from the edge of the mat'],
+    ['photos/1985-86-wiltgen.jpg', 'Mike Wiltgen beat John Widule of Hillcrest 19-3 at the Leyden Invitational on his way to 2nd at 145', 'Life newspaper, Jan. 16, 1986 (photos by Al Martinez)'],
+    ['photos/1985-86-nutting.jpg', 'Eric Nutting vs. Jim Palazzo of Glenbard North at 138, Leyden Invitational', 'Life newspaper, Jan. 16, 1986 (photos by Al Martinez)'],
+    ['photos/1985-86-bravos.jpg', 'Dean Bravos (on top) beat Leo Alongi of Leyden 14-3 at 126, Leyden Invitational', 'Life newspaper, Jan. 16, 1986 (photos by Al Martinez)'],
   ] },
 };
 // each photo: [file, caption, credit (optional, defaults to the season's source)]
