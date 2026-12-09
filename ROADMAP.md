@@ -9,6 +9,7 @@ _Last updated: 2026-12-03_
 ---
 
 ## ❓ Open questions for John
+0. **Batch 63 (pending approval, 1971-73 Spectrum):** 1970-71 record 3-12 (Sheet) vs 3-8 (yearbook), GBN 8-42 vs 8-43? 1971-72 Maine West 21-24 vs 21-27? Coach Lain/Laine = Russ Lain? First names of Coaches Curran, Sesso, Richardson? Merge caption spellings (DiBasilio, Gokbudak/Kobudak, Garlia/Garcia, McLeon/McLean, Hoshizaki)? T. Springer = Jim Springer? Ray & Richard Lain class of 1972? 1972-73 recap or none? Include the 1972 Clesi pencil drawing?
 0. **Batch 62 open:** B Rosen () = Barry Rosen (1970) (re-key 1969-70 stat + All-Conference)? New 'H. Bartlett' (1969-70 varsity) = H. Barlett (1971) from the 1967-68 freshman photo — merge? 1969-70 freshman Lake Forest 28-18 listed twice (entered once). Coach Laine first name? Niles Quadrangular 1969-70: really a placed tournament or a set of duals (John unsure; entered as 1st per yearbook)?
 0. **Batch 61 open:** 1967-68 GBN 27-16 vs 26-16 & Arlington 18-23 vs 18-22? Marc vs Mark Gilbert? K./D. Baumhart, B./R. Greenspan, G./D. Drier, Fiegenbaum/Feigenbaum/Figenbaum same people? Which J. Kramer is Jeff vs John (1966-67)? Rename 2nd 'G Schneider' row for the 1962-64 G. Schneider? Coach J. Vays first name? Confirm 1969 portrait pairs (Myrant/Brunning; Gilbert/Miller/Schneider/Rosen). J. Fifenberg (1967) = J. Reifenberg (1968)?
 0. **1965-66 yearbook:** Rich Lee vs 'Bob Lee' (1965 Spectrum)? GBN 19-24 or 16-27? Rename J. Stengl→Stengel, D. Lueber→Luber? P. Garrett = P Garreti? 'J. Jaeg…' full name? Add Fickes Niles North Wall of Honor (1994) link?
