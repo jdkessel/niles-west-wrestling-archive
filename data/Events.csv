@@ -1330,4 +1330,54 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1970-01-31-Freshman-Lake-Forest,1970-01-31,1969-70,Boys,Freshman,Dual,,Lake Forest,,W,28,18,,,,FALSE
 1970-02-07-Freshman-Glenbrook-North,1970-02-07,1969-70,Boys,Freshman,Dual,,Glenbrook North,,W,25,23,,,,FALSE
 1970-01-01-Freshman-West-Leyden-Quad,1970-01-01,1969-70,Boys,Freshman,Tournament,West Leyden Quadrangular (Freshman),,West Leyden,,,,4,,,FALSE
+1971-01-09-Sophomore-Maine-South,1971-01-09,1970-71,Boys,Sophomore,Dual,,Maine South,,T,22,22,,,,FALSE
+1971-01-22-Sophomore-Deerfield,1971-01-22,1970-71,Boys,Sophomore,Dual,,Deerfield,,L,11,35,,,,FALSE
+1970-12-18-Sophomore-New-Trier-West,1970-12-18,1970-71,Boys,Sophomore,Dual,,New Trier West,,W,37,9,,,,FALSE
+1971-01-15-Sophomore-Niles-North,1971-01-15,1970-71,Boys,Sophomore,Dual,,Niles North,,T,26,26,,,,FALSE
+1971-01-16-Sophomore-Arlington,1971-01-16,1970-71,Boys,Sophomore,Dual,,Arlington,,L,21,27,,,,FALSE
+1971-01-29-Sophomore-Maine-West,1971-01-29,1970-71,Boys,Sophomore,Dual,,Maine West,,L,6,38,,,,FALSE
+1971-02-05-Sophomore-Glenbrook-North,1971-02-05,1970-71,Boys,Sophomore,Dual,,Glenbrook North,,L,11,29,,,,FALSE
+1970-12-05-Sophomore-New-Trier-East,1970-12-05,1970-71,Boys,Sophomore,Dual,,New Trier East,,W,52,0,,,,FALSE
+1970-12-04-Sophomore-Highland-Park,1970-12-04,1970-71,Boys,Sophomore,Dual,,Highland Park,,L,12,38,,,,FALSE
+1970-12-11-Sophomore-Glenbrook-South,1970-12-11,1970-71,Boys,Sophomore,Dual,,Glenbrook South,,L,13,36,,,,FALSE
+1971-01-30-Sophomore-Lake-Forest,1971-01-30,1970-71,Boys,Sophomore,Dual,,Lake Forest,,W,28,18,,,,FALSE
+1971-01-02-Sophomore-Evanston-Quad,1971-01-02,1970-71,Boys,Sophomore,Tournament,Evanston Quadrangular (Sophomore),,Evanston,,,,3,4,,FALSE
+1971-01-09-Freshman-Maine-South,1971-01-09,1970-71,Boys,Freshman,Dual,,Maine South,,L,9,35,,,,FALSE
+1971-01-22-Freshman-Deerfield,1971-01-22,1970-71,Boys,Freshman,Dual,,Deerfield,,W,32,14,,,,FALSE
+1970-12-18-Freshman-New-Trier-West,1970-12-18,1970-71,Boys,Freshman,Dual,,New Trier West,,W,36,18,,,,FALSE
+1971-01-15-Freshman-Niles-North,1971-01-15,1970-71,Boys,Freshman,Dual,,Niles North,,W,35,15,,,,FALSE
+1971-01-16-Freshman-Arlington,1971-01-16,1970-71,Boys,Freshman,Dual,,Arlington,,L,9,39,,,,FALSE
+1971-01-29-Freshman-Maine-West,1971-01-29,1970-71,Boys,Freshman,Dual,,Maine West,,L,18,32,,,,FALSE
+1971-01-30-Freshman-Lake-Forest,1971-01-30,1970-71,Boys,Freshman,Dual,,Lake Forest,,W,41,5,,,,FALSE
+1971-02-05-Freshman-Glenbrook-North,1971-02-05,1970-71,Boys,Freshman,Dual,,Glenbrook North,,W,21,20,,,,FALSE
+1971-02-03-Freshman-Maine-North,1971-02-03,1970-71,Boys,Freshman,Dual,,Maine North,,W,27,17,,,,FALSE
+1970-12-11-Freshman-Glenbrook-South,1970-12-11,1970-71,Boys,Freshman,Dual,,Glenbrook South,,L,15,31,,,,FALSE
+1970-12-05-Freshman-New-Trier-East,1970-12-05,1970-71,Boys,Freshman,Dual,,New Trier East,,W,34,16,,,,FALSE
+1970-12-04-Freshman-Highland-Park,1970-12-04,1970-71,Boys,Freshman,Dual,,Highland Park,,L,15,41,,,,FALSE
+1972-01-01-Niles-Quad,1972-01-01,1971-72,Boys,Varsity,Tournament,Niles Quadrangular,,,,,,3,,,FALSE
+1972-01-01-West-Leyden-Quad,1972-01-01,1971-72,Boys,Varsity,Tournament,West Leyden Quadrangular,,West Leyden,,,,2,,,FALSE
+1972-01-01-Sophomore-Niles-Quad,1972-01-01,1971-72,Boys,Sophomore,Tournament,Niles Quadrangular (Sophomore),,,,,,3,,,FALSE
+1972-01-01-Sophomore-Evanston-Quad,1972-01-01,1971-72,Boys,Sophomore,Tournament,Evanston Quadrangular (Sophomore),,Evanston,,,,2,,,FALSE
+1971-12-03-Sophomore-Highland-Park,1971-12-03,1971-72,Boys,Sophomore,Dual,,Highland Park,,W,39,18,,,,FALSE
+1971-12-04-Sophomore-New-Trier-East,1971-12-04,1971-72,Boys,Sophomore,Dual,,New Trier East,,W,36,17,,,,FALSE
+1971-12-10-Sophomore-Maine-North,1971-12-10,1971-72,Boys,Sophomore,Dual,,Maine North,,W,42,15,,,,FALSE
+1971-12-17-Sophomore-Deerfield,1971-12-17,1971-72,Boys,Sophomore,Dual,,Deerfield,,W,33,25,,,,FALSE
+1972-01-01-Sophomore-Thornwood,1972-01-01,1971-72,Boys,Sophomore,Dual,,Thornwood,,L,27,33,,,,FALSE
+1972-01-07-Sophomore-Maine-West,1972-01-07,1971-72,Boys,Sophomore,Dual,,Maine West,,L,26,32,,,,FALSE
+1972-01-14-Sophomore-Glenbrook-South,1972-01-14,1971-72,Boys,Sophomore,Dual,,Glenbrook South,,L,18,26,,,,FALSE
+1972-01-15-Sophomore-New-Trier-West,1972-01-15,1971-72,Boys,Sophomore,Dual,,New Trier West,,W,30,27,,,,FALSE
+1972-01-22-Sophomore-Maine-South,1972-01-22,1971-72,Boys,Sophomore,Dual,,Maine South,,L,14,42,,,,FALSE
+1972-01-28-Sophomore-Niles-North,1972-01-28,1971-72,Boys,Sophomore,Dual,,Niles North,,W,42,9,,,,FALSE
+1972-02-05-Sophomore-Glenbrook-North,1972-02-05,1971-72,Boys,Sophomore,Dual,,Glenbrook North,,W,38,18,,,,FALSE
+1971-12-03-Freshman-Highland-Park,1971-12-03,1971-72,Boys,Freshman,Dual,,Highland Park,,L,27,30,,,,FALSE
+1971-12-04-Freshman-New-Trier-East,1971-12-04,1971-72,Boys,Freshman,Dual,,New Trier East,,W,46,24,,,,FALSE
+1971-12-10-Freshman-Maine-North,1971-12-10,1971-72,Boys,Freshman,Dual,,Maine North,,W,45,21,,,,FALSE
+1971-12-17-Freshman-Deerfield,1971-12-17,1971-72,Boys,Freshman,Dual,,Deerfield,,W,42,21,,,,FALSE
+1972-01-01-Freshman-Thornwood,1972-01-01,1971-72,Boys,Freshman,Dual,,Thornwood,,W,30,27,,,,FALSE
+1972-01-07-Freshman-Maine-West,1972-01-07,1971-72,Boys,Freshman,Dual,,Maine West,,L,23,36,,,,FALSE
+1972-01-14-Freshman-Glenbrook-South,1972-01-14,1971-72,Boys,Freshman,Dual,,Glenbrook South,,W,33,24,,,,FALSE
+1972-01-15-Freshman-New-Trier-West,1972-01-15,1971-72,Boys,Freshman,Dual,,New Trier West,,W,30,15,,,,FALSE
+1972-01-22-Freshman-Maine-South,1972-01-22,1971-72,Boys,Freshman,Dual,,Maine South,,L,23,35,,,,FALSE
+1972-01-28-Freshman-Niles-North,1972-01-28,1971-72,Boys,Freshman,Dual,,Niles North,,L,21,39,,,,FALSE
+1972-02-05-Freshman-Glenbrook-North,1972-02-05,1971-72,Boys,Freshman,Dual,,Glenbrook North,,L,21,33,,,,FALSE
 2026-01-23-CSL-Conference-Tournament-Girls,2026-01-23,2025-26,Girls,Varsity,Tournament,CSL Conference Tournament,,Skokie (Niles North),,88,,8,12,,FALSE
