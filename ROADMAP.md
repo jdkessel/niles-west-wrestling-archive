@@ -9,6 +9,7 @@ _Last updated: 2026-12-03_
 ---
 
 ## ❓ Open questions for John
+- **Batch 64 (1974-1981 Spectrum) awaiting review** — `batch64-1974-1981-spectrum.md` (2026-12-09). Addison Trail 1980-81 W or L · Bill Porter 1977-78 state weight 112 vs 119 · Coach Huff Gary vs Don · "Coach John Porter" 1978-79 · Pat vs Paul Mitsui · Pat & Paul Shemroske · 1980-81 spelling matches (J. vs Tom McCarthy) · Coaches Krieger/Nelson (no first names) · level of the 1981 p113 group.
 - **⏰ REMIND JOHN — fastest pins ↔ video review** (John, 2026-12-09: "I will review the part a and those fastest pins later. Remind me."). Review doc: `fastest-pins-video-review.md`. Nothing in the Sheet yet.
   - A: 13 strong matches (fill Outcome W / Fall / Time on the bout + Event_ID on the Quick_Pins row) — awaiting OK.
   - B: 3 freshman-tournament pins (Spiegel, Zalon, Ravenna) + date 1996-01-06? · 3 doubtful (Charlie Kim, Costianis, Goldstein 0:38).
