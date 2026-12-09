@@ -886,6 +886,8 @@ function pageSeason(id) {
   // Season_Stats rows whose Level is freshman/sophomore get their own table under the varsity list
   const isLow = r => /fresh|frosh|soph/i.test(r.level || '');
   const lowRows = statRows.filter(isLow); for (let i = statRows.length - 1; i >= 0; i--) if (isLow(statRows[i])) statRows.splice(i, 1);
+  // lower-level dual records from the results on file (varsity's official record is the big tile)
+  const lvRec = l => { if (l === 'Varsity') return ''; const d = s.events.filter(e => e.level === l && e.type === 'Dual'), c = o => d.filter(e => e.result === o).length; return c('W') + c('L') + c('T') ? `${c('W')}-${c('L')}${c('T') ? '-' + c('T') : ''}` : ''; };
   const photos = (s.photo || '').split(/\s*[;\n]\s*/).filter(Boolean).map((x, j) => { const m = x.match(/^([^:]{1,30}):\s*(?!\/\/)(.+)$/); return m && !/^https?$/i.test(m[1]) ? { label: m[1].trim(), url: m[2].trim() } : { label: j ? 'Photo ' + (j + 1) : 'Varsity', url: x.trim() }; });
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', esc(s.id))}
   <h1>${esc(s.id)} Season</h1>
@@ -909,7 +911,7 @@ function pageSeason(id) {
       return `<div class="row"${nwRow ? ' style="background:var(--gold-soft)"' : ''}><div class="main"><div class="title">${nwRow ? '<b>Niles West</b>' : name}</div><div class="sub">${esc(x.city || '')}</div></div><b>${rec.w != null ? record(rec.w, rec.l, rec.t || 0) : '<span class="muted">—</span>'}</b></div>`; }).join('')}</div>`
     : `<p class="muted">Members: ${s.standings.map(x => x.school === 'Niles West' ? '<b>Niles West</b>' : DB.opps.has(x.school) ? `<a href="#/o/${enc(x.school)}">${esc(x.school)}</a>` : esc(x.school)).join(', ')}${s.confRec ? ` · Niles West ${record(s.confRec.w, s.confRec.l, s.confRec.t)} in conference duals` : ''}</p>`}` : ''}
   <h2>Schedule &amp; results</h2>
-  ${levels.length > 1 ? `<div class="chips" id="lv">${levels.map((l, j) => `<button class="chip ${j ? '' : 'on'}" data-l="${esc(l)}">${esc(l)}</button>`).join('')}</div>` : ''}
+  ${levels.length > 1 ? `<div class="chips" id="lv">${levels.map((l, j) => `<button class="chip ${j ? '' : 'on'}" data-l="${esc(l)}">${esc(l)}${lvRec(l) ? `<span class="chip-rec">${lvRec(l)}</span>` : ''}</button>`).join('')}</div>` : ''}
   <div class="list" id="ev"></div>
   ${statRows.length ? `<h2>Individual stats</h2>${table('ss', [], [], 'won')}${statRows.some(r => r.est) ? '<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only (newspaper and other sources), so likely incomplete. Not an official season record.</p>' : ''}` : ''}
   ${lowRows.length ? `<h2>Frosh-Soph</h2>${table('ss2', [], [], 'name', 'asc')}` : ''}
@@ -919,7 +921,7 @@ function pageSeason(id) {
   const ph = document.getElementById('ph');
   if (ph) ph.onclick = e => { const j = e.target.dataset.p; if (j == null) return; ph.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); const img = document.getElementById('phimg'); img.src = photos[j].url; img.alt = `${s.id} ${photos[j].label} team photo`; };
   const lv = document.getElementById('lv');
-  if (lv) lv.onclick = e => { if (!e.target.dataset.l) return; lv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); drawEv(e.target.dataset.l); };
+  if (lv) lv.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; lv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); drawEv(b.dataset.l); };
   const ssCols = [
     { k: 'name', h: 'Wrestler', v: r => r.w.name, html: r => wLink(r.w), cls: 'lead' },
     { k: 'yr', h: 'Yr', v: r => YEARS.indexOf(schoolYr(r.w, s)), html: r => schoolYr(r.w, s) || '—' },

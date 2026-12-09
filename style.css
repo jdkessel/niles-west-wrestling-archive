@@ -265,3 +265,5 @@ body.lb-open{overflow:hidden}
 .board.pins .lvl{margin-left:4px}
 .board.pins .wt-go{all:unset;cursor:pointer;width:100%;text-align:center;text-decoration:underline;text-decoration-color:rgba(0,0,0,.2)}
 .wtchips .chip{min-width:44px;justify-content:center}
+
+.chip .chip-rec{margin-left:6px;font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
