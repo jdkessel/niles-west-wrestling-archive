@@ -10,7 +10,7 @@ _Last updated: 2026-12-09_
 
 ## ✅ John's to-do list (Claude re-surfaces this every turn)
 1. **Fastest pins video review** — parts A, B, C below.
-2. **Natalie Phillips (1997-98 freshman)** — mark her like Terri Gawron (girl on the boys' team)?
+2. **Alumni directory (2009)** — look up names/class years in `alumni-directory-lookups.md` (same-person checks first).
 3. **Varsity Letter accolade type** — proposed, not confirmed.
 4. Older open questions further down (Nelson/Missar, DiBasilio/Kolovic records).
 
