@@ -2231,8 +2231,8 @@ const SEASON_PHOTOS = {
     ["photos/1996-97-horvath.jpg", "Winner! Freshman George Horvath wins over his Notre Dame opponent; he wrestled several varsity matches"],
     ["photos/1996-97-holmes.jpg", "Gotcha: junior Breandan Holmes puts his opponent in an uncomfortable position"],
     ["photos/1996-97-cimmarusti.jpg", "Senior varsity captain Nick Cimmarusti gets a congratulatory kiss from his mom"],
-    ["photos/1996-97-costianis-schaab-1.jpg", "Sophomores Eliot Costianis and Mike Schaab in action (the yearbook captions this photo and the next one together)"],
-    ["photos/1996-97-costianis-schaab-2.jpg", "Sophomores Eliot Costianis and Mike Schaab in action (the yearbook captions this photo and the previous one together)"],
+    ["photos/1996-97-costianis.jpg", "Pin-Ya: sophomore Eliot Costianis breaks his opponent down with a death grip"],
+    ["photos/1996-97-schaab.jpg", "Aggression: sophomore Mike Schaab has a tight grip on his opponent in a bar arm"],
   ] },
   '1997-98': { source: '1998 Spectrum yearbook', team: '1998 Spectrum yearbook', items: [
     ["photos/1997-98-schaab.jpg", "Junior Mike Schaab works one shoulder at a time to get out of trouble"],
