@@ -122,19 +122,19 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1969-02-08-Maine-West,1969-02-08,1968-69,Boys,Varsity,Dual,,Maine West,Maine West,L,10,32,,,,TRUE
 1969-01-01-District,1969-02-15,1968-69,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
 1969-12-05-Highland-Park,1969-12-05,1969-70,Boys,Varsity,Dual,,Highland Park,Highland Park,W,21,17,,,,FALSE
-1969-12-12-Glenbrook-South,1969-12-12,1969-70,Boys,Varsity,Dual,,Glenbrook South,Niles West,W,24,20,,,,FALSE
-1969-12-13-New-Trier-West,1969-12-13,1969-70,Boys,Varsity,Dual,,New Trier West,New Trier West,W,42,6,,,,FALSE
+1969-12-12-Glenbrook-South,1969-12-12,1969-70,Boys,Varsity,Dual,,Glenbrook South,Niles West,W,24,20,,,,TRUE
+1969-12-13-New-Trier-West,1969-12-13,1969-70,Boys,Varsity,Dual,,New Trier West,New Trier West,W,42,6,,,,TRUE
 1970-01-03-Evanston,1970-01-03,1969-70,Boys,Varsity,Dual,,Evanston,Wheeling,L,15,29,,,,FALSE
 1970-01-03-Mundelein,1970-01-03,1969-70,Boys,Varsity,Dual,,Mundelein,Wheeling,W,23,22,,,,FALSE
 1970-01-03-Wheeling,1970-01-03,1969-70,Boys,Varsity,Dual,,Wheeling,Wheeling,W,39,2,,,,FALSE
-1970-01-09-Maine-South,1970-01-09,1969-70,Boys,Varsity,Dual,,Maine South,Niles West,W,26,21,,,,FALSE
+1970-01-09-Maine-South,1970-01-09,1969-70,Boys,Varsity,Dual,,Maine South,Niles West,W,26,21,,,,TRUE
 1970-01-10-Niles-East,1970-01-10,1969-70,Boys,Varsity,Dual,,Niles East,Niles East,W,28,20,,,,FALSE
-1970-01-16-Niles-North,1970-01-16,1969-70,Boys,Varsity,Dual,,Niles North,Niles North,W,24,18,,,,FALSE
+1970-01-16-Niles-North,1970-01-16,1969-70,Boys,Varsity,Dual,,Niles North,Niles North,W,24,18,,,,TRUE
 1970-01-17-Arlington,1970-01-17,1969-70,Boys,Varsity,Dual,,Arlington,Niles West,L,17,27,,,,FALSE
-1970-01-23-Deerfield,1970-01-23,1969-70,Boys,Varsity,Dual,,Deerfield,Niles West,L,15,23,,,,FALSE
-1970-01-30-Maine-West,1970-01-30,1969-70,Boys,Varsity,Dual,,Maine West,Niles West,W,24,19,,,,FALSE
+1970-01-23-Deerfield,1970-01-23,1969-70,Boys,Varsity,Dual,,Deerfield,Niles West,L,15,23,,,,TRUE
+1970-01-30-Maine-West,1970-01-30,1969-70,Boys,Varsity,Dual,,Maine West,Niles West,W,24,19,,,,TRUE
 1970-01-31-Lake-Forest,1970-01-31,1969-70,Boys,Varsity,Dual,,Lake Forest,Lake Forest,W,21,15,,,,FALSE
-1970-02-07-Glenbrook-North,1970-02-07,1969-70,Boys,Varsity,Dual,,Glenbrook North,Niles West,L,21,23,,,,FALSE
+1970-02-07-Glenbrook-North,1970-02-07,1969-70,Boys,Varsity,Dual,,Glenbrook North,Niles West,L,21,23,,,,TRUE
 1970-01-01-District,1970-02-14,1969-70,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
 1970-01-01-Sectional,1970-02-21,1969-70,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
 1970-01-01-State,1970-02-27,1969-70,Boys,Varsity,Tournament,IHSA State Tournament,,Illinois State University,,,,,,,FALSE
@@ -1302,4 +1302,32 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1968-02-03-Freshman-Lake-Forest,1968-02-03,1967-68,Boys,Freshman,Dual,,Lake Forest,,L,23,29,,,,FALSE
 1968-02-09-Freshman-Arlington,1968-02-09,1967-68,Boys,Freshman,Dual,,Arlington,,L,21,23,,,,FALSE
 1968-02-10-Freshman-Maine-West,1968-02-10,1967-68,Boys,Freshman,Dual,,Maine West,,L,19,27,,,,TRUE
+1970-01-01-Niles-Quad,1970-01-01,1969-70,Boys,Varsity,Tournament,Niles Quadrangular,,Niles North,,,,1,,,FALSE
+1970-01-01-Prospect-Holiday-Tournament,1970-01-01,1969-70,Boys,Varsity,Tournament,Prospect Holiday Tournament,,Prospect,,,,2,,,FALSE
+1969-12-05-Sophomore-Highland-Park,1969-12-05,1969-70,Boys,Sophomore,Dual,,Highland Park,,L,21,25,,,,FALSE
+1969-12-12-Sophomore-Glenbrook-South,1969-12-12,1969-70,Boys,Sophomore,Dual,,Glenbrook South,,L,19,26,,,,FALSE
+1969-12-13-Sophomore-New-Trier-West,1969-12-13,1969-70,Boys,Sophomore,Dual,,New Trier West,,W,29,16,,,,FALSE
+1970-01-03-Sophomore-Wheeling,1970-01-03,1969-70,Boys,Sophomore,Dual,,Wheeling,,W,35,10,,,,FALSE
+1970-01-03-Sophomore-Mundelein,1970-01-03,1969-70,Boys,Sophomore,Dual,,Mundelein,,T,24,24,,,,FALSE
+1970-01-03-Sophomore-Evanston,1970-01-03,1969-70,Boys,Sophomore,Dual,,Evanston,,L,20,23,,,,FALSE
+1970-01-09-Sophomore-Maine-South,1970-01-09,1969-70,Boys,Sophomore,Dual,,Maine South,,W,30,13,,,,FALSE
+1970-01-10-Sophomore-Niles-East,1970-01-10,1969-70,Boys,Sophomore,Dual,,Niles East,,W,39,9,,,,FALSE
+1970-01-16-Sophomore-Niles-North,1970-01-16,1969-70,Boys,Sophomore,Dual,,Niles North,,W,30,22,,,,FALSE
+1970-01-17-Sophomore-Arlington,1970-01-17,1969-70,Boys,Sophomore,Dual,,Arlington,,T,20,20,,,,FALSE
+1970-01-23-Sophomore-Deerfield,1970-01-23,1969-70,Boys,Sophomore,Dual,,Deerfield,,W,32,16,,,,FALSE
+1970-01-30-Sophomore-Maine-West,1970-01-30,1969-70,Boys,Sophomore,Dual,,Maine West,,L,19,28,,,,FALSE
+1970-01-31-Sophomore-Lake-Forest,1970-01-31,1969-70,Boys,Sophomore,Dual,,Lake Forest,,W,46,8,,,,FALSE
+1970-02-07-Sophomore-Glenbrook-North,1970-02-07,1969-70,Boys,Sophomore,Dual,,Glenbrook North,,W,40,10,,,,FALSE
+1969-12-05-Freshman-Highland-Park,1969-12-05,1969-70,Boys,Freshman,Dual,,Highland Park,,L,20,34,,,,FALSE
+1969-12-12-Freshman-Glenbrook-South,1969-12-12,1969-70,Boys,Freshman,Dual,,Glenbrook South,,L,19,31,,,,FALSE
+1969-12-13-Freshman-New-Trier-West,1969-12-13,1969-70,Boys,Freshman,Dual,,New Trier West,,W,41,11,,,,FALSE
+1970-01-09-Freshman-Maine-South,1970-01-09,1969-70,Boys,Freshman,Dual,,Maine South,,W,27,23,,,,FALSE
+1970-01-10-Freshman-Niles-East,1970-01-10,1969-70,Boys,Freshman,Dual,,Niles East,,W,49,5,,,,FALSE
+1970-01-16-Freshman-Niles-North,1970-01-16,1969-70,Boys,Freshman,Dual,,Niles North,,L,19,25,,,,FALSE
+1970-01-17-Freshman-Arlington,1970-01-17,1969-70,Boys,Freshman,Dual,,Arlington,,W,33,15,,,,FALSE
+1970-01-23-Freshman-Deerfield,1970-01-23,1969-70,Boys,Freshman,Dual,,Deerfield,,L,20,27,,,,FALSE
+1970-01-30-Freshman-Maine-West,1970-01-30,1969-70,Boys,Freshman,Dual,,Maine West,,L,11,37,,,,FALSE
+1970-01-31-Freshman-Lake-Forest,1970-01-31,1969-70,Boys,Freshman,Dual,,Lake Forest,,W,28,18,,,,FALSE
+1970-02-07-Freshman-Glenbrook-North,1970-02-07,1969-70,Boys,Freshman,Dual,,Glenbrook North,,W,25,23,,,,FALSE
+1970-01-01-Freshman-West-Leyden-Quad,1970-01-01,1969-70,Boys,Freshman,Tournament,West Leyden Quadrangular (Freshman),,West Leyden,,,,4,,,FALSE
 2026-01-23-CSL-Conference-Tournament-Girls,2026-01-23,2025-26,Girls,Varsity,Tournament,CSL Conference Tournament,,Skokie (Niles North),,88,,8,12,,FALSE

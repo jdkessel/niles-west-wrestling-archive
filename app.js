@@ -968,6 +968,58 @@ const PROFILE_PHOTOS = {
   'George Horvath (2000)': ['photos/pf/george-horvath-2000-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
   'Emmanuel Simon (2002)': ['photos/pf/emmanuel-simon-2002-2000.jpg', 'photos/1999-00-jv.jpg', 'From the 1999-00 JV team photo'],
   'David Kramarz (2002)': ['photos/pf/david-kramarz-2002-2000.jpg', 'photos/1999-00-jv.jpg', 'From the 1999-00 JV team photo'],
+  'M. Kanter ()': ['photos/pf/m-kanter-1970.jpg', 'photos/1969-70-varsity.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (varsity team photo)'],
+  'B. Knudsen ()': ['photos/pf/b-knudsen-1970.jpg', 'photos/1969-70-varsity.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (varsity team photo)'],
+  'J. Fish ()': ['photos/pf/j-fish-1970.jpg', 'photos/1969-70-varsity.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (varsity team photo)'],
+  'H. Bartlett ()': ['photos/pf/h-bartlett-1970.jpg', 'photos/1969-70-varsity.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (varsity team photo)'],
+  'T. McClosky ()': ['photos/pf/t-mcclosky-1970.jpg', 'photos/1969-70-varsity.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (varsity team photo)'],
+  'S. Saltz ()': ['photos/pf/s-saltz-1970.jpg', 'photos/1969-70-varsity.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (varsity team photo)'],
+  'J. Wilson ()': ['photos/pf/j-wilson-1970.jpg', 'photos/1969-70-varsity.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (varsity team photo)'],
+  'F. Coletto ()': ['photos/pf/f-coletto-1970.jpg', 'photos/1969-70-varsity.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (varsity team photo)'],
+  'A. Cirrincione ()': ['photos/pf/a-cirrincione-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'R. Dassinger ()': ['photos/pf/r-dassinger-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'B. Mitz ()': ['photos/pf/b-mitz-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'J. Welch ()': ['photos/pf/j-welch-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'D. Schmidt ()': ['photos/pf/d-schmidt-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'P. Clesi ()': ['photos/pf/p-clesi-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'A. Holstein ()': ['photos/pf/a-holstein-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'E. Turton ()': ['photos/pf/e-turton-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'J. Astrene ()': ['photos/pf/j-astrene-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'R. Ferrard ()': ['photos/pf/r-ferrard-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'M. Perlow ()': ['photos/pf/m-perlow-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'Warren Nemanich ()': ['photos/pf/warren-nemanich-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'J. Nowicki ()': ['photos/pf/j-nowicki-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'P. Weiss ()': ['photos/pf/p-weiss-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'M. Dayan ()': ['photos/pf/m-dayan-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'G. Sisto ()': ['photos/pf/g-sisto-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'D. Duebner ()': ['photos/pf/d-duebner-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'Z. Ponski ()': ['photos/pf/z-ponski-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'B. Burger ()': ['photos/pf/b-burger-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'K. Edwardson ()': ['photos/pf/k-edwardson-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'J. Wehrmacher ()': ['photos/pf/j-wehrmacher-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'L. Goldsmith ()': ['photos/pf/l-goldsmith-1970.jpg', 'photos/1969-70-sophomore.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (sophomore team photo)'],
+  'B. Young ()': ['photos/pf/b-young-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'D. Yohanna ()': ['photos/pf/d-yohanna-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'F. Sanchez ()': ['photos/pf/f-sanchez-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'G. Kwiecinski ()': ['photos/pf/g-kwiecinski-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'B. Kopinski ()': ['photos/pf/b-kopinski-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'P. Mensinger ()': ['photos/pf/p-mensinger-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'A. Jackson ()': ['photos/pf/a-jackson-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'J. Flannery ()': ['photos/pf/j-flannery-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'Ron Capodaglia ()': ['photos/pf/ron-capodaglia-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'G. Amarantos ()': ['photos/pf/g-amarantos-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'P. Smith ()': ['photos/pf/p-smith-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'S. Edmonds ()': ['photos/pf/s-edmonds-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'B. Goldberg ()': ['photos/pf/b-goldberg-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  "M. O'Callaghan ()": ['photos/pf/m-o-callaghan-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'B. Sakas ()': ['photos/pf/b-sakas-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'B. Gibbons ()': ['photos/pf/b-gibbons-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'B. Blinick ()': ['photos/pf/b-blinick-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'M. Heeney ()': ['photos/pf/m-heeney-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'G. Paulic ()': ['photos/pf/g-paulic-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'B. Pizzolato ()': ['photos/pf/b-pizzolato-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'S. Kropp ()': ['photos/pf/s-kropp-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
+  'D. Hoffman ()': ['photos/pf/d-hoffman-1970.jpg', 'photos/1969-70-freshman.jpg', 'Photo courtesy of the 1970 Spectrum yearbook (freshman team photo)'],
 };
 const COACH_PHOTOS = {
   'Charles Anderson': ['photos/pf/charles-anderson-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
@@ -987,7 +1039,7 @@ const COACH_PHOTOS = {
 /* Yearbook / action photos shown on a season page (team photos stay in Season_Summaries "Team Photo URL").
    Files live in photos/; tap a photo to open it full size. */
 // Season recaps written from a yearbook: shown as a source line under the recap
-const RECAP_SOURCES = { '1962-63': '1963 Spectrum yearbook', '1963-64': '1964 Spectrum yearbook', '1964-65': '1965 Spectrum yearbook', '1965-66': '1966 Spectrum yearbook', '1966-67': '1967 Spectrum yearbook', '1967-68': '1968 Spectrum yearbook', '1968-69': '1969 Spectrum yearbook' };
+const RECAP_SOURCES = { '1962-63': '1963 Spectrum yearbook', '1963-64': '1964 Spectrum yearbook', '1964-65': '1965 Spectrum yearbook', '1965-66': '1966 Spectrum yearbook', '1966-67': '1967 Spectrum yearbook', '1967-68': '1968 Spectrum yearbook', '1968-69': '1969 Spectrum yearbook', '1969-70': '1970 Spectrum yearbook' };
 const SEASON_PHOTOS = {
   '1961-62': { source: '1962 Spectrum yearbook', team: '1962 Spectrum yearbook', items: [
     ['photos/1961-62-herkert-portrait.jpg', 'Bob Herkert: 165-lb state champion, 29-0'],
@@ -1015,6 +1067,12 @@ const SEASON_PHOTOS = {
   '1967-68': { source: '1968 Spectrum yearbook', team: '1968 Spectrum yearbook', items: [
     ['photos/1967-68-garrett.jpg', 'Pat Garrett'],
     ['photos/1967-68-rosen.jpg', 'Barry Rosen works a pinning combination'],
+  ] },
+  '1969-70': { source: '1970 Spectrum yearbook', team: '1970 Spectrum yearbook', items: [
+    ['photos/1969-70-witt.jpg', 'Junior Pete Witt, at 155 pounds, has a cross-body ride on his Glenbrook South opponent; Pete won the match 2-0'],
+    ['photos/1969-70-scott-perz.jpg', 'Junior Scott Perz tries to maneuver his rival into a pinning combination'],
+    ['photos/1969-70-schneider.jpg', 'Senior Greg Schneider, at 115 pounds, takes down a Glenbrook South opponent on his way to a 9-0 victory'],
+    ['photos/1969-70-nemanich.jpg', 'Sophomore Warren Nemanich wearily accepts a point decision victory'],
   ] },
   '1968-69': { source: '1969 Spectrum yearbook', team: '1969 Spectrum yearbook', items: [
     ['photos/1968-69-rosen.jpg', 'Junior Barry Rosen prepares to pin an opponent'],
@@ -1080,6 +1138,26 @@ const TEAM_CAPTIONS = {
       ['Third row', ['L. Baker', 'J. Saltz', 'M. Portugal', 'G. Gussis', 'M. Gilbert', 'M. Myrent=Mark Myrant (1970)', 'E. Ross', 'P. Springborn']],
       ['Second row', ['W. Norman', 'J. Fifenberg', 'W. Gruber', 'R. Mader', 'C. Jackson', 'B. Hoffenberg', 'M. Greenberg']],
       ['First row', ['D. Mann', 'D. Mann', 'B. Rosen', 'M. Nelson', 'R. Ashner', 'B. Brody', 'B. Levine']],
+    ],
+  },
+  '1969-70': {
+    'Varsity': [
+      ['Fourth row', ['Coach Porter=@Bob Porter', 'P. Witt', 'M. Kanter', 'P. Sakas', 'K. Dohm', 'B. Knudsen', 'Coach Laine']],
+      ['Third row', ['T. Brunning', 'B. Fisher', 'P. Springborn', 'B. Rosen=B Rosen ()', 'M. Gilbert', 'G. Schneider=Gregg Schneider (1970)']],
+      ['Second row', ['J. Fish', 'H. Bartlett', 'T. McClosky', 'S. Saltz', 'S. Perz=Scott Perz (1971)', 'C. Miller=Chriss Miller (1971)', 'Mgr. D. Jaffe (manager)']],
+      ['First row', ['A. Gelfand', 'M. Myrent=Mark Myrant (1970)', 'J. Wilson', 'T. Hoffberg', 'F. Coletto']],
+    ],
+    'Sophomore': [
+      ['Fourth row', ['A. Cirrincione', 'R. Dassinger', 'R. Lain', 'R. Lain', 'B. Mitz', 'J. Welch', 'Coach Fickes=@Dennis Fickes']],
+      ['Third row', ['D. Schmidt', 'P. Clesi', 'A. Holstein', 'E. Turton', 'J. Astrene', 'R. Ferrard']],
+      ['Second row', ['M. Perlow', 'W. Nemanich=Warren Nemanich ()', 'J. Nowicki', 'P. Weiss', 'M. Dayan', 'G. Sisto', 'D. Duebner']],
+      ['First row', ['Z. Ponski', 'B. Burger', 'K. Edwardson', 'J. Wehrmacher', 'L. Goldsmith']],
+    ],
+    'Freshman': [
+      ['Fourth row', ['B. Young', 'D. Yohanna', 'F. Sanchez', 'G. Kwiecinski', 'B. Kopinski', 'Coach Schmitt=@Mel Schmidt']],
+      ['Third row', ['P. Mensinger', 'A. Jackson', 'J. Flannery', 'R. Capodagli=Ron Capodaglia ()', 'G. Amarantos', 'P. Smith']],
+      ['Second row', ['S. Edmonds', 'B. Goldberg', "M. Ocallaghan=M. O'Callaghan ()", 'B. Sakas', 'B. Gibbons', 'B. Blinick']],
+      ['First row', ['M. Heeney', 'G. Paulic', 'B. Pizzolato', 'S. Kropp', 'D. Hoffman']],
     ],
   },
   '1967-68': {
