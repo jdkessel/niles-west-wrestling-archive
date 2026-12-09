@@ -8,15 +8,15 @@ Season,NW Wrestler,Accolade Type,Notes
 1965-66,Mark Yohanna (1967),All-Conference,
 1966-67,John Beutler (1968),All-Conference,
 1966-67,Mark Yohanna (1967),All-Conference,
-1967-68,B Perez (),All-Conference,
-1968-69,Marc Gilbert (),All-Conference,
-1968-69,B Perez (),All-Conference,
-1968-69,G Schneider (),All-Conference,
+1967-68,Bob Perz (1969),All-Conference,
+1968-69,Marc Gilbert (1970),All-Conference,
+1968-69,Bob Perz (1969),All-Conference,
+1968-69,Gregg Schneider (1970),All-Conference,
 1969-70,B Rosen (),All-Conference,
-1969-70,Marc Gilbert (),All-Conference,
-1969-70,P Witt (),All-Conference,
-1969-70,G Schneider (),All-Conference,
-1970-71,P Witt (),All-Conference,
+1969-70,Marc Gilbert (1970),All-Conference,
+1969-70,Pete Witt (1971),All-Conference,
+1969-70,Gregg Schneider (1970),All-Conference,
+1970-71,Pete Witt (1971),All-Conference,
 1970-71,Ray Lain (),All-Conference,
 1971-72,Richard Lain (),All-Conference,
 1971-72,Ray Lain (),All-Conference,
@@ -210,7 +210,7 @@ Season,NW Wrestler,Accolade Type,Notes
 1966-67,Mark Yohanna (1967),MVP,
 1967-68,John Beutler (1968),MVP,
 1968-69,Jeff Kramer (),MVP,
-1969-70,Marc Gilbert (),MVP,
+1969-70,Marc Gilbert (1970),MVP,
 1970-71,Ray Lain (),MVP,
 1971-72,Richard Lain (),MVP,
 1972-73,Ron Capodaglia (),MVP,
@@ -265,7 +265,7 @@ Season,NW Wrestler,Accolade Type,Notes
 1977-78,Bill Porter (1978),State Placer,"3rd, 119 lbs"
 1962-63,Steve Brown (),State Qualifier,HWT
 1966-67,John Beutler (1968),State Qualifier,103 lbs
-1969-70,Marc Gilbert (),State Placer,"4th, 130 lbs"
+1969-70,Marc Gilbert (1970),State Placer,"4th, 130 lbs"
 1973-74,Paul Frazee (1974),State Placer,"2nd, 132 lbs"
 1975-76,Bob Porter (1977),State Placer,"3rd, 98 lbs"
 1975-76,Bill Porter (1978),State Placer,"2nd, 105 lbs"
@@ -392,3 +392,6 @@ Season,NW Wrestler,Accolade Type,Notes
 2001-02,Marty Gould (2005),Alpha Wolf,Varsity · Feb 16
 1964-65,Robert Mueller (1965),Captain,
 1965-66,Barry Gelfand (1966),Captain,
+1966-67,Mark Yohanna (1967),Captain,
+1967-68,John Beutler (1968),Captain,
+1968-69,Bob Perz (1969),Captain,

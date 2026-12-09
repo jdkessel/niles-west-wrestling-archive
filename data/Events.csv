@@ -84,13 +84,13 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1965-12-30-Prospect-Tournament,1965-12-30,1965-66,Boys,Varsity,Tournament,Prospect Holiday Tournament,,Prospect,,65,,2,8,,FALSE
 1966-01-01-District,1966-02-12,1965-66,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
 1967-01-01-Conant,1967-01-01,1966-67,Boys,Varsity,Dual,,Conant,,W,29,15,,,,FALSE
-1967-01-01-Deerfield,1967-01-01,1966-67,Boys,Varsity,Dual,,Deerfield,,L,9,32,,,,FALSE
+1967-01-01-Deerfield,1967-01-01,1966-67,Boys,Varsity,Dual,,Deerfield,,L,9,32,,,,TRUE
 1967-01-01-Elk-Grove,1967-01-01,1966-67,Boys,Varsity,Dual,,Elk Grove,,W,25,16,,,,FALSE
-1967-01-01-Glenbrook-North,1967-01-01,1966-67,Boys,Varsity,Dual,,Glenbrook North,,W,23,21,,,,FALSE
-1967-01-01-Glenbrook-South,1967-01-01,1966-67,Boys,Varsity,Dual,,Glenbrook South,,W,30,16,,,,FALSE
+1967-01-01-Glenbrook-North,1967-01-01,1966-67,Boys,Varsity,Dual,,Glenbrook North,,W,23,21,,,,TRUE
+1967-01-01-Glenbrook-South,1967-01-01,1966-67,Boys,Varsity,Dual,,Glenbrook South,,W,30,16,,,,TRUE
 1967-01-01-Lake-Forest,1967-01-01,1966-67,Boys,Varsity,Dual,,Lake Forest,,W,22,21,,,,FALSE
-1967-01-01-Maine-South,1967-01-01,1966-67,Boys,Varsity,Dual,,Maine South,,L,10,30,,,,FALSE
-1967-01-01-Niles-North,1967-01-01,1966-67,Boys,Varsity,Dual,,Niles North,,L,18,20,,,,FALSE
+1967-01-01-Maine-South,1967-01-01,1966-67,Boys,Varsity,Dual,,Maine South,,L,10,30,,,,TRUE
+1967-01-01-Niles-North,1967-01-01,1966-67,Boys,Varsity,Dual,,Niles North,,L,18,20,,,,TRUE
 1967-01-01-Stevenson,1967-01-01,1966-67,Boys,Varsity,Dual,,Stevenson,,W,49,3,,,,FALSE
 1967-01-01-Wheeling,1967-01-01,1966-67,Boys,Varsity,Dual,,Wheeling,,W,27,13,,,,FALSE
 1967-01-01-District,1967-02-12,1966-67,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
@@ -98,28 +98,28 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1967-02-25-State,1967-02-25,1966-67,Boys,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,,,,,,FALSE
 1967-12-01-Highland-Park,1967-12-01,1967-68,Boys,Varsity,Dual,,Highland Park,Niles West,W,27,15,,,,FALSE
 1967-12-02-Wheeling,1967-12-02,1967-68,Boys,Varsity,Dual,,Wheeling,Wheeling,W,30,11,,,,FALSE
-1967-12-15-Glenbrook-South,1967-12-15,1967-68,Boys,Varsity,Dual,,Glenbrook South,Niles West,W,22,20,,,,FALSE
-1968-01-06-New-Trier-West,1968-01-06,1967-68,Boys,Varsity,Dual,,New Trier West,New Trier West,W,34,11,,,,FALSE
-1968-01-13-Maine-South,1968-01-13,1967-68,Boys,Varsity,Dual,,Maine South,Niles West,L,17,25,,,,FALSE
-1968-01-19-Niles-North,1968-01-19,1967-68,Boys,Varsity,Dual,,Niles North,Niles North,L,17,22,,,,FALSE
-1968-01-26-Deerfield,1968-01-26,1967-68,Boys,Varsity,Dual,,Deerfield,Deerfield,L,8,33,,,,FALSE
-1968-02-02-Glenbrook-North,1968-02-02,1967-68,Boys,Varsity,Dual,,Glenbrook North,Niles West,W,27,16,,,,FALSE
+1967-12-15-Glenbrook-South,1967-12-15,1967-68,Boys,Varsity,Dual,,Glenbrook South,Niles West,W,22,20,,,,TRUE
+1968-01-06-New-Trier-West,1968-01-06,1967-68,Boys,Varsity,Dual,,New Trier West,New Trier West,W,34,11,,,,TRUE
+1968-01-13-Maine-South,1968-01-13,1967-68,Boys,Varsity,Dual,,Maine South,Niles West,L,17,25,,,,TRUE
+1968-01-19-Niles-North,1968-01-19,1967-68,Boys,Varsity,Dual,,Niles North,Niles North,L,17,22,,,,TRUE
+1968-01-26-Deerfield,1968-01-26,1967-68,Boys,Varsity,Dual,,Deerfield,Deerfield,L,8,33,,,,TRUE
+1968-02-02-Glenbrook-North,1968-02-02,1967-68,Boys,Varsity,Dual,,Glenbrook North,Niles West,W,27,16,,,,TRUE
 1968-02-03-Lake-Forest,1968-02-03,1967-68,Boys,Varsity,Dual,,Lake Forest,Lake Forest,W,27,24,,,,FALSE
 1968-02-09-Arlington,1968-02-09,1967-68,Boys,Varsity,Dual,,Arlington,Niles West,L,18,23,,,,FALSE
-1968-02-10-Maine-West,1968-02-10,1967-68,Boys,Varsity,Dual,,Maine West,Niles West,L,20,22,,,,FALSE
+1968-02-10-Maine-West,1968-02-10,1967-68,Boys,Varsity,Dual,,Maine West,Niles West,L,20,22,,,,TRUE
 1967-12-22-Prospect-Holiday-Tournament,1967-12-22,1967-68,Boys,Varsity,Tournament,Prospect Holiday Tournament,,Prospect,,39,,7,8,,FALSE
 1968-01-01-District,1968-02-15,1967-68,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
 1968-12-06-Highland-Park,1968-12-06,1968-69,Boys,Varsity,Dual,,Highland Park,Highland Park,L,18,28,,,,FALSE
 1968-12-13-Maine-East,1968-12-13,1968-69,Boys,Varsity,Dual,,Maine East,Niles West,L,19,24,,,,FALSE
-1968-12-14-Glenbrook-North,1968-12-14,1968-69,Boys,Varsity,Dual,,Glenbrook North,Glenbrook North,W,28,22,,,,FALSE
-1968-12-19-Glenbrook-South,1968-12-19,1968-69,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,W,25,23,,,,FALSE
-1969-01-10-New-Trier-West,1969-01-10,1968-69,Boys,Varsity,Dual,,New Trier West,Niles West,W,42,5,,,,FALSE
-1969-01-17-Maine-South,1969-01-17,1968-69,Boys,Varsity,Dual,,Maine South,Maine South,L,18,20,,,,FALSE
-1969-01-24-Niles-North,1969-01-24,1968-69,Boys,Varsity,Dual,,Niles North,Niles West,L,17,24,,,,FALSE
+1968-12-14-Glenbrook-North,1968-12-14,1968-69,Boys,Varsity,Dual,,Glenbrook North,Glenbrook North,W,28,22,,,,TRUE
+1968-12-19-Glenbrook-South,1968-12-19,1968-69,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,W,25,23,,,,TRUE
+1969-01-10-New-Trier-West,1969-01-10,1968-69,Boys,Varsity,Dual,,New Trier West,Niles West,W,42,5,,,,TRUE
+1969-01-17-Maine-South,1969-01-17,1968-69,Boys,Varsity,Dual,,Maine South,Maine South,L,18,20,,,,TRUE
+1969-01-24-Niles-North,1969-01-24,1968-69,Boys,Varsity,Dual,,Niles North,Niles West,L,17,24,,,,TRUE
 1969-01-25-Arlington,1969-01-25,1968-69,Boys,Varsity,Dual,,Arlington,Arlington,L,12,28,,,,FALSE
-1969-01-31-Deerfield,1969-01-31,1968-69,Boys,Varsity,Dual,,Deerfield,Deerfield,L,18,24,,,,FALSE
+1969-01-31-Deerfield,1969-01-31,1968-69,Boys,Varsity,Dual,,Deerfield,Deerfield,L,18,24,,,,TRUE
 1969-02-01-Lake-Forest,1969-02-01,1968-69,Boys,Varsity,Dual,,Lake Forest,Niles West,W,30,14,,,,FALSE
-1969-02-08-Maine-West,1969-02-08,1968-69,Boys,Varsity,Dual,,Maine West,Maine West,L,10,32,,,,FALSE
+1969-02-08-Maine-West,1969-02-08,1968-69,Boys,Varsity,Dual,,Maine West,Maine West,L,10,32,,,,TRUE
 1969-01-01-District,1969-02-15,1968-69,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
 1969-12-05-Highland-Park,1969-12-05,1969-70,Boys,Varsity,Dual,,Highland Park,Highland Park,W,21,17,,,,FALSE
 1969-12-12-Glenbrook-South,1969-12-12,1969-70,Boys,Varsity,Dual,,Glenbrook South,Niles West,W,24,20,,,,FALSE
@@ -1209,4 +1209,97 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1966-02-05-Freshman-Maine-South,1966-02-05,1965-66,Boys,Freshman,Dual,,Maine South,,L,16,30,,,,TRUE
 1966-01-21-Freshman-Glenbrook-South,1966-01-21,1965-66,Boys,Freshman,Dual,,Glenbrook South,,W,33,13,,,,TRUE
 1966-01-15-Freshman-Glenbrook-North,1966-01-15,1965-66,Boys,Freshman,Dual,,Glenbrook North,,W,35,23,,,,TRUE
+1968-01-01-Sectional,1968-02-22,1967-68,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
+1967-01-01-Prospect-Holiday-Tournament,1967-01-01,1966-67,Boys,Varsity,Tournament,Prospect Holiday Tournament,,Prospect,,,,2,,,FALSE
+1967-01-01-Niles-North-Quad,1967-01-01,1966-67,Boys,Varsity,Tournament,Niles North Quadrangular,,Niles North,,,,1,4,,FALSE
+1967-01-01-West-Leyden-Quad,1967-01-01,1966-67,Boys,Varsity,Tournament,West Leyden Quadrangular,,West Leyden,,,,4,4,,FALSE
+1969-01-01-Prospect-Holiday-Tournament,1969-01-01,1968-69,Boys,Varsity,Tournament,Prospect Holiday Tournament,,Prospect,,,,2,8,,FALSE
+1967-01-01-Sophomore-Niles-North-Quad,1967-01-01,1966-67,Boys,Sophomore,Tournament,Niles North Quadrangular (Sophomore),,Niles North,,,,2,4,,FALSE
+1967-01-01-Freshman-West-Leyden-Quad,1967-01-01,1966-67,Boys,Freshman,Tournament,West Leyden Quadrangular (Freshman),,West Leyden,,,,3,4,,FALSE
+1968-01-01-Freshman-West-Leyden-Quad,1968-01-01,1967-68,Boys,Freshman,Tournament,West Leyden Quadrangular (Freshman),,West Leyden,,,,2,4,,FALSE
+1963-01-01-JV-Wheaton,1963-01-01,1962-63,Boys,JV,Dual,,Wheaton,,W,33,16,,,,FALSE
+1963-01-01-JV-Glenbard-East,1963-01-01,1962-63,Boys,JV,Dual,,Glenbard East,,W,27,19,,,,FALSE
+1963-01-01-JV-New-Trier,1963-01-01,1962-63,Boys,JV,Dual,,New Trier,,T,24,24,,,,FALSE
+1962-12-14-JV-Prospect,1962-12-14,1962-63,Boys,JV,Dual,,Prospect,,T,24,24,,,,FALSE
+1963-01-01-JV-Proviso-West,1963-01-01,1962-63,Boys,JV,Dual,,Proviso West,,W,31,11,,,,FALSE
+1963-01-01-JV-East-Leyden,1963-01-01,1962-63,Boys,JV,Dual,,East Leyden,,L,16,28,,,,FALSE
+1963-01-01-JV-Deerfield,1963-01-01,1962-63,Boys,JV,Dual,,Deerfield,,L,8,32,,,,FALSE
+1963-01-01-JV-Maine-West,1963-01-01,1962-63,Boys,JV,Dual,,Maine West,,L,17,31,,,,FALSE
+1963-01-01-JV-Morton-West,1963-01-01,1962-63,Boys,JV,Dual,,Morton West,,W,31,17,,,,FALSE
+1963-01-01-JV-West-Leyden,1963-01-01,1962-63,Boys,JV,Dual,,West Leyden,,L,12,24,,,,FALSE
+1963-01-01-Sophomore-Niles-East,1963-01-01,1962-63,Boys,Sophomore,Dual,,Niles East,,L,20,31,,,,FALSE
+1962-12-14-Sophomore-Prospect,1962-12-14,1962-63,Boys,Sophomore,Dual,,Prospect,,L,24,28,,,,FALSE
+1963-01-01-Sophomore-Evanston,1963-01-01,1962-63,Boys,Sophomore,Dual,,Evanston,,L,5,43,,,,FALSE
+1963-01-01-Sophomore-Proviso-West,1963-01-01,1962-63,Boys,Sophomore,Dual,,Proviso West,,W,44,5,,,,FALSE
+1963-01-01-Sophomore-East-Leyden,1963-01-01,1962-63,Boys,Sophomore,Dual,,East Leyden,,L,21,23,,,,FALSE
+1963-01-01-Sophomore-Willowbrook,1963-01-01,1962-63,Boys,Sophomore,Dual,,Willowbrook,,L,19,28,,,,FALSE
+1963-01-01-Sophomore-Deerfield,1963-01-01,1962-63,Boys,Sophomore,Dual,,Deerfield,,W,28,23,,,,FALSE
+1963-01-01-Sophomore-Palatine,1963-01-01,1962-63,Boys,Sophomore,Dual,,Palatine,,L,16,29,,,,FALSE
+1963-01-01-Sophomore-Morton-West,1963-01-01,1962-63,Boys,Sophomore,Dual,,Morton West,,W,28,18,,,,FALSE
+1963-01-01-Sophomore-Riverside-Brookfield,1963-01-01,1962-63,Boys,Sophomore,Dual,,Riverside-Brookfield,,W,29,15,,,,FALSE
+1963-01-01-Sophomore-West-Leyden,1963-01-01,1962-63,Boys,Sophomore,Dual,,West Leyden,,L,19,21,,,,FALSE
+1963-01-01-Sophomore-North-Chicago,1963-01-01,1962-63,Boys,Sophomore,Dual,,North Chicago,,W,28,13,,,,FALSE
+1963-01-01-Sophomore-Glenbrook-North,1963-01-01,1962-63,Boys,Sophomore,Dual,,Glenbrook North,,W,41,9,,,,FALSE
+1963-01-01-Sophomore-Glenbrook-South,1963-01-01,1962-63,Boys,Sophomore,Dual,,Glenbrook South,,L,17,25,,,,FALSE
+1963-01-01-Sophomore-Evergreen-Park,1963-01-01,1962-63,Boys,Sophomore,Dual,,Evergreen Park,,L,21,24,,,,FALSE
+1963-01-01-Sophomore-Wheaton,1963-01-01,1962-63,Boys,Sophomore,Dual,,Wheaton,,L,6,42,,,,FALSE
+1967-01-01-JV-Highland-Park,1967-01-01,1966-67,Boys,JV,Dual,,Highland Park,,L,19,35,,,,FALSE
+1967-01-01-JV-Wheeling,1967-01-01,1966-67,Boys,JV,Dual,,Wheeling,,L,8,42,,,,FALSE
+1967-01-01-JV-Glenbrook-North,1967-01-01,1966-67,Boys,JV,Dual,,Glenbrook North,,W,30,20,,,,TRUE
+1967-01-01-JV-Conant,1967-01-01,1966-67,Boys,JV,Dual,,Conant,,W,36,18,,,,FALSE
+1967-01-01-JV-Niles-North,1967-01-01,1966-67,Boys,JV,Dual,,Niles North,,L,16,34,,,,TRUE
+1967-01-01-JV-Deerfield,1967-01-01,1966-67,Boys,JV,Dual,,Deerfield,,L,0,54,,,,TRUE
+1967-01-01-JV-Glenbrook-South,1967-01-01,1966-67,Boys,JV,Dual,,Glenbrook South,,W,28,20,,,,TRUE
+1967-01-01-JV-Maine-South,1967-01-01,1966-67,Boys,JV,Dual,,Maine South,,L,5,41,,,,TRUE
+1967-01-01-Sophomore-Highland-Park,1967-01-01,1966-67,Boys,Sophomore,Dual,,Highland Park,,L,6,39,,,,FALSE
+1967-01-01-Sophomore-Wheeling,1967-01-01,1966-67,Boys,Sophomore,Dual,,Wheeling,,W,26,19,,,,FALSE
+1967-01-01-Sophomore-New-Trier-West,1967-01-01,1966-67,Boys,Sophomore,Dual,,New Trier West,,L,24,28,,,,FALSE
+1967-01-01-Sophomore-Lake-Forest,1967-01-01,1966-67,Boys,Sophomore,Dual,,Lake Forest,,L,16,36,,,,FALSE
+1967-01-01-Sophomore-Glenbrook-North,1967-01-01,1966-67,Boys,Sophomore,Dual,,Glenbrook North,,W,26,16,,,,TRUE
+1967-01-01-Sophomore-Conant,1967-01-01,1966-67,Boys,Sophomore,Dual,,Conant,,L,19,26,,,,FALSE
+1967-01-01-Sophomore-Niles-North,1967-01-01,1966-67,Boys,Sophomore,Dual,,Niles North,,L,5,38,,,,TRUE
+1967-01-01-Sophomore-Maine-South,1967-01-01,1966-67,Boys,Sophomore,Dual,,Maine South,,L,15,27,,,,TRUE
+1967-01-01-Sophomore-Deerfield,1967-01-01,1966-67,Boys,Sophomore,Dual,,Deerfield,,L,18,28,,,,TRUE
+1967-01-01-Sophomore-Stevenson,1967-01-01,1966-67,Boys,Sophomore,Dual,,Stevenson,,W,58,0,,,,FALSE
+1967-01-01-Freshman-Wheeling,1967-01-01,1966-67,Boys,Freshman,Dual,,Wheeling,,W,31,23,,,,FALSE
+1967-01-01-Freshman-New-Trier-West,1967-01-01,1966-67,Boys,Freshman,Dual,,New Trier West,,W,48,6,,,,FALSE
+1967-01-01-Freshman-Lake-Forest,1967-01-01,1966-67,Boys,Freshman,Dual,,Lake Forest,,W,37,9,,,,FALSE
+1967-01-01-Freshman-Glenbrook-North,1967-01-01,1966-67,Boys,Freshman,Dual,,Glenbrook North,,W,29,19,,,,TRUE
+1967-01-01-Freshman-Conant,1967-01-01,1966-67,Boys,Freshman,Dual,,Conant,,W,26,18,,,,FALSE
+1967-01-01-Freshman-Niles-North,1967-01-01,1966-67,Boys,Freshman,Dual,,Niles North,,L,5,38,,,,TRUE
+1967-01-01-Freshman-Maine-South,1967-01-01,1966-67,Boys,Freshman,Dual,,Maine South,,W,30,14,,,,TRUE
+1967-01-01-Freshman-Deerfield,1967-01-01,1966-67,Boys,Freshman,Dual,,Deerfield,,W,23,22,,,,TRUE
+1967-01-01-Freshman-Glenbrook-South,1967-01-01,1966-67,Boys,Freshman,Dual,,Glenbrook South,,W,33,20,,,,TRUE
+1967-12-01-JV-Highland-Park,1967-12-01,1967-68,Boys,JV,Dual,,Highland Park,,L,17,29,,,,FALSE
+1967-12-02-JV-Wheeling,1967-12-02,1967-68,Boys,JV,Dual,,Wheeling,,L,23,30,,,,FALSE
+1967-12-15-JV-Glenbrook-South,1967-12-15,1967-68,Boys,JV,Dual,,Glenbrook South,,W,24,19,,,,TRUE
+1968-01-06-JV-New-Trier-West,1968-01-06,1967-68,Boys,JV,Dual,,New Trier West,,W,39,11,,,,TRUE
+1968-01-13-JV-Maine-South,1968-01-13,1967-68,Boys,JV,Dual,,Maine South,,W,36,13,,,,TRUE
+1968-01-19-JV-Niles-North,1968-01-19,1967-68,Boys,JV,Dual,,Niles North,,W,36,14,,,,TRUE
+1968-01-26-JV-Deerfield,1968-01-26,1967-68,Boys,JV,Dual,,Deerfield,,L,6,34,,,,TRUE
+1968-02-02-JV-Glenbrook-North,1968-02-02,1967-68,Boys,JV,Dual,,Glenbrook North,,W,42,5,,,,TRUE
+1968-02-03-JV-Lake-Forest,1968-02-03,1967-68,Boys,JV,Dual,,Lake Forest,,W,49,3,,,,FALSE
+1968-02-09-JV-Arlington,1968-02-09,1967-68,Boys,JV,Dual,,Arlington,,W,21,19,,,,FALSE
+1968-02-10-JV-Maine-West,1968-02-10,1967-68,Boys,JV,Dual,,Maine West,,W,24,21,,,,TRUE
+1967-12-01-Sophomore-Highland-Park,1967-12-01,1967-68,Boys,Sophomore,Dual,,Highland Park,,L,16,24,,,,FALSE
+1967-12-02-Sophomore-Wheeling,1967-12-02,1967-68,Boys,Sophomore,Dual,,Wheeling,,W,41,15,,,,FALSE
+1967-12-15-Sophomore-Glenbrook-South,1967-12-15,1967-68,Boys,Sophomore,Dual,,Glenbrook South,,L,16,33,,,,TRUE
+1968-01-06-Sophomore-New-Trier-West,1968-01-06,1967-68,Boys,Sophomore,Dual,,New Trier West,,W,31,11,,,,TRUE
+1968-01-13-Sophomore-Maine-South,1968-01-13,1967-68,Boys,Sophomore,Dual,,Maine South,,L,19,28,,,,TRUE
+1968-01-19-Sophomore-Niles-North,1968-01-19,1967-68,Boys,Sophomore,Dual,,Niles North,,W,24,18,,,,TRUE
+1968-01-26-Sophomore-Deerfield,1968-01-26,1967-68,Boys,Sophomore,Dual,,Deerfield,,W,32,6,,,,TRUE
+1968-02-02-Sophomore-Glenbrook-North,1968-02-02,1967-68,Boys,Sophomore,Dual,,Glenbrook North,,W,33,9,,,,TRUE
+1968-02-03-Sophomore-Lake-Forest,1968-02-03,1967-68,Boys,Sophomore,Dual,,Lake Forest,,W,36,6,,,,FALSE
+1968-02-09-Sophomore-Arlington,1968-02-09,1967-68,Boys,Sophomore,Dual,,Arlington,,L,19,25,,,,FALSE
+1968-02-10-Sophomore-Maine-West,1968-02-10,1967-68,Boys,Sophomore,Dual,,Maine West,,L,17,23,,,,TRUE
+1967-12-01-Freshman-Highland-Park,1967-12-01,1967-68,Boys,Freshman,Dual,,Highland Park,,L,26,28,,,,FALSE
+1967-12-02-Freshman-Wheeling,1967-12-02,1967-68,Boys,Freshman,Dual,,Wheeling,,W,33,20,,,,FALSE
+1967-12-15-Freshman-Glenbrook-South,1967-12-15,1967-68,Boys,Freshman,Dual,,Glenbrook South,,W,28,23,,,,TRUE
+1968-01-06-Freshman-New-Trier-West,1968-01-06,1967-68,Boys,Freshman,Dual,,New Trier West,,W,36,12,,,,TRUE
+1968-01-13-Freshman-Maine-South,1968-01-13,1967-68,Boys,Freshman,Dual,,Maine South,,L,18,32,,,,TRUE
+1968-01-19-Freshman-Niles-North,1968-01-19,1967-68,Boys,Freshman,Dual,,Niles North,,T,22,22,,,,TRUE
+1968-01-26-Freshman-Deerfield,1968-01-26,1967-68,Boys,Freshman,Dual,,Deerfield,,L,14,32,,,,TRUE
+1968-02-03-Freshman-Lake-Forest,1968-02-03,1967-68,Boys,Freshman,Dual,,Lake Forest,,L,23,29,,,,FALSE
+1968-02-09-Freshman-Arlington,1968-02-09,1967-68,Boys,Freshman,Dual,,Arlington,,L,21,23,,,,FALSE
+1968-02-10-Freshman-Maine-West,1968-02-10,1967-68,Boys,Freshman,Dual,,Maine West,,L,19,27,,,,TRUE
 2026-01-23-CSL-Conference-Tournament-Girls,2026-01-23,2025-26,Girls,Varsity,Tournament,CSL Conference Tournament,,Skokie (Niles North),,88,,8,12,,FALSE
