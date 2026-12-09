@@ -60,10 +60,10 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1964-01-01-District,1964-02-15,1963-64,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
 1964-12-04-Evanston,1964-12-04,1964-65,Boys,Varsity,Dual,,Evanston,Evanston,L,9,29,,,,FALSE
 1964-12-11-Palatine,1964-12-11,1964-65,Boys,Varsity,Dual,,Palatine,Niles West,W,20,18,,,,FALSE
-1964-12-12-North-Chicago,1964-12-12,1964-65,Boys,Varsity,Dual,,North Chicago,North Chicago,W,29,14,,,,FALSE
-1964-12-17-Proviso-West,1964-12-17,1964-65,Boys,Varsity,Dual,,Proviso West,Proviso West,W,31,9,,,,FALSE
+1964-12-12-North-Chicago,1964-12-12,1964-65,Boys,Varsity,Dual,,North Chicago,North Chicago,L,14,29,,,,FALSE
+1964-12-17-Proviso-West,1964-12-17,1964-65,Boys,Varsity,Dual,,Proviso West,Proviso West,L,9,31,,,,FALSE
 1965-01-08-West-Leyden,1965-01-08,1964-65,Boys,Varsity,Dual,,West Leyden,Niles West,L,12,29,,,,FALSE
-1965-01-09-Glenbrook-South,1965-01-09,1964-65,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,W,23,16,,,,FALSE
+1965-01-09-Glenbrook-South,1965-01-09,1964-65,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,L,16,23,,,,FALSE
 1965-01-16-Willowbrook,1965-01-16,1964-65,Boys,Varsity,Dual,,Willowbrook,Niles West,L,12,26,,,,FALSE
 1965-01-22-Morton-West,1965-01-22,1964-65,Boys,Varsity,Dual,,Morton West,Morton West,W,24,19,,,,FALSE
 1965-01-29-Maine-South,1965-01-29,1964-65,Boys,Varsity,Dual,,Maine South,Niles West,W,20,18,,,,FALSE
@@ -76,11 +76,11 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1965-12-17-Conant,1965-12-17,1965-66,Boys,Varsity,Dual,,Conant,Niles West,W,30,11,,,,FALSE
 1965-12-18-Morton-West,1965-12-18,1965-66,Boys,Varsity,Dual,,Morton West,Morton West,W,30,15,,,,FALSE
 1966-01-07-Prospect,1966-01-07,1965-66,Boys,Varsity,Dual,,Prospect,Niles West,L,18,23,,,,FALSE
-1966-01-14-Deerfield,1966-01-14,1965-66,Boys,Varsity,Dual,,Deerfield,Deerfield,L,20,21,,,,FALSE
-1966-01-15-Glenbrook-North,1966-01-15,1965-66,Boys,Varsity,Dual,,Glenbrook North,Niles West,L,19,24,,,,FALSE
-1966-01-21-Glenbrook-South,1966-01-21,1965-66,Boys,Varsity,Dual,,Glenbrook South,Niles West,W,22,19,,,,FALSE
-1966-01-28-Niles-North,1966-01-28,1965-66,Boys,Varsity,Dual,,Niles North,Niles North,L,18,20,,,,FALSE
-1966-02-05-Maine-South,1966-02-05,1965-66,Boys,Varsity,Dual,,Maine South,Niles West,W,33,10,,,,FALSE
+1966-01-14-Deerfield,1966-01-14,1965-66,Boys,Varsity,Dual,,Deerfield,Deerfield,L,20,21,,,,TRUE
+1966-01-15-Glenbrook-North,1966-01-15,1965-66,Boys,Varsity,Dual,,Glenbrook North,Niles West,L,19,24,,,,TRUE
+1966-01-21-Glenbrook-South,1966-01-21,1965-66,Boys,Varsity,Dual,,Glenbrook South,Niles West,W,22,19,,,,TRUE
+1966-01-28-Niles-North,1966-01-28,1965-66,Boys,Varsity,Dual,,Niles North,Niles North,L,18,20,,,,TRUE
+1966-02-05-Maine-South,1966-02-05,1965-66,Boys,Varsity,Dual,,Maine South,Niles West,W,33,10,,,,TRUE
 1965-12-30-Prospect-Tournament,1965-12-30,1965-66,Boys,Varsity,Tournament,Prospect Holiday Tournament,,Prospect,,65,,2,8,,FALSE
 1966-01-01-District,1966-02-12,1965-66,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
 1967-01-01-Conant,1967-01-01,1966-67,Boys,Varsity,Dual,,Conant,,W,29,15,,,,FALSE
@@ -1151,4 +1151,62 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1964-01-01-Freshman-West-Leyden,1964-01-17,1963-64,Boys,Freshman,Dual,,West Leyden,,L,21,22,,,,FALSE
 1964-01-01-Freshman-Glenbrook-South,1964-01-09,1963-64,Boys,Freshman,Dual,,Glenbrook South,,W,26,22,,,,FALSE
 1964-01-01-Freshman-Maine-West,1964-01-07,1963-64,Boys,Freshman,Dual,,Maine West,,L,19,28,,,,FALSE
+1966-01-01-Sectional,1966-02-19,1965-66,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Evanston,,,,,,,FALSE
+1964-12-04-JV-Evanston,1964-12-04,1964-65,Boys,JV,Dual,,Evanston,,L,13,32,,,,FALSE
+1964-12-11-JV-Palatine,1964-12-11,1964-65,Boys,JV,Dual,,Palatine,,L,19,27,,,,FALSE
+1964-12-12-JV-North-Chicago,1964-12-12,1964-65,Boys,JV,Dual,,North Chicago,,L,16,36,,,,FALSE
+1964-12-17-JV-Proviso-West,1964-12-17,1964-65,Boys,JV,Dual,,Proviso West,,L,9,35,,,,FALSE
+1965-01-08-JV-West-Leyden,1965-01-08,1964-65,Boys,JV,Dual,,West Leyden,,L,11,39,,,,FALSE
+1965-01-09-JV-Glenbrook-South,1965-01-09,1964-65,Boys,JV,Dual,,Glenbrook South,,L,21,31,,,,FALSE
+1965-01-22-JV-Morton-West,1965-01-22,1964-65,Boys,JV,Dual,,Morton West,,L,17,31,,,,FALSE
+1965-01-29-JV-Maine-South,1965-01-29,1964-65,Boys,JV,Dual,,Maine South,,L,11,40,,,,FALSE
+1965-02-05-JV-East-Leyden,1965-02-05,1964-65,Boys,JV,Dual,,East Leyden,,L,13,41,,,,FALSE
+1965-02-06-JV-Glenbrook-North,1965-02-06,1964-65,Boys,JV,Dual,,Glenbrook North,,W,28,21,,,,FALSE
+1964-12-11-Sophomore-Palatine,1964-12-11,1964-65,Boys,Sophomore,Dual,,Palatine,,L,5,44,,,,FALSE
+1964-12-17-Sophomore-Proviso-West,1964-12-17,1964-65,Boys,Sophomore,Dual,,Proviso West,,L,0,52,,,,FALSE
+1965-01-08-Sophomore-West-Leyden,1965-01-08,1964-65,Boys,Sophomore,Dual,,West Leyden,,L,6,46,,,,FALSE
+1965-01-16-Sophomore-Willowbrook,1965-01-16,1964-65,Boys,Sophomore,Dual,,Willowbrook,,L,6,42,,,,FALSE
+1965-01-22-Sophomore-Morton-West,1965-01-22,1964-65,Boys,Sophomore,Dual,,Morton West,,L,5,49,,,,FALSE
+1965-01-29-Sophomore-Maine-South,1965-01-29,1964-65,Boys,Sophomore,Dual,,Maine South,,L,7,47,,,,FALSE
+1965-02-05-Sophomore-East-Leyden,1965-02-05,1964-65,Boys,Sophomore,Dual,,East Leyden,,L,5,53,,,,FALSE
+1964-12-04-Freshman-Evanston,1964-12-04,1964-65,Boys,Freshman,Dual,,Evanston,,L,17,33,,,,FALSE
+1964-12-11-Freshman-Palatine,1964-12-11,1964-65,Boys,Freshman,Dual,,Palatine,,W,27,21,,,,FALSE
+1964-12-17-Freshman-Proviso-West,1964-12-17,1964-65,Boys,Freshman,Dual,,Proviso West,,W,45,12,,,,FALSE
+1965-01-08-Freshman-West-Leyden,1965-01-08,1964-65,Boys,Freshman,Dual,,West Leyden,,L,6,49,,,,FALSE
+1965-01-16-Freshman-Willowbrook,1965-01-16,1964-65,Boys,Freshman,Dual,,Willowbrook,,L,9,37,,,,FALSE
+1965-01-22-Freshman-Morton-West,1965-01-22,1964-65,Boys,Freshman,Dual,,Morton West,,L,19,36,,,,FALSE
+1965-01-29-Freshman-Maine-South,1965-01-29,1964-65,Boys,Freshman,Dual,,Maine South,,W,26,21,,,,FALSE
+1965-02-05-Freshman-East-Leyden,1965-02-05,1964-65,Boys,Freshman,Dual,,East Leyden,,L,21,25,,,,FALSE
+1965-12-03-JV-Palatine,1965-12-03,1965-66,Boys,JV,Dual,,Palatine,,L,12,36,,,,FALSE
+1965-12-04-JV-Evanston,1965-12-04,1965-66,Boys,JV,Dual,,Evanston,,L,8,40,,,,FALSE
+1965-12-10-JV-Wheeling,1965-12-10,1965-66,Boys,JV,Dual,,Wheeling,,L,8,40,,,,FALSE
+1965-12-17-JV-Conant,1965-12-17,1965-66,Boys,JV,Dual,,Conant,,L,21,26,,,,FALSE
+1965-12-18-JV-Morton-West,1965-12-18,1965-66,Boys,JV,Dual,,Morton West,,L,13,41,,,,FALSE
+1966-01-07-JV-Prospect,1966-01-07,1965-66,Boys,JV,Dual,,Prospect,,W,28,21,,,,FALSE
+1966-01-14-JV-Deerfield,1966-01-14,1965-66,Boys,JV,Dual,,Deerfield,,L,10,48,,,,TRUE
+1966-01-21-JV-Glenbrook-South,1966-01-21,1965-66,Boys,JV,Dual,,Glenbrook South,,L,19,31,,,,TRUE
+1966-01-28-JV-Niles-North,1966-01-28,1965-66,Boys,JV,Dual,,Niles North,,L,13,36,,,,TRUE
+1966-02-05-JV-Maine-South,1966-02-05,1965-66,Boys,JV,Dual,,Maine South,,L,16,37,,,,TRUE
+1965-12-04-Sophomore-Evanston,1965-12-04,1965-66,Boys,Sophomore,Dual,,Evanston,,L,18,30,,,,FALSE
+1965-12-10-Sophomore-Wheeling,1965-12-10,1965-66,Boys,Sophomore,Dual,,Wheeling,,L,18,26,,,,FALSE
+1965-12-17-Sophomore-Conant,1965-12-17,1965-66,Boys,Sophomore,Dual,,Conant,,L,18,32,,,,FALSE
+1966-01-01-Sophomore-Forest-View,1966-01-01,1965-66,Boys,Sophomore,Dual,,Forest View,,L,17,36,,,,FALSE
+1965-12-18-Sophomore-Morton-West,1965-12-18,1965-66,Boys,Sophomore,Dual,,Morton West,,L,13,41,,,,FALSE
+1966-01-01-Sophomore-New-Trier-West,1966-01-01,1965-66,Boys,Sophomore,Dual,,New Trier West,,W,28,21,,,,TRUE
+1966-01-28-Sophomore-Niles-North,1966-01-28,1965-66,Boys,Sophomore,Dual,,Niles North,,W,29,16,,,,TRUE
+1966-01-14-Sophomore-Deerfield,1966-01-14,1965-66,Boys,Sophomore,Dual,,Deerfield,,L,6,40,,,,TRUE
+1966-02-05-Sophomore-Maine-South,1966-02-05,1965-66,Boys,Sophomore,Dual,,Maine South,,L,17,27,,,,TRUE
+1966-01-21-Sophomore-Glenbrook-South,1966-01-21,1965-66,Boys,Sophomore,Dual,,Glenbrook South,,L,17,34,,,,TRUE
+1966-01-15-Sophomore-Glenbrook-North,1966-01-15,1965-66,Boys,Sophomore,Dual,,Glenbrook North,,W,37,13,,,,TRUE
+1965-12-10-Freshman-Wheeling,1965-12-10,1965-66,Boys,Freshman,Dual,,Wheeling,,L,18,30,,,,FALSE
+1965-12-04-Freshman-Evanston,1965-12-04,1965-66,Boys,Freshman,Dual,,Evanston,,L,20,30,,,,FALSE
+1965-12-17-Freshman-Conant,1965-12-17,1965-66,Boys,Freshman,Dual,,Conant,,T,28,28,,,,FALSE
+1966-01-01-Freshman-Forest-View,1966-01-01,1965-66,Boys,Freshman,Dual,,Forest View,,W,26,22,,,,FALSE
+1965-12-18-Freshman-Morton-West,1965-12-18,1965-66,Boys,Freshman,Dual,,Morton West,,L,24,26,,,,FALSE
+1966-01-01-Freshman-New-Trier-West,1966-01-01,1965-66,Boys,Freshman,Dual,,New Trier West,,W,43,13,,,,FALSE
+1966-01-28-Freshman-Niles-North,1966-01-28,1965-66,Boys,Freshman,Dual,,Niles North,,W,30,18,,,,TRUE
+1966-01-14-Freshman-Deerfield,1966-01-14,1965-66,Boys,Freshman,Dual,,Deerfield,,L,14,32,,,,TRUE
+1966-02-05-Freshman-Maine-South,1966-02-05,1965-66,Boys,Freshman,Dual,,Maine South,,L,16,30,,,,TRUE
+1966-01-21-Freshman-Glenbrook-South,1966-01-21,1965-66,Boys,Freshman,Dual,,Glenbrook South,,W,33,13,,,,TRUE
+1966-01-15-Freshman-Glenbrook-North,1966-01-15,1965-66,Boys,Freshman,Dual,,Glenbrook North,,W,35,23,,,,TRUE
 2026-01-23-CSL-Conference-Tournament-Girls,2026-01-23,2025-26,Girls,Varsity,Tournament,CSL Conference Tournament,,Skokie (Niles North),,88,,8,12,,FALSE

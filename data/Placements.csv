@@ -7,12 +7,12 @@ Event ID,Wrestler,Weight,Place,Access ID
 1963-02-16-District,Ray Hendrickson (),120,2,262
 1963-02-16-District,Russ Lain (1964),,2,261
 1963-02-23-Sectional,Steve Brown (),HWT,1,263
-1967-01-01-District,John Beutler (),103,1,242
+1967-01-01-District,John Beutler (1968),103,1,242
 1967-01-01-District,Mark Yohanna (1967),112,1,243
-1967-01-01-Sectional,John Beutler (),103,1,172
+1967-01-01-Sectional,John Beutler (1968),103,1,172
 1968-01-01-District,P Garreti (),145,1,245
 1969-01-01-District,Marc Gilbert (),127,1,246
-1969-01-01-District,P Caracciolo (),138,1,247
+1969-01-01-District,P Caracciolo (1969),138,1,247
 1970-01-01-District,Marc Gilbert (),130,1,248
 1970-01-01-District,P Witt (),155,1,249
 1970-01-01-Sectional,Marc Gilbert (),130,,173
@@ -724,3 +724,8 @@ Event ID,Wrestler,Weight,Place,Access ID
 1962-12-21-Prospect-Holiday-Tournament,Steve Brown (),HWT,1,
 1962-12-21-Prospect-Holiday-Tournament,Walter Kummerow (1964),133,2,
 1962-12-21-Prospect-Holiday-Tournament,Howard Simon (),112,3,
+1965-01-01-District,Robert Mueller (1965),,2,
+1965-01-01-District,Rich Lee (1967),95,2,
+1966-01-01-District,Mark Yohanna (1967),112,2,
+1966-01-01-District,Chuck Friedman (1966),138,2,
+1966-01-01-Sectional,Mark Yohanna (1967),112,4,
