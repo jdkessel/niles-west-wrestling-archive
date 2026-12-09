@@ -230,7 +230,7 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1975-12-06-Palatine,1975-12-06,1975-76,Boys,Varsity,Dual,,Palatine,Palatine,L,15,35,,,,FALSE
 1975-12-12-Glenbrook-South,1975-12-12,1975-76,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,L,19,38,,,,FALSE
 1975-12-13-Waukegan-West,1975-12-13,1975-76,Boys,Varsity,Dual,,Waukegan West,Waukegan West,W,41,17,,,,FALSE
-1976-01-01-District,1976-01-01,1975-76,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,,,,FALSE
+1976-01-01-District,1976-01-01,1975-76,Boys,Varsity,Tournament,IHSA District Tournament,,,,,,3,,,FALSE
 1976-01-01-Sectional,1976-01-01,1975-76,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE
 1976-01-01-State,1976-02-27,1975-76,Boys,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,27,,7,,,FALSE
 1976-01-10-Maine-East,1976-01-10,1975-76,Boys,Varsity,Dual,,Maine East,Niles West,W,29,26,,,,FALSE
@@ -888,34 +888,34 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,1999-02-06,1998-99,,Varsity,Tournament,IHSA Regional Tournament,,Niles North,,122,,4,7,https://www.youtube.com/watch?v=la_8AGNeh3c,FALSE
 1999-02-12-Ihsa-Sectional-Tournament-At-Argo,1999-02-12,1998-99,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Argo,,,,,30,https://www.youtube.com/watch?v=foSuyknajS8,FALSE
 1999-02-19-Ihsa-State-Tournament-Brian-Dibasilio,1999-02-19,1998-99,,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,,,,,https://www.youtube.com/watch?v=RYe1vLraeXM,FALSE
-1999-11-23-Carmel,1999-11-23,1999-00,,Varsity,Dual,,Carmel,Warren,,,,,,https://www.youtube.com/watch?v=Gfo_JPqew88,FALSE
-1999-11-23-North-Chicago,1999-11-23,1999-00,,Varsity,Dual,,North Chicago,Warren,,,,,,https://www.youtube.com/watch?v=oB1nrDRkuvs,FALSE
-1999-11-23-Warren,1999-11-23,1999-00,,Varsity,Dual,,Warren,Warren,,,,,,https://www.youtube.com/watch?v=GevES8_kC8g,FALSE
+1999-11-23-Carmel,1999-11-23,1999-00,,Varsity,Dual,,Carmel,Warren,W,45,18,,,https://www.youtube.com/watch?v=Gfo_JPqew88,FALSE
+1999-11-23-North-Chicago,1999-11-23,1999-00,,Varsity,Dual,,North Chicago,Warren,W,48,42,,,https://www.youtube.com/watch?v=oB1nrDRkuvs,FALSE
+1999-11-23-Warren,1999-11-23,1999-00,,Varsity,Dual,,Warren,Warren,L,12,51,,,https://www.youtube.com/watch?v=GevES8_kC8g,FALSE
 1999-11-26-Barrington-Tournament,1999-11-26,1999-00,,Varsity,Tournament,Barrington Tournament,,Barrington,,61,,21,32,https://www.youtube.com/watch?v=QZ6VcB3FVtw,FALSE
-1999-12-03-Highland-Park,1999-12-03,1999-00,,Varsity,Dual,,Highland Park,,,,,,,https://www.youtube.com/watch?v=K_mJGkzi-LU,FALSE
-1999-12-03-Maine-West,1999-12-03,1999-00,,Varsity,Dual,,Maine West,,,,,,,https://www.youtube.com/watch?v=uXCTawQbrnY,FALSE
+1999-12-03-Highland-Park,1999-12-03,1999-00,,Varsity,Dual,,Highland Park,,W,37,16,,,https://www.youtube.com/watch?v=K_mJGkzi-LU,FALSE
+1999-12-03-Maine-West,1999-12-03,1999-00,,Varsity,Dual,,Maine West,,L,9,71,,,https://www.youtube.com/watch?v=uXCTawQbrnY,FALSE
 1999-12-06-Glenbard-North,1999-12-06,1999-00,,Varsity,Dual,,Glenbard North,Glenbard North,,,,,,https://www.youtube.com/watch?v=zXGNK54th-s,FALSE
-1999-12-06-Stevenson,1999-12-06,1999-00,,Varsity,Dual,,Stevenson,Glenbard North,,,,,,https://www.youtube.com/watch?v=mfeXoqguzd8,FALSE
-1999-12-10-Evanston,1999-12-10,1999-00,,Varsity,Dual,,Evanston,,,,,,,https://www.youtube.com/watch?v=HHur8PKc1XE,FALSE
+1999-12-06-Stevenson,1999-12-06,1999-00,,Varsity,Dual,,Stevenson,Glenbard North,L,12,71,,,https://www.youtube.com/watch?v=mfeXoqguzd8,FALSE
+1999-12-10-Evanston,1999-12-10,1999-00,,Varsity,Dual,,Evanston,,L,23,41,,,https://www.youtube.com/watch?v=HHur8PKc1XE,FALSE
 1999-12-11-Marist,1999-12-11,1999-00,,Varsity,Dual,,Marist,,,,,,,https://www.youtube.com/watch?v=RYVvkzAzVGI,FALSE
 1999-12-11-Oak-Park-River-Forest,1999-12-11,1999-00,,Varsity,Dual,,Oak Park and River Forest High School,,,,,,,https://www.youtube.com/watch?v=keqC_AkoImI,FALSE
 1999-12-11-West-Aurora,1999-12-11,1999-00,,Varsity,Dual,,West Aurora,,,,,,,https://www.youtube.com/watch?v=C_rpXmRsNbw,FALSE
-1999-12-17-Waukegan,1999-12-17,1999-00,,Varsity,Dual,,Waukegan,,,,,,,https://www.youtube.com/watch?v=XZSMa1hDeLI,FALSE
+1999-12-17-Waukegan,1999-12-17,1999-00,,Varsity,Dual,,Waukegan,,L,18,58,,,https://www.youtube.com/watch?v=XZSMa1hDeLI,FALSE
 1999-12-21-Lake-Park-Tournament,1999-12-21,1999-00,,Varsity,Tournament,Lake Park Tournament,,Lake Park,,50,,14,16,https://www.youtube.com/watch?v=ujIQIPdTm2Y,FALSE
 1999-12-31-Notre-Dame,1999-12-31,1999-00,,Varsity,Dual,,Notre Dame,Buffalo Grove,W,39,22,,,https://www.youtube.com/watch?v=oxgRu92IOpA,FALSE
 1999-12-31-Buffalo-Grove,1999-12-31,1999-00,,Varsity,Dual,,Buffalo Grove,Buffalo Grove,,,,,,https://www.youtube.com/watch?v=RUQ_IyY0M_g,FALSE
 1999-12-31-Crystal-Lake-Central,1999-12-31,1999-00,,Varsity,Dual,,Crystal Lake Central,Buffalo Grove,L,31,45,,,https://www.youtube.com/watch?v=jOFKZBBumPU,FALSE
 1999-12-31-Stevenson,1999-12-31,1999-00,,Varsity,Dual,,Stevenson,Buffalo Grove,L,23,51,,,https://www.youtube.com/watch?v=onaonWukZvE,FALSE
-2000-01-07-Glenbrook-South,2000-01-07,1999-00,Boys,Varsity,Dual,,Glenbrook South,,,,,,,https://www.youtube.com/watch?v=E2vXOIDfBfk,FALSE
-2000-01-08-Elk-Grove,2000-01-08,1999-00,,Varsity,Dual,,Elk Grove,Wheeling,,,,,,https://www.youtube.com/watch?v=dE1aqX_8DYk,FALSE
-2000-01-08-Sullivan,2000-01-08,1999-00,,Varsity,Dual,,Sullivan,Wheeling,,,,,,https://www.youtube.com/watch?v=Nx7D9Yg5UOU,FALSE
-2000-01-09-Wheeling,2000-01-09,1999-00,,Varsity,Dual,,Wheeling,,,,,,,https://www.youtube.com/watch?v=3nN8P9-QJXE,FALSE
+2000-01-07-Glenbrook-South,2000-01-07,1999-00,Boys,Varsity,Dual,,Glenbrook South,,W,33,30,,,https://www.youtube.com/watch?v=E2vXOIDfBfk,FALSE
+2000-01-08-Elk-Grove,2000-01-08,1999-00,,Varsity,Dual,,Elk Grove,Wheeling,L,33,42,,,https://www.youtube.com/watch?v=dE1aqX_8DYk,FALSE
+2000-01-08-Sullivan,2000-01-08,1999-00,,Varsity,Dual,,Sullivan,Wheeling,W,41,30,,,https://www.youtube.com/watch?v=Nx7D9Yg5UOU,FALSE
+2000-01-09-Wheeling,2000-01-09,1999-00,,Varsity,Dual,,Wheeling,,L,30,43,,,https://www.youtube.com/watch?v=3nN8P9-QJXE,FALSE
 2000-01-15-Mahomet-Seymour-Tournament,2000-01-15,1999-00,,Varsity,Tournament,Mahomet Seymour Tournament,,Mahomet-Seymour,,55,,11,16,https://www.youtube.com/watch?v=3kN7RY6bWqo,FALSE
-2000-01-15-New-Trier,2000-01-15,1999-00,,Varsity,Dual,,New Trier,,,,,,,https://www.youtube.com/watch?v=PPFF78-32CM,FALSE
-2000-01-20-Niles-North,2000-01-20,1999-00,Boys,Varsity,Dual,,Niles North,Niles North,,,,,,https://www.youtube.com/watch?v=vqj09VHcdLQ,FALSE
-2000-01-21-Maine-South,2000-01-21,1999-00,,Varsity,Dual,,Maine South,Maine South,,,,,,https://www.youtube.com/watch?v=9Az3hHnc40g,FALSE
-2000-01-24-Curie,2000-01-24,1999-00,,Varsity,Dual,,Curie,Lane Tech,,,,,,https://www.youtube.com/watch?v=0q56bFhdXd4,FALSE
-2000-01-24-Lane,2000-01-24,1999-00,,Varsity,Dual,,Lane,Lane,,,,,,https://www.youtube.com/watch?v=OKh-vwLIPcI,FALSE
+2000-01-15-New-Trier,2000-01-15,1999-00,,Varsity,Dual,,New Trier,,L,15,59,,,https://www.youtube.com/watch?v=PPFF78-32CM,FALSE
+2000-01-20-Niles-North,2000-01-20,1999-00,Boys,Varsity,Dual,,Niles North,Niles North,L,16,55,,,https://www.youtube.com/watch?v=vqj09VHcdLQ,FALSE
+2000-01-21-Maine-South,2000-01-21,1999-00,,Varsity,Dual,,Maine South,Maine South,L,15,56,,,https://www.youtube.com/watch?v=9Az3hHnc40g,FALSE
+2000-01-24-Curie,2000-01-24,1999-00,,Varsity,Dual,,Curie,Lane Tech,L,27,45,,,https://www.youtube.com/watch?v=0q56bFhdXd4,FALSE
+2000-01-24-Lane,2000-01-24,1999-00,,Varsity,Dual,,Lane,Lane,L,16,51,,,https://www.youtube.com/watch?v=OKh-vwLIPcI,FALSE
 2000-01-29-Csl-Conference-Tournament-At-Waukegan,2000-01-29,1999-00,,Varsity,Tournament,Central Suburban League,,Waukegan,,62,,9,12,https://www.youtube.com/watch?v=cXWvA1mqgVg,FALSE
 2000-02-05-Regional-Tournament-At-Notre-Dame,2000-02-05,1999-00,,Varsity,Tournament,IHSA Regional Tournament,,Notre Dame,,82.5,,5,8,https://www.youtube.com/watch?v=-D0aYqm8wzc,FALSE
 2000-02-12-Sectional-Tournament-At-Leyden,2000-02-12,1999-00,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Leyden,,,,,29,https://www.youtube.com/watch?v=1FhV1tr1wwY,FALSE
@@ -1096,7 +1096,7 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 2002-01-01-Maine-East-Sophomore,2002-01-01,2001-02,Boys,Sophomore,Tournament,Maine East Tournament (Sophomore),,Maine East,,,,,,,FALSE
 2002-01-01-Notre-Dame-Sophomore,2002-01-01,2001-02,Boys,Sophomore,Tournament,Notre Dame Tournament (Sophomore),,Notre Dame,,,,,,,FALSE
 2001-01-01-Buffalo-Grove-JV,2001-01-01,2000-01,Boys,JV,Tournament,Buffalo Grove Tournament (JV),,Buffalo Grove,,,,,,,FALSE
-2001-01-01-Deerfield-Freshman,2001-01-01,2000-01,Boys,Freshman,Tournament,Deerfield Tournament (Freshman),,Deerfield,,,,,,,FALSE
+2001-01-01-Deerfield-Freshman,2001-01-01,2000-01,Boys,Freshman,Tournament,Deerfield Tournament (Freshman),,Deerfield,,,,4,,,FALSE
 2001-01-01-Maine-East-JV,2001-01-01,2000-01,Boys,JV,Tournament,Maine East Tournament (JV),,Maine East,,,,,,,FALSE
 2001-01-01-Homewood-Flossmoor-Freshman,2001-01-01,2000-01,Boys,Freshman,Tournament,Homewood-Flossmoor Tournament (Freshman),,Homewood-Flossmoor,,,,,,,FALSE
 2001-01-01-Oak-Park-Freshman,2001-01-01,2000-01,Boys,Freshman,Tournament,Oak Park Tournament (Freshman),,Oak Park-River Forest,,,,,,,FALSE
@@ -1380,4 +1380,13 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,N
 1972-01-22-Freshman-Maine-South,1972-01-22,1971-72,Boys,Freshman,Dual,,Maine South,,L,23,35,,,,FALSE
 1972-01-28-Freshman-Niles-North,1972-01-28,1971-72,Boys,Freshman,Dual,,Niles North,,L,21,39,,,,FALSE
 1972-02-05-Freshman-Glenbrook-North,1972-02-05,1971-72,Boys,Freshman,Dual,,Glenbrook North,,L,21,33,,,,FALSE
+1974-01-01-Prospect-Invitational,1974-01-01,1973-74,Boys,Varsity,Tournament,Prospect Invitational,,Prospect,,,,5,,,FALSE
+1977-01-01-Niles-East-Tournament,1977-01-01,1976-77,Boys,Varsity,Tournament,Niles East Tournament,,Niles East,,,,,,,FALSE
+1977-01-01-Sophomore-Notre-Dame-Tournament,1977-01-01,1976-77,Boys,Sophomore,Tournament,Notre Dame Tournament (Sophomore),,Notre Dame,,,,,,,FALSE
+1988-01-01-St.-Patrick,1988-01-01,1987-88,Boys,Varsity,Dual,,St. Patrick,,W,33,17,,,,FALSE
+2005-01-01-New-Trier,2005-01-01,2004-05,Boys,Varsity,Dual,,New Trier,,L,33,39,,,,TRUE
+2005-01-01-Maine-South,2005-01-01,2004-05,Boys,Varsity,Dual,,Maine South,,L,30,39,,,,TRUE
+2005-01-01-Evanston,2005-01-01,2004-05,Boys,Varsity,Dual,,Evanston,,L,30,35,,,,TRUE
+2005-01-01-Waukegan,2005-01-01,2004-05,Boys,Varsity,Dual,,Waukegan,,W,51,17,,,,TRUE
+2005-01-01-Glenbrook-South,2005-01-01,2004-05,Boys,Varsity,Dual,,Glenbrook South,,W,42,34,,,,TRUE
 2026-01-23-CSL-Conference-Tournament-Girls,2026-01-23,2025-26,Girls,Varsity,Tournament,CSL Conference Tournament,,Skokie (Niles North),,88,,8,12,,FALSE
