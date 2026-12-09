@@ -617,19 +617,21 @@ function pageSearch(params) {
   if (!matchMedia('(pointer:coarse)').matches || !params.get('q')) input.focus();
 }
 
+// wrestled varsity = a varsity Season_Stats row (blank Level) or a bout at a varsity event (not the same as earning a letter)
+const wrestledVarsity = w => w.stats.some(r => !r.level || /^varsity$/i.test(r.level)) || w.matches.some(m => m.event?.level === 'Varsity');
 function pageWrestlers(params) {
   const decades = [...new Set(DB.wrestlerList.map(w => decadeOf(num(w.cls))).filter(Boolean))].sort();
   let dec = params.get('d') || '', filt = params.get('f') || 'all', q = '';
   $app.innerHTML = `<h1>Wrestlers</h1>
     <label class="searchbox" style="border:1px solid var(--line);margin-bottom:10px">${SEARCH_ICON}<input id="wq" type="search" placeholder="Filter by name or class year…" autocomplete="off"><button type="button" class="clr" aria-label="Clear search">&times;</button></label>
     <div class="chips" id="dec"><button class="chip" data-d="">All years</button>${decades.map(d => `<button class="chip" data-d="${d}">Class of ${d}s</button>`).join('')}</div>
-    <div class="chips" id="flt"><button class="chip" data-f="all">Everyone</button><button class="chip" data-f="video">Has video</button><button class="chip" data-f="stats">Has stats</button><button class="chip" data-f="honors">Honored</button></div>
+    <div class="chips" id="flt"><button class="chip" data-f="all">Everyone</button><button class="chip" data-f="varsity" title="Has a varsity season or a varsity bout on file">Wrestled varsity</button><button class="chip" data-f="video">Has video</button><button class="chip" data-f="stats">Has stats</button><button class="chip" data-f="honors">Honored</button></div>
     <p class="muted small" id="count"></p><div class="list" id="wl"></div>`;
   const draw = () => {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
     const list = DB.wrestlerList.filter(w =>
       (!dec || decadeOf(num(w.cls)) === +dec) &&
-      (filt === 'all' || (filt === 'video' && w.videos) || (filt === 'stats' && w.stats.length) || (filt === 'honors' && w.accolades.length)) &&
+      (filt === 'all' || (filt === 'varsity' && wrestledVarsity(w)) || (filt === 'video' && w.videos) || (filt === 'stats' && w.stats.length) || (filt === 'honors' && w.accolades.length)) &&
       terms.every(t => `${w.name} ${w.cls}`.toLowerCase().includes(t)));
     document.getElementById('count').textContent = `${list.length} wrestler${list.length === 1 ? '' : 's'}`;
     document.getElementById('wl').innerHTML = list.slice(0, 400).map(wrestlerRow).join('') || '<div class="empty">Nobody matches those filters.</div>';
