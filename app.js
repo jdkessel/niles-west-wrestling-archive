@@ -798,6 +798,21 @@ const PROFILE_PHOTOS = {
   'R. Sonnenblum ()': ['photos/pf/r-sonnenblum-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
   'M. Fung ()': ['photos/pf/m-fung-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
   'T. Weiss ()': ['photos/pf/t-weiss-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'M. Cahan ()': ['photos/pf/m-cahan-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'S. Sweinsberg ()': ['photos/pf/s-sweinsberg-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'J. Davidow ()': ['photos/pf/j-davidow-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'B. Grossman ()': ['photos/pf/b-grossman-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'J. Cutrone ()': ['photos/pf/j-cutrone-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'D. Adlee ()': ['photos/pf/d-adlee-1962.jpg', 'photos/1961-62-frosh-soph.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (frosh-soph team photo)'],
+  'T. Matzkin ()': ['photos/pf/t-matzkin-1962.jpg', 'photos/1961-62-frosh-soph.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (frosh-soph team photo)'],
+  'J. Lees ()': ['photos/pf/j-lees-1962.jpg', 'photos/1961-62-frosh-soph.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (frosh-soph team photo)'],
+  'J. Simmons ()': ['photos/pf/j-simmons-1962.jpg', 'photos/1961-62-frosh-soph.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (frosh-soph team photo)'],
+  'B. Sotello ()': ['photos/pf/b-sotello-1962.jpg', 'photos/1961-62-frosh-soph.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (frosh-soph team photo)'],
+  'Y. Simole ()': ['photos/pf/y-simole-1962.jpg', 'photos/1961-62-frosh-soph.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (frosh-soph team photo)'],
+  'R. Bader ()': ['photos/pf/r-bader-1962.jpg', 'photos/1961-62-frosh-soph.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (frosh-soph team photo)'],
+  'T. Lewis ()': ['photos/pf/t-lewis-1962.jpg', 'photos/1961-62-frosh-soph.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (frosh-soph team photo)'],
+  'B. Elden ()': ['photos/pf/b-elden-1962.jpg', 'photos/1961-62-frosh-soph.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (frosh-soph team photo)'],
+  'P. Russell ()': ['photos/pf/p-russell-1962.jpg', 'photos/1961-62-frosh-soph.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (frosh-soph team photo)'],
   'Gary Lindemann ()': ['photos/pf/gary-lindemann-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
   'Jim Yardley ()': ['photos/pf/jim-yardley-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
   'Howard Simon ()': ['photos/pf/howard-simon-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
@@ -837,6 +852,8 @@ const PROFILE_PHOTOS = {
 };
 const COACH_PHOTOS = {
   'Charles Anderson': ['photos/pf/charles-anderson-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
+  'Rex Whitlatch': ['photos/pf/rex-whitlatch-1962.jpg', 'photos/1961-62-frosh-soph.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (frosh-soph team photo)'],
+  'Mike Skuban': ['photos/pf/mike-skuban-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
   'Bob Porter': ['photos/pf/bob-porter-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
   'Chuck Spagnoli': ['photos/pf/chuck-spagnoli-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
   'Bill Porter': ['photos/pf/bill-porter-1978-1986.jpg', 'photos/1985-86-varsity.jpg', 'Photo courtesy of the 1986 Spectrum yearbook (varsity team photo)'],
@@ -878,25 +895,25 @@ const TEAM_CAPTIONS = {
   '1961-62': {
     'Varsity': [
       ['First row', ['J. Kahn', 'W. Kummerow', 'M. Cahan', 'G. Lindeman=Gary Lindemann ()', 'S. Sweinsberg', 'R. Lain', 'J. Blitztein', 'H. Simon']],
-      ['Second row', ['Mr. Charles Anderson', 'C. Chang=Charlie Chang ()', 'D. Baumhart=D. Baumhart ()', 'J. Davidow', 'D. Lipman=Doug Lipman (1964)', 'S. Shipka', 'R. Henrikson', 'B. Feigenbaum', 'J. Yardly=Jim Yardley ()', 'Mr. Robert Porter']],
+      ['Second row', ['Mr. Charles Anderson=@Charles Anderson', 'C. Chang=Charlie Chang ()', 'D. Baumhart=D. Baumhart ()', 'J. Davidow', 'D. Lipman=Doug Lipman (1964)', 'S. Shipka', 'R. Henrikson', 'B. Feigenbaum', 'J. Yardly=Jim Yardley ()', 'Mr. Robert Porter=@Bob Porter']],
       ['Third row', ['R. Thigpen', 'B. Grossman', 'R. Herkert', 'J. Cutrone', 'G. Maston=Glenn Masten ()', 'D. Herkert', 'T. Forsberg=Ted Forsberg (1964)', 'L. Mink', 'J. Pitzer=Joe Pitzer ()']],
     ],
     'Frosh-Soph': [
       ['First row', ['J. Lerner=J. Lerner ()', 'D. Adlee', 'T. Matzkin', 'D. Kuehn=Don Kuehn (1964)', 'J. Lees', 'J. Simmons']],
-      ['Second row', ['B. Sotello', 'Y. Simole', 'R. Thomas=R. Thomas ()', 'R. Bader', 'T. Lewis', 'B. Elden', 'P. Russell', 'Mr. Rex Whitlatch']],
+      ['Second row', ['B. Sotello', 'Y. Simole', 'R. Thomas=R. Thomas ()', 'R. Bader', 'T. Lewis', 'B. Elden', 'P. Russell', 'Mr. Rex Whitlatch=@Rex Whitlatch']],
       ['Third row', ['G. Zimmerman=G. Zimmerman ()', 'J. Wm.', 'R. Karl', 'L. Weiss', 'M. Owens', 'W. Novotny', 'B. Rosenquist']],
     ],
   },
   '1963-64': {
     'Varsity': [
       ['Last row', ['R. Thomas', 'P. Chaitkin', 'J. Phelan', 'D. Swanson', 'G. Masten', 'T. Forsberg', 'W. Kummerow', 'S. Soloman', 'D. Kuehn']],
-      ['Third row', ['Coach Porter', 'D. Saultzman', 'R. Burke', 'J. Wu', 'W. Rosenquist', 'J. Novotny', 'D. Hill (Manager)', 'Coach Anderson']],
+      ['Third row', ['Coach Porter=@Bob Porter', 'D. Saultzman', 'R. Burke', 'J. Wu', 'W. Rosenquist', 'J. Novotny', 'D. Hill (Manager)', 'Coach Anderson=@Charles Anderson']],
       ['Second row', ['G. Zimmerman', 'D. Lipman', 'G. Portugal', 'C. Friedman', 'J. Rosenbloom', 'R. Lain', 'R. Zimmerman (Manager)']],
       ['First row', ['B. Gelfand', 'S. Lee', 'R. Mueller', 'J. Lerner', 'D. Lueber', 'R. Lee', 'G. Schneider']],
     ],
     'Frosh-Soph': [
       ['Last row', ['R. Raubolt', 'W. Moe', 'J. Trasatti', 'C. Talan', 'P. Johnopolos', 'S. Danzinger', 'J. Perlman', 'R. Thomas', 'S. Wishoff']],
-      ['Third row', ['Coach Whitlatch', 'D. Drier', 'S. Liss', 'C. Levin', 'D. McAvoy', 'R. Greenspan', 'L. Soldinger', 'Coach Skuban']],
+      ['Third row', ['Coach Whitlatch=@Rex Whitlatch', 'D. Drier', 'S. Liss', 'C. Levin', 'D. McAvoy', 'R. Greenspan', 'L. Soldinger', 'Coach Skuban=@Mike Skuban']],
       ['Second row', ['E. Greenberg', 'B. Varvaris', 'R. Rosenquist', 'J. Stengl', 'R. Spencer', 'G. Goldberg', 'M. Schmidt', 'S. Rosenbloom']],
       ['First row', ['S. Ginsburgh', 'R. Sonnenblum', 'M. Fung', 'T. Weiss', 'M. Yohanna=Mark Yohanna (1967)']],
     ],
@@ -904,6 +921,7 @@ const TEAM_CAPTIONS = {
 };
 const capLink = (s, raw) => {
   const [txt, key] = raw.split('=');
+  if (key?.[0] === '@') return DB.coaches.has(key.slice(1)) ? `<a href="#/c/${enc(key.slice(1))}">${esc(txt)}</a>` : esc(txt);
   let w = key ? DB.wrestlers.get(key) : null;
   if (!w && !/^(mr\.|coach)|manager/i.test(txt)) {
     const m = txt.match(/^([A-Z])\.\s+(.+)$/);
@@ -916,6 +934,11 @@ const capLink = (s, raw) => {
   return w ? wLink(w).replace(/>[^<]*<\/a>$/, `>${esc(txt)}</a>`) : esc(txt);
 };
 const capHtml = (s, label) => { const rows = TEAM_CAPTIONS[s.id]?.[label]; return rows ? rows.map(([r, ns]) => `<div><b>${esc(r)}:</b> ${ns.map(n => capLink(s, n)).join(', ')}</div>`).join('') : ''; };
+// team photos whose caption names this coach ("…=@Coach Name"), newest first
+const seasonPhotoList = s => (s?.photo || '').split(/\s*[;\n]\s*/).filter(Boolean).map((x, j) => { const m = x.match(/^([^:]{1,30}):\s*(?!\/\/)(.+)$/); return m && !/^https?$/i.test(m[1]) ? { label: m[1].trim(), url: m[2].trim() } : { label: j ? 'Photo ' + (j + 1) : 'Varsity', url: x.trim() }; });
+const coachTeamPhotos = name => Object.entries(TEAM_CAPTIONS).flatMap(([id, labels]) => Object.entries(labels)
+  .filter(([, rows]) => rows.some(([, ns]) => ns.some(n => n.endsWith('=@' + name))))
+  .map(([label]) => { const s = DB.seasons.get(id), p = seasonPhotoList(s).find(x => x.label === label); return p ? { id, label, url: p.url, src: SEASON_PHOTOS[id]?.team } : null; })).filter(Boolean).sort((a, b) => b.id.localeCompare(a.id));
 // each photo: [file, caption, credit (optional, defaults to the season's source)]
 const seasonGallery = id => {
   const g = SEASON_PHOTOS[id]; if (!g) return '';
@@ -1244,6 +1267,7 @@ function pageCoach(name) {
       <div class="main"><div class="title">${esc(s.id)}${s.team ? ` <span class="muted small">${esc(s.team)}</span>` : ''}</div>
       <div class="sub">${d.w + d.l + d.t ? 'Duals ' + record(d.w, d.l, d.t) : 'Dual record not recorded'}${s.events.length ? ' · ' + s.events.length + (s.events.length > 1 ? ' events' : ' event') : ''}</div></div>${CHEV}</a>`; }).join('')}</div>` : ''}
   ${c.asst.length ? `<h2>Seasons as assistant</h2><div class="list">${c.asst.map(s => `<a class="row" href="#/s/${enc(s.id)}"><div class="main"><div class="title">${esc(s.id)}</div><div class="sub">${esc([c.levels?.[s.id] ? c.levels[s.id] + ' coach' : 'Assistant', s.coach ? 'Head coach ' + s.coach : ''].filter(Boolean).join(' · '))}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
+  ${(tp => tp.length ? `<h2>Team photos</h2><div class="ygal">${tp.map(p => `<a href="${esc(p.url)}" data-lb data-cap="${esc(`${p.id} ${p.label} team photo${p.src ? ' · ' + p.src : ''}`)}"><img src="${esc(p.url)}" alt="${esc(p.id + ' ' + p.label)} team photo" loading="lazy"><span>${esc(p.id)} ${esc(p.label)}</span></a>`).join('')}</div><p class="muted small">Tap a photo to see it full size, or open the <a href="#/s/${enc(tp[0].id)}">season page</a> for the names.</p>` : '')(coachTeamPhotos(c.name))}
   ${clips.length ? `<h2>On video</h2><div class="list">${clips.map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>` : ''}`;
 }
 
