@@ -1107,6 +1107,7 @@ const COACH_PHOTOS = {
   'Chuck Corrigan': ['photos/pf/chuck-corrigan-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
   'Howard Fogel': ['photos/pf/howard-fogel-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
   'Mario Faso': ['photos/pf/mario-faso-2000.jpg', 'photos/1999-00-varsity.jpg', 'From the 1999-00 varsity team photo'],
+  'Coach Lain': ['photos/pf/coach-lain-1971.jpg', 'photos/1970-71-varsity.jpg', 'Photo courtesy of the 1971 Spectrum yearbook (varsity team photo)'],
   'Richard Yantz': ['photos/pf/richard-yantz-1973.jpg', 'photos/1972-73-varsity.jpg', 'Photo courtesy of the 1973 Spectrum yearbook (varsity team photo)'],
   'Bill Richardson': ['photos/pf/bill-richardson-1973.jpg', 'photos/1972-73-sophomore.jpg', 'Photo courtesy of the 1973 Spectrum yearbook (sophomore team photo)'],
   'Don Huff': ['photos/pf/don-huff-1973.jpg', 'photos/1972-73-freshman.jpg', 'Photo courtesy of the 1973 Spectrum yearbook (freshman team photo)'],
@@ -1260,13 +1261,13 @@ const TEAM_CAPTIONS = {
       ["First row", ["M. Begoun", "M. Schnurr=Mike Schnurr (1974)", "M. Garcia", "P. Frazee", "R. Schnurr=R. Schnurr ()", "D. Bailey", "G. Hoshizaki", "B. Bereskin"]],
     ],
     'Freshman': [
-      ["Top row", ["Coach Huff=@Don Huff", "M. Rosen", "C. McLeon=C. McLean ()", "M. Chapekis", "R. Gold", "J. Springer=Jim Springer ()", "S. Witt", "K. Steffin", "Coach Lain"]],
+      ["Top row", ["Coach Huff=@Don Huff", "M. Rosen", "C. McLeon=C. McLean ()", "M. Chapekis", "R. Gold", "J. Springer=Jim Springer ()", "S. Witt", "K. Steffin", "Coach Lain=@Coach Lain"]],
       ["First row", ["P. Johnopolos=P. Johnopolos (1975)", "T. Kramer=T. Kramer ()", "D. Korb", "B. Hoffman", "S. Turton", "S. DeBasilio=S. DiBasilio ()", "C. DeLeonardis"]],
     ],
   },
   '1970-71': {
     'Varsity': [
-      ["Top row", ["Coach Porter=@Bob Porter", "S. Perz", "P. Witt", "M. Dayan", "L. Steinlauf", "J. Welch", "B. Mitz", "R. Lain", "R. Lain", "Coach Lain"]],
+      ["Top row", ["Coach Porter=@Bob Porter", "S. Perz", "P. Witt", "M. Dayan", "L. Steinlauf", "J. Welch", "B. Mitz", "R. Lain", "R. Lain", "Coach Lain=@Coach Lain"]],
       ["Second row", ["J. Nowicki", "T. Brunning", "T. Hoffberg", "W. Nemanich", "C. Miller", "A. Gelfand", "J. Wilson"]],
       ["Front row", ["R. Schneider=R Schneider ()", "B. Blinick", "J. Wehrmacher", "P. Clesi", "K. Gurrentz=K. Gurentz (1971)", "E. Turton", "P. Weiss", "B. Fisher"]],
     ],
@@ -1284,7 +1285,7 @@ const TEAM_CAPTIONS = {
   },
   '1969-70': {
     'Varsity': [
-      ['Fourth row', ['Coach Porter=@Bob Porter', 'P. Witt', 'M. Kanter', 'P. Sakas', 'K. Dohm', 'B. Knudsen', 'Coach Laine']],
+      ['Fourth row', ['Coach Porter=@Bob Porter', 'P. Witt', 'M. Kanter', 'P. Sakas', 'K. Dohm', 'B. Knudsen', 'Coach Laine=@Coach Lain']],
       ['Third row', ['T. Brunning', 'B. Fisher', 'P. Springborn', 'B. Rosen=Barry Rosen (1970)', 'M. Gilbert', 'G. Schneider=Gregg Schneider (1970)']],
       ['Second row', ['J. Fish', 'H. Bartlett', 'T. McClosky', 'S. Saltz', 'S. Perz=Scott Perz (1971)', 'C. Miller=Chriss Miller (1971)', 'Mgr. D. Jaffe (manager)']],
       ['First row', ['A. Gelfand', 'M. Myrent=Mark Myrant (1970)', 'J. Wilson', 'T. Hoffberg', 'F. Coletto']],
