@@ -754,6 +754,50 @@ const PROFILE_PHOTOS = {
   'Rich Lee (1967)': ['photos/pf/rich-lee-1967-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
   'Chuck Friedman (1966)': ['photos/pf/chuck-friedman-1966-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
   'Mark Yohanna (1967)': ['photos/pf/mark-yohanna-1967-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'R. Thomas ()': ['photos/pf/r-thomas-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'P. Chaitkin ()': ['photos/pf/p-chaitkin-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'J. Phelan ()': ['photos/pf/j-phelan-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'D. Swanson ()': ['photos/pf/d-swanson-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'S. Soloman ()': ['photos/pf/s-soloman-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'Don Kuehn (1964)': ['photos/pf/don-kuehn-1964-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'D. Saultzman ()': ['photos/pf/d-saultzman-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'R. Burke ()': ['photos/pf/r-burke-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'Jack Wu ()': ['photos/pf/jack-wu-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'W. Rosenquist ()': ['photos/pf/w-rosenquist-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'J. Novotny ()': ['photos/pf/j-novotny-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'G. Zimmerman ()': ['photos/pf/g-zimmerman-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'Doug Lipman (1964)': ['photos/pf/doug-lipman-1964-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'G. Portugal ()': ['photos/pf/g-portugal-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'J. Rosenbloom ()': ['photos/pf/j-rosenbloom-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'S. Lee ()': ['photos/pf/s-lee-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'J. Lerner ()': ['photos/pf/j-lerner-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'D. Lueber ()': ['photos/pf/d-lueber-1964.jpg', 'photos/1963-64-varsity.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (varsity team photo)'],
+  'R. Raubolt ()': ['photos/pf/r-raubolt-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'W. Moe ()': ['photos/pf/w-moe-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'J. Trasatti ()': ['photos/pf/j-trasatti-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'C. Talan ()': ['photos/pf/c-talan-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'P. Johnopolos ()': ['photos/pf/p-johnopolos-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'S. Danzinger ()': ['photos/pf/s-danzinger-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'J. Perlman ()': ['photos/pf/j-perlman-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'S. Wishoff ()': ['photos/pf/s-wishoff-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'D. Drier ()': ['photos/pf/d-drier-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'S. Liss ()': ['photos/pf/s-liss-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'Chuck Levin (1967)': ['photos/pf/chuck-levin-1967-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'D. McAvoy ()': ['photos/pf/d-mcavoy-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'R. Greenspan ()': ['photos/pf/r-greenspan-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'L. Soldinger ()': ['photos/pf/l-soldinger-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'Elliott Greenberg (1967)': ['photos/pf/elliott-greenberg-1967-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'B. Varvaris ()': ['photos/pf/b-varvaris-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'R. Rosenquist ()': ['photos/pf/r-rosenquist-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'J. Stengl ()': ['photos/pf/j-stengl-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'R. Spencer ()': ['photos/pf/r-spencer-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'G. Goldberg ()': ['photos/pf/g-goldberg-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'M. Schmidt ()': ['photos/pf/m-schmidt-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'S. Rosenbloom ()': ['photos/pf/s-rosenbloom-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'S. Ginsburgh ()': ['photos/pf/s-ginsburgh-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'R. Sonnenblum ()': ['photos/pf/r-sonnenblum-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'M. Fung ()': ['photos/pf/m-fung-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
+  'T. Weiss ()': ['photos/pf/t-weiss-1964.jpg', 'photos/1963-64-frosh-soph.jpg', 'Photo courtesy of the 1964 Spectrum yearbook (frosh-soph team photo)'],
   'Gary Lindemann ()': ['photos/pf/gary-lindemann-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
   'Jim Yardley ()': ['photos/pf/jim-yardley-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
   'Howard Simon ()': ['photos/pf/howard-simon-1962.jpg', 'photos/1961-62-varsity.jpg', 'Photo courtesy of the 1962 Spectrum yearbook (varsity team photo)'],
@@ -827,6 +871,51 @@ const SEASON_PHOTOS = {
     ['photos/1985-86-bravos.jpg', 'Dean Bravos (on top) beat Leo Alongi of Leyden 14-3 at 126, Leyden Invitational', 'Life newspaper, Jan. 16, 1986 (photos by Al Martinez)'],
   ] },
 };
+// Team photo captions as printed in the yearbook, keyed by the photo label in Team Photo URL.
+// Each row: [row label, names]. A name links to a profile when it matches a wrestler from that season
+// (same last name + first initial), or when written "Caption name=Roster key".
+const TEAM_CAPTIONS = {
+  '1961-62': {
+    'Varsity': [
+      ['First row', ['J. Kahn', 'W. Kummerow', 'M. Cahan', 'G. Lindeman=Gary Lindemann ()', 'S. Sweinsberg', 'R. Lain', 'J. Blitztein', 'H. Simon']],
+      ['Second row', ['Mr. Charles Anderson', 'C. Chang=Charlie Chang ()', 'D. Baumhart=D. Baumhart ()', 'J. Davidow', 'D. Lipman=Doug Lipman (1964)', 'S. Shipka', 'R. Henrikson', 'B. Feigenbaum', 'J. Yardly=Jim Yardley ()', 'Mr. Robert Porter']],
+      ['Third row', ['R. Thigpen', 'B. Grossman', 'R. Herkert', 'J. Cutrone', 'G. Maston=Glenn Masten ()', 'D. Herkert', 'T. Forsberg=Ted Forsberg (1964)', 'L. Mink', 'J. Pitzer=Joe Pitzer ()']],
+    ],
+    'Frosh-Soph': [
+      ['First row', ['J. Lerner=J. Lerner ()', 'D. Adlee', 'T. Matzkin', 'D. Kuehn=Don Kuehn (1964)', 'J. Lees', 'J. Simmons']],
+      ['Second row', ['B. Sotello', 'Y. Simole', 'R. Thomas=R. Thomas ()', 'R. Bader', 'T. Lewis', 'B. Elden', 'P. Russell', 'Mr. Rex Whitlatch']],
+      ['Third row', ['G. Zimmerman=G. Zimmerman ()', 'J. Wm.', 'R. Karl', 'L. Weiss', 'M. Owens', 'W. Novotny', 'B. Rosenquist']],
+    ],
+  },
+  '1963-64': {
+    'Varsity': [
+      ['Last row', ['R. Thomas', 'P. Chaitkin', 'J. Phelan', 'D. Swanson', 'G. Masten', 'T. Forsberg', 'W. Kummerow', 'S. Soloman', 'D. Kuehn']],
+      ['Third row', ['Coach Porter', 'D. Saultzman', 'R. Burke', 'J. Wu', 'W. Rosenquist', 'J. Novotny', 'D. Hill (Manager)', 'Coach Anderson']],
+      ['Second row', ['G. Zimmerman', 'D. Lipman', 'G. Portugal', 'C. Friedman', 'J. Rosenbloom', 'R. Lain', 'R. Zimmerman (Manager)']],
+      ['First row', ['B. Gelfand', 'S. Lee', 'R. Mueller', 'J. Lerner', 'D. Lueber', 'R. Lee', 'G. Schneider']],
+    ],
+    'Frosh-Soph': [
+      ['Last row', ['R. Raubolt', 'W. Moe', 'J. Trasatti', 'C. Talan', 'P. Johnopolos', 'S. Danzinger', 'J. Perlman', 'R. Thomas', 'S. Wishoff']],
+      ['Third row', ['Coach Whitlatch', 'D. Drier', 'S. Liss', 'C. Levin', 'D. McAvoy', 'R. Greenspan', 'L. Soldinger', 'Coach Skuban']],
+      ['Second row', ['E. Greenberg', 'B. Varvaris', 'R. Rosenquist', 'J. Stengl', 'R. Spencer', 'G. Goldberg', 'M. Schmidt', 'S. Rosenbloom']],
+      ['First row', ['S. Ginsburgh', 'R. Sonnenblum', 'M. Fung', 'T. Weiss', 'M. Yohanna=Mark Yohanna (1967)']],
+    ],
+  },
+};
+const capLink = (s, raw) => {
+  const [txt, key] = raw.split('=');
+  let w = key ? DB.wrestlers.get(key) : null;
+  if (!w && !/^(mr\.|coach)|manager/i.test(txt)) {
+    const m = txt.match(/^([A-Z])\.\s+(.+)$/);
+    if (m) {
+      const pool = [...new Set(s.stats.map(r => r.w).concat(s.events.flatMap(e => e.matches.map(x => x.w))))].filter(Boolean);
+      const hits = pool.filter(x => { const n = x.name.split(/\s+/); return n[n.length - 1].toLowerCase() === m[2].toLowerCase() && n[0][0] === m[1]; });
+      if (hits.length === 1) w = hits[0];
+    }
+  }
+  return w ? wLink(w).replace(/>[^<]*<\/a>$/, `>${esc(txt)}</a>`) : esc(txt);
+};
+const capHtml = (s, label) => { const rows = TEAM_CAPTIONS[s.id]?.[label]; return rows ? rows.map(([r, ns]) => `<div><b>${esc(r)}:</b> ${ns.map(n => capLink(s, n)).join(', ')}</div>`).join('') : ''; };
 // each photo: [file, caption, credit (optional, defaults to the season's source)]
 const seasonGallery = id => {
   const g = SEASON_PHOTOS[id]; if (!g) return '';
@@ -895,7 +984,7 @@ function pageSeason(id) {
     s.staff?.length ? s.staff.map(x => `${esc(x.level || 'Assistant')} ${cLink(x.coach.name)}`).join(' · ')
       : s.assistants ? 'Assistants: ' + s.assistants.split(/,/).map(cLink).join(', ') : ''].filter(Boolean).join(' · ')}</div>
   ${titles.length ? `<div class="titles">${titles.join('')}</div>` : ''}
-  ${photos.length ? `<div class="tphotos">${photos.length > 1 ? `<div class="chips" id="ph">${photos.map((p, j) => `<button class="chip ${j ? '' : 'on'}" data-p="${j}">${esc(p.label)}</button>`).join('')}</div>` : ''}<img id="phimg" data-lb src="${esc(photos[0].url)}" alt="${esc(s.id)} ${esc(photos[0].label)} team photo">${SEASON_PHOTOS[s.id]?.team ? `<div class="muted small" style="margin-top:4px">Team photo courtesy of the ${esc(SEASON_PHOTOS[s.id].team)} · tap to enlarge</div>` : ''}</div>` : ''}
+  ${photos.length ? `<div class="tphotos">${photos.length > 1 ? `<div class="chips" id="ph">${photos.map((p, j) => `<button class="chip ${j ? '' : 'on'}" data-p="${j}">${esc(p.label)}</button>`).join('')}</div>` : ''}<img id="phimg" data-lb src="${esc(photos[0].url)}" alt="${esc(s.id)} ${esc(photos[0].label)} team photo"><div id="phcap" class="phcap small">${capHtml(s, photos[0].label)}</div>${SEASON_PHOTOS[s.id]?.team ? `<div class="muted small" style="margin-top:4px">Team photo courtesy of the ${esc(SEASON_PHOTOS[s.id].team)} · tap to enlarge</div>` : ''}</div>` : ''}
   <div class="tiles" style="margin-top:14px">
     <div class="tile"><b>${esc(s.dual || (() => { const d = s.events.filter(e => e.type === 'Dual' && e.level === 'Varsity'); const c = o => d.filter(e => e.result === o).length; return c('W') + c('L') + c('T') ? record(c('W'), c('L'), c('T')) : '—'; })())}</b><span>dual record</span></div>
     <div class="tile"><b>${esc(s.conf || (s.confPlace ? `${ordinal(s.confPlace)} of ${s.standings.length}` : s.confRec ? record(s.confRec.w, s.confRec.l, s.confRec.t) : '—'))}</b><span>${s.confPlace || s.conf ? 'conference finish' : s.confRec ? 'conference record' : 'conference finish'}${s.confName ? ' · ' + esc(confShort(s.confName)) : ''}${s.confPlace && s.confRec ? ' · ' + record(s.confRec.w, s.confRec.l, s.confRec.t) : ''}</span></div>
@@ -913,13 +1002,14 @@ function pageSeason(id) {
   <h2>Schedule &amp; results</h2>
   ${levels.length > 1 ? `<div class="chips" id="lv">${levels.map((l, j) => `<button class="chip ${j ? '' : 'on'}" data-l="${esc(l)}">${esc(l)}${lvRec(l) ? `<span class="chip-rec">${lvRec(l)}</span>` : ''}</button>`).join('')}</div>` : ''}
   <div class="list" id="ev"></div>
-  ${statRows.length ? `<h2>Individual stats</h2>${table('ss', [], [], 'won')}${statRows.some(r => r.est) ? '<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only (newspaper and other sources), so likely incomplete. Not an official season record.</p>' : ''}` : ''}
-  ${lowRows.length ? `<h2>Frosh-Soph</h2>${table('ss2', [], [], 'name', 'asc')}` : ''}
+  ${statRows.length || lowRows.length ? `<h2>Individual stats</h2>${statRows.length && lowRows.length ? `<div class="chips" id="sslv"><button class="chip on" data-s="v">Varsity / JV<span class="chip-rec">${statRows.length}</span></button><button class="chip" data-s="f">Frosh-Soph<span class="chip-rec">${lowRows.length}</span></button></div>` : ''}` : ''}
+  ${statRows.length ? `<div id="ssv">${table('ss', [], [], 'won')}${statRows.some(r => r.est) ? '<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only (newspaper and other sources), so likely incomplete. Not an official season record.</p>' : ''}</div>` : ''}
+  ${lowRows.length ? `<div id="ssf"${statRows.length ? ' hidden' : ''}>${table('ss2', [], [], 'name', 'asc')}</div>` : ''}
   <div class="pager">${prev ? `<a class="btn ghost" href="#/s/${enc(prev.id)}">‹ ${esc(prev.id)}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/s/${enc(next.id)}">${esc(next.id)} ›</a>` : ''}</div>`;
   const drawEv = lvl => { const ev = s.events.filter(e => !lvl || e.level === lvl); document.getElementById('ev').innerHTML = ev.map(eventRow).join('') || '<div class="empty">No events recorded.</div>'; };
   drawEv(levels.length > 1 ? levels[0] : null);
   const ph = document.getElementById('ph');
-  if (ph) ph.onclick = e => { const j = e.target.dataset.p; if (j == null) return; ph.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); const img = document.getElementById('phimg'); img.src = photos[j].url; img.alt = `${s.id} ${photos[j].label} team photo`; };
+  if (ph) ph.onclick = e => { const j = e.target.dataset.p; if (j == null) return; ph.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); const img = document.getElementById('phimg'); img.src = photos[j].url; img.alt = `${s.id} ${photos[j].label} team photo`; document.getElementById('phcap').innerHTML = capHtml(s, photos[j].label); };
   const lv = document.getElementById('lv');
   if (lv) lv.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; lv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); drawEv(b.dataset.l); };
   const ssCols = [
@@ -933,6 +1023,8 @@ function pageSeason(id) {
     { k: 'pts', h: 'Total', v: r => r.pts, num: 1, cls: 'hide-m' },
   ];
   if (statRows.length) fillTable('ss', ssCols, statRows);
+  const sslv = document.getElementById('sslv');
+  if (sslv) sslv.onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; sslv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); document.getElementById('ssv').hidden = b.dataset.s !== 'v'; document.getElementById('ssf').hidden = b.dataset.s !== 'f'; };
   if (lowRows.length) fillTable('ss2', [...ssCols.slice(0, 3), { k: 'lvl', h: 'Level', v: r => r.level, html: r => esc(r.level) }, ...ssCols.slice(3, 5)], lowRows);
 }
 

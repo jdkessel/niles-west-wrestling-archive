@@ -267,3 +267,5 @@ body.lb-open{overflow:hidden}
 .wtchips .chip{min-width:44px;justify-content:center}
 
 .chip .chip-rec{margin-left:6px;font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
+.phcap{margin-top:8px;line-height:1.5;color:var(--ink)}
+.phcap div{margin-bottom:2px}
