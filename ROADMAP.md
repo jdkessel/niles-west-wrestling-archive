@@ -9,12 +9,10 @@ _Last updated: 2026-12-09_
 ---
 
 ## ✅ John's to-do list (Claude re-surfaces this every turn)
-1. **Review the Batch 66 recaps** (`batch66-recaps.md`, 1981-82 → 2007-08) — nothing written to the Sheet until you OK.
-2. **Fastest pins video review** — parts A, B, C below.
-3. **Natalie Phillips (1997-98 freshman)** — mark her like Terri Gawron (girl on the boys' team)?
-4. **Joe Ravenna 2001-02** — the 2001-02 freshman photo lists "Coach Joe Ravenna" and he's on Assistant_Coaches for that year. Real (volunteer coach after graduating) or another joke?
-5. **Varsity Letter accolade type** — proposed, not confirmed.
-6. Older open questions further down (Alper, Nelson/Missar, DiBasilio/Kolovic records).
+1. **Fastest pins video review** — parts A, B, C below.
+2. **Natalie Phillips (1997-98 freshman)** — mark her like Terri Gawron (girl on the boys' team)?
+3. **Varsity Letter accolade type** — proposed, not confirmed.
+4. Older open questions further down (Alper, Nelson/Missar, DiBasilio/Kolovic records).
 
 ## ❓ Open questions for John
 - **🔎 Research someday — yearbook era 1974-2015** (Batches 64 & 65, John 2026-12-09: "add them to the list and we can research later"; compare opponents' yearbooks / newspapers):
@@ -44,6 +42,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- 2026-12-09 — **Batch 66 applied** (John: "Batch 66 is good. Proceed"): Season_Summaries G22-G25, G27-G48 recaps 1981-82 → 2007-08 from the Spectrum yearbooks (G26 1985-86 untouched; 2008-10 blank, no story text); RECAP_SOURCES added. Joe Ravenna 2001-02 freshman coach is real (kept).
 - 2026-12-09 — John: 1994-95 Wishnick & Cimmarusti did **not** place at sectionals (yearbook's "sectionals" placings are wrong) — never include that. Joe Ravenna (Class of 1999) was a wrestler; "Coach" on the 1997-98 caption was a joke. 1996-97 photos 5/6 split: Eliot Costianis / Mike Schaab.
 - Batch 64 applied (2026-12-09, 1974-81 Spectrum): 210 Roster + 381 Season_Stats rows; 1973-74 Prospect Invitational 5th; 1975-76 District team 3rd + B. Martin 3rd, L. Atsaves 3rd, D. Casey 4th; 1976-77 Niles East Tournament (Bill Porter 1st, 112); 1976-77 soph Notre Dame Tournament (Steve Edwards 1st; Binder, Sienkowski, Abrams placed — no place, per John); 22 coach rows (Gary Huff ≠ Don Huff per John; no-first-name coaches as "Coach X" per John; Bill Mitz linked to wrestler B. Mitz — John: age fits); recaps + team photos 1973-81. John: Bill Porter 1977-78 unchanged ("undefeated" may mean regular season); Shemroske = brothers Pat & Paul; Van Roeyen & Art Zygmun spellings correct; Carlos Fadwel/Fadhel = Carlos Fadel.
 - Batch 65 applied (2026-12-09, 1982-2015 Spectrum): 17 missing 1999-00 scores filled; 1987-88 St. Patrick W 33-17 added; 2004-05 five conference duals added (placeholder date); 2000-01 freshman Deerfield 4th; Conference Finish 1981-82 1st, 1982-83 2nd, 1984-85 1st, 1987-88 1st, 1988-89 4th, 1992-93 3rd; 497 Roster + 1,034 Season_Stats rows (1982-2010 team photos); 47 coach rows. John: spellings Unterberger, Ashbach, Loeffler, DiBasilio, Rayan; Coach Steve Hankenson. Girls on the boys team marked like Terri Gawron (Career Note "Girl on the boys team"): Natalie Phillips, Emily Anderson, Dallas Monreal-Berner, Sally Audisho, Sophia Catalano, Helen Terrell. **Dallas Monreal-Berner** (2006) added to In_Memoriam per John (April 26, 1987 – May 27, 2026; G.L. Hills Funeral Home obituary). "Coach Porter Jr." 1986-88 = Bill Porter (already on Assistant_Coaches); 1997-98 "Coach Mel Schmitt" = Mel Schmidt (already on Assistant_Coaches 1996-99).
