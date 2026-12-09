@@ -883,6 +883,9 @@ function pageSeason(id) {
   for (const w of new Set(s.events.filter(e => e.level === 'Varsity').flatMap(e => e.matches.map(m => m.w)).filter(w => w && !listed.has(w)))) {
     const t = boutTally(w, s); if (t.n) statRows.push({ w, season: s, weight: boutWt(w), won: t.won, lost: t.lost, tied: t.tied || null, falls: t.falls, est: true });
   }
+  // Season_Stats rows whose Level is freshman/sophomore get their own table under the varsity list
+  const isLow = r => /fresh|frosh|soph/i.test(r.level || '');
+  const lowRows = statRows.filter(isLow); for (let i = statRows.length - 1; i >= 0; i--) if (isLow(statRows[i])) statRows.splice(i, 1);
   const photos = (s.photo || '').split(/\s*[;\n]\s*/).filter(Boolean).map((x, j) => { const m = x.match(/^([^:]{1,30}):\s*(?!\/\/)(.+)$/); return m && !/^https?$/i.test(m[1]) ? { label: m[1].trim(), url: m[2].trim() } : { label: j ? 'Photo ' + (j + 1) : 'Varsity', url: x.trim() }; });
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', esc(s.id))}
   <h1>${esc(s.id)} Season</h1>
@@ -909,6 +912,7 @@ function pageSeason(id) {
   ${levels.length > 1 ? `<div class="chips" id="lv">${levels.map((l, j) => `<button class="chip ${j ? '' : 'on'}" data-l="${esc(l)}">${esc(l)}</button>`).join('')}</div>` : ''}
   <div class="list" id="ev"></div>
   ${statRows.length ? `<h2>Individual stats</h2>${table('ss', [], [], 'won')}${statRows.some(r => r.est) ? '<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only (newspaper and other sources), so likely incomplete. Not an official season record.</p>' : ''}` : ''}
+  ${lowRows.length ? `<h2>Frosh-Soph</h2>${table('ss2', [], [], 'name', 'asc')}` : ''}
   <div class="pager">${prev ? `<a class="btn ghost" href="#/s/${enc(prev.id)}">‹ ${esc(prev.id)}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/s/${enc(next.id)}">${esc(next.id)} ›</a>` : ''}</div>`;
   const drawEv = lvl => { const ev = s.events.filter(e => !lvl || e.level === lvl); document.getElementById('ev').innerHTML = ev.map(eventRow).join('') || '<div class="empty">No events recorded.</div>'; };
   drawEv(levels.length > 1 ? levels[0] : null);
@@ -916,7 +920,7 @@ function pageSeason(id) {
   if (ph) ph.onclick = e => { const j = e.target.dataset.p; if (j == null) return; ph.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); const img = document.getElementById('phimg'); img.src = photos[j].url; img.alt = `${s.id} ${photos[j].label} team photo`; };
   const lv = document.getElementById('lv');
   if (lv) lv.onclick = e => { if (!e.target.dataset.l) return; lv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); drawEv(e.target.dataset.l); };
-  if (statRows.length) fillTable('ss', [
+  const ssCols = [
     { k: 'name', h: 'Wrestler', v: r => r.w.name, html: r => wLink(r.w), cls: 'lead' },
     { k: 'yr', h: 'Yr', v: r => YEARS.indexOf(schoolYr(r.w, s)), html: r => schoolYr(r.w, s) || '—' },
     { k: 'wt', h: 'Wt', v: r => num(r.weight), html: r => esc(r.weight), num: 1 },
@@ -925,7 +929,9 @@ function pageSeason(id) {
     { k: 'td', h: 'TD', v: r => r.td, num: 1 },
     { k: 'tp', h: 'Team Pts', v: r => r.tp, num: 1 },
     { k: 'pts', h: 'Total', v: r => r.pts, num: 1, cls: 'hide-m' },
-  ], statRows);
+  ];
+  if (statRows.length) fillTable('ss', ssCols, statRows);
+  if (lowRows.length) fillTable('ss2', [...ssCols.slice(0, 3), { k: 'lvl', h: 'Level', v: r => r.level, html: r => esc(r.level) }, ...ssCols.slice(3, 5)], lowRows);
 }
 
 function pageEvent(id) {
