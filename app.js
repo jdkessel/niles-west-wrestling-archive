@@ -988,7 +988,8 @@ const PROFILE_PHOTOS = {
   'G. Hoshizaki ()': ['photos/pf/g-hoshizaki-1973.jpg', 'photos/1972-73-varsity.jpg', 'Photo courtesy of the 1973 Spectrum yearbook (varsity team photo)'],
   'D. Bailey ()': ['photos/pf/d-bailey-1973.jpg', 'photos/1972-73-varsity.jpg', 'Photo courtesy of the 1973 Spectrum yearbook (varsity team photo)'],
   'C. McLean ()': ['photos/pf/c-mclean-1973.jpg', 'photos/1972-73-sophomore.jpg', 'Photo courtesy of the 1973 Spectrum yearbook (sophomore team photo)'],
-  'M. Rueb ()': ['photos/pf/m-rueb-1973.jpg', 'photos/1972-73-sophomore.jpg', 'Photo courtesy of the 1973 Spectrum yearbook (sophomore team photo)'],
+  'M. Rueb (1976)': ['photos/pf/m-rueb-1976-1973.jpg', 'photos/1972-73-freshman.jpg', 'Photo courtesy of the 1973 Spectrum yearbook (freshman team photo)'],
+  'M. Rueb (1975)': ['photos/pf/m-rueb-1973.jpg', 'photos/1972-73-sophomore.jpg', 'Photo courtesy of the 1973 Spectrum yearbook (sophomore team photo)'],
   'S. Klopfer ()': ['photos/pf/s-klopfer-1973.jpg', 'photos/1972-73-sophomore.jpg', 'Photo courtesy of the 1973 Spectrum yearbook (sophomore team photo)'],
   'G. Anderson ()': ['photos/pf/g-anderson-1973.jpg', 'photos/1972-73-sophomore.jpg', 'Photo courtesy of the 1973 Spectrum yearbook (sophomore team photo)'],
   'S. Martin ()': ['photos/pf/s-martin-1973.jpg', 'photos/1972-73-sophomore.jpg', 'Photo courtesy of the 1973 Spectrum yearbook (sophomore team photo)'],
@@ -1243,11 +1244,11 @@ const TEAM_CAPTIONS = {
       ["Row one", ["M. Begoun", "R. Dominick", "R. Cohen=R. Cohen ()", "M. Garcia", "M. Schnurr=Mike Schnurr (1974)", "G. Hoshasaki=G. Hoshizaki ()", "D. Bailey"]],
     ],
     'Sophomore': [
-      ["Row two", ["Coach Richardson=@Bill Richardson", "C. McLean", "M. Rueb", "S. Klopfer", "G. Anderson", "S. Martin", "S. Witt"]],
+      ["Row two", ["Coach Richardson=@Bill Richardson", "C. McLean", "M. Rueb=M. Rueb (1975)", "S. Klopfer", "G. Anderson", "S. Martin", "S. Witt"]],
       ["Row one", ["R. Brunning=R. Brunning ()", "S. DiBassilio=S. DiBasilio ()", "K. Verstrait", "M. Harris", "M. Rosen", "K. Cohen=K. Cohen ()"]],
     ],
     'Freshman': [
-      ["Row two", ["Coach Don Huff=@Don Huff", "M. Rueb=M. Rueb ()", "I. Stevens", "K. Beider", "S. Hedrick", "D. Weibol", "R. Zeedyk", "M. Casey"]],
+      ["Row two", ["Coach Don Huff=@Don Huff", "M. Rueb=M. Rueb (1976)", "I. Stevens", "K. Beider", "S. Hedrick", "D. Weibol", "R. Zeedyk", "M. Casey"]],
       ["Row one", ["S. Dzielsky", "R. Friedman=R. Friedman ()", "M. Prinz", "L. Rothheiser", "G. Torres=G. Torres ()", "D. Puetz", "K. Schlesinger"]],
     ],
   },
