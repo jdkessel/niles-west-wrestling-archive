@@ -15,7 +15,7 @@ Answer any time, in any order — even a one-word reply helps.
 10. **Oscar Nelson & Sam Missar** (2019 Porter): class years unknown. (Jose Gonzalez answered: 1984.) (Updated 2026-12-05; Claude re-surfaces this list at the end of each turn until answered.)
 
 2. **Season_Stats conflicts:** Brian DiBasilio 1998-99 Sheet 27-12, but IHSA had him 27-12 *entering* state and he went 0-2 → 27-14? Adil Kolovic 2001-02 Sheet 29-18 vs 29-15 entering + 0-2 = 29-17. Change, or keep the Sheet?
-6. **R Lee** (1964-65 All-Conference, 95 lbs) — who is it? (Ancestry yearbooks)
+6. **R Lee** (1964-65 All-Conference, 95 lbs): the 1964 Spectrum says "Rich Lee, a Freshman, competed on the Varsity level" → likely Rich Lee (1967). Batch 57 (spectrum1964-batch57.md) is waiting on John's OK.
 
 ---
 
