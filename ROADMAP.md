@@ -9,6 +9,10 @@ _Last updated: 2026-12-03_
 ---
 
 ## ❓ Open questions for John
+- **⏰ REMIND JOHN — fastest pins ↔ video review** (John, 2026-12-09: "I will review the part a and those fastest pins later. Remind me."). Review doc: `fastest-pins-video-review.md`. Nothing in the Sheet yet.
+  - A: 13 strong matches (fill Outcome W / Fall / Time on the bout + Event_ID on the Quick_Pins row) — awaiting OK.
+  - B: 3 freshman-tournament pins (Spiegel, Zalon, Ravenna) + date 1996-01-06? · 3 doubtful (Charlie Kim, Costianis, Goldstein 0:38).
+  - C: 29 video pins with no time — John times them, or I try reading the videos?
 0. **🔎 Research someday — yearbook era 1961-73** (John, 2026-12-09: "a bunch of stuff to research further someday"; newspapers may settle these):
    - Scores: 1965-66 GBN 19-24 vs 16-27 · 1967-68 GBN 27-16 vs 26-16, Arlington 18-23 vs 18-22 · 1970-71 record 3-12 (Sheet) vs 3-8 (yearbook), GBN 8-42 vs 8-43 · 1971-72 Maine West 21-24 vs 21-27 · 1969-70 freshman Lake Forest 28-18 listed twice (entered once) · 1969-70 Niles Quadrangular: placed tournament or duals?
    - Coach first names: Lain/Laine (on Assistant_Coaches as 'Coach Lain' 1969-72; Russ Lain?), J. Vays, Curran, Sesso.
