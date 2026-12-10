@@ -498,10 +498,28 @@ function moveTally(w, s) {
   }
   return r;
 }
+/* Team points a win was worth, dual or tournament alike. The 1994-95 to 2001-02 stat sheets were kept this way:
+ * 101 of 103 wrestler-seasons fit "every win counts at its dual-meet value" (checked 2026-12-09).
+ * A win with no result type and no score counts as 3, the least a win can be. */
+const TP_FROM = 1980;   // earlier meets scored a fall differently, so older seasons stay blank
+function winPoints(m) {
+  if (m.outcome === 'T') return 2; if (m.outcome !== 'W') return 0;
+  if (/^(fall|for|inj|dq|def)/i.test(m.rtype || '')) return 6; if (/^tf/i.test(m.rtype || '')) return 5; if (/^md/i.test(m.rtype || '')) return 4;
+  if (/^(dec|ot|sv|tb|ut)/i.test(m.rtype || '')) return 3;
+  const d = m.score && m.oscore ? num(m.score) - num(m.oscore) : 0;
+  return d >= 15 ? 5 : d >= 8 ? 4 : 3;
+}
+function teamPts(w, s) {
+  const r = { n: 0, wins: 0, tp: 0 };
+  for (const m of w.matches) { if (m.event?.season !== s || !isBout(m) || m.prevDec || m.event.level !== 'Varsity' || !/^[WLT]$/.test(m.outcome || '')) continue;
+    r.n++; if (m.outcome === 'W') r.wins++; r.tp += winPoints(m); }
+  return r;
+}
 function withMoves(r) {
   if (!r.w && !r.season) return r;
   // falls left blank beside a typed record: show the pins we do have (none on file stays blank: it doesn't mean zero)
   if (r.falls == null && r.season) { const f = boutTally(r.w, r.season).falls; if (f) r = { ...r, falls: f, mv: { ...r.mv, falls: true } }; }
+  if (r.tp == null && r.season && r.season.start >= TP_FROM) { const p = teamPts(r.w, r.season); if (p.tp || (r.est && p.n)) r = { ...r, tp: p.tp, mv: { ...r.mv, tp: true } }; }
   const t = r.season ? moveTally(r.w, r.season) : { n: 0 }; if (!t.n) return r;
   const o = { ...r, mv: { ...r.mv }, mvN: t.n };
   for (const k of ['td', 'esc', 'rev', 'pts']) if (o[k] == null) { o[k] = t[k]; o.mv[k] = true; }
@@ -767,7 +785,7 @@ function pageWrestler(key, params) {
   ${w.accolades.length ? `<h2>Honors</h2><div>${honorList(w.accolades).sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="${awardHref(a.type)}" title="${esc([awardInfo(a.type)?.short, a.weeks ? a.weeks.join('; ') : ''].filter(Boolean).join(' — '))}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div><p class="muted small" style="margin-top:6px"><a href="#/awards">What these honors mean →</a></p>` : ''}
   ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
     <div class="list">${w.placings.map(p => `<a class="row" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}</div><div class="sub">${esc(eTitle(p.e))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
-  ${wsRows.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}${wsRows.some(r => r.est || r.mv) ? `<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only, so likely incomplete. Not an official season record.${mvRows.length ? ` Takedowns and other scoring come only from matches with a Scoring button (${mvRows.sort((a, b) => a.season.start - b.season.start).map(r => `${r.season.id}: ${r.mvN} match${r.mvN > 1 ? 'es' : ''}`).join(', ')}).` : ''}</p>` : ''}` : ''}
+  ${wsRows.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}${wsRows.some(r => r.est || r.mv) ? `<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only, so likely incomplete. Not an official season record.${wsRows.some(r => r.mv?.tp) ? ' Team points: 6 for a fall or forfeit, 5 technical fall, 4 major decision, 3 decision, tournaments included.' : ''}${mvRows.length ? ` Takedowns and other scoring come only from matches with a Scoring button (${mvRows.sort((a, b) => a.season.start - b.season.start).map(r => `${r.season.id}: ${r.mvN} match${r.mvN > 1 ? 'es' : ''}`).join(', ')}).` : ''}</p>` : ''}` : ''}
   <h2>Matches${w.matches.length ? ` <span class="muted small">· ${w.matches.length}${(t => t > w.matches.length ? ` of ${t} on file` : '')(w.stats.length && w.won != null && w.lost != null ? w.won + w.lost + (w.tied || 0) : 0)}${w.videos && w.videos < w.matches.length ? ` · ${w.videos} on video` : ''}</span>` : ''}</h2>
   ${bySeason.size > 1 ? `<div class="chips" id="wsel" role="group" aria-label="Show one season"><button class="chip on" data-s="">All</button>${[...bySeason].map(([sid, ms]) => { const s = DB.seasons.get(sid), y = s ? schoolYr(w, s) : ''; return `<button class="chip" data-s="${esc(sid)}">${esc(sid)}${y ? ` · ${y}` : ''} <span class="muted small">${ms.length}</span></button>`; }).join('')}</div>` : ''}
   ${w.matches.length ? [...bySeason].map(([sid, ms]) => `<div class="sgrp" data-s="${esc(sid)}"><h3 style="margin-top:14px">${DB.seasons.has(sid) ? sLink(DB.seasons.get(sid)) + yrTag(w, DB.seasons.get(sid)) : esc(sid)} <span class="muted small">· ${ms.length}</span></h3>
@@ -797,7 +815,7 @@ function pageWrestler(key, params) {
     { k: 'td', h: 'TD', v: r => r.td, html: mvCell('td'), num: 1 },
     ...[['esc', 'Esc'], ['rev', 'Rev']].filter(([k]) => wsRows.some(r => r[k] != null)).map(([k, h]) => ({ k, h, v: r => r[k], html: mvCell(k), num: 1 })),
     ...(wsRows.some(r => nfPts(r) != null) ? [{ k: 'nf', h: 'NF Pts', v: nfPts, html: mvCell('nf'), num: 1 }] : []),
-    { k: 'tp', h: 'Team Pts', v: r => r.tp, num: 1 },
+    { k: 'tp', h: 'Team Pts', v: r => r.tp, html: mvCell('tp'), num: 1 },
     { k: 'pts', h: 'Total Pts', v: r => r.pts, html: mvCell('pts'), num: 1, cls: mvRows.length ? '' : 'hide-m' },
   ], wsRows);
   if (hl) document.getElementById('hl')?.scrollIntoView({ block: 'center' });
@@ -2754,7 +2772,7 @@ function pageSeason(id) {
     { k: 'won', h: 'Record', v: r => r.won, html: r => record(r.won, r.lost, r.tied) + (r.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''), num: 1 },
     { k: 'falls', h: 'Falls', v: r => r.falls, html: r => r.falls == null ? '<span class="muted">—</span>' : r.falls + (r.est || r.mv?.falls ? STAR : ''), num: 1 },
     { k: 'td', h: 'TD', v: r => r.td, html: mvCell('td'), num: 1 },
-    { k: 'tp', h: 'Team Pts', v: r => r.tp, num: 1 },
+    { k: 'tp', h: 'Team Pts', v: r => r.tp, html: mvCell('tp'), num: 1 },
     { k: 'pts', h: 'Total', v: r => r.pts, html: mvCell('pts'), num: 1, cls: 'hide-m' },
   ];
   if (statRows.length) fillTable('ss', ssCols, statRows);
