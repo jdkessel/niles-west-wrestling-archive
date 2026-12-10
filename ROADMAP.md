@@ -9,7 +9,7 @@ _Last updated: 2026-12-09_
 ---
 
 ## ✅ John's to-do list (Claude re-surfaces this every turn)
-1. **Fastest pins video review** — part A done; parts B and C below.
+1. **Fastest pins video review** — part A and the 3 freshman-tournament pins done; 3 doubtful pins (B) and part C left.
 2. **Alumni directory (2009)** — look up names/class years in `alumni-directory-lookups.md` (same-person checks first).
 3. **Varsity Letter accolade type** — proposed, not confirmed.
 4. Older open questions further down (Nelson/Missar, DiBasilio/Kolovic records).
@@ -21,9 +21,9 @@ _Last updated: 2026-12-09_
    - Lower-level conference finishes (no conference-tournament events yet; was there a tournament?): 1975-76 soph R. Milewski 2nd, L. Roberts 3rd; frosh team 5th of 15, S. Binder & M. Pollack champs, P. Mader 2nd · 1976-77 frosh C. Wheeler 2nd · 1982-83 frosh champs Binstock, Bravos, Nutting, St. Marie, Angelakos · 1986-87 JV conference (Born, Blanco, Ed Lee 1st …) · 1983-84 frosh holding "Cen Sub League Frosh 1984" signs · 1988-89 frosh CSL North 1st at 103 & Hwt.
    - Coaches: Gary Huff (1973-74 frosh) and Don Huff are two people — which one is "Coach Huff" on the 1975-76 and 1979-80 varsity? · "Coach John Porter" 1978-79 freshmen (misprint? left off Assistant_Coaches) · first names for Coach Krieger, Coach Nelson, Coach Curran, Coach Sesso, Coach Shane, Coach Gimenez/Ed Gimerez (same?), Coach Goldstein, Coach Howe (Dan Howe 2007?), Coach Hutchison, Coach Snow, D. Schusteff · ~~"Coach Joe Ravenna" 1997-98~~ answered: a joke — he was a wrestler, Class of 1999; caption now links to him · Jim Ossey 1993-94 coach = 1980-82 wrestler J. Ossey?
    - Names: Pat vs Paul Mitsui (Sheet keeps "Pat Mitsui ()") · Shemroske/Shemroski spelling (Pat & Paul = brothers) · J. McCarthy (1980-81 caption) = Tom McCarthy (linked) · level of the 1981 p113 group (Lotsoff, Rotblatt, LaManna… not entered) · 1984-85 p105 photo and 1987-88 p195 photo levels (not entered) · W. Martin (1973-74 soph) = B. Martin? · K. Verstrait (1972-73) = F. Verstraet? · D. Weibol (1972-73) = B. Wibel? · D. Seidman / D. Sideman · William Hayes (2008) = Bud Hayes (2008)? · "Save Welter" · 1995-96 freshman "Rumson, Neeson" (one name?) · cut-off caption names (1982 frosh H. …ang, K. …ner; 2006 frosh Nicholas Gremley?, Jonathan Solovastr…) · 1981-82 wrestlettes & 1997-98 wrestlette Kristie Michalak, 2007-08 front-row girls (Rabina Balbolan, Natalie Juarez, Annie Futia) — managers?
-- **⏰ REMIND JOHN — fastest pins ↔ video review** (John, 2026-12-09: "I will review the part a and those fastest pins later. Remind me."). Review doc: `fastest-pins-video-review.md`. Part A is in the Sheet; B and C are not.
+- **⏰ REMIND JOHN — fastest pins ↔ video review** (John, 2026-12-09: "I will review the part a and those fastest pins later. Remind me."). Review doc: `fastest-pins-video-review.md`. A and the 3 freshman-tournament pins are in the Sheet.
   - ~~A: 13 strong matches~~ applied 2026-12-09.
-  - B: 3 freshman-tournament pins (Spiegel, Zalon, Ravenna) + date 1996-01-06? · 3 doubtful (Charlie Kim, Costianis, Goldstein 0:38).
+  - B: ~~3 freshman-tournament pins~~ applied 2026-12-09 · still open, 3 doubtful (Charlie Kim 4:45, Costianis 0:20, Goldstein 0:38).
   - C: 29 video pins with no time — John times them, or I try reading the videos?
 0. **🔎 Research someday — yearbook era 1961-73** (John, 2026-12-09: "a bunch of stuff to research further someday"; newspapers may settle these):
    - Scores: 1965-66 GBN 19-24 vs 16-27 · 1967-68 GBN 27-16 vs 26-16, Arlington 18-23 vs 18-22 · 1970-71 record 3-12 (Sheet) vs 3-8 (yearbook), GBN 8-42 vs 8-43 · 1971-72 Maine West 21-24 vs 21-27 · 1969-70 freshman Lake Forest 28-18 listed twice (entered once) · 1969-70 Niles Quadrangular: placed tournament or duals?
@@ -42,6 +42,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- 2026-12-09 — **Fastest pins part B (3 freshman-tournament pins) applied** (John: correct): Match 1165 Zalon 0:34, 1181 Ravenna 0:33, 1185 Spiegel 0:50 + Event_ID on Quick_Pins rows 16, 22, 34. Events Date for the 3 1995-96 Freshman Tournament rows set to 1996-01-06 (Event IDs still start 1996-01-01: they are only keys).
 - 2026-12-09 — **Fastest pins part A applied** (John confirmed all 13): Outcome W / Fall / Time (+ weight where blank) on Match 836, 839, 901, 993, 1036, 1040, 1063, 1071, 1246, 1248, 1381, 2289, 2290; Event_ID filled on Quick_Pins rows 9, 18, 23, 37.
 - 2026-12-09 — **Alumni directory (2009) fixes applied** (John: "make the edits as i tell you the classes"): Steve Kim 1995 (no change); Paul Mitsui 1977 (was Pat); Pat Shemroske 1980 (was Shemroski); Don Seidman 1976 (= D. Seidman + D. Sideman); Lester Krzysik 1995 (= Krzak); Gary Hocutt 1997 (= Hocuh); Sliwo Samano 2002 (= Silio Sammano); Lewis Hutchinson 2005 (= Hutchison); Mike Shimanski 1996 (= Shimansky); Tom Watanabe 1995 (= Wantanabe); Ryan Gonzalez 1992 (= Gonzales); Riki Utsunomiya 1990 (= Ricki Utsonumiya / Ricky); Larry Fogel 1983, same man as the 1996-99 assistant coach (linked); Tarun Goyal 1995 (= Taryn); George Lagis 1994.
    - Open: "Tom Watanabe (1994)" 1990-91 freshman-photo row — same Tom (directory 1995) or someone else? · William E. Hayes 2008 — same person as Bud Hayes (2008)? · Don Seidman in the 1973-74 freshman photo but Class of 1976.
