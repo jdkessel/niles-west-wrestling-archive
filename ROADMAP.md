@@ -42,6 +42,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- 2026-12-09 — **Directory class years** (John): Baron Reznik 1999 · Gustavo Veliz 1997 (John "thinks") · Eric Vassilatos 1997 · Chuck Fagiano 1996 · Pete Konstantos 1997 · Bobby Wescott 1996 · George Adamidis 1999 · Tom Gawron 1999 · Juan Alzate 1997.
 - 2026-12-09 — John: **Jim Ossey = Class of 1981** (directory; freshman in the 1978 Niles East yearbook) and the same man as the 1993-94 freshman coach (linked).
 - 2026-12-09 — John: **Jerry Medved** (1987), the directory spelling; combines Medvedousky + Medvedovsky (yearbooks print Medvedovsky; John guesses he shortened it, full spelling unknown).
 - 2026-12-09 — John: Steve Brown = Class of **1963** (directory: Steven Irwin Brown); only one Steve Brown in the data (1961-62 and 1962-63), both Roster rows are him. Mike **Naumann** (1988) is the spelling (Nauman combined in). **William "Bud" Hayes** (2008): Bud and William are the same person.
