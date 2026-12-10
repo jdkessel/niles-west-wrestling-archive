@@ -42,7 +42,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
-- 2026-12-09 — John: **Tim Horvath = Class of 2002** (freshman in the 1999 yearbook). He died in Sept 2010 at 26 (obituary names brother George Horvath III = George Horvath 2000). In_Memoriam row proposed, waiting for John's OK.
+- 2026-12-09 — John: **Tim Horvath = Class of 2002** (freshman in the 1999 yearbook). He died in Sept 2010 at 26 (obituary names brother George Horvath III = George Horvath 2000). Added to In_Memoriam (row 13) with John's OK; exact day of death not in the obituary.
 - 2026-12-09 — **Directory class years** (John): Baron Reznik 1999 · Gustavo Veliz 1997 (John "thinks") · Eric Vassilatos 1997 · Chuck Fagiano 1996 · Pete Konstantos 1997 · Bobby Wescott 1996 · George Adamidis 1999 · Tom Gawron 1999 · Juan Alzate 1997.
 - 2026-12-09 — John: **Jim Ossey = Class of 1981** (directory; freshman in the 1978 Niles East yearbook) and the same man as the 1993-94 freshman coach (linked).
 - 2026-12-09 — John: **Jerry Medved** (1987), the directory spelling; combines Medvedousky + Medvedovsky (yearbooks print Medvedovsky; John guesses he shortened it, full spelling unknown).
