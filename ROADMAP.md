@@ -42,8 +42,8 @@ Answer any time, in any order — even a one-word reply helps.
 
 ---
 
-## 🧹 Roster cleanup (proposed 2026-12-10, waiting for John; nothing applied)
-- A. 18 double-listed people: delete the extra Roster row (23, 24, 111, 134, 175, 206, 210, 221, 250, 258, 260, 276, 282, 291, 299, 311, 910, 1365). Needs his explicit OK (row deletes). Delete bottom-up; recheck row numbers first.
+## 🧹 Roster cleanup (2026-12-10; A done, B-D waiting for John)
+- A. DONE 2026-12-10 (John: "Fix part A."): the 18 extra Roster rows for double-listed people were deleted; one row each remains.
 - B. 16 Quick_Pins names (17 rows) to Roster names: Sa'ad Quadri 1999 (x2), Jim Lombardo 2000, Nathan Bradley 1999, Eric Weyrauch 2000, Rich Begoun 1985, A. Teschky 1986, B. Kornit 1985, K. Santillan, Randy Jemc, M. Pomerantz 1985, Craig Turton 1982, Tim Christopolos 1982, David Paul, Dino Varnavas, Scott Herbold 1983, J. Angelakos 1986.
 - C. Ask John: K. Hohs = K. Hoss? F. Mooradian = F. Meridian? D. Rubenstein (soph pin 1980-81) = Dave 1981? Sam Labue (soph pin 1981-82) = Sam Lobue 1982, or is he 1984?
 - D. Not on Roster, directory lookup: Ron Germanovich (~2000), P. Linbruner (~1984), J. Warman (~1983), C. Lawler (~1985).
