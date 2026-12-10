@@ -500,8 +500,10 @@ function moveTally(w, s) {
 }
 function withMoves(r) {
   if (!r.w && !r.season) return r;
+  // falls left blank beside a typed record: show the pins we do have (none on file stays blank: it doesn't mean zero)
+  if (r.falls == null && r.season) { const f = boutTally(r.w, r.season).falls; if (f) r = { ...r, falls: f, mv: { ...r.mv, falls: true } }; }
   const t = r.season ? moveTally(r.w, r.season) : { n: 0 }; if (!t.n) return r;
-  const o = { ...r, mv: {}, mvN: t.n };
+  const o = { ...r, mv: { ...r.mv }, mvN: t.n };
   for (const k of ['td', 'esc', 'rev', 'pts']) if (o[k] == null) { o[k] = t[k]; o.mv[k] = true; }
   if (nfPts(o) == null) { o.nfp = t.nfp; o.mv.nf = true; }
   return o;
@@ -743,7 +745,7 @@ function pageWrestler(key, params) {
     wsRows.push({ season: s, weight: [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || '', won: t.won, lost: t.lost, tied: t.tied || null, falls: t.falls, est: true });
   }
   for (let i = 0; i < wsRows.length; i++) wsRows[i] = withMoves({ ...wsRows[i], w });
-  const EST = STAR, mvRows = wsRows.filter(r => r.mv && Object.keys(r.mv).length);
+  const EST = STAR, mvRows = wsRows.filter(r => r.mvN);
 
   $app.innerHTML = `${crumbs('<a href="#/wrestlers">Wrestlers</a>', esc(w.name))}
   <div class="phead">${photoAvatar(PROFILE_PHOTOS[w.key], w.name, `<div class="avatar">${esc(initials(w.name))}</div>`)}<div><h1>${esc(w.name)}</h1>${hofTag(w) ? `<div>${hofTag(w).trim()}</div>` : ''}
@@ -765,7 +767,7 @@ function pageWrestler(key, params) {
   ${w.accolades.length ? `<h2>Honors</h2><div>${honorList(w.accolades).sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="${awardHref(a.type)}" title="${esc([awardInfo(a.type)?.short, a.weeks ? a.weeks.join('; ') : ''].filter(Boolean).join(' — '))}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div><p class="muted small" style="margin-top:6px"><a href="#/awards">What these honors mean →</a></p>` : ''}
   ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
     <div class="list">${w.placings.map(p => `<a class="row" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}</div><div class="sub">${esc(eTitle(p.e))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
-  ${wsRows.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}${wsRows.some(r => r.est) || mvRows.length ? `<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only, so likely incomplete. Not an official season record.${mvRows.length ? ` Takedowns and other scoring come only from matches with a Scoring button (${mvRows.sort((a, b) => a.season.start - b.season.start).map(r => `${r.season.id}: ${r.mvN} match${r.mvN > 1 ? 'es' : ''}`).join(', ')}).` : ''}</p>` : ''}` : ''}
+  ${wsRows.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}${wsRows.some(r => r.est || r.mv) ? `<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only, so likely incomplete. Not an official season record.${mvRows.length ? ` Takedowns and other scoring come only from matches with a Scoring button (${mvRows.sort((a, b) => a.season.start - b.season.start).map(r => `${r.season.id}: ${r.mvN} match${r.mvN > 1 ? 'es' : ''}`).join(', ')}).` : ''}</p>` : ''}` : ''}
   <h2>Matches${w.matches.length ? ` <span class="muted small">· ${w.matches.length}${(t => t > w.matches.length ? ` of ${t} on file` : '')(w.stats.length && w.won != null && w.lost != null ? w.won + w.lost + (w.tied || 0) : 0)}${w.videos && w.videos < w.matches.length ? ` · ${w.videos} on video` : ''}</span>` : ''}</h2>
   ${bySeason.size > 1 ? `<div class="chips" id="wsel" role="group" aria-label="Show one season"><button class="chip on" data-s="">All</button>${[...bySeason].map(([sid, ms]) => { const s = DB.seasons.get(sid), y = s ? schoolYr(w, s) : ''; return `<button class="chip" data-s="${esc(sid)}">${esc(sid)}${y ? ` · ${y}` : ''} <span class="muted small">${ms.length}</span></button>`; }).join('')}</div>` : ''}
   ${w.matches.length ? [...bySeason].map(([sid, ms]) => `<div class="sgrp" data-s="${esc(sid)}"><h3 style="margin-top:14px">${DB.seasons.has(sid) ? sLink(DB.seasons.get(sid)) + yrTag(w, DB.seasons.get(sid)) : esc(sid)} <span class="muted small">· ${ms.length}</span></h3>
@@ -791,12 +793,12 @@ function pageWrestler(key, params) {
     { k: 'yr', h: 'Yr', v: r => YEARS.indexOf(schoolYr(w, r.season)), html: r => schoolYr(w, r.season) || '—' },
     { k: 'wt', h: 'Wt', v: r => num(r.weight), html: r => esc(r.weight), num: 1 },
     { k: 'rec', h: 'Record', v: r => r.won, html: r => record(r.won, r.lost, r.tied) + (r.est ? EST : ''), num: 1 },
-    { k: 'falls', h: 'Falls', v: r => r.falls, html: r => r.falls == null ? '' : r.falls + (r.est ? EST : ''), num: 1 },
+    { k: 'falls', h: 'Falls', v: r => r.falls, html: r => r.falls == null ? '<span class="muted">—</span>' : r.falls + (r.est || r.mv?.falls ? EST : ''), num: 1 },
     { k: 'td', h: 'TD', v: r => r.td, html: mvCell('td'), num: 1 },
     ...[['esc', 'Esc'], ['rev', 'Rev']].filter(([k]) => wsRows.some(r => r[k] != null)).map(([k, h]) => ({ k, h, v: r => r[k], html: mvCell(k), num: 1 })),
     ...(wsRows.some(r => nfPts(r) != null) ? [{ k: 'nf', h: 'NF Pts', v: nfPts, html: mvCell('nf'), num: 1 }] : []),
     { k: 'tp', h: 'Team Pts', v: r => r.tp, num: 1 },
-    { k: 'pts', h: 'Total Pts', v: r => r.pts, html: mvCell('pts'), num: 1, cls: wsRows.some(r => r.mv) ? '' : 'hide-m' },
+    { k: 'pts', h: 'Total Pts', v: r => r.pts, html: mvCell('pts'), num: 1, cls: mvRows.length ? '' : 'hide-m' },
   ], wsRows);
   if (hl) document.getElementById('hl')?.scrollIntoView({ block: 'center' });
 }
@@ -1717,7 +1719,7 @@ const PROFILE_PHOTOS = {
   "Justin Loeffler (1997)": ["photos/pf/justin-loeffler-1997-1997.jpg", "photos/1996-97-varsity.jpg", "Photo courtesy of the 1997 Spectrum yearbook (varsity team photo)"],
   "BJ Youngsteadt (1997)": ["photos/pf/bj-youngsteadt-1997-1997.jpg", "photos/1996-97-varsity.jpg", "Photo courtesy of the 1997 Spectrum yearbook (varsity team photo)"],
   "Brian Gitlin (1998)": ["photos/pf/brian-gitlin-1998-1997.jpg", "photos/1996-97-varsity.jpg", "Photo courtesy of the 1997 Spectrum yearbook (varsity team photo)"],
-  "John Kessel (1997)": ["photos/pf/john-kessel-1997-1997.jpg", "photos/1996-97-varsity.jpg", "Photo courtesy of the 1997 Spectrum yearbook (varsity team photo)"],
+  "John Kessel (1997)": ["photos/pf/john-kessel-1997-b.jpg", "photos/1996-97-varsity.jpg", "Photo courtesy of the 1997 Spectrum yearbook (varsity team photo)"],
   "Anthony Jones (1999)": ["photos/pf/anthony-jones-1999-1997.jpg", "photos/1996-97-jv.jpg", "Photo courtesy of the 1997 Spectrum yearbook (JV team photo)"],
   "Sa'ad Quadri (1999)": ["photos/pf/sa-ad-quadri-1999-1997.jpg", "photos/1996-97-jv.jpg", "Photo courtesy of the 1997 Spectrum yearbook (JV team photo)"],
   "Mickey Arabelovic ()": ["photos/pf/mickey-arabelovic-1997.jpg", "photos/1996-97-jv.jpg", "Photo courtesy of the 1997 Spectrum yearbook (JV team photo)"],
@@ -2736,7 +2738,7 @@ function pageSeason(id) {
   ${levels.length > 1 ? `<div class="chips" id="lv">${levels.map((l, j) => `<button class="chip ${j ? '' : 'on'}" data-l="${esc(l)}">${esc(l)}${lvRec(l) ? `<span class="chip-rec">${lvRec(l)}</span>` : ''}</button>`).join('')}</div>` : ''}
   <div class="list" id="ev"></div>
   ${statRows.length || lowRows.length ? `<h2>Individual stats</h2>${statRows.length && lowRows.length ? `<div class="chips" id="sslv"><button class="chip on" data-s="v">Varsity / JV<span class="chip-rec">${statRows.length}</span></button><button class="chip" data-s="f">Frosh-Soph<span class="chip-rec">${lowRows.length}</span></button></div>` : ''}` : ''}
-  ${statRows.length ? `<div id="ssv">${table('ss', [], [], 'won')}${statRows.some(r => r.est) ? '<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only (newspaper and other sources), so likely incomplete. Not an official season record.</p>' : ''}</div>` : ''}
+  ${statRows.length ? `<div id="ssv">${table('ss', [], [], 'won')}${statRows.some(r => r.est || r.mv) ? '<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only (newspaper and other sources), so likely incomplete. Not an official season record.</p>' : ''}</div>` : ''}
   ${lowRows.length ? `<div id="ssf"${statRows.length ? ' hidden' : ''}>${table('ss2', [], [], 'name', 'asc')}</div>` : ''}
   <div class="pager">${prev ? `<a class="btn ghost" href="#/s/${enc(prev.id)}">‹ ${esc(prev.id)}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/s/${enc(next.id)}">${esc(next.id)} ›</a>` : ''}</div>`;
   const drawEv = lvl => { const ev = s.events.filter(e => !lvl || e.level === lvl); document.getElementById('ev').innerHTML = ev.map(eventRow).join('') || '<div class="empty">No events recorded.</div>'; };
@@ -2750,7 +2752,7 @@ function pageSeason(id) {
     { k: 'yr', h: 'Yr', v: r => YEARS.indexOf(schoolYr(r.w, s)), html: r => schoolYr(r.w, s) || '—' },
     { k: 'wt', h: 'Wt', v: r => num(r.weight), html: r => esc(r.weight), num: 1 },
     { k: 'won', h: 'Record', v: r => r.won, html: r => record(r.won, r.lost, r.tied) + (r.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''), num: 1 },
-    { k: 'falls', h: 'Falls', v: r => r.falls, html: r => r.falls == null ? '' : r.falls + (r.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''), num: 1 },
+    { k: 'falls', h: 'Falls', v: r => r.falls, html: r => r.falls == null ? '<span class="muted">—</span>' : r.falls + (r.est || r.mv?.falls ? STAR : ''), num: 1 },
     { k: 'td', h: 'TD', v: r => r.td, html: mvCell('td'), num: 1 },
     { k: 'tp', h: 'Team Pts', v: r => r.tp, num: 1 },
     { k: 'pts', h: 'Total', v: r => r.pts, html: mvCell('pts'), num: 1, cls: 'hide-m' },
@@ -2923,7 +2925,7 @@ function pageRecords(params) {
       const cards = [...boards.map(b => [b.h, top(rows, b)]), ['Win % <span class="muted small">min 15 matches</span>', pct(rows), v => (v * 100).toFixed(1) + '%', 'Win %']].filter(([, l]) => l.length);
       const real = allStats.filter(s => !s.est), nEst = allStats.length - real.length;
       body = `${cards.length ? `<div class="grid cols-2 cols-3">${cards.map(([h, l, f, k]) => card(h, l, f, k)).join('')}</div>` : '<div class="card empty">No records yet.</div>'}
-        <p class="muted small" style="margin-top:14px">${real.length ? `Based on ${real.length} season-stat lines from ${new Set(real.map(s => s.season?.id)).size} seasons` : 'No season stat sheets yet'}${nEst ? `${real.length ? ', plus' : ' — using'} ${nEst} season${nEst > 1 ? 's' : ''} counted from bouts on file (* — likely incomplete)` : ''}.${allStats.some(s => s.mv) ? ' Takedowns, escapes, reversals, near-fall points and total points marked * come only from matches with move-by-move scoring, mostly tournaments since 2016. Takedowns were worth 2 points until 2024-25, when they became 3, so total points aren’t even across eras.' : ''}</p>`;
+        <p class="muted small" style="margin-top:14px">${real.length ? `Based on ${real.length} season-stat lines from ${new Set(real.map(s => s.season?.id)).size} seasons` : 'No season stat sheets yet'}${nEst ? `${real.length ? ', plus' : ' — using'} ${nEst} season${nEst > 1 ? 's' : ''} counted from bouts on file (* — likely incomplete)` : ''}.${allStats.some(s => s.mvN) ? ' Takedowns, escapes, reversals, near-fall points and total points marked * come only from matches with move-by-move scoring, mostly tournaments since 2016. Takedowns were worth 2 points until 2024-25, when they became 3, so total points aren’t even across eras.' : ''}</p>`;
     }
     const picker = tab === 'honors' ? '' : `<div class="chips topn" role="group" aria-label="How many to show">${[[10, 'Top 10'], [25, 'Top 25'], [50, 'Top 50'], [0, 'All']].map(([v, l]) => `<button class="chip${v === n ? ' on' : ''}" data-n="${v}">${l}</button>`).join('')}</div>`;
     document.getElementById('rb').innerHTML = picker + body;
