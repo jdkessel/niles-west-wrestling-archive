@@ -460,9 +460,59 @@ function matchRow(m, opts = {}) {
   const evLine = opts.showWrestler && opts.year && e ? `<div class="sub ev"><a href="#/e/${enc(e.id)}">${e.type === 'Dual' ? 'Dual meet' : '🏆 ' + esc(eTitle(e))}${e.type !== 'Dual' && e.host && e.host !== 'Niles West' && !(eTitle(e) || '').includes(e.host) ? ' @ ' + esc(e.host) : ''}</a></div>` : '';
   return `<div class="row match">
     ${d ? `<div class="when">${MONTHS[d.getMonth()]}<b>${d.getDate()}</b>${opts.year ? d.getFullYear() : ''}</div>` : ''}
-    <div class="main">${href ? `<a href="${href}" style="color:inherit">${who}</a>` : who}<div class="sub">${esc(sub) || '&nbsp;'}${idOpp}</div>${evLine}${opts.extra ? opts.extra(m) : ''}</div>
+    <div class="main">${href ? `<a href="${href}" style="color:inherit">${who}</a>` : who}<div class="sub">${esc(sub) || '&nbsp;'}${idOpp}</div>${evLine}${opts.extra ? opts.extra(m) : ''}${isBout(m) ? scSlot(m.id) : ''}</div>
     ${m.prevDec ? '<span class="badge n" title="Previous decision: settled by an earlier bout, not wrestled and not counted in records">PD</span>' : badge(m.outcome)} ${watchBtn(m.video?.url)}</div>`;
 }
+
+/* ---------------- match scoring (Match_Scoring tab) ----------------
+ * One row per move: Match_ID, Seq, Period, Clock (time left, may be blank), By (Us/Opp), Move, Detail, Points, Source.
+ * Points are what the move was worth that day, so rule changes (2- vs 3-point takedowns) need no special handling.
+ * It loads after the page is up; rows that have scoring then get a "Scoring" button. */
+const SCORING_TAB = { gid: 777000007, file: 'Match_Scoring.csv' };
+let SCORING = null;   // Match_ID → moves, in order
+const scBtn = id => `<button type="button" class="sc-btn" data-scid="${id}" aria-expanded="false">Scoring</button>`;
+const scSlot = id => !SCORING ? `<span class="sc-slot" data-scid="${id}"></span>` : SCORING.has(id) ? scBtn(id) : '';
+async function loadScoring() {
+  const read = txt => parseCSV(txt).filter(r => /^\d+$/.test(r['Match_ID'] || '') && r['Move']);
+  let rows = [];
+  try { rows = read(await fetchText(`${SHEET}?gid=${SCORING_TAB.gid}&single=true&output=csv`, 15000)); } catch { /* use the snapshot */ }
+  if (!rows.length) try { rows = read(await fetchText(`data/${SCORING_TAB.file}`, 15000)); } catch { return; }
+  const map = new Map();
+  for (const r of rows) { const id = num(r['Match_ID']); if (!map.has(id)) map.set(id, []);
+    map.get(id).push({ seq: num(r['Seq']), per: r['Period'], clock: r['Clock'], us: !/^opp/i.test(r['By']), move: r['Move'], detail: r['Detail'], pts: num(r['Points']), src: r['Source'] }); }
+  for (const l of map.values()) l.sort((a, b) => a.seq - b.seq);
+  SCORING = map;
+  document.querySelectorAll('.sc-slot').forEach(s => { const id = +s.dataset.scid; s.outerHTML = map.has(id) ? scBtn(id) : ''; });
+}
+function scoringPanel(m) {
+  const moves = SCORING.get(m.id), us = m.w ? m.w.name : 'Niles West', opp = m.opp || m.oppSchool || 'Opponent';
+  const perName = p => /^OT/i.test(p) ? 'Overtime' + (p.slice(2) > 1 ? ' ' + p.slice(2) : '') : p ? 'Period ' + p : '';
+  let a = 0, b = 0, cur = null, h = ''; const tot = {};
+  for (const x of moves) {
+    if (x.per !== cur) { h += `<div class="sc-per">${esc(perName(x.per))}</div>`; cur = x.per; }
+    if (x.us) a += x.pts; else b += x.pts;
+    if (x.pts > 0) { (tot[x.move] ||= [0, 0])[x.us ? 0 : 1]++; }
+    const label = x.move === 'Choice' ? `Chose ${x.detail.toLowerCase()}` : /not named/i.test(x.move) ? 'Points' : x.move;
+    const chip = `<div class="sc-mv${x.pts ? '' : ' z'}"><span>${esc(label)}${x.detail && x.move !== 'Choice' ? `<small>${esc(x.detail)}</small>` : ''}</span>${x.pts ? `<b>${x.pts > 0 ? '+' : '−'}${Math.abs(x.pts)}</b>` : ''}</div>`;
+    h += `<div class="sc-ln"><div class="us">${x.us ? chip : ''}</div><div class="c">${x.clock ? `<i>${esc(x.clock)}</i>` : ''}${x.pts ? `<b>${a}–${b}</b>` : ''}</div><div class="op">${x.us ? '' : chip}</div></div>`;
+  }
+  const how = { Fall: 'pin', TF: 'technical fall', MD: 'major decision', Inj: 'injury default', For: 'forfeit', DQ: 'disqualification' }[m.rtype] || (m.score && m.oscore ? 'decision' : '');
+  const end = m.outcome === 'W' || m.outcome === 'L' ? `${m.outcome === 'W' ? us : opp} won${how ? ' by ' + how : ''}${m.score && m.oscore ? `, ${m.outcome === 'W' ? `${m.score}–${m.oscore}` : `${m.oscore}–${m.score}`}` : ''}${m.time ? ` (${m.time})` : ''}` : '';
+  const off = m.score && m.oscore && (num(m.score) !== a || num(m.oscore) !== b);
+  const kinds = [['Takedown', 'Takedowns'], ['Escape', 'Escapes'], ['Reversal', 'Reversals'], ['Near fall', 'Near falls'], ['Penalty point', 'Penalty points']].filter(([k]) => tot[k]);
+  const src = [...new Set(moves.map(x => x.src).filter(Boolean))].join(', ');
+  return `<div class="sc-panel"><div class="sc-ln sc-hd"><div class="us"><b>${esc(us)}</b></div><div class="c"></div><div class="op"><b>${esc(opp)}</b></div></div>${h}
+    ${end ? `<div class="sc-end">${esc(end)}</div>` : ''}
+    ${kinds.length ? `<table class="sc-tot">${kinds.map(([k, l]) => `<tr><td>${tot[k][0] || '–'}</td><th>${l}</th><td>${tot[k][1] || '–'}</td></tr>`).join('')}</table>` : ''}
+    <p class="muted small">${moves.some(x => x.clock) ? 'Times are what was left on the clock. ' : ''}${off ? 'The moves recorded don’t add up to the official score. ' : ''}${src ? `Scoring from ${esc(src)}.` : ''}</p></div>`;
+}
+document.addEventListener('click', ev => {
+  const btn = ev.target.closest('.sc-btn'); if (!btn) return;
+  const row = btn.closest('.row'), open = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', String(!open));
+  if (open) { row.nextElementSibling?.classList.contains('sc-panel') && row.nextElementSibling.remove(); return; }
+  const m = DB.matches.find(x => x.id === +btn.dataset.scid); if (m) row.insertAdjacentHTML('afterend', scoringPanel(m));
+});
 
 /* sortable responsive tables */
 function table(id, cols, rows, sortKey, dir = 'desc') {
@@ -3230,6 +3280,7 @@ document.addEventListener('click', ev => {
     build(sideFilter(t));
     lastPath = location.hash.split('?')[0];
     route();
+    loadScoring();
   } catch (err) {
     console.error(err);
     $app.innerHTML = `<div class="card empty"><h2>Couldn't load the archive</h2><p>${esc(err.message)}</p><button class="btn" onclick="location.reload()">Try again</button></div>`;
