@@ -1444,7 +1444,7 @@ const PROFILE_PHOTOS = {
   "Wesley Chow ()": ["photos/pf/wesley-chow-2005.jpg", "photos/2004-05-varsity.jpg", "Photo courtesy of the 2005 Spectrum yearbook (varsity & JV team photo)"],
   "Teddy Kupiec ()": ["photos/pf/teddy-kupiec-2005.jpg", "photos/2004-05-varsity.jpg", "Photo courtesy of the 2005 Spectrum yearbook (varsity & JV team photo)"],
   "Raanan Simand ()": ["photos/pf/raanan-simand-2005.jpg", "photos/2004-05-varsity.jpg", "Photo courtesy of the 2005 Spectrum yearbook (varsity & JV team photo)"],
-  "Dallas Monreal-Berner (2006)": ["photos/pf/dallas-monreal-berner-2006-2005.jpg", "photos/2004-05-varsity.jpg", "Photo courtesy of the 2005 Spectrum yearbook (varsity & JV team photo)"],
+  "Dallas Monreal-Berner (2006)": ["photos/pf/dallas-monreal-berner-2006-b.jpg", "photos/2003-04-varsity.jpg", "Photo courtesy of the 2004 Spectrum yearbook (varsity & JV team photo)"],
   "Kevin Hogan (2007)": ["photos/pf/kevin-hogan-2007-2005.jpg", "photos/2004-05-varsity.jpg", "Photo courtesy of the 2005 Spectrum yearbook (varsity & JV team photo)"],
   "John Alsterda (2006)": ["photos/pf/john-alsterda-2006-2005.jpg", "photos/2004-05-varsity.jpg", "Photo courtesy of the 2005 Spectrum yearbook (varsity & JV team photo)"],
   "Jordan Rothstein ()": ["photos/pf/jordan-rothstein-2005.jpg", "photos/2004-05-varsity.jpg", "Photo courtesy of the 2005 Spectrum yearbook (varsity & JV team photo)"],
@@ -1561,7 +1561,8 @@ const PROFILE_PHOTOS = {
   "Gary Kachaturian ()": ["photos/pf/gary-kachaturian-2001.jpg", "photos/2000-01-varsity.jpg", "Photo courtesy of the 2001 Spectrum yearbook (varsity & JV team photo)"],
   "David Hawk (2003)": ["photos/pf/david-hawk-2003-2001.jpg", "photos/2000-01-varsity.jpg", "Photo courtesy of the 2001 Spectrum yearbook (varsity & JV team photo)"],
   "Michael Holmes (2003)": ["photos/pf/michael-holmes-2003-2001.jpg", "photos/2000-01-varsity.jpg", "Photo courtesy of the 2001 Spectrum yearbook (varsity & JV team photo)"],
-  "Tim Horvath (2002)": ["photos/pf/timothy-horvath-2001.jpg", "photos/2000-01-varsity.jpg", "Photo courtesy of the 2001 Spectrum yearbook (varsity & JV team photo)"],
+  "Art Zygmun (1982)": ["photos/pf/art-zygmun-1982-1982.jpg", "photos/1981-82-zygmun.jpg", "Photo courtesy of the 1982 Spectrum yearbook (\"Art Zygmun wrestles to victory\")"],
+  "Tim Horvath (2002)": ["photos/pf/tim-horvath-2002-b.jpg", "photos/2000-01-varsity.jpg", "Photo courtesy of the 2001 Spectrum yearbook (varsity & JV team photo)"],
   "Nick Pizzolato (2003)": ["photos/pf/nick-pizzolato-2003-2001.jpg", "photos/2000-01-varsity.jpg", "Photo courtesy of the 2001 Spectrum yearbook (varsity & JV team photo)"],
   "Chris Neitlich (2003)": ["photos/pf/chris-neitlich-2003-2001.jpg", "photos/2000-01-varsity.jpg", "Photo courtesy of the 2001 Spectrum yearbook (varsity & JV team photo)"],
   "Kyle Kozlowski (2001)": ["photos/pf/kyle-kozlowski-2001-2001.jpg", "photos/2000-01-varsity.jpg", "Photo courtesy of the 2001 Spectrum yearbook (varsity & JV team photo)"],
@@ -1588,7 +1589,7 @@ const PROFILE_PHOTOS = {
   "Eric Haizel (2003)": ["photos/pf/eric-haizel-2003-2000.jpg", "photos/1999-00-freshman.jpg", "Photo courtesy of the 2000 Spectrum yearbook (freshman team photo)"],
   "Jeremy Kawakami ()": ["photos/pf/jeremy-kawakami-1999.jpg", "photos/1998-99-varsity.jpg", "Photo courtesy of the 1999 Spectrum yearbook (varsity team photo)"],
   "Jimmy Lochner (1999)": ["photos/pf/jimmy-lochner-1999-1999.jpg", "photos/1998-99-varsity.jpg", "Photo courtesy of the 1999 Spectrum yearbook (varsity team photo)"],
-  "Julio Adrian Aponte (2000)": ["photos/pf/julio-adrian-aponte-2000-1999.jpg", "photos/1998-99-varsity.jpg", "Photo courtesy of the 1999 Spectrum yearbook (varsity team photo)"],
+  "Julio Adrian Aponte (2000)": ["photos/pf/julio-adrian-aponte-2000-b.jpg", "photos/1998-99-varsity.jpg", "Photo courtesy of the 1999 Spectrum yearbook (varsity team photo)"],
   "Slava Medvin (1999)": ["photos/pf/slava-medvin-1999-1999.jpg", "photos/1998-99-varsity.jpg", "Photo courtesy of the 1999 Spectrum yearbook (varsity team photo)"],
   "Jarrett Spiegel (1999)": ["photos/pf/jarrett-spiegel-1999-1999.jpg", "photos/1998-99-varsity.jpg", "Photo courtesy of the 1999 Spectrum yearbook (varsity team photo)"],
   "Matt Iles (2000)": ["photos/pf/matt-iles-2000-1999.jpg", "photos/1998-99-varsity.jpg", "Photo courtesy of the 1999 Spectrum yearbook (varsity team photo)"],
@@ -1688,11 +1689,11 @@ const PROFILE_PHOTOS = {
   "Brad Alper (1997)": ["photos/pf/brad-alper-1997-1995.jpg", "photos/1994-95-jv.jpg", "Photo courtesy of the 1995 Spectrum yearbook (JV team photo)"],
   "Andrew Pudosenov ()": ["photos/pf/andrew-pudosenov-1995.jpg", "photos/1994-95-jv.jpg", "Photo courtesy of the 1995 Spectrum yearbook (JV team photo)"],
   "Chris Karlin (1998)": ["photos/pf/chris-karlin-1998-1995.jpg", "photos/1994-95-freshman.jpg", "Photo courtesy of the 1995 Spectrum yearbook (freshman team photo)"],
-  "Kraig Foyteck (1998)": ["photos/pf/kraig-foyteck-1998-1995.jpg", "photos/1994-95-freshman.jpg", "Photo courtesy of the 1995 Spectrum yearbook (freshman team photo)"],
+  "Kraig Foyteck (1998)": ["photos/pf/kraig-foyteck-1998-b.jpg", "photos/1994-95-freshman.jpg", "Photo courtesy of the 1995 Spectrum yearbook (freshman team photo)"],
   "Hoor Bhanpuri (1998)": ["photos/pf/hoor-bhanpuri-1998-1995.jpg", "photos/1994-95-freshman.jpg", "Photo courtesy of the 1995 Spectrum yearbook (freshman team photo)"],
   "John Govis (1998)": ["photos/pf/john-govis-1998-1995.jpg", "photos/1994-95-freshman.jpg", "Photo courtesy of the 1995 Spectrum yearbook (freshman team photo)"],
   "Chester Chae (1998)": ["photos/pf/chester-chae-1998-1995.jpg", "photos/1994-95-freshman.jpg", "Photo courtesy of the 1995 Spectrum yearbook (freshman team photo)"],
-  "Danny Kim (1995)": ["photos/pf/danny-kim-1995-1994.jpg", "photos/1993-94-varsity.jpg", "Photo courtesy of the 1994 Spectrum yearbook (varsity team photo)"],
+  "Danny Kim (1995)": ["photos/pf/danny-kim-1995-b.jpg", "photos/1993-94-varsity.jpg", "Photo courtesy of the 1994 Spectrum yearbook (varsity team photo)"],
   "Jay Jay Volchenboum (1994)": ["photos/pf/jay-jay-volchenboum-1994-1994.jpg", "photos/1993-94-varsity.jpg", "Photo courtesy of the 1994 Spectrum yearbook (varsity team photo)"],
   "Abe Rayan (1994)": ["photos/pf/abe-rayan-1994-1994.jpg", "photos/1993-94-varsity.jpg", "Photo courtesy of the 1994 Spectrum yearbook (varsity team photo)"],
   "Rick Lochner (1994)": ["photos/pf/rick-lochner-1994-1994.jpg", "photos/1993-94-varsity.jpg", "Photo courtesy of the 1994 Spectrum yearbook (varsity team photo)"],
@@ -1888,7 +1889,7 @@ const PROFILE_PHOTOS = {
   "Phil Lotsoff (1984)": ["photos/pf/phil-lotsoff-1984-1983.jpg", "photos/1982-83-varsity.jpg", "Photo courtesy of the 1983 Spectrum yearbook (varsity team photo)"],
   "Jose Gonzalez (1984)": ["photos/pf/jose-gonzalez-1984-1983.jpg", "photos/1982-83-varsity.jpg", "Photo courtesy of the 1983 Spectrum yearbook (varsity team photo)"],
   "Dave Kolber (1985)": ["photos/pf/dave-kolber-1985-1983.jpg", "photos/1982-83-varsity.jpg", "Photo courtesy of the 1983 Spectrum yearbook (varsity team photo)"],
-  "Robert Gershbein (1985)": ["photos/pf/robert-gershbein-1985-1983.jpg", "photos/1982-83-varsity.jpg", "Photo courtesy of the 1983 Spectrum yearbook (varsity team photo)"],
+  "Robert Gershbein (1985)": ["photos/pf/robert-gershbein-1985-b.jpg", "photos/1982-83-varsity.jpg", "Photo courtesy of the 1983 Spectrum yearbook (varsity team photo)"],
   "Louis Mitchell ()": ["photos/pf/louis-mitchell-1983.jpg", "photos/1982-83-varsity.jpg", "Photo courtesy of the 1983 Spectrum yearbook (varsity team photo)"],
   "Alex Govis (1983)": ["photos/pf/alex-govis-1983-1983.jpg", "photos/1982-83-varsity.jpg", "Photo courtesy of the 1983 Spectrum yearbook (varsity team photo)"],
   "Dan Rotblatt (1984)": ["photos/pf/dan-rotblatt-1984-1983.jpg", "photos/1982-83-varsity.jpg", "Photo courtesy of the 1983 Spectrum yearbook (varsity team photo)"],
@@ -1957,7 +1958,7 @@ const COACH_PHOTOS = {
   "Ron Silverstein": ["photos/pf/ron-silverstein-1989.jpg", "photos/1988-89-varsity.jpg", "Photo courtesy of the 1989 Spectrum yearbook (varsity team photo)"],
   "M. Valenzia": ["photos/pf/m-valenzia-1989.jpg", "photos/1988-89-jv.jpg", "Photo courtesy of the 1989 Spectrum yearbook (JV team photo)"],
   "Karlo Harootunian": ["photos/pf/karlo-harootunian-1987.jpg", "photos/1986-87-freshman.jpg", "Photo courtesy of the 1987 Spectrum yearbook (freshman team photo)"],
-  "Fred Richardi": ["photos/pf/fred-richardi-1983.jpg", "photos/1982-83-varsity.jpg", "Photo courtesy of the 1983 Spectrum yearbook (varsity team photo)"],
+  "Fred Richardi": ["photos/pf/fred-richardi-b.jpg", "photos/1982-83-varsity.jpg", "Photo courtesy of the 1983 Spectrum yearbook (varsity team photo)"],
   "Adil Kolovic": ["photos/pf/adil-kolovic-2007.jpg", "photos/2006-07-varsity.jpg", "Photo courtesy of the 2007 Spectrum yearbook (varsity & JV team photo)"],
 };
 
@@ -3035,8 +3036,8 @@ function pageMemoriam() {
   const extra = mem => [mem.died, mem.tribute].filter(Boolean).map(esc).join(' · ');
   $app.innerHTML = `<h1>In memoriam</h1>
     <p class="muted">Remembering the Niles West wrestlers and coaches who are no longer with us. If someone is missing, or something here should be changed, ${mailLink('please let the archive know', 'In memoriam')}.</p>
-    ${coaches.length ? `<h2>Coaches</h2><div class="list">${coaches.map(({ coach: c, mem }) => `<a class="row" href="#/c/${enc(c.name)}"><div class="main"><div class="title">${esc(c.name)}</div><div class="sub">${esc([c.head.length ? 'Head coach ' + spans(c.head) : '', c.asst.length ? 'Assistant ' + spans(c.asst) : ''].filter(Boolean).join(' · '))}${extra(mem) ? ' · ' + extra(mem) : ''}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
-    ${wr.length ? `<h2>Wrestlers</h2><div class="list">${wr.map(({ w, mem }) => `<a class="row" href="#/w/${enc(w.key)}"><div class="main"><div class="title">${esc(w.name)}</div><div class="sub">${w.cls ? 'Class of ' + esc(w.cls) : ''}${extra(mem) ? ' · ' + extra(mem) : ''}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
+    ${coaches.length ? `<h2>Coaches</h2><div class="list mem-list">${coaches.map(({ coach: c, mem }) => `<a class="row" href="#/c/${enc(c.name)}">${listAvatar(COACH_PHOTOS[c.name], c.name, ' style="background:var(--brand);color:#fff"')}<div class="main"><div class="title">${esc(c.name)}</div><div class="sub">${esc([c.head.length ? 'Head coach ' + spans(c.head) : '', c.asst.length ? 'Assistant ' + spans(c.asst) : ''].filter(Boolean).join(' · '))}${extra(mem) ? ' · ' + extra(mem) : ''}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
+    ${wr.length ? `<h2>Wrestlers</h2><div class="list mem-list">${wr.map(({ w, mem }) => `<a class="row" href="#/w/${enc(w.key)}">${listAvatar(PROFILE_PHOTOS[w.key], w.name)}<div class="main"><div class="title">${esc(w.name)}</div><div class="sub">${w.cls ? 'Class of ' + esc(w.cls) : ''}${extra(mem) ? ' · ' + extra(mem) : ''}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
     ${DB.memoriam.length ? '' : '<div class="card empty">No one is listed yet.</div>'}`;
 }
 
