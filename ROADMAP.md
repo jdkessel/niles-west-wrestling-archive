@@ -9,7 +9,7 @@ _Last updated: 2026-12-09_
 ---
 
 ## ✅ John's to-do list (Claude re-surfaces this every turn)
-1. **Fastest pins video review** — part A and the 3 freshman-tournament pins done; 3 doubtful pins (B) and part C left (John will only time the short ones: 5 with about a minute until the next match, 6 more under 2:00).
+1. **Fastest pins video review** — part A and the 3 freshman-tournament pins done; 3 doubtful pins (B) left. Part C closed for now (someday, only if John feels like it: don't re-ask).
 2. **Alumni directory (2009)** — look up names/class years in `alumni-directory-lookups.md` (same-person checks first).
 3. **Varsity Letter accolade type** — proposed, not confirmed.
 4. Older open questions further down (Nelson/Missar, DiBasilio/Kolovic records).
@@ -42,6 +42,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- 2026-12-09 — **Part C times from video (John's estimates)**: Match 2579 Aaron Bendel 1:07, Match 2585 David Kramarz 1:18 (both vs Mather 2000-11-20). Not timed: 2581 Kimura, 2578 unnamed, 2506 Danny Kim (video may not start at the whistle). Others later, maybe.
 - 2026-12-09 — **Fastest pins part B (3 freshman-tournament pins) applied** (John: correct): Match 1165 Zalon 0:34, 1181 Ravenna 0:33, 1185 Spiegel 0:50 + Event_ID on Quick_Pins rows 16, 22, 34. Events Date for the 3 1995-96 Freshman Tournament rows set to 1996-01-06 (Event IDs still start 1996-01-01: they are only keys).
 - 2026-12-09 — **Fastest pins part A applied** (John confirmed all 13): Outcome W / Fall / Time (+ weight where blank) on Match 836, 839, 901, 993, 1036, 1040, 1063, 1071, 1246, 1248, 1381, 2289, 2290; Event_ID filled on Quick_Pins rows 9, 18, 23, 37.
 - 2026-12-09 — **Alumni directory (2009) fixes applied** (John: "make the edits as i tell you the classes"): Steve Kim 1995 (no change); Paul Mitsui 1977 (was Pat); Pat Shemroske 1980 (was Shemroski); Don Seidman 1976 (= D. Seidman + D. Sideman); Lester Krzysik 1995 (= Krzak); Gary Hocutt 1997 (= Hocuh); Sliwo Samano 2002 (= Silio Sammano); Lewis Hutchinson 2005 (= Hutchison); Mike Shimanski 1996 (= Shimansky); Tom Watanabe 1995 (= Wantanabe); Ryan Gonzalez 1992 (= Gonzales); Riki Utsunomiya 1990 (= Ricki Utsonumiya / Ricky); Larry Fogel 1983, same man as the 1996-99 assistant coach (linked); Tarun Goyal 1995 (= Taryn); George Lagis 1994.
