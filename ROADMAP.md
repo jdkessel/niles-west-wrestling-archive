@@ -15,7 +15,7 @@ _Last updated: 2026-12-09_
 4. Older open questions further down (Nelson/Missar, DiBasilio/Kolovic records).
 
 ## ❓ Open questions for John
-- **📷 1997-98 team photos (1998 Spectrum p214):** the varsity top row has 7 people but the caption prints 6 names, so the names may be off by one (affects profile photos of Ross Kozlowski, Eliot Costianis, Albert Goldstein). John asked to name #1-7. Also: the site copies of the three 1997-98 team photos are cut off on the right (varsity loses Fogel + Sa'ad Quadri); re-crop from the page, and check other seasons for the same problem.
+- **📷 Team photos cut off on the right:** 1997-98 fixed (John: Coach Kasprzyk is #1 in the varsity top row). Still to do: check other seasons for the same problem.
 - **🔎 Research someday — yearbook era 1974-2015** (Batches 64 & 65, John 2026-12-09: "add them to the list and we can research later"; compare opponents' yearbooks / newspapers):
    - Scores: 1980-81 Addison Trail (Sheet L 31-22, yearbook NW 31-22 = W) · 1988-89 Gordon Tech (Sheet W 44-18, yearbook L 18-44) & Notre Dame (Sheet W 42-22, yearbook L 22-48), New Trier 21-38 vs 23-38 · 1982-83 Glenbrook North #2 (Sheet W 30-21, yearbook T 30-30) · 1984-85 eight duals off by 1-2 pts, record 21-5 vs 17-4 · 1990-91 Holy Cross 44-26 vs 44-29 · 1994-95 York 0-77 vs 0-71 · 1984-85 GBN Tournament 3rd vs 1st · 1987-88 Feutz 4th vs 5th · records: 1999-00 Sheet 4-21 but duals now 6-?; 1987-88 17-2 vs yearbook 20-2 (St. Patrick added) · 1989-90 caption "14-5" vs Sheet 5-15 · 1981-82 yearbook scoreboard garbled (11-0 vs Sheet 16-9) · Batch 66 records: 1982-83 18-4 vs 19-4 · 1984-85 17-4 vs 21-5 · 1992-93 3-13-1 vs 3-15-1 · 1998-99 9-12-1 vs 8-13-1 · 2004-05 9-12 vs 8-13.
    - **1979-80: no dual results at all** — try other schools' yearbooks and newspapers.
@@ -49,7 +49,7 @@ Answer any time, in any order — even a one-word reply helps.
   - Permanent Wrestler_ID so a name or class-year fix is one cell, not every tab.
   - General column names ("Wrestler" instead of "NW Wrestler").
 - **Niles East** (someday): gather wrestling data from the Niles East yearbooks (school closed 1980; wrestlers such as Jim Ossey moved to West for 1980-81). Good first test of a second school.
-- **Scoring detail**: new tab with one row per scoring move (points stored per move, so rule changes don't matter). Proposal in progress.
+- **Scoring detail**: new tab with one row per scoring move (points stored per move, so rule changes don't matter). Proposed tab **Match_Scoring**: Match_ID, Seq, Period, Clock (time left), By (Us/Opp), Move, Detail, Points, Source. **Tab created 2026-12-09** (gid 777000007, headings only). Batch 67 (batch67-match-scoring.md) waiting for John's OK: load 4,991 moves for 834 matches + 8 missing Dec 2022 Porter bouts (Christian Mendoza 2023 is not on the Roster). Then add the move-by-move view to the site. Takedown = 2 pts through Jan 2024, 3 pts from Dec 2024 in the FloWrestling data. After this: wrestler IDs.
 
 ## 📝 Decisions / answers
 - 2026-12-09 — John: **Tim Horvath = Class of 2002** (freshman in the 1999 yearbook). He died in Sept 2010 at 26 (obituary names brother George Horvath III = George Horvath 2000). Added to In_Memoriam (row 13) with John's OK; exact day of death not in the obituary.
