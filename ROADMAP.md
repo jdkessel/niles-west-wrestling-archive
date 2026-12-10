@@ -42,6 +42,15 @@ Answer any time, in any order — even a one-word reply helps.
 
 ---
 
+## 🧭 Long-term direction (John, 2026-12-09)
+- **Make the archive portable**: another school could run the same site with its own data. Needs the site to be fully data-driven, with no custom text or lists in the code.
+  - Move out of app.js into Sheet tabs: photos (profile, coach, season gallery), team-photo captions, recap sources, award descriptions, pioneers list.
+  - One Settings tab: school name, mascot, colors, logo, contact email, Facebook link, rival/"own school" names.
+  - Permanent Wrestler_ID so a name or class-year fix is one cell, not every tab.
+  - General column names ("Wrestler" instead of "NW Wrestler").
+- **Niles East** (someday): gather wrestling data from the Niles East yearbooks (school closed 1980; wrestlers such as Jim Ossey moved to West for 1980-81). Good first test of a second school.
+- **Scoring detail**: new tab with one row per scoring move (points stored per move, so rule changes don't matter). Proposal in progress.
+
 ## 📝 Decisions / answers
 - 2026-12-09 — John: **Tim Horvath = Class of 2002** (freshman in the 1999 yearbook). He died in Sept 2010 at 26 (obituary names brother George Horvath III = George Horvath 2000). Added to In_Memoriam (row 13) with John's OK; exact day of death not in the obituary.
 - 2026-12-09 — **Directory class years** (John): Baron Reznik 1999 · Gustavo Veliz 1997 (John "thinks") · Eric Vassilatos 1997 · Chuck Fagiano 1996 · Pete Konstantos 1997 · Bobby Wescott 1996 · George Adamidis 1999 · Tom Gawron 1999 · Juan Alzate 1997.
