@@ -9,7 +9,7 @@ _Last updated: 2026-12-09_
 ---
 
 ## ✅ John's to-do list (Claude re-surfaces this every turn)
-1. **Fastest pins video review** — part A and the 3 freshman-tournament pins done; 3 doubtful pins (B) and part C left.
+1. **Fastest pins video review** — part A and the 3 freshman-tournament pins done; 3 doubtful pins (B) and part C left (John will only time the short ones: 5 with about a minute until the next match, 6 more under 2:00).
 2. **Alumni directory (2009)** — look up names/class years in `alumni-directory-lookups.md` (same-person checks first).
 3. **Varsity Letter accolade type** — proposed, not confirmed.
 4. Older open questions further down (Nelson/Missar, DiBasilio/Kolovic records).
