@@ -42,6 +42,12 @@ Answer any time, in any order — even a one-word reply helps.
 
 ---
 
+## 🧹 Roster cleanup (proposed 2026-12-10, waiting for John; nothing applied)
+- A. 18 double-listed people: delete the extra Roster row (23, 24, 111, 134, 175, 206, 210, 221, 250, 258, 260, 276, 282, 291, 299, 311, 910, 1365). Needs his explicit OK (row deletes). Delete bottom-up; recheck row numbers first.
+- B. 16 Quick_Pins names (17 rows) to Roster names: Sa'ad Quadri 1999 (x2), Jim Lombardo 2000, Nathan Bradley 1999, Eric Weyrauch 2000, Rich Begoun 1985, A. Teschky 1986, B. Kornit 1985, K. Santillan, Randy Jemc, M. Pomerantz 1985, Craig Turton 1982, Tim Christopolos 1982, David Paul, Dino Varnavas, Scott Herbold 1983, J. Angelakos 1986.
+- C. Ask John: K. Hohs = K. Hoss? F. Mooradian = F. Meridian? D. Rubenstein (soph pin 1980-81) = Dave 1981? Sam Labue (soph pin 1981-82) = Sam Lobue 1982, or is he 1984?
+- D. Not on Roster, directory lookup: Ron Germanovich (~2000), P. Linbruner (~1984), J. Warman (~1983), C. Lawler (~1985).
+
 ## 🧭 Long-term direction (John, 2026-12-09)
 - **Make the archive portable**: another school could run the same site with its own data. Needs the site to be fully data-driven, with no custom text or lists in the code.
   - Move out of app.js into Sheet tabs: photos (profile, coach, season gallery), team-photo captions, recap sources, award descriptions, pioneers list.
