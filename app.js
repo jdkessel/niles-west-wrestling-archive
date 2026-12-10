@@ -197,6 +197,13 @@ function build(t) {
       nf2: nz(r['2-point Near Falls']), nf3: nz(r['3-point Near Falls']), pts: nz(r['Total Points']) };
     w.stats.push(st); if (s) s.stats.push(st);
   }
+  // two rows for one season (a photo-caption row plus a record row): drop the rows with no weight and no numbers
+  const bare = st => !(st.weight || '').trim() && ['won', 'lost', 'tied', 'tp', 'falls', 'ftd', 'td', 'esc', 'rev', 'nf2', 'nf3', 'pts'].every(k => st[k] == null);
+  for (const w of DB.wrestlers.values()) for (const s of new Set(w.stats.map(x => x.season))) {
+    const rows = w.stats.filter(x => x.season === s), empty = rows.filter(bare); if (!s || rows.length < 2 || !empty.length) continue;
+    const drop = new Set(empty.length === rows.length ? empty.filter(x => x !== (empty.find(y => y.level) || empty[0])) : empty);
+    w.stats = w.stats.filter(x => !drop.has(x)); s.stats = s.stats.filter(x => !drop.has(x));
+  }
   for (const r of t.accolades) {
     const w = W(canon(r['NW Wrestler'], 'Accolades')); const s = S(r['Season']); if (!w) continue;
     const a = { w, season: s, type: r['Accolade Type'], notes: r['Notes'] };
