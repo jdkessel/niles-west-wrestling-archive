@@ -42,6 +42,7 @@ Answer any time, in any order — even a one-word reply helps.
 ---
 
 ## 📝 Decisions / answers
+- 2026-12-09 — John: **Jerry Medved** (1987), the directory spelling; combines Medvedousky + Medvedovsky (yearbooks print Medvedovsky; John guesses he shortened it, full spelling unknown).
 - 2026-12-09 — John: Steve Brown = Class of **1963** (directory: Steven Irwin Brown); only one Steve Brown in the data (1961-62 and 1962-63), both Roster rows are him. Mike **Naumann** (1988) is the spelling (Nauman combined in). **William "Bud" Hayes** (2008): Bud and William are the same person.
 - 2026-12-09 — John: the Tom Watanabe in the 1990-91 freshman photo **is** the Class of 1995 Tom (combined; Roster row 1178, Season_Stats row 1622). He'd have been in 8th grade that winter by class year, so the directory year or the photo label may be off by one.
 - 2026-12-09 — **Part C times from video (John's estimates)**: Match 2579 Aaron Bendel 1:07, Match 2585 David Kramarz 1:18 (both vs Mather 2000-11-20). Not timed: 2581 Kimura, 2578 unnamed, 2506 Danny Kim (video may not start at the whistle). Others later, maybe.
