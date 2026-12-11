@@ -230,6 +230,9 @@ function build(t) {
       outcome: r['Outcome'], rtype: r['ResultType'], time: r['Time'], score: r['Score'], oscore: r['OpponentScore'],
       video: yt(r['YouTubeLink']), mtype: r['MatchType'], round: r['BracketRound'], unknown, guess: (r['ID Guess'] || '').trim() };
     if (unknown) m.label = 'Unidentified wrestler';
+    // a forfeit loss on the placeholder: nobody wrestled for Niles West, so there's no one to identify
+    m.openFF = unknown && /^for/i.test(m.rtype || '') && m.outcome === 'L';
+    if (m.openFF) m.label = 'No Niles West wrestler (forfeit)';
     // "Prev Dec" (previous decision): a bracket spot settled by an earlier result; no bout was wrestled and it isn't counted in records
     m.prevDec = /prev/i.test(m.rtype || '');
     if (m.prevDec) m.pdTo = ((r['Raw Description Line'] || '').match(/:\s*(.+?) over /) || [])[1] || '';
@@ -500,15 +503,15 @@ const wtTxt = w => /^\d+(\.\d+)?$/.test(String(w).trim()) ? `${String(w).trim()}
 function matchRow(m, opts = {}) {
   const e = m.event, d = e?.date;
   // Niles West wrestler not named yet: "?" plus a "name them?" email link, same as an unknown opponent
-  const idNW = m.unknown ? ` <span class="idq">${mailLink('name them?', `Match ${m.id}: Niles West wrestler`, `Match ${m.id}\n${eTitle(e)} ${d ? fmtDate(d) : ''}\n${m.weight ? 'Weight: ' + m.weight + '\n' : ''}Opponent: ${[m.opp, m.oppSchool].filter(Boolean).join(', ') || '?'}\n${m.video?.url || ''}\n\nThe Niles West wrestler was: `)}</span>` : '';
-  const who = opts.showWrestler ? `<div class="title">${m.unknown ? `<span class="unk" title="Unidentified Niles West wrestler">?</span>${idNW}${m.guess ? ` <span class="muted small">· possibly ${esc(m.guess.replace(/\?+$/, ''))}</span>` : ''}` : esc(m.w ? m.w.name : m.label)}${m.weight ? ` <span class="muted small">${esc(wtTxt(m.weight))}</span>` : ''}${opts.noLevel ? '' : lvlTag(e)}</div>`
+  const idNW = m.unknown && !m.openFF ? ` <span class="idq">${mailLink('name them?', `Match ${m.id}: Niles West wrestler`, `Match ${m.id}\n${eTitle(e)} ${d ? fmtDate(d) : ''}\n${m.weight ? 'Weight: ' + m.weight + '\n' : ''}Opponent: ${[m.opp, m.oppSchool].filter(Boolean).join(', ') || '?'}\n${m.video?.url || ''}\n\nThe Niles West wrestler was: `)}</span>` : '';
+  const who = opts.showWrestler ? `<div class="title">${m.openFF ? esc(m.label) : m.unknown ? `<span class="unk" title="Unidentified Niles West wrestler">?</span>${idNW}${m.guess ? ` <span class="muted small">· possibly ${esc(m.guess.replace(/\?+$/, ''))}</span>` : ''}` : esc(m.w ? m.w.name : m.label)}${m.weight ? ` <span class="muted small">${esc(wtTxt(m.weight))}</span>` : ''}${opts.noLevel ? '' : lvlTag(e)}</div>`
     : `<div class="title">${esc(eTitle(e))}${lvlTag(e)}</div>`;
   const oppBits = [m.opp, m.oppSchool].filter(Boolean).join(', ');
   const kind = m.mtype && m.mtype !== 'Match' ? m.mtype : m.round;
   if (m.prevDec) m = { ...m, rtype: `previous decision${m.pdTo ? ' to ' + m.pdTo : ''} · not wrestled, not counted`, outcome: '' };
   const vs = isBout(m) ? 'vs. ' : '';
   // opponent not named yet: show "vs. ?" plus a small "name them?" email link (opponents' families see the site too)
-  const unkOpp = isBout(m) && !m.opp && e && !m.prevDec;
+  const unkOpp = isBout(m) && !m.opp && e && !m.prevDec && !/^for/i.test(m.rtype || '');   // a forfeit has no opponent to name
   const oppTxt = unkOpp ? 'vs. ?' + (m.oppSchool && (opts.showWrestler || e.type !== 'Dual') ? ' (' + oppName(m.oppSchool) + ')' : '')
     : opts.showWrestler ? (oppBits ? vs + oppBits : '') : (m.opp ? vs + m.opp + (e?.type !== 'Dual' && m.oppSchool ? ' (' + oppName(m.oppSchool) + ')' : '') : '');
   const sub = [oppTxt, kind, m.rtype, m.score && m.oscore ? `${m.score}–${m.oscore}` : '', m.time]
@@ -3231,7 +3234,7 @@ function pageClips(params) {
 const idLink = m => `<div class="sub">${mailLink('✉️ I know who this is', `Match ${m.id}: unidentified wrestler`, `Match ${m.id}\n${eTitle(m.event)} ${m.event?.date ? fmtDate(m.event.date) : ''}\n${m.video?.url || ''}\n${m.guess ? 'Current guess: ' + m.guess + '\n' : ''}\nThe Niles West wrestler is: `)}</div>`;
 /* Help identify: bouts whose Niles West wrestler is still "NW Wrestler ()" */
 function pageIdentify() {
-  const all = DB.matches.filter(m => m.unknown).sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0) || a.id - b.id);
+  const all = DB.matches.filter(m => m.unknown && !m.openFF).sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0) || a.id - b.id);
   const bySeason = new Map();
   for (const m of all) { const s = m.event?.season?.id || 'Unknown season'; if (!bySeason.has(s)) bySeason.set(s, []); bySeason.get(s).push(m); }
   $app.innerHTML = `<h1>Help identify</h1>
