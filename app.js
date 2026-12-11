@@ -854,6 +854,7 @@ function pageWrestler(key, params) {
   }
   for (let i = 0; i < wsRows.length; i++) wsRows[i] = withMoves({ ...wsRows[i], w });
   // chips above the table: Varsity, then any lower levels we have. A freshman-team listing with no varsity record belongs under Freshman
+  const plv = [...new Set((w.placings || []).map(p => p.e.level || 'Varsity'))].sort((a, b) => (x => x(a) - x(b))(l => ['Varsity', 'JV', 'Sophomore', 'Freshman'].indexOf(l) + 1 || 9));
   const EST = STAR, vRows = wsRows.filter(r => !(subLvl(r.level) && blankStat(r))).map(r => ({ ...r, lvl: '' })), lowRows = subRows(w);
   const wsViews = [['Varsity', vRows], ...SUB_LVLS.map(l => [l, lowRows.filter(r => r.lvl === l)])].filter(([, rs]) => rs.length);
   if (wsViews.length > 1) wsViews.push(['All', wsViews.flatMap(([, rs]) => rs)]);
@@ -878,7 +879,8 @@ function pageWrestler(key, params) {
   ${(rr => rr.length ? `<h2>In the record book</h2><div class="rbranks">${rr.map(x => `<a class="award${x.rank <= 3 ? ' state' : ''}" href="#/records?t=${x.t}${x.lv && x.lv !== 'Varsity' ? '&lv=' + x.lv : ''}${x.rank > 10 ? '&n=' + (x.rank > 25 ? 50 : 25) : ''}&h=${enc(x.h)}&r=${x.rank}"><b>#${x.rank}</b> ${x.t === 'pins' ? `Fastest ${esc(x.lname === 'Varsity' ? 'varsity' : x.lname === 'Freshman' ? 'freshman' : 'JV / soph')} pin` : `${x.t === 'career' ? 'Career' : 'Single-season'} ${esc(x.h.toLowerCase())}`} · ${esc(String(x.v))}${x.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''}${x.season ? ` <span class="muted">${esc(x.season.id)}</span>` : ''}</a>`).join('')}</div>${rr.some(x => x.est) ? '<p class="muted small">* from bouts on file only — likely incomplete</p>' : ''}` : '')(recordRanks(w))}
   ${w.accolades.length ? `<h2>Honors</h2><div>${honorList(w.accolades).sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="${awardHref(a.type)}" title="${esc([awardInfo(a.type)?.short, a.weeks ? a.weeks.join('; ') : ''].filter(Boolean).join(' — '))}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div><p class="muted small" style="margin-top:6px"><a href="#/awards">What these honors mean →</a></p>` : ''}
   ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
-    <div class="list">${w.placings.map(p => `<a class="row" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}${lvlTag(p.e)}</div><div class="sub">${esc(eTitle(p.e).replace(/\s*\((JV|Freshman|Sophomore)\)$/, ''))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
+    ${plv.length > 1 ? `<div class="chips" id="plv" role="group" aria-label="Show placings at one level"><button class="chip on" data-l="" aria-pressed="true">All<span class="chip-rec">${w.placings.length}</span></button>${plv.map(l => `<button class="chip" data-l="${esc(l)}" aria-pressed="false">${esc(l)}<span class="chip-rec">${w.placings.filter(p => (p.e.level || 'Varsity') === l).length}</span></button>`).join('')}</div>` : ''}
+    <div class="list" id="pls">${w.placings.map(p => `<a class="row" data-l="${esc(p.e.level || 'Varsity')}" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}${lvlTag(p.e)}</div><div class="sub">${esc(eTitle(p.e).replace(/\s*\((JV|Freshman|Sophomore)\)$/, ''))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
   ${wsViews.length ? `<h2>Season by season${wsViews.length === 1 && wsViews[0][0] !== 'Varsity' ? ` <span class="muted small">· ${esc(wsViews[0][0])}</span>` : ''}</h2>${wsViews.length > 1 ? `<div class="chips" id="wslv" role="group" aria-label="Show one level">${wsViews.map(([l], i) => `<button class="chip${i ? '' : ' on'}" data-i="${i}" aria-pressed="${!i}">${esc(l)}</button>`).join('')}</div>` : ''}${table('ws', [], [], 'season', 'asc')}<div id="wsnote"></div>` : ''}
   <h2>Matches${w.matches.length ? ` <span class="muted small">· ${w.matches.length}${(t => t > w.matches.length ? ` of ${t} on file` : '')(w.stats.length && w.won != null && w.lost != null ? w.won + w.lost + (w.tied || 0) : 0)}${w.videos && w.videos < w.matches.length ? ` · ${w.videos} on video` : ''}</span>` : ''}</h2>
   ${bySeason.size > 1 ? `<div class="chips" id="wsel" role="group" aria-label="Show one season"><button class="chip on" data-s="">All</button>${[...bySeason].map(([sid, ms]) => { const s = DB.seasons.get(sid), y = s ? schoolYr(w, s) : ''; return `<button class="chip" data-s="${esc(sid)}">${esc(sid)}${y ? ` · ${y}` : ''} <span class="muted small">${ms.length}</span></button>`; }).join('')}</div>` : ''}
@@ -919,6 +921,10 @@ function pageWrestler(key, params) {
     document.getElementById('wsnote').innerHTML = wsNote(rows) + (ps => ps.length ? `<p class="muted small" style="margin-top:6px"><b>Pins counted from the old quickest-pins lists:</b> ${ps.map(q => `${esc(q.seasonTxt)} ${esc(q.level)}, ${esc(q.time)}${q.school ? ' vs. ' + esc(q.school) : ''}${q.date ? ' on ' + esc(fmtDate(q.date)) : ''}${w.matches.some(m => q.date && +(m.event?.date || 0) === +q.date && subLvl(m.event.level) === subLvl(q.level) && !m.outcome && !m.oppSchool && !m.event.opp) ? ' (may be one of that day’s “no result” videos)' : ''}`).join(' · ')}.</p>` : '')(rows.flatMap(r => r.qpins || [])) + (rows.some(r => r.unk) ? `<p class="muted small" style="margin-top:6px">“No result” means the match is on file (usually a video) but nobody has written down who won. Know one? ${mailLink('Tell us', `Match results: ${w.name}`)}</p>` : '');
   };
   if (wsViews.length) drawWs(0);
+  const plvEl = document.getElementById('plv');
+  if (plvEl) plvEl.onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    plvEl.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    document.querySelectorAll('#pls .row').forEach(x => { x.style.display = !b.dataset.l || x.dataset.l === b.dataset.l ? '' : 'none'; }); };
   const wslv = document.getElementById('wslv');
   if (wslv) wslv.onclick = e => { const b = e.target.closest('button'); if (!b) return;
     wslv.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); drawWs(+b.dataset.i); };
@@ -3341,7 +3347,7 @@ function route() {
 }
 // Back also returns to the same view: the level / photo button you had picked, a table's sort, an opened "Show all".
 // (Pages that keep their choice in the URL, like the Record Book, already do this themselves.)
-const PICK_IDS = ['ph', 'lv', 'sslv', 'olv', 'wslv'];
+const PICK_IDS = ['ph', 'lv', 'sslv', 'olv', 'wslv', 'plv'];
 const pickMem = JSON.parse(sessionStorage.getItem('pickMem') || '{}');
 const savePicks = () => sessionStorage.setItem('pickMem', JSON.stringify(pickMem));
 let restoring = false;
