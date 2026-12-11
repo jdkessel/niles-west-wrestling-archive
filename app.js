@@ -266,11 +266,33 @@ function build(t) {
   // a bout with no round listed is treated as an early round, so it lands before semis/finals of the same tournament
   const rr = m => { if (!m.round) return -1; const i = RND.indexOf(m.round.toLowerCase().trim()); return i < 0 ? 50 : i; };
   // bracket bouts: keep each wrestler's run together, in bracket order (so a Prev Dec added later still lands in the right spot)
-  // duals: video order when every bout is timed in one video, otherwise weight order (HWT last), then Match_ID
+  // duals: video order when every bout is timed in one video, otherwise weight order (HWT last), then Match_ID.
+  // If only some bouts are in the video (e.g. a forfeit added from a newspaper), the video sets the order and each
+  // untimed bout slots in by weight, following the rotation the video starts with (a dual starting at 171 stays 171-first).
   const wnum = m => { const n = parseFloat(m.weight); return isNaN(n) ? (/h/i.test(m.weight || '') ? 999 : 1e4) : n; };
   for (const e of DB.events.values()) {
     if (e.type === 'Dual') {
       const v = e.matches[0]?.video?.id, timed = v && e.matches.every(m => m.video?.id === v);
+      const inV = e.matches.filter(m => m.video?.id && m.video.t != null);
+      const vid = !timed && inV.length >= 2 && inV.every(m => m.video.id === inV[0].video.id) && !inV.some(m => wnum(m) >= 1e4);
+      if (vid) {
+        const tl = [...inV].sort((a, b) => a.video.t - b.video.t || a.id - b.id), s = wnum(tl[0]);
+        const rot = m => (wnum(m) - s + 2000) % 2000;
+        const ok = tl.every((m, i) => !i || rot(m) > rot(tl[i - 1])); // video follows one weight rotation
+        // only when every untimed bout falls between two filmed ones; before the first or after the last filmed bout
+        // the starting weight is unknown, so those duals keep plain weight order
+        const k = new Map(tl.map((m, i) => [m, i]));
+        let inside = ok;
+        for (const m of e.matches) if (inside && !k.has(m)) {
+          let j = -1; tl.forEach((t, i) => { if (rot(t) < rot(m)) j = i; });
+          if (wnum(m) >= 1e4 || j < 0 || j === tl.length - 1) inside = false;
+          else k.set(m, j + 0.5 + rot(m) / 1e4);
+        }
+        if (inside) {
+          e.matches.sort((a, b) => k.get(a) - k.get(b) || a.id - b.id);
+          continue;
+        }
+      }
       e.matches.sort((a, b) => (timed ? a.video.t - b.video.t : wnum(a) - wnum(b)) || a.id - b.id);
       continue;
     }
