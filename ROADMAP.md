@@ -47,7 +47,6 @@ _Last updated: 2026-12-09_
    - K. Steffin (1971-72 frosh, W0787): Kenneth Steffen (1975) fits; photo was noted as looking like a girl.
    - J. Barasch (1975-76, W0900): no Barasch in the 1975 index; John Bartsch (1978)?
    - L. Baker (1966-67, W0649): Al Baker (1970) lists Wrestling 1.
-   - Don Seidman: directory 1976; the 1976 book has him as a junior (1977) and we have him on the 1973-74 freshman team (1977). John to pick.
    - G. Drier (1962-63) and D. Drier (1963-64): probably one person, Donald G. Dreier; class not shown.
    - Robert Mueller (1965): two in the 1963 index, a junior (on the wrestling page) and a sophomore. Ours fits the sophomore.
    - D. Lucary (1962-63): Gary Lucary (1965) is on the wrestling page; the caption says "D."
@@ -120,7 +119,7 @@ Answer any time, in any order — even a one-word reply helps.
 - 2026-12-09 — **Fastest pins part B (3 freshman-tournament pins) applied** (John: correct): Match 1165 Zalon 0:34, 1181 Ravenna 0:33, 1185 Spiegel 0:50 + Event_ID on Quick_Pins rows 16, 22, 34. Events Date for the 3 1995-96 Freshman Tournament rows set to 1996-01-06 (Event IDs still start 1996-01-01: they are only keys).
 - 2026-12-09 — **Fastest pins part A applied** (John confirmed all 13): Outcome W / Fall / Time (+ weight where blank) on Match 836, 839, 901, 993, 1036, 1040, 1063, 1071, 1246, 1248, 1381, 2289, 2290; Event_ID filled on Quick_Pins rows 9, 18, 23, 37.
 - 2026-12-09 — **Alumni directory (2009) fixes applied** (John: "make the edits as i tell you the classes"): Steve Kim 1995 (no change); Paul Mitsui 1977 (was Pat); Pat Shemroske 1980 (was Shemroski); Don Seidman 1976 (= D. Seidman + D. Sideman); Lester Krzysik 1995 (= Krzak); Gary Hocutt 1997 (= Hocuh); Sliwo Samano 2002 (= Silio Sammano); Lewis Hutchinson 2005 (= Hutchison); Mike Shimanski 1996 (= Shimansky); Tom Watanabe 1995 (= Wantanabe); Ryan Gonzalez 1992 (= Gonzales); Riki Utsunomiya 1990 (= Ricki Utsonumiya / Ricky); Larry Fogel 1983, same man as the 1996-99 assistant coach (linked); Tarun Goyal 1995 (= Taryn); George Lagis 1994; Mike Pechter 1981 (was Pechtar; 0:43 pin vs Loyola linked).
-   - Open: Don Seidman in the 1973-74 freshman photo but Class of 1976.
+   - Don Seidman is **Class of 1977** (John, 2026-12-11: he is with the freshmen in the 1974 yearbook; the directory's 1976 is wrong). DONE.
 - 2026-12-09 — John OK'd: Preston Alper → Class of 1991 (Roster C236; Season_Stats A89, A1555 keys renamed). 1985-86 recap (G26) "(1986 Spectrum)" tag removed; site credit line used instead.
 - 2026-12-09 — **Batch 66 applied** (John: "Batch 66 is good. Proceed"): Season_Summaries G22-G25, G27-G48 recaps 1981-82 → 2007-08 from the Spectrum yearbooks (G26 1985-86 untouched; 2008-10 blank, no story text); RECAP_SOURCES added. Joe Ravenna 2001-02 freshman coach is real (kept).
 - 2026-12-09 — John: 1994-95 Wishnick & Cimmarusti did **not** place at sectionals (yearbook's "sectionals" placings are wrong) — never include that. Joe Ravenna (Class of 1999) was a wrestler; "Coach" on the 1997-98 caption was a joke. 1996-97 photos 5/6 split: Eliot Costianis / Mike Schaab.
