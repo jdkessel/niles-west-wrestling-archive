@@ -2926,6 +2926,40 @@ function pageSeason(id) {
   if (lowRows.length) fillTable('ss2', [...ssCols.slice(0, 3), { k: 'lvl', h: 'Level', v: r => r.level, html: r => esc(r.level) }, ...ssCols.slice(3, 5)], lowRows);
 }
 
+/* Team points in a dual, counted from the bouts on file (John, 2026-12-11: "just want to see the points add up").
+ * Fall / forfeit / injury default / DQ = 6, tech fall = 5, major decision = 4, decision (incl. OT, SV, RD) = 3, draw = 2 each.
+ * Only from 1975-76 on: earlier seasons used other values (e.g. a fall was 5). A bout whose result type is blank
+ * counts as unknown, so the running score stops there and the total says how many are missing.
+ * Running score follows the page's bout order, which may not be the real order when Start_Weight isn't known. */
+function boutTeamPts(m) {
+  const o = m.outcome, t = (m.rtype || '').toLowerCase();
+  if (o === 'T') return 2;
+  if (o !== 'W' && o !== 'L') return null;
+  if (/^(fall|for|inj|dq|def)/.test(t)) return 6;
+  if (t === 'tf') return 5;
+  if (t === 'md') return 4;
+  if (/^(dec|ot|sv|rd)$/.test(t)) return 3;
+  return null;
+}
+function dualPoints(e) {
+  if (e.type !== 'Dual' || !(parseInt(e.season?.id) >= 1975)) return null;
+  const bouts = eBouts(e).filter(m => !m.prevDec);
+  if (!bouts.length) return null;
+  const line = new Map(); let us = 0, them = 0, unk = 0;
+  for (const m of bouts) {
+    const p = boutTeamPts(m);
+    if (p == null) { unk++; line.set(m, `<div class="sub tp">Team points: ? <span class="muted">(result type not known)</span></div>`); continue; }
+    const mine = m.outcome === 'W' || m.outcome === 'T', theirs = m.outcome === 'L' || m.outcome === 'T';
+    if (mine) us += p; if (theirs) them += p;
+    const who = m.outcome === 'T' ? `+${p} each` : `+${p} ${mine ? 'Niles West' : esc(oppName(e.opp || 'Opponent'))}`;
+    line.set(m, `<div class="sub tp">${who}${unk ? '' : ` · <b>${us}–${them}</b>`}</div>`);
+  }
+  const fin = e.nw && e.os && !isNaN(parseFloat(e.nw)) && !isNaN(parseFloat(e.os)) ? [parseFloat(e.nw), parseFloat(e.os)] : null;
+  const match = fin && !unk && fin[0] === us && fin[1] === them;
+  const summary = `<p class="small muted" style="margin:-4px 0 8px">Bouts on file add up to <b>${us}–${them}</b>${unk ? ` plus ${unk} bout${unk > 1 ? 's' : ''} with an unknown result type` : ''}${fin ? ` · final score ${fin[0]}–${fin[1]}${match ? ' ✓' : ''}` : ''}. Double forfeits and team penalty points aren't counted; the running score follows the order shown.</p>`;
+  return { line, summary };
+}
+
 function pageEvent(id) {
   const e = DB.events.get(id); if (!e) return notFound();
   const d = e.date, bouts = eBouts(e), clips = e.matches.filter(m => !isBout(m));
@@ -2943,8 +2977,8 @@ function pageEvent(id) {
   ${e.teamScores?.length ? `<h2>Team standings <span class="muted small">· ${e.teamScores.length} teams${boysTwin ? ' · boys &amp; girls combined' : ''}</span></h2><div class="list">${e.teamScores.map(x => {
       const nwRow = /Niles\s*West/i.test(x.school);
       return `<div class="row"${nwRow ? ' style="background:var(--gold-soft)"' : ''}><div class="main"><div class="title">${x.place ? `<span class="muted">${esc(ordinal(x.place))}</span> ` : ''}${nwRow ? '<b>' + esc(x.school) + '</b>' : esc(x.school)}</div></div><b>${esc(x.pts)}</b></div>`; }).join('')}</div>` : ''}
-  <h2>Bouts${bouts.length ? ` <span class="muted small">· ${bouts.length}</span>` : ''}</h2>
-  ${bouts.length ? `<div class="list">${bouts.map(m => matchRow(m, { showWrestler: true, noLevel: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : '<div class="card empty">No individual bouts recorded for this event.</div>'}
+  ${(() => { const tp = dualPoints(e); return `<h2>Bouts${bouts.length ? ` <span class="muted small">· ${bouts.length}</span>` : ''}</h2>${tp ? tp.summary : ''}
+  ${bouts.length ? `<div class="list">${bouts.map(m => matchRow(m, { showWrestler: true, noLevel: true, extra: tp ? x => tp.line.get(x) || '' : null }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : '<div class="card empty">No individual bouts recorded for this event.</div>'}`; })()}
   ${clips.length ? `<h2>Video clips <span class="muted small">· ${clips.length} · awards, intros &amp; more</span></h2><div class="list">${clips.map(m => matchRow(m, { showWrestler: true, noLevel: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : ''}`;
 }
 
