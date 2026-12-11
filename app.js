@@ -605,7 +605,7 @@ function scoringPanel(m) {
   return `<div class="sc-panel"><div class="sc-ln sc-hd"><div class="us"><b>${esc(us)}</b></div><div class="c"></div><div class="op"><b>${esc(opp)}</b></div></div>${h}
     ${end ? `<div class="sc-end">${esc(end)}</div>` : ''}
     ${kinds.length ? `<table class="sc-tot">${kinds.map(([k, l]) => `<tr><td>${tot[k][0] || '–'}</td><th>${l}</th><td>${tot[k][1] || '–'}</td></tr>`).join('')}</table>` : ''}
-    <p class="muted small">${moves.some(x => x.clock) ? 'Times are what was left on the clock. ' : ''}${off ? 'The moves recorded don’t add up to the official score. ' : ''}</p></div>`;
+    <p class="muted small">${moves.some(x => x.clock) ? 'Times are what was left on the clock. ' : ''}${off ? 'The moves recorded don’t add up to the official score. ' : ''}${((r) => r.length ? `This match can also be referenced on ${esc(r.join(', '))}.` : '')([...new Set(moves.map(x => x.src).filter(Boolean))])}</p></div>`;
 }
 document.addEventListener('click', ev => {
   const btn = ev.target.closest('.sc-btn'); if (!btn) return;
