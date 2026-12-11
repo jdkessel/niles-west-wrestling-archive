@@ -2948,15 +2948,15 @@ function dualPoints(e) {
   const line = new Map(); let us = 0, them = 0, unk = 0;
   for (const m of bouts) {
     const p = boutTeamPts(m);
-    if (p == null) { unk++; line.set(m, `<div class="sub tp">Team points: ? <span class="muted">(result type not known)</span></div>`); continue; }
+    if (p == null) { unk++; line.set(m, `<div class="sub tp">Team score: ? <span class="muted">(result type not known)</span></div>`); continue; }
     const mine = m.outcome === 'W' || m.outcome === 'T', theirs = m.outcome === 'L' || m.outcome === 'T';
     if (mine) us += p; if (theirs) them += p;
     const who = m.outcome === 'T' ? `+${p} each` : `+${p} ${mine ? 'Niles West' : esc(oppName(e.opp || 'Opponent'))}`;
-    line.set(m, `<div class="sub tp">${who}${unk ? '' : ` · <b>${us}–${them}</b>`}</div>`);
+    line.set(m, `<div class="sub tp">Team score: ${who}${unk ? '' : ` · <b>${us}–${them}</b>`}</div>`);
   }
   const fin = e.nw && e.os && !isNaN(parseFloat(e.nw)) && !isNaN(parseFloat(e.os)) ? [parseFloat(e.nw), parseFloat(e.os)] : null;
   const match = fin && !unk && fin[0] === us && fin[1] === them;
-  const summary = `<p class="small muted" style="margin:-4px 0 8px">Bouts on file add up to <b>${us}–${them}</b>${unk ? ` plus ${unk} bout${unk > 1 ? 's' : ''} with an unknown result type` : ''}${fin ? ` · final score ${fin[0]}–${fin[1]}${match ? ' ✓' : ''}` : ''}. Double forfeits and team penalty points aren't counted; the running score follows the order shown.</p>`;
+  const summary = `<p class="small muted" style="margin:-4px 0 8px">Team score from the bouts on file: <b>${us}–${them}</b>${unk ? ` plus ${unk} bout${unk > 1 ? 's' : ''} with an unknown result type` : ''}${fin ? ` · final score ${fin[0]}–${fin[1]}${match ? ' ✓' : ''}` : ''}. Double forfeits and team penalty points aren't counted. ${e.startW ? `The first bout was at ${esc(wtTxt(e.startW))}, so the running score follows the real order.` : 'Starting weight not known, so the running score follows the order shown.'}</p>`;
   return { line, summary };
 }
 
@@ -2967,7 +2967,7 @@ function pageEvent(id) {
   const boysTwin = isGirls(e.gender) && e.type === 'Tournament' ? BOY_EVENTS.find(b => b.date === e.id.slice(0, 10) && b.name === e.name) : null;
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', sLink(e.season), esc(eTitle(e)))}
   <h1>${esc(eTitle(e))}</h1>
-  <div class="muted">${[fmtDate(d), e.type === 'Dual' && e.name ? e.name : '', e.level, e.gender, e.host ? 'at ' + e.host : '', e.conf ? 'Conference' : ''].filter(Boolean).map(esc).join(' · ')}</div>
+  <div class="muted">${[fmtDate(d), e.type === 'Dual' && e.name ? e.name : '', e.level, e.gender, e.host ? 'at ' + e.host : '', e.conf ? 'Conference' : '', e.type === 'Dual' && e.startW ? 'Started at ' + wtTxt(e.startW) : ''].filter(Boolean).map(esc).join(' · ')}</div>
   <div style="margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${eResult(e)} ${e.video ? watchBtn(e.video, 'Watch full meet') : ''}
     ${ihsaPdf(e) ? `<a class="chip" href="${ihsaPdf(e)}" target="_blank" rel="noopener">📄 IHSA state bracket (PDF) ↗</a>` : ''}
     ${e.tourn && DB.tourns.get(e.tourn)?.years.size > 1 ? `<a class="chip" href="#/t/${enc(e.tourn)}">Every year of ${esc(e.tourn)} →</a>` : ''}
