@@ -2728,7 +2728,7 @@ const TEAM_CAPTIONS = {
   '1961-62': {
     'Varsity': [
       ['First row', ['J. Kahn', 'W. Kummerow', 'M. Cahan', 'G. Lindeman=Gary Lindemann ()', 'S. Sweinsberg', 'R. Lain', 'J. Blitztein=Joel Blitstein (1963)', 'H. Simon']],
-      ['Second row', ['Mr. Charles Anderson=@Charles Anderson', 'C. Chang=Charlie Chang ()', 'D. Baumhart=D. Baumhart ()', 'J. Davidow', 'D. Lipman=Doug Lipman (1964)', 'S. Shipka', 'R. Henrikson', 'B. Feigenbaum', 'J. Yardly=Jim Yardley ()', 'Mr. Robert Porter=@Bob Porter']],
+      ['Second row', ['Mr. Charles Anderson=@Charles Anderson', 'C. Chang=Charlie Chang ()', 'D. Baumhart=D. Baumhart ()', 'J. Davidow', 'D. Lipman=Doug Lipman (1964)', 'S. Shipka', 'R. Henrikson=Ray Henriksen (1963)', 'B. Feigenbaum', 'J. Yardly=Jim Yardley ()', 'Mr. Robert Porter=@Bob Porter']],
       ['Third row', ['R. Thigpen', 'B. Grossman', 'R. Herkert', 'J. Cutrone', 'G. Maston=Glenn Masten ()', 'D. Herkert', 'T. Forsberg=Ted Forsberg (1964)', 'L. Mink', 'J. Pitzer=Joe Pitzer ()']],
     ],
     'Frosh-Soph': [
@@ -2762,6 +2762,8 @@ const capLink = (s, raw) => {
       const pool = [...new Set(s.stats.map(r => r.w).concat(s.events.flatMap(e => e.matches.map(x => x.w))))].filter(Boolean);
       const hits = pool.filter(x => { const n = x.name.split(/\s+/); return n[n.length - 1].toLowerCase() === m[2].toLowerCase() && n[0][0] === m[1]; });
       if (hits.length === 1) w = hits[0];
+      // the caption uses a name we have since corrected ("J. Stengl"): whoever had that name, if they were on this team
+      else if (!hits.length) { const was = new Set([...FORMER.keys()].filter(k => k.replace(/ \(.*$/, '').replace(/^(\w)\S*/, '$1.') === txt).map(k => DB.wrestlers.get(formerKey(k)))), h = pool.filter(x => was.has(x)); if (h.length === 1) w = h[0]; }
     }
   }
   return w ? wLink(w).replace(/>[^<]*<\/a>$/, `>${esc(txt)}</a>`) : esc(txt);
