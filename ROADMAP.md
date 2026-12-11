@@ -46,7 +46,7 @@ Answer any time, in any order — even a one-word reply helps.
 - A. DONE 2026-12-10 (John: "Fix part A."): the 18 extra Roster rows for double-listed people were deleted; one row each remains.
 - B. DONE 2026-12-10 (John: "Fix part B"): 16 Quick_Pins names (17 rows) changed to Roster names: Sa'ad Quadri 1999 (x2), Jim Lombardo 2000, Nathan Bradley 1999, Eric Weyrauch 2000, Rich Begoun 1985, A. Teschky 1986, B. Kornit 1985, K. Santillan, Randy Jemc, M. Pomerantz 1985, Craig Turton 1982, Tim Christopolos 1982, David Paul, Dino Varnavas, Scott Herbold 1983, J. Angelakos 1986.
 - C. Ask John: (K. Hohs = K. Hoss = Keith Hohs 1981, DONE 2026-12-10 from the alumni directory.) F. Mooradian = F. Meridian? D. Rubenstein (soph pin 1980-81) = Dave 1981? (Sam Labue = Sam Lobue 1982, DONE 2026-12-10, John confirmed.)
-- D. Not on Roster, directory lookup: Ron Germanovich (~2000), P. Linbruner (~1984), J. Warman (~1983), (C. Lawler = Colin Lawler 1985, added to Roster 2026-12-10 from the alumni directory.)
+- D. Not on Roster, directory lookup: (Ron Germanovich = Rodion Germanovich 2000 and P. Linbruner = Peter Limbrunner 1984, added to Roster 2026-12-10 from the alumni directory.) J. Warman (~1983), (C. Lawler = Colin Lawler 1985, added to Roster 2026-12-10 from the alumni directory.)
 
 ## 🧭 Long-term direction (John, 2026-12-09)
 - **Make the archive portable**: another school could run the same site with its own data. Needs the site to be fully data-driven, with no custom text or lists in the code.
