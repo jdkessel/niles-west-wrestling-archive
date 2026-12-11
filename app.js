@@ -404,6 +404,13 @@ function build(t) {
   }
   DB.coachList = [...DB.coaches.values()].sort((a, b) => (a.head[0] || a.asst[0]).start - (b.head[0] || b.asst[0]).start);
   for (const [k, w] of DB.wrestlers) if (/^NW Wrestler$/i.test(w.name) || ((/\?/.test(w.name) || /^NW /.test(w.name)) && !w.matches.length && !w.stats.length && !w.accolades.length)) DB.wrestlers.delete(k);
+  // Roster entries that only label a video clip ("Captains and Ref"): no ID, no class year, nothing but Misc clips. They aren't
+  // wrestlers, so no profile and no place in the wrestlers list; the clip stays on its meet page, in Moments & extras and in search
+  const hasId = new Set(ID_KEY.values());
+  for (const [k, w] of DB.wrestlers) if (!hasId.has(k) && !w.cls && w.clips?.length && w.clips.every(m => m.mtype === 'Misc') && !w.matches.length && !w.stats.length && !w.accolades.length && !w.placings?.length) {
+    for (const m of w.clips) { m.w = null; m.label = w.name; }
+    DB.wrestlers.delete(k);
+  }
   DB.wrestlerList = [...DB.wrestlers.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -644,10 +651,16 @@ function search(q) {
     .sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, 40);
   const seasons = DB.seasonList.filter(s => hit(`${s.id} ${s.team || ''}`)).slice(0, 10);
   // bouts vs. an opposing wrestler, oldest first so a rivalry reads in order
-  const opps = DB.matches.filter(m => m.opp && hit(m.opp))
+  const opps = DB.matches.filter(m => m.opp && !isExtra(m) && hit(m.opp))
     .sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0) || a.id - b.id).slice(0, 25);
   // bouts against a school (Opp_School), newest first — e.g. "mahomet" finds every bout vs. Mahomet-Seymour
   const guesses = DB.matches.filter(m => m.unknown && m.guess && hit(m.guess)).slice(0, 25);
+  // moments & extras: by who is in the clip or what it is ("awards"); the meet and season can narrow it, but don't find clips on their own
+  const kindWord = (t, m) => t.length > 3 && ['clips', 'moments', 'extras', m.mtype.toLowerCase()].some(k => k.startsWith(t));
+  const clipsAll = DB.matches.filter(m => { if (!isExtra(m)) return false;
+    const own = norm(`${m.w ? `${m.w.name} ${m.w.cls}` : m.label} ${m.opp}`), at = norm(`${m.event?.name || ''} ${m.event?.opp || ''} ${m.event?.host || ''} ${m.event?.season?.id || ''}`);
+    const mine = t => own.includes(t) || kindWord(t, m);
+    return terms.some(mine) && terms.every(t => mine(t) || at.includes(t)); }).sort((a, b) => (b.event?.date || 0) - (a.event?.date || 0) || b.id - a.id);
   const vsAll = DB.matches.filter(m => (m.w || m.unknown) && (!m.mtype || m.mtype === 'Match') && m.oppSchool && hit(m.oppSchool) && !opps.includes(m))
     .sort((a, b) => (b.event?.date || 0) - (a.event?.date || 0));
   const coaches = DB.coachList.filter(c => hit(c.name));
@@ -655,11 +668,11 @@ function search(q) {
   // tournament series: by name, or by host only when (nearly) every year was held there — so "glenbard north" doesn't
   // pull in the IHSA Sectional just because it rotated there once, but a school's own invitational still shows
   const tourns = DB.tournList.filter(t => hit(t.name) || (t.events.length && t.events.filter(e => e.host && hit(e.host)).length >= 0.75 * t.events.length)).slice(0, 8);
-  return { guesses, coaches, wrestlers, events, seasons, opps, schools, tourns, vs: vsAll.slice(0, 50), vsTotal: vsAll.length };
+  return { clips: clipsAll.slice(0, 12), clipsTotal: clipsAll.length, guesses, coaches, wrestlers, events, seasons, opps, schools, tourns, vs: vsAll.slice(0, 50), vsTotal: vsAll.length };
 }
 function renderResults(r) {
   if (!r) return '';
-  const n = r.guesses.length + r.tourns.length + r.vs.length + r.schools.length + r.coaches.length + r.wrestlers.length + r.events.length + r.seasons.length + r.opps.length;
+  const n = r.clips.length + r.guesses.length + r.tourns.length + r.vs.length + r.schools.length + r.coaches.length + r.wrestlers.length + r.events.length + r.seasons.length + r.opps.length;
   if (!n) return '<div class="empty">No matches found.</div>';
   let h = '';
   if (r.coaches.length) h += `<h3>Coaches</h3><div class="list">${r.coaches.map(coachRow).join('')}</div>`;
@@ -667,6 +680,7 @@ function renderResults(r) {
   if (r.tourns.length) h += `<h3>Tournaments</h3><div class="list">${r.tourns.map(tournRow).join('')}</div>`;
   if (r.wrestlers.length) h += `<h3>Wrestlers</h3><div class="list">${r.wrestlers.map(wrestlerRow).join('')}</div>`;
   if (r.guesses.length) h += `<h3>Unidentified clips that might be them</h3><div class="list">${r.guesses.map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>`;
+  if (r.clips.length) h += `<h3>Moments &amp; extras <span class="muted small">· ${r.clipsTotal}${r.clipsTotal > r.clips.length ? `, newest ${r.clips.length} shown` : ''}</span></h3><div class="list">${r.clips.map(clipRow).join('')}</div>${r.clipsTotal > r.clips.length ? '<p><a class="chip" href="#/clips">See all moments &amp; extras →</a></p>' : ''}`;
   if (r.seasons.length) h += `<h3>Seasons</h3><div class="list">${r.seasons.map(s => `<a class="row" href="#/s/${enc(s.id)}"><div class="main"><div class="title">${esc(s.id)} season</div><div class="sub">${esc(s.coach || '')}</div></div>${CHEV}</a>`).join('')}</div>`;
   if (r.events.length) h += `<h3>Meets &amp; tournaments</h3><div class="list">${r.events.map(eventRow).join('')}</div>`;
   if (r.vs.length) {
@@ -3189,6 +3203,11 @@ function pageTourn(name) {
 
 /* Extras: video clips that aren't bouts (MatchType = Misc or Awards) */
 const isExtra = m => m.mtype && m.mtype !== 'Match' && m.video?.url;
+const clipRow = m => {
+  const e = m.event, d = e?.date, title = (m.label || '').replace(/\s*\(\)\s*$/, '');
+  return `<div class="row match">${d ? `<div class="when">${MONTHS[d.getMonth()]}<b>${d.getDate()}</b>${d.getFullYear()}</div>` : ''}
+    <div class="main"><div class="title">${esc(title)}</div><div class="sub">${e ? `<a href="#/e/${enc(e.id)}">${esc(eTitle(e))}</a> · ` : ''}${esc(m.mtype)}</div></div>${watchBtn(m.video.url)}</div>`;
+};
 function pageClips(params) {
   const all = DB.matches.filter(isExtra);
   const kinds = [...new Set(all.map(m => m.mtype))].sort();
@@ -3196,15 +3215,10 @@ function pageClips(params) {
   const list = all.filter(m => k === 'All' || m.mtype === k).sort((a, b) => (b.event?.date || 0) - (a.event?.date || 0) || b.id - a.id);
   const bySeason = new Map();
   for (const m of list) { const s = m.event?.season?.id || 'Unknown season'; if (!bySeason.has(s)) bySeason.set(s, []); bySeason.get(s).push(m); }
-  const row = m => {
-    const e = m.event, d = e?.date, title = (m.label || '').replace(/\s*\(\)\s*$/, '');
-    return `<div class="row match">${d ? `<div class="when">${MONTHS[d.getMonth()]}<b>${d.getDate()}</b>${d.getFullYear()}</div>` : ''}
-      <div class="main"><div class="title">${esc(title)}</div><div class="sub">${e ? `<a href="#/e/${enc(e.id)}">${esc(eTitle(e))}</a> · ` : ''}${esc(m.mtype)}</div></div>${watchBtn(m.video.url)}</div>`;
-  };
   $app.innerHTML = `<h1>Moments &amp; extras</h1>
     <p class="muted">Fun clips from the videos that aren't matches: warm-ups, introductions, award ceremonies and more. In the Sheet these are IndividualMatches rows with MatchType <b>Misc</b> or <b>Awards</b>.</p>
     <div class="seg">${['All', ...kinds].map(x => `<a class="${x === k ? 'on' : ''}" href="#/clips${x === 'All' ? '' : '?k=' + enc(x)}">${esc(x)} (${x === 'All' ? all.length : all.filter(m => m.mtype === x).length})</a>`).join('')}</div>
-    ${[...bySeason].map(([s, ms]) => `<h2>${esc(s)}</h2><div class="list">${ms.map(row).join('')}</div>`).join('') || '<div class="card empty">No clips yet.</div>'}`;
+    ${[...bySeason].map(([s, ms]) => `<h2>${esc(s)}</h2><div class="list">${ms.map(clipRow).join('')}</div>`).join('') || '<div class="card empty">No clips yet.</div>'}`;
 }
 
 const idLink = m => `<div class="sub">${mailLink('✉️ I know who this is', `Match ${m.id}: unidentified wrestler`, `Match ${m.id}\n${eTitle(m.event)} ${m.event?.date ? fmtDate(m.event.date) : ''}\n${m.video?.url || ''}\n${m.guess ? 'Current guess: ' + m.guess + '\n' : ''}\nThe Niles West wrestler is: `)}</div>`;
