@@ -2931,6 +2931,13 @@ function pageSeason(id) {
  * Only from 1975-76 on: earlier seasons used other values (e.g. a fall was 5). A bout whose result type is blank
  * counts as unknown, so the running score stops there and the total says how many are missing.
  * Running score follows the page's bout order, which may not be the real order when Start_Weight isn't known. */
+// bracket order of a round name; no round listed = early (same order the tournament bout lists use)
+const ROUND_ORDER = ['1st round', '2nd round', 'quarter-finals', 'semi-finals', 'consolation', 'consolation semi-finals', 'consolation finals', '1st place match', '3rd place match', '5th place match'];
+function roundRank(m) {
+  if (!m.round) return -1;
+  const r = m.round.toLowerCase().trim().replace(/^semifinal$/, 'semi-finals').replace(/^final$/, '1st place match');
+  const i = ROUND_ORDER.indexOf(r); return i < 0 ? 50 : i;
+}
 function boutTeamPts(m) {
   const o = m.outcome, t = (m.rtype || '').toLowerCase();
   if (o === 'T') return 2;
@@ -2982,9 +2989,23 @@ function pageEvent(id) {
     // (default), untimed bouts after the timed ones in wrestler order (John, 2026-12-11)
     const timed = e.type !== 'Dual' ? bouts.filter(m => m.video?.id) : [];
     const canVid = timed.length >= 2;
-    const vidList = canVid ? [...timed.sort((a, b) => (a.video.id === b.video.id ? a.video.t - b.video.t : bouts.indexOf(a) - bouts.indexOf(b))), ...bouts.filter(m => !m.video?.id)] : bouts;
+    let vidList = bouts, tail = 0;
+    if (canVid) {
+      vidList = [...timed].sort((a, b) => (a.video.id === b.video.id ? a.video.t - b.video.t : bouts.indexOf(a) - bouts.indexOf(b)));
+      // a bout not on video goes next to the same wrestler's filmed bouts, by bracket round: before the first filmed bout
+      // from a later round (no round listed = early), else right after their last filmed bout; a wrestler with nothing
+      // on film goes at the end. Several unfilmed bouts of one wrestler keep their bracket / Match_ID order.
+      const who = m => m.unknown ? 'u' + m.id : m.label;
+      for (const m of bouts.filter(x => !x.video?.id)) {
+        const mine = vidList.map((x, i) => [x, i]).filter(([x]) => x.video?.id && who(x) === who(m));
+        if (!mine.length) { vidList.push(m); tail++; continue; }
+        const later = mine.find(([x]) => roundRank(x) > roundRank(m));
+        const at = later ? later[1] : mine[mine.length - 1][1] + 1;
+        vidList.splice(at, 0, m);
+      }
+    }
     const rows = list => list.map(m => matchRow(m, { showWrestler: true, noLevel: true, extra: tp ? x => tp.line.get(x) || '' : null }).replace(/<div class="when">.*?<\/div>/, '')).join('');
-    const toggle = canVid ? `<div class="small" style="margin:-4px 0 8px;display:flex;gap:6px;align-items:center"><span class="muted">Order:</span><button class="chip on" data-ord="v" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this));document.getElementById('bv').hidden=false;document.getElementById('bw').hidden=true">Video order</button><button class="chip" data-ord="w" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this));document.getElementById('bv').hidden=true;document.getElementById('bw').hidden=false">By wrestler</button>${timed.length < bouts.length ? `<span class="muted">· ${bouts.length - timed.length} not on video, listed last</span>` : ''}</div>` : '';
+    const toggle = canVid ? `<div class="small" style="margin:-4px 0 8px;display:flex;gap:6px;align-items:center"><span class="muted">Order:</span><button class="chip on" data-ord="v" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this));document.getElementById('bv').hidden=false;document.getElementById('bw').hidden=true">Video order</button><button class="chip" data-ord="w" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this));document.getElementById('bv').hidden=true;document.getElementById('bw').hidden=false">By wrestler</button>${timed.length < bouts.length ? `<span class="muted">· ${bouts.length - timed.length} not on video${tail ? `, ${tail} listed last` : ', placed by round'}</span>` : ''}</div>` : '';
     return `<h2>Bouts${bouts.length ? ` <span class="muted small">· ${bouts.length}</span>` : ''}</h2>${tp ? tp.summary : ''}${toggle}
   ${bouts.length ? (canVid ? `<div class="list" id="bv">${rows(vidList)}</div><div class="list" id="bw" hidden>${rows(bouts)}</div>` : `<div class="list">${rows(bouts)}</div>`) : '<div class="card empty">No individual bouts recorded for this event.</div>'}`; })()}
   ${clips.length ? `<h2>Video clips <span class="muted small">· ${clips.length} · awards, intros &amp; more</span></h2><div class="list">${clips.map(m => matchRow(m, { showWrestler: true, noLevel: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : ''}`;
