@@ -602,11 +602,10 @@ function scoringPanel(m) {
   const end = m.outcome === 'W' || m.outcome === 'L' ? `${m.outcome === 'W' ? us : opp} won${how ? ' by ' + how : ''}${m.score && m.oscore ? `, ${m.outcome === 'W' ? `${m.score}–${m.oscore}` : `${m.oscore}–${m.score}`}` : ''}${m.time ? ` (${m.time})` : ''}` : '';
   const off = m.score && m.oscore && (num(m.score) !== a || num(m.oscore) !== b);
   const kinds = [['Takedown', 'Takedowns'], ['Escape', 'Escapes'], ['Reversal', 'Reversals'], ['Near fall', 'Near falls'], ['Penalty point', 'Penalty points']].filter(([k]) => tot[k]);
-  const src = [...new Set(moves.map(x => x.src).filter(Boolean))].join(', ');
   return `<div class="sc-panel"><div class="sc-ln sc-hd"><div class="us"><b>${esc(us)}</b></div><div class="c"></div><div class="op"><b>${esc(opp)}</b></div></div>${h}
     ${end ? `<div class="sc-end">${esc(end)}</div>` : ''}
     ${kinds.length ? `<table class="sc-tot">${kinds.map(([k, l]) => `<tr><td>${tot[k][0] || '–'}</td><th>${l}</th><td>${tot[k][1] || '–'}</td></tr>`).join('')}</table>` : ''}
-    <p class="muted small">${moves.some(x => x.clock) ? 'Times are what was left on the clock. ' : ''}${off ? 'The moves recorded don’t add up to the official score. ' : ''}${src ? `Scoring from ${esc(src)}.` : ''}</p></div>`;
+    <p class="muted small">${moves.some(x => x.clock) ? 'Times are what was left on the clock. ' : ''}${off ? 'The moves recorded don’t add up to the official score. ' : ''}</p></div>`;
 }
 document.addEventListener('click', ev => {
   const btn = ev.target.closest('.sc-btn'); if (!btn) return;
