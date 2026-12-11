@@ -153,6 +153,51 @@ function canon(raw, tab, quiet) {
   return key;
 }
 
+/* ---------------- permanent wrestler IDs ----------------
+ * Roster → Wrestler_ID is the link between tabs. applyIds() runs once, right after the tabs load: every row that has an ID gets
+ * the wrestler's current Roster name and class year written into its name field, so a name fixed on the Roster alone is fixed everywhere.
+ * Rows with no ID still match by name. Nothing is written back to the Sheet.
+ * data/former_names.csv lists the names each ID has had, so photos, captions and old links still find a renamed wrestler.
+ * It only ever grows: when code here uses a new "Name (Year)", add that name to the file. */
+const ID_KEY = new Map(), FORMER = new Map();          // ID → current "Name (Year)"; earlier "Name (Year)" → ID
+const ID_FIELDS = { matches: 'NW Wrestler', stats: 'Wrestler', accolades: 'NW Wrestler', placements: 'Wrestler', quickpins: 'Wrestler', staff: 'Wrestler', memoriam: 'Name', links: 'Name' };
+const formerKey = k => ID_KEY.get(FORMER.get(k)) || k;  // the current key of whoever had this name
+function applyIds(t, former) {
+  for (const r of former || []) if (r['Name'] && !FORMER.has(r['Name'])) FORMER.set(r['Name'], r['Wrestler_ID']);
+  const live = new Map(), rosterKey = r => `${r['Wrestler Name']} (${r['ClassOf'] || ''})`;   // live: current key → ID
+  // two Roster rows with the same ID are one person: use the row the ID was first given to, and keep the other name as an earlier name
+  const main = new Map();
+  for (const r of t.roster) { const id = r['Wrestler_ID'], was = FORMER.get(rosterKey(r)), own = !was || was === id; if (id && (!main.has(id) || (own && !main.get(id).own))) main.set(id, { r, own }); }
+  t.roster = t.roster.filter(r => {
+    const id = r['Wrestler_ID']; if (!id) return true;
+    const key = rosterKey(r);
+    if (main.get(id).r !== r) { FORMER.set(key, id); return false; }
+    if (live.has(key)) DB.issues.push({ tab: 'Roster', raw: `${key}: ${live.get(key)} and ${id} have the same name and class year`, key, fixed: false });
+    else live.set(key, id);
+    ID_KEY.set(id, key); r['Search Name'] = key; return true;
+  });
+  if (!ID_KEY.size) return t;                           // offline copy without IDs: everything goes by name
+  for (const [tab, f] of Object.entries(ID_FIELDS)) for (const r of t[tab] || []) {
+    const id = r['Wrestler_ID'], raw = r[f]; if (!raw) continue;
+    if (id && ID_KEY.has(id)) {
+      const key = ID_KEY.get(id);
+      // the name typed beside the ID should be this wrestler's name, now or earlier; anything else may be the wrong ID
+      if (raw !== key && FORMER.get(raw) !== id) DB.issues.push({ tab: TABS[tab].file.replace('.csv', ''), raw: `${raw} has ID ${id}`, key, fixed: true });
+      r[f] = key;
+    } else {
+      if (id) DB.issues.push({ tab: TABS[tab].file.replace('.csv', ''), raw: `${raw}: ID ${id} is not on the Roster`, key: raw, fixed: false });
+      if (!live.has(raw) && FORMER.has(raw)) r[f] = formerKey(raw);
+    }
+  }
+  // profile photos are listed in this file by name: follow anyone whose name has changed since
+  const moved = [...FORMER].filter(([k, id]) => ID_KEY.has(id) && ID_KEY.get(id) !== k && PROFILE_PHOTOS[k]).map(([k, id]) => [k, ID_KEY.get(id), PROFILE_PHOTOS[k]]);
+  for (const [k] of moved) delete PROFILE_PHOTOS[k];
+  for (const [, key, p] of moved) PROFILE_PHOTOS[key] ||= p;
+  return t;
+}
+// a wrestler from a page address or caption: current name, an earlier name, or the ID itself
+const findWrestler = k => DB.wrestlers.get(k) || DB.wrestlers.get(ID_KEY.get(k) || formerKey(k)) || null;
+
 function build(t) {
   for (const r of t.roster) {
     const key = r['Search Name'] || `${r['Wrestler Name']} (${r['ClassOf'] || ''})`;
@@ -778,7 +823,7 @@ function subRows(w) {
 }
 
 function pageWrestler(key, params) {
-  const w = DB.wrestlers.get(key);
+  const w = findWrestler(key);
   if (!w) return notFound();
   const falls = sumN(w.stats, 'falls');
   const recTile = w.won != null && w.lost == null ? [w.won, 'career wins (losses not recorded)'] : [record(w.won, w.lost, w.tied), 'career record' + (w.recIncomplete ? ' (some seasons incomplete)' : '')];
@@ -2697,7 +2742,7 @@ const TEAM_CAPTIONS = {
 const capLink = (s, raw) => {
   const [txt, key] = raw.split('=');
   if (key?.[0] === '@') return DB.coaches.has(key.slice(1)) ? `<a href="#/c/${enc(key.slice(1))}">${esc(txt)}</a>` : esc(txt);
-  let w = key ? DB.wrestlers.get(key) : null;
+  let w = key ? DB.wrestlers.get(formerKey(key)) || DB.wrestlers.get(key) : null;
   if (!w && !/^(mr\.|coach)|manager/i.test(txt)) {
     const m = txt.match(/^([A-Z])\.\s+(.+)$/);
     if (m) {
@@ -3196,7 +3241,7 @@ function pageCheck() {
       <div class="sub">${esc(i.tab)} · ${i.n} row${i.n > 1 ? 's' : ''}${i.fixed ? ` · site is using <b>${esc(i.key)}</b>` : ''}</div></div>
       ${i.fixed ? `<a class="chip" href="#/w/${enc(i.key)}">View</a>` : ''}</div>`).join('')}</div>`;
   $app.innerHTML = `<h1>Data check</h1>
-    <p class="muted">Every wrestler name in Accolades, Season_Stats and IndividualMatches should exactly match a <b>Search Name</b> on the Roster tab (name plus class year in parentheses). Names that don't match are listed here. When this page is empty, the data is clean.</p>
+    <p class="muted">Every wrestler name in Accolades, Season_Stats and IndividualMatches should match the Roster, by Wrestler_ID or, when the ID is blank, by name plus class year in parentheses. Names that don't match, and IDs that don't fit the name beside them, are listed here. When this page is empty, the data is clean.</p>
     <div class="tiles"><div class="tile"><b>${fixed.length}</b><span>auto-matched</span></div><div class="tile"><b>${missing.length}</b><span>not on Roster</span></div></div>
     ${missing.length ? `<h2>Not on the Roster (${missing.length})</h2><p class="muted small">Add these people to Roster, correct the spelling, or ignore them if they aren't wrestlers. Clips that aren't matches don't get a wrestler page.</p>${rows(missing)}` : ''}
     ${fixed.length ? `<h2>Auto-matched (${fixed.length})</h2><p class="muted small">The site figured these out, but you should still change them in the Sheet to the Roster spelling shown.</p>${rows(fixed)}` : ''}
@@ -3275,7 +3320,7 @@ function route() {
   };
   (views[section] || notFound)();
   $app.insertAdjacentHTML('beforeend', contactFoot());
-  const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && parseName(parts[1]).name, seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check', clips: 'Moments & extras', id: 'Help identify', memoriam: 'In memoriam', t: parts[1] || 'Tournaments', opp: 'Head-to-head', o: parts[1] && `vs. ${oppName(parts[1])}` }[section];
+  const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && (findWrestler(parts[1])?.name || parseName(parts[1]).name), seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check', clips: 'Moments & extras', id: 'Help identify', memoriam: 'In memoriam', t: parts[1] || 'Tournaments', opp: 'Head-to-head', o: parts[1] && `vs. ${oppName(parts[1])}` }[section];
   document.title = (t ? t + ' · ' : '') + 'Niles West Wrestling Archive';
 }
 // Back/forward returns to where you were on the previous page (search results, long lists); clicking a link starts at the top.
@@ -3369,10 +3414,11 @@ document.addEventListener('click', ev => {
     sideToggle();
     const names = Object.keys(TABS);
     const scoring = loadScoring();   // alongside the other tabs
+    const former = fetchText('data/former_names.csv').then(parseCSV).catch(() => []);
     const got = await Promise.all(names.map(n => loadTab(TABS[n])));
     const t = {}; names.forEach((n, i) => t[n] = parseCSV(got[i].text));
     DB.live = got.every(g => g.live);
-    build(sideFilter(t));
+    build(sideFilter(applyIds(t, await former)));
     lastPath = location.hash.split('?')[0];
     const late = !(await Promise.race([scoring.then(() => true), new Promise(r => setTimeout(() => r(false), 1500))]));
     route();
