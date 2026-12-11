@@ -27,7 +27,7 @@ _Last updated: 2026-12-09_
    - D. Rubenstein, sophomore 185, 0:46 vs Waukegan West, "1981" (row 111): Dave Rubenstein (1981) was a senior.
    - Sam Labue/Lobue, sophomore 145, 0:35 vs Maine West, "1982" (row 99): Class of 1982 was a senior.
    - Robert Gershbein, sophomore 112, 0:16 vs St. Charles, "1982" (row 80): Class of 1985 was a freshman (may have wrestled up; he also has JV and freshman pins that year).
-- **📌 Old-list pins → Matches** (John, 2026-12-11): each pin goes in as a real match at its real event (model: Match 4212, 4214). Plan by event: `pins-for-matches-review.md`. Friday nights were generally JV duals (John). Done: Costianis vs Weber (new event 1995-11-22-Freshman-Weber, Match 4214). Waiting for his yes on groups 1-3 (15 pins, 7 new events).
+- **📌 Old-list pins → Matches** (John, 2026-12-11): each pin goes in as a real match at its real event (model: Match 4212, 4214). Plan by event: `pins-for-matches-review.md`. Friday nights were generally JV duals (John). Done: Costianis vs Weber (new event 1995-11-22-Freshman-Weber, Match 4214). Waiting for his yes on groups 1-3 (16 pins, 7 new events).
 - **⏰ REMIND JOHN — fastest pins ↔ video review** (John, 2026-12-09: "I will review the part a and those fastest pins later. Remind me."). Review doc: `fastest-pins-video-review.md`. A and the 3 freshman-tournament pins are in the Sheet.
   - ~~A: 13 strong matches~~ applied 2026-12-09.
   - B: ~~3 freshman-tournament pins~~ applied 2026-12-09 · still open, 3 doubtful (Charlie Kim 4:45, Costianis 0:20, Goldstein 0:38).
