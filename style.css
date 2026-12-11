@@ -92,6 +92,10 @@ main{max-width:1100px;margin:0 auto;padding:16px 14px 40px}
 .list{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .list a.row,.list div.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);color:var(--ink);min-height:56px}
 .list .row:first-child{border-top:0}
+.list .list-div{padding:7px 14px;background:var(--brand);color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.list .list-div span{font-weight:400;text-transform:none;letter-spacing:0;opacity:.85}
+.list .list-div.quiet{background:#eef1f5;color:var(--muted)}
+.list .list-div + .row{border-top:0}
 .list a.row:hover{background:#f8fafc;text-decoration:none}
 .row .main{flex:1;min-width:0}
 .row .title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
