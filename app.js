@@ -2728,7 +2728,7 @@ const TEAM_CAPTIONS = {
   },
   '1961-62': {
     'Varsity': [
-      ['First row', ['J. Kahn', 'W. Kummerow', 'M. Cahan', 'G. Lindeman=Gary Lindemann ()', 'S. Sweinsberg', 'R. Lain', 'J. Blitztein', 'H. Simon']],
+      ['First row', ['J. Kahn', 'W. Kummerow', 'M. Cahan', 'G. Lindeman=Gary Lindemann ()', 'S. Sweinsberg', 'R. Lain', 'J. Blitztein=Joel Blitstein (1963)', 'H. Simon']],
       ['Second row', ['Mr. Charles Anderson=@Charles Anderson', 'C. Chang=Charlie Chang ()', 'D. Baumhart=D. Baumhart ()', 'J. Davidow', 'D. Lipman=Doug Lipman (1964)', 'S. Shipka', 'R. Henrikson', 'B. Feigenbaum', 'J. Yardly=Jim Yardley ()', 'Mr. Robert Porter=@Bob Porter']],
       ['Third row', ['R. Thigpen', 'B. Grossman', 'R. Herkert', 'J. Cutrone', 'G. Maston=Glenn Masten ()', 'D. Herkert', 'T. Forsberg=Ted Forsberg (1964)', 'L. Mink', 'J. Pitzer=Joe Pitzer ()']],
     ],
