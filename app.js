@@ -214,7 +214,7 @@ function build(t) {
     const s = S(r['Season']);
     const e = { id: r['Event ID'], date: parseDate(r['Date']), season: s, gender: r['BoysOrGirls'], level: r['Level'] || 'Varsity', type: r['Type'],
       name: r['EventName'], opp: r['Opponent'], host: r['HostSite'], result: r['Result'], nw: r['NW_Score'], os: r['Opp_Score'],
-      place: r['NW_Place'], teams: r['Total Teams'], video: r['Full Video URL'], conf: r['Conference'] === 'TRUE', matches: [] };
+      place: r['NW_Place'], teams: r['Total Teams'], video: r['Full Video URL'], conf: r['Conference'] === 'TRUE', startW: (r['Start_Weight'] || '').trim(), matches: [] };
     DB.events.set(e.id, e); if (s) s.events.push(e);
   }
   for (const r of t.matches) {
@@ -272,6 +272,14 @@ function build(t) {
   const wnum = m => { const n = parseFloat(m.weight); return isNaN(n) ? (/h/i.test(m.weight || '') ? 999 : 1e4) : n; };
   for (const e of DB.events.values()) {
     if (e.type === 'Dual') {
+      // Events Start_Weight (the first weight wrestled) wins over everything: bouts go in rotation from it
+      const sw = wnum({ weight: e.startW });
+      if (e.startW && sw < 1e4) {
+        const rot = m => { const n = wnum(m); return n >= 1e4 ? 1e5 : (n - sw + 2000) % 2000; };
+        const vt = m => m.video?.t ?? 1e9;
+        e.matches.sort((a, b) => rot(a) - rot(b) || vt(a) - vt(b) || a.id - b.id);
+        continue;
+      }
       const v = e.matches[0]?.video?.id, timed = v && e.matches.every(m => m.video?.id === v);
       const inV = e.matches.filter(m => m.video?.id && m.video.t != null);
       const vid = !timed && inV.length >= 2 && inV.every(m => m.video.id === inV[0].video.id) && !inV.some(m => wnum(m) >= 1e4);
