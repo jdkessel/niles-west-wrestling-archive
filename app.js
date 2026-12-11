@@ -3335,7 +3335,36 @@ function route() {
   $app.insertAdjacentHTML('beforeend', contactFoot());
   const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && (findWrestler(parts[1])?.name || parseName(parts[1]).name), seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check', clips: 'Moments & extras', id: 'Help identify', memoriam: 'In memoriam', t: parts[1] || 'Tournaments', opp: 'Head-to-head', o: parts[1] && `vs. ${oppName(parts[1])}` }[section];
   document.title = (t ? t + ' · ' : '') + 'Niles West Wrestling Archive';
+  restorePicks();
 }
+// Back also returns to the same view: the level / photo button you had picked, a table's sort, an opened "Show all".
+// (Pages that keep their choice in the URL, like the Record Book, already do this themselves.)
+const PICK_IDS = ['ph', 'lv', 'sslv', 'olv', 'wslv'];
+const pickMem = JSON.parse(sessionStorage.getItem('pickMem') || '{}');
+const savePicks = () => sessionStorage.setItem('pickMem', JSON.stringify(pickMem));
+let restoring = false;
+function restorePicks() {
+  const m = pickMem[urlKey(location.href)]; if (!m) return;
+  restoring = true;
+  for (const id of PICK_IDS) if (m.c?.[id] != null) document.getElementById(id)?.querySelectorAll('button')[m.c[id]]?.click();
+  for (const [id, [k, dir]] of Object.entries(m.t || {})) {
+    const tb = document.getElementById(id), th = tb && [...tb.querySelectorAll('th')].find(x => x.dataset.k === k); if (!th) continue;
+    tb.dataset.sort = k; tb.dataset.dir = dir === 'asc' ? 'desc' : 'asc'; th.click();   // a click on the sorted column flips it
+  }
+  const ds = $app.querySelectorAll('details');
+  for (const [i, open] of Object.entries(m.d || {})) if (ds[i]) ds[i].open = open;
+  restoring = false;
+}
+document.addEventListener('click', ev => {
+  if (restoring || !$app.contains(ev.target)) return;
+  const key = urlKey(location.href), mem = () => (pickMem[key] ||= { c: {}, t: {}, d: {} });
+  const btn = ev.target.closest('.chips button'), box = btn?.closest('.chips'), th = ev.target.closest('table.rt th'), sum = ev.target.closest('summary');
+  if (box && PICK_IDS.includes(box.id)) { mem().c[box.id] = [...box.querySelectorAll('button')].indexOf(btn); if (box.id === 'wslv') delete mem().t.ws; }
+  else if (th) { const tb = th.closest('table'); if (tb.id) mem().t[tb.id] = [tb.dataset.sort, tb.dataset.dir]; }
+  else if (sum) { const d = sum.parentElement; mem().d[[...$app.querySelectorAll('details')].indexOf(d)] = !d.open; }   // runs just before it flips
+  else return;
+  savePicks();
+});
 // Back/forward returns to where you were on the previous page (search results, long lists); clicking a link starts at the top.
 let lastPath = '', clicked = false;
 const scrollMem = JSON.parse(sessionStorage.getItem('scrollMem') || '{}');
@@ -3345,7 +3374,7 @@ const urlKey = u => (u.split('#')[1] || '/');
 let curKey = urlKey(location.href), memT = 0;
 // pages tidy their own URL with history.replaceState (filters, tabs, search box): keep tracking under the new address
 const _replace = history.replaceState.bind(history);
-history.replaceState = (...args) => { const was = curKey; _replace(...args); if (was !== null) { curKey = urlKey(location.href); if (scrollMem[was] != null) scrollMem[curKey] = window.scrollY; } };
+history.replaceState = (...args) => { const was = curKey, from = urlKey(location.href); _replace(...args); const to = urlKey(location.href); if (to !== from && /^\/w\//.test(to) && pickMem[from]) { pickMem[to] = pickMem[from]; savePicks(); } if (was !== null) { curKey = urlKey(location.href); if (scrollMem[was] != null) scrollMem[curKey] = window.scrollY; } };
 window.addEventListener('scroll', () => {
   if (urlKey(location.href) !== curKey) return;            // mid-navigation: don't credit this page with another's scroll
   scrollMem[curKey] = window.scrollY;
@@ -3358,6 +3387,7 @@ window.addEventListener('hashchange', () => {
   sessionStorage.setItem('scrollMem', JSON.stringify(scrollMem));
   restoreT.forEach(clearTimeout); restoreT = []; clearTimeout(window.rbFocusT);
   const p = location.hash.split('?')[0], back = !clicked; clicked = false;
+  if (!back) { delete pickMem[urlKey(location.href)]; savePicks(); }   // a fresh visit starts on the page's usual view
   curKey = null;                                           // ignore scrolls until the new page is drawn and placed
   route();
   const key = urlKey(location.href), saved = scrollMem[key];
