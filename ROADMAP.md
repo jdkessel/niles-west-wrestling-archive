@@ -10,7 +10,7 @@ _Last updated: 2026-12-09_
 
 ## ✅ John's to-do list (Claude re-surfaces this every turn)
 1. **Fastest pins video review** — part A and the 3 freshman-tournament pins done; 3 doubtful pins (B) left. Part C closed for now (someday, only if John feels like it: don't re-ask).
-2. **Class years from Ancestry yearbooks** (John, 2026-12-11, using these instead of the directory): tap-to-search links in `ancestry-full-names.md` and `ancestry-initials.md` (session folder; rebuild with scratchpad/ancestry.py as years get filled). Older list: **alumni directory (2009)** — look up names/class years in `alumni-directory-lookups.md` (same-person checks first).
+2. **Class years from Ancestry yearbooks** (John, 2026-12-11, using these instead of the directory): tap-to-search links are in `alumni-directory-lookups.md` (session folder; rebuild with scratchpad/ancestry.py as years get filled). **alumni directory (2009)** — look up names/class years in `alumni-directory-lookups.md` (same-person checks first).
 3. **Varsity Letter accolade type** — proposed, not confirmed.
 4. Older open questions further down (Nelson/Missar, DiBasilio/Kolovic records).
 
