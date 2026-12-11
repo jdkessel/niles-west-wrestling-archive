@@ -770,7 +770,7 @@ function subRows(w) {
       if (ty) { out.push(withMoves({ ...ty, w, lvl, weight })); continue; }
       const t = boutTally(w, s, lvl), n = t.n + qp.length, unk = bouts.filter(m => m.event.season === s && !m.prevDec && !/^[WLT]$/.test(m.outcome || '') && !qp.some(q => samePin(q, m))).length;   // unk: on video, result never recorded
       if (!n) { out.push({ w, season: s, lvl, weight, unk, won: null, lost: null, tied: null }); continue; }
-      out.push(withMoves({ w, season: s, lvl, weight, won: t.won + qp.length, lost: t.lost, tied: t.tied || null, falls: t.falls + qp.length, est: true, qp: qp.length, unk,
+      out.push(withMoves({ w, season: s, lvl, weight, won: t.won + qp.length, lost: t.lost, tied: t.tied || null, falls: t.falls + qp.length, est: true, qp: qp.length, qpins: qp, unk,
         ...(s.start >= TP_FROM ? { tp: teamPts(w, s, lvl).tp + 6 * qp.length, mv: { tp: true } } : {}) }));
     }
   }
@@ -858,7 +858,7 @@ function pageWrestler(key, params) {
       ...(varsity || has('tp') ? [{ k: 'tp', h: 'Team Pts', v: r => r.tp, html: mvCell('tp'), num: 1 }] : []),
       ...(varsity || has('pts') ? [{ k: 'pts', h: 'Total Pts', v: r => r.pts, html: mvCell('pts'), num: 1, cls: rows.some(r => r.mvN) ? '' : 'hide-m' }] : []),
     ], rows);
-    document.getElementById('wsnote').innerHTML = wsNote(rows) + (rows.some(r => r.unk) ? `<p class="muted small" style="margin-top:6px">“No result” means the match is on file (usually a video) but nobody has written down who won. Know one? ${mailLink('Tell us', `Match results: ${w.name}`)}</p>` : '');
+    document.getElementById('wsnote').innerHTML = wsNote(rows) + (ps => ps.length ? `<p class="muted small" style="margin-top:6px"><b>Pins counted from the old quickest-pins lists:</b> ${ps.map(q => `${esc(q.seasonTxt)} ${esc(q.level)}, ${esc(q.time)}${q.school ? ' vs. ' + esc(q.school) : ''}${q.date ? ' on ' + esc(fmtDate(q.date)) : ''}${w.matches.some(m => q.date && +(m.event?.date || 0) === +q.date && subLvl(m.event.level) === subLvl(q.level) && !m.outcome && !m.oppSchool && !m.event.opp) ? ' (may be one of that day’s “no result” videos)' : ''}`).join(' · ')}.</p>` : '')(rows.flatMap(r => r.qpins || [])) + (rows.some(r => r.unk) ? `<p class="muted small" style="margin-top:6px">“No result” means the match is on file (usually a video) but nobody has written down who won. Know one? ${mailLink('Tell us', `Match results: ${w.name}`)}</p>` : '');
   };
   if (wsViews.length) drawWs(0);
   const wslv = document.getElementById('wslv');
