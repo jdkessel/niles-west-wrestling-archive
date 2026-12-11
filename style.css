@@ -286,3 +286,4 @@ body.lb-open{overflow:hidden}
 .sc-end{text-align:center;font-weight:700;font-size:.9rem;padding:10px 4px 4px}
 .sc-tot{width:100%;max-width:420px;margin:8px auto;border-collapse:collapse;font-size:.87rem}.sc-tot td{width:28%;text-align:center;font-weight:800;padding:5px;border-top:1px solid var(--line)}.sc-tot th{font-weight:500;color:var(--muted);padding:5px;border-top:1px solid var(--line)}
 .sc-panel p{text-align:center;margin:6px 0 0}
+.ws-unk{display:block;font-size:.78rem;font-weight:500;color:var(--muted);white-space:nowrap}

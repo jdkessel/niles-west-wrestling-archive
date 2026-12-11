@@ -195,6 +195,9 @@ function build(t) {
     const st = { w, season: s, weight: r['Weight'], level: r['Level'], grade: r['Grade'], won: nz(r['Won']), lost: nz(r['Lost']), tied: nz(r['Tied']),
       tp: nz(r['Team Points']), falls: nz(r['Falls']), ftd: nz(r['First Takedown']), td: nz(r['Takedowns']), esc: nz(r['Escapes']), rev: nz(r['Reverses']),
       nf2: nz(r['2-point Near Falls']), nf3: nz(r['3-point Near Falls']), pts: nz(r['Total Points']) };
+    // a JV / freshman record typed in the Sheet (Level filled, W/L filled) is kept apart, so it never counts as varsity
+    if (subLvl(st.level) && !blankStat(st)) { (w.lowStats ||= []).push({ ...st });
+      for (const k of ['won', 'lost', 'tied', 'tp', 'falls', 'ftd', 'td', 'esc', 'rev', 'nf2', 'nf3', 'pts']) st[k] = null; }
     w.stats.push(st); if (s) s.stats.push(st);
   }
   // two rows for one season (a photo-caption row plus a record row): drop the rows with no weight and no numbers
@@ -420,6 +423,10 @@ const oLink = n => DB.opps?.has(n) ? `<a href="#/o/${enc(n)}">${esc(oppName(n))}
 const pct3 = v => v == null ? '—' : v.toFixed(3).replace(/^0/, '');
 const LVL_SHORT = { JV: 'JV', Freshman: 'Frosh', Sophomore: 'Soph' };
 const lvlTag = e => e && e.level && e.level !== 'Varsity' ? ` <span class="lvl" title="${esc(e.level)}">${esc(LVL_SHORT[e.level] || e.level)}</span>` : '';
+// team levels below varsity, as grouped on wrestler pages ('' = varsity or not stated)
+const SUB_LVLS = ['JV / Soph', 'Frosh-Soph', 'Freshman'];
+const subLvl = l => { l = l || ''; return /fr(osh|esh\w*)\W*soph/i.test(l) ? 'Frosh-Soph' : /fresh|frosh/i.test(l) ? 'Freshman' : /jv|junior varsity|soph/i.test(l) ? 'JV / Soph' : ''; };
+const atLvl = (e, lvl) => lvl ? subLvl(e.level) === lvl : e.level === 'Varsity';
 const isBout = m => !m.mtype || m.mtype === 'Match';
 const eBouts = e => e.matches.filter(isBout);
 // a "Dual Team Tournament" event with one opponent is really a dual: show it as "vs. Holy Cross" with the tournament name underneath
@@ -488,10 +495,10 @@ async function loadScoring() {
  * and those are marked * (r.mv) because only some bouts have move-by-move scoring. Nothing is written back to the Sheet. */
 const STAR = '<span class="est" title="counted from the bouts on file only — likely incomplete">*</span>';
 const nfPts = s => s.nfp ?? (s.nf2 == null && s.nf3 == null ? null : (s.nf2 || 0) * 2 + (s.nf3 || 0) * 3);   // near-fall points, whatever each one was worth
-function moveTally(w, s) {
+function moveTally(w, s, lvl) {
   const r = { n: 0, td: 0, esc: 0, rev: 0, nfp: 0, pts: 0 }; if (!SCORING) return r;
   for (const m of w.matches) {
-    if (m.event?.season !== s || !isBout(m) || m.prevDec || m.event.level !== 'Varsity' || !SCORING.has(m.id)) continue;
+    if (m.event?.season !== s || !isBout(m) || m.prevDec || !atLvl(m.event, lvl) || !SCORING.has(m.id)) continue;
     r.n++;
     for (const x of SCORING.get(m.id)) if (x.us) { r.pts += x.pts;
       if (x.move === 'Takedown') r.td++; else if (x.move === 'Escape') r.esc++; else if (x.move === 'Reversal') r.rev++; else if (x.move === 'Near fall') r.nfp += x.pts; }
@@ -509,18 +516,18 @@ function winPoints(m) {
   const d = m.score && m.oscore ? num(m.score) - num(m.oscore) : 0;
   return d >= 15 ? 5 : d >= 8 ? 4 : 3;
 }
-function teamPts(w, s) {
+function teamPts(w, s, lvl) {
   const r = { n: 0, wins: 0, tp: 0 };
-  for (const m of w.matches) { if (m.event?.season !== s || !isBout(m) || m.prevDec || m.event.level !== 'Varsity' || !/^[WLT]$/.test(m.outcome || '')) continue;
+  for (const m of w.matches) { if (m.event?.season !== s || !isBout(m) || m.prevDec || !atLvl(m.event, lvl) || !/^[WLT]$/.test(m.outcome || '')) continue;
     r.n++; if (m.outcome === 'W') r.wins++; r.tp += winPoints(m); }
   return r;
 }
 function withMoves(r) {
   if (!r.w && !r.season) return r;
   // falls left blank beside a typed record: show the pins we do have (none on file stays blank: it doesn't mean zero)
-  if (r.falls == null && r.season) { const f = boutTally(r.w, r.season).falls; if (f) r = { ...r, falls: f, mv: { ...r.mv, falls: true } }; }
-  if (r.tp == null && r.season && r.season.start >= TP_FROM) { const p = teamPts(r.w, r.season); if (p.tp || (r.est && p.n)) r = { ...r, tp: p.tp, mv: { ...r.mv, tp: true } }; }
-  const t = r.season ? moveTally(r.w, r.season) : { n: 0 }; if (!t.n) return r;
+  if (r.falls == null && r.season) { const f = boutTally(r.w, r.season, r.lvl).falls; if (f) r = { ...r, falls: f, mv: { ...r.mv, falls: true } }; }
+  if (r.tp == null && r.season && r.season.start >= TP_FROM) { const p = teamPts(r.w, r.season, r.lvl); if (p.tp || (r.est && p.n)) r = { ...r, tp: p.tp, mv: { ...r.mv, tp: true } }; }
+  const t = r.season ? moveTally(r.w, r.season, r.lvl) : { n: 0 }; if (!t.n) return r;
   const o = { ...r, mv: { ...r.mv }, mvN: t.n };
   for (const k of ['td', 'esc', 'rev', 'pts']) if (o[k] == null) { o[k] = t[k]; o.mv[k] = true; }
   if (nfPts(o) == null) { o.nfp = t.nfp; o.mv.nf = true; }
@@ -745,6 +752,31 @@ function pageWrestlers(params) {
   draw();
 }
 
+// a listed pin and a bout with no result are the same match when the day and the opponent agree
+const samePin = (q, m) => !!q.date && +q.date === +(m.event?.date || 0) && [m.oppSchool, m.event?.opp].some(o => o && o.toLowerCase() === (q.school || '').toLowerCase());
+/* One wrestler's seasons below varsity: a record typed in Season_Stats (Level = JV, Sophomore, Freshman…) wins; otherwise it is
+ * counted from the bouts on file plus the Quick_Pins list (each listed pin is a win by fall, unless that bout is already on file). */
+function subRows(w) {
+  const out = [];
+  for (const lvl of SUB_LVLS) {
+    const bouts = w.matches.filter(m => isBout(m) && m.event?.season && subLvl(m.event.level) === lvl);
+    const pins = (DB.quickPins || []).filter(q => q.w === w && q.season && subLvl(q.level) === lvl && !w.matches.some(m => m.event?.season === q.season && m.outcome === 'W' && m.rtype === 'Fall'
+      && (m.time ? m.time === q.time : (q.date && +m.event.date === +q.date) || (m.oppSchool && m.oppSchool === q.school))));
+    const listed = w.stats.filter(r => r.season && subLvl(r.level) === lvl), typed = (w.lowStats || []).filter(r => r.season && subLvl(r.level) === lvl);
+    for (const s of new Set([...typed, ...listed, ...pins].map(x => x.season).concat(bouts.map(m => m.event.season)))) {
+      const ty = typed.find(r => r.season === s), qp = pins.filter(q => q.season === s), c = new Map();
+      for (const x of [...bouts.filter(m => m.event.season === s), ...qp]) if (x.weight) c.set(x.weight, (c.get(x.weight) || 0) + 1);
+      const weight = ty?.weight || listed.find(r => r.season === s && r.weight)?.weight || [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+      if (ty) { out.push(withMoves({ ...ty, w, lvl, weight })); continue; }
+      const t = boutTally(w, s, lvl), n = t.n + qp.length, unk = bouts.filter(m => m.event.season === s && !m.prevDec && !/^[WLT]$/.test(m.outcome || '') && !qp.some(q => samePin(q, m))).length;   // unk: on video, result never recorded
+      if (!n) { out.push({ w, season: s, lvl, weight, unk, won: null, lost: null, tied: null }); continue; }
+      out.push(withMoves({ w, season: s, lvl, weight, won: t.won + qp.length, lost: t.lost, tied: t.tied || null, falls: t.falls + qp.length, est: true, qp: qp.length, unk,
+        ...(s.start >= TP_FROM ? { tp: teamPts(w, s, lvl).tp + 6 * qp.length, mv: { tp: true } } : {}) }));
+    }
+  }
+  return out;
+}
+
 function pageWrestler(key, params) {
   const w = DB.wrestlers.get(key);
   if (!w) return notFound();
@@ -763,7 +795,11 @@ function pageWrestler(key, params) {
     wsRows.push({ season: s, weight: [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || '', won: t.won, lost: t.lost, tied: t.tied || null, falls: t.falls, est: true });
   }
   for (let i = 0; i < wsRows.length; i++) wsRows[i] = withMoves({ ...wsRows[i], w });
-  const EST = STAR, mvRows = wsRows.filter(r => r.mvN);
+  // chips above the table: Varsity, then any lower levels we have. A freshman-team listing with no varsity record belongs under Freshman
+  const EST = STAR, vRows = wsRows.filter(r => !(subLvl(r.level) && blankStat(r))).map(r => ({ ...r, lvl: '' })), lowRows = subRows(w);
+  const wsViews = [['Varsity', vRows], ...SUB_LVLS.map(l => [l, lowRows.filter(r => r.lvl === l)])].filter(([, rs]) => rs.length);
+  if (wsViews.length > 1) wsViews.push(['All', wsViews.flatMap(([, rs]) => rs)]);
+  const wsNote = rows => { const mvR = rows.filter(r => r.mvN); return !rows.some(r => r.est || r.mv) ? '' : `<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only${rows.some(r => r.qp) ? ' (and the team’s old quickest-pins lists)' : ''}, so likely incomplete. Not an official season record.${rows.some(r => r.mv?.tp) ? ' Team points: 6 for a fall or forfeit, 5 technical fall, 4 major decision, 3 decision, tournaments included.' : ''}${mvR.length ? ` Takedowns and other scoring come only from matches with a Scoring button (${mvR.sort((a, b) => a.season.start - b.season.start).map(r => `${r.season.id}${r.lvl ? ' ' + r.lvl : ''}: ${r.mvN} match${r.mvN > 1 ? 'es' : ''}`).join(', ')}).` : ''}</p>`; };
 
   $app.innerHTML = `${crumbs('<a href="#/wrestlers">Wrestlers</a>', esc(w.name))}
   <div class="phead">${photoAvatar(PROFILE_PHOTOS[w.key], w.name, `<div class="avatar">${esc(initials(w.name))}</div>`)}<div><h1>${esc(w.name)}</h1>${hofTag(w) ? `<div>${hofTag(w).trim()}</div>` : ''}
@@ -785,7 +821,7 @@ function pageWrestler(key, params) {
   ${w.accolades.length ? `<h2>Honors</h2><div>${honorList(w.accolades).sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="${awardHref(a.type)}" title="${esc([awardInfo(a.type)?.short, a.weeks ? a.weeks.join('; ') : ''].filter(Boolean).join(' — '))}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div><p class="muted small" style="margin-top:6px"><a href="#/awards">What these honors mean →</a></p>` : ''}
   ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
     <div class="list">${w.placings.map(p => `<a class="row" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}</div><div class="sub">${esc(eTitle(p.e))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
-  ${wsRows.length ? `<h2>Season by season</h2>${table('ws', [], [], 'season', 'asc')}${wsRows.some(r => r.est || r.mv) ? `<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only, so likely incomplete. Not an official season record.${wsRows.some(r => r.mv?.tp) ? ' Team points: 6 for a fall or forfeit, 5 technical fall, 4 major decision, 3 decision, tournaments included.' : ''}${mvRows.length ? ` Takedowns and other scoring come only from matches with a Scoring button (${mvRows.sort((a, b) => a.season.start - b.season.start).map(r => `${r.season.id}: ${r.mvN} match${r.mvN > 1 ? 'es' : ''}`).join(', ')}).` : ''}</p>` : ''}` : ''}
+  ${wsViews.length ? `<h2>Season by season${wsViews.length === 1 && wsViews[0][0] !== 'Varsity' ? ` <span class="muted small">· ${esc(wsViews[0][0])}</span>` : ''}</h2>${wsViews.length > 1 ? `<div class="chips" id="wslv" role="group" aria-label="Show one level">${wsViews.map(([l], i) => `<button class="chip${i ? '' : ' on'}" data-i="${i}" aria-pressed="${!i}">${esc(l)}</button>`).join('')}</div>` : ''}${table('ws', [], [], 'season', 'asc')}<div id="wsnote"></div>` : ''}
   <h2>Matches${w.matches.length ? ` <span class="muted small">· ${w.matches.length}${(t => t > w.matches.length ? ` of ${t} on file` : '')(w.stats.length && w.won != null && w.lost != null ? w.won + w.lost + (w.tied || 0) : 0)}${w.videos && w.videos < w.matches.length ? ` · ${w.videos} on video` : ''}</span>` : ''}</h2>
   ${bySeason.size > 1 ? `<div class="chips" id="wsel" role="group" aria-label="Show one season"><button class="chip on" data-s="">All</button>${[...bySeason].map(([sid, ms]) => { const s = DB.seasons.get(sid), y = s ? schoolYr(w, s) : ''; return `<button class="chip" data-s="${esc(sid)}">${esc(sid)}${y ? ` · ${y}` : ''} <span class="muted small">${ms.length}</span></button>`; }).join('')}</div>` : ''}
   ${w.matches.length ? [...bySeason].map(([sid, ms]) => `<div class="sgrp" data-s="${esc(sid)}"><h3 style="margin-top:14px">${DB.seasons.has(sid) ? sLink(DB.seasons.get(sid)) + yrTag(w, DB.seasons.get(sid)) : esc(sid)} <span class="muted small">· ${ms.length}</span></h3>
@@ -806,18 +842,28 @@ function pageWrestler(key, params) {
     const hlSeason = hl && w.matches.find(m => m.id === hl)?.event?.season?.id, y = params.get('y'), btns = [...wsel.querySelectorAll('button')];
     pick((hlSeason && btns.find(b => b.dataset.s === hlSeason)) || (y && btns.find(b => b.dataset.s === (y === 'all' ? '' : y))) || btns.at(-1), false);
   }
-  if (wsRows.length) fillTable('ws', [
-    { k: 'season', h: 'Season', v: r => r.season?.start || 0, html: r => sLink(r.season), cls: 'lead' },
-    { k: 'yr', h: 'Yr', v: r => YEARS.indexOf(schoolYr(w, r.season)), html: r => schoolYr(w, r.season) || '—' },
-    { k: 'wt', h: 'Wt', v: r => num(r.weight), html: r => esc(r.weight), num: 1 },
-    { k: 'rec', h: 'Record', v: r => r.won, html: r => record(r.won, r.lost, r.tied) + (r.est ? EST : ''), num: 1 },
-    { k: 'falls', h: 'Falls', v: r => r.falls, html: r => r.falls == null ? '<span class="muted">—</span>' : r.falls + (r.est || r.mv?.falls ? EST : ''), num: 1 },
-    { k: 'td', h: 'TD', v: r => r.td, html: mvCell('td'), num: 1 },
-    ...[['esc', 'Esc'], ['rev', 'Rev']].filter(([k]) => wsRows.some(r => r[k] != null)).map(([k, h]) => ({ k, h, v: r => r[k], html: mvCell(k), num: 1 })),
-    ...(wsRows.some(r => nfPts(r) != null) ? [{ k: 'nf', h: 'NF Pts', v: nfPts, html: mvCell('nf'), num: 1 }] : []),
-    { k: 'tp', h: 'Team Pts', v: r => r.tp, html: mvCell('tp'), num: 1 },
-    { k: 'pts', h: 'Total Pts', v: r => r.pts, html: mvCell('pts'), num: 1, cls: mvRows.length ? '' : 'hide-m' },
-  ], wsRows);
+  const drawWs = i => {
+    const [name, rows] = wsViews[i], varsity = name === 'Varsity', has = k => rows.some(r => r[k] != null);
+    const tb = document.getElementById('ws'); tb.dataset.sort = 'season'; tb.dataset.dir = 'asc';
+    fillTable('ws', [
+      { k: 'season', h: 'Season', v: r => r.season?.start || 0, html: r => sLink(r.season), cls: 'lead' },
+      ...(name === 'All' ? [{ k: 'lvl', h: 'Level', v: r => r.lvl ? SUB_LVLS.indexOf(r.lvl) + 1 : 0, html: r => esc(r.lvl || 'Varsity') }] : []),
+      { k: 'yr', h: 'Yr', v: r => YEARS.indexOf(schoolYr(w, r.season)), html: r => schoolYr(w, r.season) || '—' },
+      { k: 'wt', h: 'Wt', v: r => num(r.weight), html: r => esc(r.weight), num: 1 },
+      { k: 'rec', h: 'Record', v: r => r.won, html: r => (r.lvl && blankStat(r) ? (r.unk ? '' : '<span class="muted">—</span>') : record(r.won, r.lost, r.tied) + (r.est ? EST : '')) + (r.unk ? `<span class="ws-unk">${blankStat(r) ? '' : '+ '}${r.unk} no result</span>` : ''), num: 1 },
+      { k: 'falls', h: 'Falls', v: r => r.falls, html: r => r.falls == null ? '<span class="muted">—</span>' : r.falls + (r.est || r.mv?.falls ? EST : ''), num: 1 },
+      ...(varsity || has('td') ? [{ k: 'td', h: 'TD', v: r => r.td, html: mvCell('td'), num: 1 }] : []),
+      ...[['esc', 'Esc'], ['rev', 'Rev']].filter(([k]) => has(k)).map(([k, h]) => ({ k, h, v: r => r[k], html: mvCell(k), num: 1 })),
+      ...(rows.some(r => nfPts(r) != null) ? [{ k: 'nf', h: 'NF Pts', v: nfPts, html: mvCell('nf'), num: 1 }] : []),
+      ...(varsity || has('tp') ? [{ k: 'tp', h: 'Team Pts', v: r => r.tp, html: mvCell('tp'), num: 1 }] : []),
+      ...(varsity || has('pts') ? [{ k: 'pts', h: 'Total Pts', v: r => r.pts, html: mvCell('pts'), num: 1, cls: rows.some(r => r.mvN) ? '' : 'hide-m' }] : []),
+    ], rows);
+    document.getElementById('wsnote').innerHTML = wsNote(rows) + (rows.some(r => r.unk) ? `<p class="muted small" style="margin-top:6px">“No result” means the match is on file (usually a video) but nobody has written down who won. Know one? ${mailLink('Tell us', `Match results: ${w.name}`)}</p>` : '');
+  };
+  if (wsViews.length) drawWs(0);
+  const wslv = document.getElementById('wslv');
+  if (wslv) wslv.onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    wslv.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); drawWs(+b.dataset.i); };
   if (hl) document.getElementById('hl')?.scrollIntoView({ block: 'center' });
 }
 
@@ -2812,11 +2858,11 @@ const RB_BOARDS = [
 let RB = null;
 // a Season_Stats row with no won / lost / tied filled in (wrestler listed, record unknown)
 const blankStat = s => s.won == null && s.lost == null && s.tied == null;
-// one wrestler's varsity record in a season, counted from the bouts on file (partial)
-function boutTally(w, s) {
+// one wrestler's record in a season (varsity unless a lower level is given), counted from the bouts on file (partial)
+function boutTally(w, s, lvl) {
   const r = { won: 0, lost: 0, tied: 0, falls: 0, n: 0 };
   for (const m of w.matches) {
-    if (m.event?.season !== s || !isBout(m) || m.prevDec || m.event.level !== 'Varsity' || !/^[WLT]$/.test(m.outcome || '')) continue;
+    if (m.event?.season !== s || !isBout(m) || m.prevDec || !atLvl(m.event, lvl) || !/^[WLT]$/.test(m.outcome || '')) continue;
     r.n++; if (m.outcome === 'W') { r.won++; if (m.rtype === 'Fall') r.falls++; } else if (m.outcome === 'L') r.lost++; else r.tied++;
   }
   return r;
