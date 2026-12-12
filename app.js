@@ -516,6 +516,8 @@ const eBouts = e => e.matches.filter(isBout);
 // a "Dual Team Tournament" event with one opponent is really a dual: show it as "vs. Holy Cross" with the tournament name underneath
 const isDualLike = e => !!e && (e.type === 'Dual' || (!!e.opp && /dual/i.test(e.name || '')));
 const eTitle = e => !e ? '' : isDualLike(e) ? `vs. ${e.opp || 'Unknown'}` : (e.name || e.opp || 'Tournament');
+// on match lists, a dual that belongs to a named event (IHSA Sectional (Dual Team), a dual-team tournament) shows that name after 'vs. X'
+const dualTag = e => isDualLike(e) && e.name ? ` <span class="evtag">${esc(e.name)}</span>` : '';
 function eResult(e) {
   if (isDualLike(e) && e.result) return `${badge(e.result)} ${e.nw || e.os ? `<b>${esc(e.nw)}–${esc(e.os)}</b>` : ''}`;
   // place · points; on phones the points drop to a second line inside the pill (CSS .pl)
@@ -534,7 +536,7 @@ function matchRow(m, opts = {}) {
   // Niles West wrestler not named yet: "?" plus a "name them?" email link, same as an unknown opponent
   const idNW = m.unknown && !m.openFF ? ` <span class="idq">${mailLink('name them?', `Match ${m.id}: Niles West wrestler`, `Match ${m.id}\n${eTitle(e)} ${d ? fmtDate(d) : ''}\n${m.weight ? 'Weight: ' + m.weight + '\n' : ''}Opponent: ${[m.opp, m.oppSchool].filter(Boolean).join(', ') || '?'}\n${m.video?.url || ''}\n\nThe Niles West wrestler was: `)}</span>` : '';
   const who = opts.showWrestler ? `<div class="title">${m.openFF ? esc(m.label) : m.unknown ? `<span class="unk" title="Unidentified Niles West wrestler">?</span>${idNW}${m.guess ? ` <span class="muted small">· possibly ${esc(m.guess.replace(/\?+$/, ''))}</span>` : ''}` : esc(m.w ? m.w.name : m.label)}${m.weight ? ` <span class="muted small">${esc(wtTxt(m.weight))}</span>` : ''}${opts.noLevel ? '' : lvlTag(e)}</div>`
-    : `<div class="title">${esc(eTitle(e))}${lvlTag(e)}</div>`;
+    : `<div class="title">${esc(eTitle(e))}${lvlTag(e)}${dualTag(e)}</div>`;
   const oppBits = [m.opp, m.oppSchool].filter(Boolean).join(', ');
   const kind = m.mtype && m.mtype !== 'Match' ? m.mtype : m.round;
   if (m.prevDec) m = { ...m, rtype: `previous decision${m.pdTo ? ' to ' + m.pdTo : ''} · not wrestled, not counted`, outcome: '' };
