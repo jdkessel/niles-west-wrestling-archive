@@ -89,6 +89,9 @@ const badge = o => o ? `<span class="badge ${'WLT'.includes(o) ? o : 'n'}">${esc
 const FB_GROUP = 'https://www.facebook.com/groups/nileswesthighschoolwrestling';
 const MAIL_PARTS = ['info', 'nileswestwrestlingarchive', 'com'];   // forwards to the archive Gmail (Porkbun email forwarding)
 const mailAddr = () => `${MAIL_PARTS[0]}@${MAIL_PARTS[1]}.${MAIL_PARTS[2]}`;
+// for the archive's "name them?" emails: the event page link, and the video link with its start time spelled out (1:22:17)
+const hms = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+const mailCtx = m => [m.event ? `Event page: https://nileswestwrestlingarchive.com/#/e/${encodeURIComponent(m.event.id)}` : '', m.video?.url ? `Video: ${m.video.url}${m.video.t ? ` (starts at ${hms(m.video.t)})` : ''}` : ''].filter(Boolean).join('\n') + '\n';
 const mailLink = (text, subject = '', body = '') =>
   `<a href="#" class="mail" data-subject="${esc(subject)}" data-body="${esc(body)}">${text}</a>`;
 document.addEventListener('click', ev => {
@@ -534,7 +537,7 @@ const wtTxt = w => /^\d+(\.\d+)?$/.test(String(w).trim()) ? `${String(w).trim()}
 function matchRow(m, opts = {}) {
   const e = m.event, d = e?.date;
   // Niles West wrestler not named yet: "?" plus a "name them?" email link, same as an unknown opponent
-  const idNW = m.unknown && !m.openFF ? ` <span class="idq">${mailLink('name them?', `Match ${m.id}: Niles West wrestler`, `Match ${m.id}\n${eTitle(e)} ${d ? fmtDate(d) : ''}\n${m.weight ? 'Weight: ' + m.weight + '\n' : ''}Opponent: ${[m.opp, m.oppSchool].filter(Boolean).join(', ') || '?'}\n${m.video?.url || ''}\n\nThe Niles West wrestler was: `)}</span>` : '';
+  const idNW = m.unknown && !m.openFF ? ` <span class="idq">${mailLink('name them?', `Match ${m.id}: Niles West wrestler`, `Match ${m.id}\n${eTitle(e)} ${d ? fmtDate(d) : ''}\n${m.weight ? 'Weight: ' + m.weight + '\n' : ''}Opponent: ${[m.opp, m.oppSchool].filter(Boolean).join(', ') || '?'}\n${mailCtx(m)}\nThe Niles West wrestler was: `)}</span>` : '';
   const who = opts.showWrestler ? `<div class="title">${m.openFF ? esc(m.label) : m.unknown ? `<span class="unk" title="Unidentified Niles West wrestler">?</span>${idNW}${m.guess ? ` <span class="muted small">· possibly ${esc(m.guess.replace(/\?+$/, ''))}</span>` : ''}` : esc(m.w ? m.w.name : m.label)}${m.weight ? ` <span class="muted small">${esc(wtTxt(m.weight))}</span>` : ''}${opts.noLevel ? '' : lvlTag(e)}</div>`
     : `<div class="title">${esc(eTitle(e))}${lvlTag(e)}${dualTag(e)}</div>`;
   const oppBits = [m.opp, m.oppSchool].filter(Boolean).join(', ');
@@ -547,7 +550,7 @@ function matchRow(m, opts = {}) {
     : opts.showWrestler ? (oppBits ? vs + oppBits : '') : (m.opp ? vs + m.opp + (e?.type !== 'Dual' && m.oppSchool ? ' (' + oppName(m.oppSchool) + ')' : '') : '');
   const sub = [oppTxt, kind, m.rtype, m.score && m.oscore ? `${m.score}–${m.oscore}` : '', m.time]
     .filter(Boolean).join(' · ');
-  const idOpp = unkOpp ? ` <span class="idq">${mailLink('name them?', `Match ${m.id}: opponent`, `Match ${m.id}\n${eTitle(e)} ${d ? fmtDate(d) : ''}\nNiles West: ${m.w ? m.w.name : m.label || ''}${m.weight ? ' (' + m.weight + ')' : ''}\n${m.oppSchool ? 'Opponent school: ' + m.oppSchool + '\n' : ''}${m.video?.url || ''}\n\nThe opponent was: `)}</span>` : '';
+  const idOpp = unkOpp ? ` <span class="idq">${mailLink('name them?', `Match ${m.id}: opponent`, `Match ${m.id}\n${eTitle(e)} ${d ? fmtDate(d) : ''}\nNiles West: ${m.w ? m.w.name : m.label || ''}${m.weight ? ' (' + m.weight + ')' : ''}\n${m.oppSchool ? 'Opponent school: ' + m.oppSchool + '\n' : ''}${mailCtx(m)}\nThe opponent was: `)}</span>` : '';
   const href = opts.showWrestler && m.w ? `#/w/${enc(m.w.key)}` : opts.showWrestler && m.unknown ? '' : e ? `#/e/${enc(e.id)}` : '';
   // on cross-event lists (search, head-to-head, clips) say which meet the bout was at
   const evLine = opts.showWrestler && opts.year && e ? `<div class="sub ev"><a href="#/e/${enc(e.id)}">${e.type === 'Dual' ? 'Dual meet' : '🏆 ' + esc(eTitle(e))}${e.type !== 'Dual' && e.host && e.host !== 'Niles West' && !(eTitle(e) || '').includes(e.host) ? ' @ ' + esc(e.host) : ''}</a></div>` : '';
@@ -3363,7 +3366,7 @@ function pageClips(params) {
     ${[...bySeason].map(([s, ms]) => `<h2>${esc(s)}</h2><div class="list">${ms.map(clipRow).join('')}</div>`).join('') || '<div class="card empty">No clips yet.</div>'}`;
 }
 
-const idLink = m => `<div class="sub">${mailLink('✉️ I know who this is', `Match ${m.id}: unidentified wrestler`, `Match ${m.id}\n${eTitle(m.event)} ${m.event?.date ? fmtDate(m.event.date) : ''}\n${m.video?.url || ''}\n${m.guess ? 'Current guess: ' + m.guess + '\n' : ''}\nThe Niles West wrestler is: `)}</div>`;
+const idLink = m => `<div class="sub">${mailLink('✉️ I know who this is', `Match ${m.id}: unidentified wrestler`, `Match ${m.id}\n${eTitle(m.event)} ${m.event?.date ? fmtDate(m.event.date) : ''}\n${mailCtx(m)}${m.guess ? 'Current guess: ' + m.guess + '\n' : ''}\nThe Niles West wrestler is: `)}</div>`;
 /* Help identify: bouts whose Niles West wrestler is still "NW Wrestler ()" */
 function pageIdentify() {
   const all = DB.matches.filter(m => m.unknown && !m.openFF).sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0) || a.id - b.id);
