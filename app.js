@@ -90,7 +90,7 @@ const FB_GROUP = 'https://www.facebook.com/groups/nileswesthighschoolwrestling';
 const MAIL_PARTS = ['info', 'nileswestwrestlingarchive', 'com'];   // forwards to the archive Gmail (Porkbun email forwarding)
 const mailAddr = () => `${MAIL_PARTS[0]}@${MAIL_PARTS[1]}.${MAIL_PARTS[2]}`;
 // for the archive's "name them?" emails: the event page link, and the video link with its start time spelled out (1:22:17)
-const hms = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+const hms = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return h + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0'); };
 const mailCtx = m => [m.event ? `Event page: https://nileswestwrestlingarchive.com/#/e/${encodeURIComponent(m.event.id)}` : '', m.video?.url ? `Video: ${m.video.url}${m.video.t ? ` (starts at ${hms(m.video.t)})` : ''}` : ''].filter(Boolean).join('\n') + '\n';
 const mailLink = (text, subject = '', body = '') =>
   `<a href="#" class="mail" data-subject="${esc(subject)}" data-body="${esc(body)}">${text}</a>`;
