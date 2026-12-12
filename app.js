@@ -1740,19 +1740,19 @@ const PROFILE_PHOTOS = {
   "Gourav Auluck (2007)": ["photos/pf/gourav-auluck-2007-2004.jpg", "photos/2003-04-freshman.jpg", "Photo courtesy of the 2004 Spectrum yearbook (freshman team photo)"],
   "Christopher Davis (2007)": ["photos/pf/christopher-davis-2007-2004.jpg", "photos/2003-04-freshman.jpg", "Photo courtesy of the 2004 Spectrum yearbook (freshman team photo)"],
   "Phil Trinh (2007)": ["photos/pf/phil-trinh-2007-2004.jpg", "photos/2003-04-freshman.jpg", "Photo courtesy of the 2004 Spectrum yearbook (freshman team photo)"],
-  "Ben Shabad (2005)": ["photos/pf/ben-shabad-2005-2003.jpg", "photos/2002-03-varsity.jpg", "Photo courtesy of the 2003 Spectrum yearbook (varsity team photo)"],
-  "Robert Finnerman ()": ["photos/pf/robert-finnerman-2003.jpg", "photos/2002-03-varsity.jpg", "Photo courtesy of the 2003 Spectrum yearbook (varsity team photo)"],
-  "Rendell Padilla (2003)": ["photos/pf/rendell-padilla-2003-2003.jpg", "photos/2002-03-varsity.jpg", "Photo courtesy of the 2003 Spectrum yearbook (varsity team photo)"],
-  "Dan Carnow ()": ["photos/pf/dan-carnow-2003.jpg", "photos/2002-03-varsity.jpg", "Photo courtesy of the 2003 Spectrum yearbook (varsity team photo)"],
-  "Eric Courtney (2004)": ["photos/pf/eric-courtney-2004-2003.jpg", "photos/2002-03-varsity.jpg", "Photo courtesy of the 2003 Spectrum yearbook (varsity team photo)"],
-  "Aaron Bendel (2003)": ["photos/pf/aaron-bendel-2003-2003.jpg", "photos/2002-03-varsity.jpg", "Photo courtesy of the 2003 Spectrum yearbook (varsity team photo)"],
-  "James Ralph (2003)": ["photos/pf/james-ralph-2003-2003.jpg", "photos/2002-03-varsity.jpg", "Photo courtesy of the 2003 Spectrum yearbook (varsity team photo)"],
-  "Shabbaz Ahmed (2003)": ["photos/pf/shabbaz-ahmed-2003-2003.jpg", "photos/2002-03-varsity.jpg", "Photo courtesy of the 2003 Spectrum yearbook (varsity team photo)"],
-  "Dino Kalabogias (2003)": ["photos/pf/dino-kalabogias-2003-2003.jpg", "photos/2002-03-varsity.jpg", "Photo courtesy of the 2003 Spectrum yearbook (varsity team photo)"],
-  "Sergio Alzate (2003)": ["photos/pf/sergio-alzate-2003-2003.jpg", "photos/2002-03-varsity.jpg", "Photo courtesy of the 2003 Spectrum yearbook (varsity team photo)"],
-  "Jesus Colon (2003)": ["photos/pf/jesus-colon-2003-2003.jpg", "photos/2002-03-varsity.jpg", "Photo courtesy of the 2003 Spectrum yearbook (varsity team photo)"],
-  "Adil Kolovic (2003)": ["photos/pf/adil-kolovic-2003-2003.jpg", "photos/2002-03-varsity.jpg", "Photo courtesy of the 2003 Spectrum yearbook (varsity team photo)"],
-  "Sean Finnerman (2003)": ["photos/pf/sean-finnerman-2003-2003.jpg", "photos/2002-03-varsity.jpg", "Photo courtesy of the 2003 Spectrum yearbook (varsity team photo)"],
+  "Ben Shabad (2005)": ["photos/pf/ben-shabad-2005-2003c.jpg", "photos/2002-03-varsity-color.jpg", "Photo courtesy of Sergio Alzate (2002-03 varsity team photo)"],
+  "Robert Finnerman ()": ["photos/pf/robert-finnerman-2003c.jpg", "photos/2002-03-varsity-color.jpg", "Photo courtesy of Sergio Alzate (2002-03 varsity team photo)"],
+  "Rendell Padilla (2003)": ["photos/pf/rendell-padilla-2003-2003c.jpg", "photos/2002-03-varsity-color.jpg", "Photo courtesy of Sergio Alzate (2002-03 varsity team photo)"],
+  "Dan Carnow ()": ["photos/pf/dan-carnow-2003c.jpg", "photos/2002-03-varsity-color.jpg", "Photo courtesy of Sergio Alzate (2002-03 varsity team photo)"],
+  "Eric Courtney (2004)": ["photos/pf/eric-courtney-2004-2003c.jpg", "photos/2002-03-varsity-color.jpg", "Photo courtesy of Sergio Alzate (2002-03 varsity team photo)"],
+  "Aaron Bendel (2003)": ["photos/pf/aaron-bendel-2003-2003c.jpg", "photos/2002-03-varsity-color.jpg", "Photo courtesy of Sergio Alzate (2002-03 varsity team photo)"],
+  "James Ralph (2003)": ["photos/pf/james-ralph-2003-2003c.jpg", "photos/2002-03-varsity-color.jpg", "Photo courtesy of Sergio Alzate (2002-03 varsity team photo)"],
+  "Shabbaz Ahmed (2003)": ["photos/pf/shabbaz-ahmed-2003-2003c.jpg", "photos/2002-03-varsity-color.jpg", "Photo courtesy of Sergio Alzate (2002-03 varsity team photo)"],
+  "Dino Kalabogias (2003)": ["photos/pf/dino-kalabogias-2003-2003c.jpg", "photos/2002-03-varsity-color.jpg", "Photo courtesy of Sergio Alzate (2002-03 varsity team photo)"],
+  "Sergio Alzate (2003)": ["photos/pf/sergio-alzate-2003-2003c.jpg", "photos/2002-03-varsity-color.jpg", "Photo courtesy of Sergio Alzate (2002-03 varsity team photo)"],
+  "Jesus Colon (2003)": ["photos/pf/jesus-colon-2003-2003c.jpg", "photos/2002-03-varsity-color.jpg", "Photo courtesy of Sergio Alzate (2002-03 varsity team photo)"],
+  "Adil Kolovic (2003)": ["photos/pf/adil-kolovic-2003-2003c.jpg", "photos/2002-03-varsity-color.jpg", "Photo courtesy of Sergio Alzate (2002-03 varsity team photo)"],
+  "Sean Finnerman (2003)": ["photos/pf/sean-finnerman-2003-2003c.jpg", "photos/2002-03-varsity-color.jpg", "Photo courtesy of Sergio Alzate (2002-03 varsity team photo)"],
   "Steve VanderPorten (2005)": ["photos/pf/steve-vanderporten-2005-2003.jpg", "photos/2002-03-jv.jpg", "Photo courtesy of the 2003 Spectrum yearbook (JV team photo)"],
   "Steven Janossy ()": ["photos/pf/steven-janossy-2003.jpg", "photos/2002-03-jv.jpg", "Photo courtesy of the 2003 Spectrum yearbook (JV team photo)"],
   "Bart Williams ()": ["photos/pf/bart-williams-2003.jpg", "photos/2002-03-jv.jpg", "Photo courtesy of the 2003 Spectrum yearbook (JV team photo)"],
@@ -2509,7 +2509,7 @@ const SEASON_PHOTOS = {
     ["photos/2001-02-kalabogias.jpg", "Dino Kalabogias ('03) keeps his opponent down and off balance in the varsity win over Waukegan"],
     ["photos/2001-02-brackets.jpg", "Larry Masarsky ('02), Christopher Ravenna ('02), Aaron Bendel ('03) and Martin Gould ('05) hold up their brackets after the meet that put the team in a tie for first in the conference"],
   ] },
-  '2002-03': { source: '2003 Spectrum yearbook', team: '2003 Spectrum yearbook', items: [
+  '2002-03': { source: '2003 Spectrum yearbook', team: '2003 Spectrum yearbook', teamBy: { Varsity: 'Sergio Alzate (color print from his 2002-03 MVP plaque)' }, items: [
     ["photos/2002-03-niedzielski.jpg", "Lester Niedzielski ('03) sticks his tongue out as he prepares to make a move on his opponent"],
     ["photos/2002-03-gould.jpg", "Martin Gould ('05) attacks his opponent and uses all of his strength to keep him down"],
   ] },
@@ -2809,9 +2809,12 @@ const capLink = (s, raw) => {
 const capHtml = (s, label) => { const rows = TEAM_CAPTIONS[s.id]?.[label]; return rows ? rows.map(([r, ns]) => `<div><b>${esc(r)}:</b> ${ns.map(n => capLink(s, n)).join(', ')}</div>`).join('') : ''; };
 // team photos whose caption names this coach ("…=@Coach Name"), newest first
 const seasonPhotoList = s => (s?.photo || '').split(/\s*[;\n]\s*/).filter(Boolean).map((x, j) => { const m = x.match(/^([^:]{1,30}):\s*(?!\/\/)(.+)$/); return m && !/^https?$/i.test(m[1]) ? { label: m[1].trim(), url: m[2].trim() } : { label: j ? 'Photo ' + (j + 1) : 'Varsity', url: x.trim() }; });
+// team photo credit for one chip: SEASON_PHOTOS[id].teamBy[label] overrides the season's .team
+const teamCredit = (id, label) => SEASON_PHOTOS[id]?.teamBy?.[label] || SEASON_PHOTOS[id]?.team || '';
+const teamCreditHtml = (id, label) => { const c = teamCredit(id, label); return `Team photo courtesy of ${esc(/^\d{4}/.test(c) ? 'the ' + c : c)} · tap to enlarge`; };
 const coachTeamPhotos = name => Object.entries(TEAM_CAPTIONS).flatMap(([id, labels]) => Object.entries(labels)
   .filter(([, rows]) => rows.some(([, ns]) => ns.some(n => n.endsWith('=@' + name))))
-  .map(([label]) => { const s = DB.seasons.get(id), p = seasonPhotoList(s).find(x => x.label === label); return p ? { id, label, url: p.url, src: SEASON_PHOTOS[id]?.team } : null; })).filter(Boolean).sort((a, b) => b.id.localeCompare(a.id));
+  .map(([label]) => { const s = DB.seasons.get(id), p = seasonPhotoList(s).find(x => x.label === label); return p ? { id, label, url: p.url, src: teamCredit(id, label) } : null; })).filter(Boolean).sort((a, b) => b.id.localeCompare(a.id));
 // each photo: [file, caption, credit (optional, defaults to the season's source)]
 const seasonGallery = id => {
   const g = SEASON_PHOTOS[id]; if (!g?.items.length) return '';
@@ -2881,7 +2884,7 @@ function pageSeason(id) {
     s.staff?.length ? s.staff.map(x => `${esc(x.level || 'Assistant')} ${cLink(x.coach.name)}`).join(' · ')
       : s.assistants ? 'Assistants: ' + s.assistants.split(/,/).map(cLink).join(', ') : ''].filter(Boolean).join(' · ')}</div>
   ${titles.length ? `<div class="titles">${titles.join('')}</div>` : ''}
-  ${photos.length ? `<div class="tphotos">${photos.length > 1 ? `<div class="chips" id="ph">${photos.map((p, j) => `<button class="chip ${j ? '' : 'on'}" data-p="${j}">${esc(p.label)}</button>`).join('')}</div>` : ''}<img id="phimg" data-lb src="${esc(photos[0].url)}" alt="${esc(s.id)} ${esc(photos[0].label)} team photo"><div id="phcap" class="phcap small">${capHtml(s, photos[0].label)}</div>${SEASON_PHOTOS[s.id]?.team ? `<div class="muted small" style="margin-top:4px">Team photo courtesy of the ${esc(SEASON_PHOTOS[s.id].team)} · tap to enlarge</div>` : ''}</div>` : ''}
+  ${photos.length ? `<div class="tphotos">${photos.length > 1 ? `<div class="chips" id="ph">${photos.map((p, j) => `<button class="chip ${j ? '' : 'on'}" data-p="${j}">${esc(p.label)}</button>`).join('')}</div>` : ''}<img id="phimg" data-lb src="${esc(photos[0].url)}" alt="${esc(s.id)} ${esc(photos[0].label)} team photo"><div id="phcap" class="phcap small">${capHtml(s, photos[0].label)}</div>${teamCredit(s.id, photos[0].label) ? `<div id="phcr" class="muted small" style="margin-top:4px">${teamCreditHtml(s.id, photos[0].label)}</div>` : ''}</div>` : ''}
   <div class="tiles" style="margin-top:14px">
     <div class="tile"><b>${esc(s.dual || (() => { const d = s.events.filter(e => e.type === 'Dual' && e.level === 'Varsity'); const c = o => d.filter(e => e.result === o).length; return c('W') + c('L') + c('T') ? record(c('W'), c('L'), c('T')) : '—'; })())}</b><span>dual record</span></div>
     <div class="tile"><b>${esc(s.conf || (s.confPlace ? `${ordinal(s.confPlace)} of ${s.standings.length}` : s.confRec ? record(s.confRec.w, s.confRec.l, s.confRec.t) : '—'))}</b><span>${s.confPlace || s.conf ? 'conference finish' : s.confRec ? 'conference record' : 'conference finish'}${s.confName ? ' · ' + esc(confShort(s.confName)) : ''}${s.confPlace && s.confRec ? ' · ' + record(s.confRec.w, s.confRec.l, s.confRec.t) : ''}</span></div>
@@ -2906,7 +2909,7 @@ function pageSeason(id) {
   const drawEv = lvl => { const ev = s.events.filter(e => !lvl || e.level === lvl); document.getElementById('ev').innerHTML = ev.map(eventRow).join('') || '<div class="empty">No events recorded.</div>'; };
   drawEv(levels.length > 1 ? levels[0] : null);
   const ph = document.getElementById('ph');
-  if (ph) ph.onclick = e => { const j = e.target.dataset.p; if (j == null) return; ph.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); const img = document.getElementById('phimg'); img.src = photos[j].url; img.alt = `${s.id} ${photos[j].label} team photo`; document.getElementById('phcap').innerHTML = capHtml(s, photos[j].label); };
+  if (ph) ph.onclick = e => { const j = e.target.dataset.p; if (j == null) return; ph.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); const img = document.getElementById('phimg'); img.src = photos[j].url; img.alt = `${s.id} ${photos[j].label} team photo`; document.getElementById('phcap').innerHTML = capHtml(s, photos[j].label); const cr = document.getElementById('phcr'); if (cr) cr.innerHTML = teamCreditHtml(s.id, photos[j].label); };
   const lv = document.getElementById('lv');
   if (lv) lv.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; lv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); drawEv(b.dataset.l); };
   const ssCols = [
