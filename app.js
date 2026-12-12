@@ -606,13 +606,21 @@ function teamPts(w, s, lvl) {
     r.n++; if (m.outcome === 'W') r.wins++; r.tp += winPoints(m); }
   return r;
 }
+// minimum team points from a typed record (John, 2026-12-11): 6 per typed fall, plus the non-fall wins on file at their
+// real value (MD 4, TF 5, forfeit 6...), plus 3 for each win still unaccounted for, plus 2 per typed tie
+function tpFloor(r) {
+  const falls = Math.min(r.falls, r.won); let n = 0, p = 0;
+  for (const m of r.w.matches) { if (m.event?.season !== r.season || !isBout(m) || m.prevDec || !atLvl(m.event, r.lvl) || m.outcome !== 'W' || /^fall/i.test(m.rtype || '')) continue;
+    if (n < r.won - falls) { n++; p += winPoints(m); } }
+  return 6 * falls + p + 3 * (r.won - falls - n) + 2 * (r.tied || 0);
+}
 function withMoves(r) {
   if (!r.w && !r.season) return r;
   // falls left blank beside a typed record: show the pins we do have (none on file stays blank: it doesn't mean zero)
   if (r.falls == null && r.season) { const f = boutTally(r.w, r.season, r.lvl).falls; if (f) r = { ...r, falls: f, mv: { ...r.mv, falls: true } }; }
   if (r.tp == null && r.season && r.season.start >= TP_FROM) { const p = teamPts(r.w, r.season, r.lvl);
     // floor from a typed season record (John, 2026-12-11): 6 per typed fall + 3 per other typed win, shown as "≥" when it beats the bouts on file
-    const fl = !r.est && r.won != null && r.falls != null && !r.mv?.falls ? 6 * Math.min(r.falls, r.won) + 3 * Math.max(0, r.won - r.falls) : 0;
+    const fl = !r.est && r.won != null && r.falls != null && !r.mv?.falls ? tpFloor(r) : 0;
     if (fl > p.tp) r = { ...r, tp: fl, tpMin: true };
     else if (p.tp || (r.est && p.n)) r = { ...r, tp: p.tp, mv: { ...r.mv, tp: true } }; }
   const t = r.season ? moveTally(r.w, r.season, r.lvl) : { n: 0 }; if (!t.n) return r;
@@ -621,7 +629,7 @@ function withMoves(r) {
   if (nfPts(o) == null) { o.nfp = t.nfp; o.mv.nf = true; }
   return o;
 }
-const TP_MIN_NOTE = '≥ = at least: 6 team points for each fall and 3 for each other win in the season record.';
+const TP_MIN_NOTE = '≥ = at least: 6 team points for each fall in the season record, the other wins on file at their value (major 4, tech fall 5, forfeit 6), and 3 for each remaining win.';
 const mvCell = k => r => { const v = k === 'nf' ? nfPts(r) : r[k]; return v == null ? '<span class="muted">—</span>' : k === 'tp' && r.tpMin ? `<span title="${TP_MIN_NOTE}">≥${v}</span>` : v + (r.mv?.[k] ? STAR : ''); };
 function scoringPanel(m) {
   const moves = SCORING.get(m.id), us = m.w ? m.w.name : 'Niles West', opp = m.opp || m.oppSchool || 'Opponent';
