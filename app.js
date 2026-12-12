@@ -1929,7 +1929,7 @@ const PROFILE_PHOTOS = {
   "Aaron Marshall ()": ["photos/pf/aaron-marshall-1996.jpg", "photos/1995-96-freshman.jpg", "Photo courtesy of the 1996 Spectrum yearbook (freshman team photo)"],
   "Nathan Bradley (1999)": ["photos/pf/nathan-bradley-1999-1996.jpg", "photos/1995-96-freshman.jpg", "Photo courtesy of the 1996 Spectrum yearbook (freshman team photo)"],
   "Dave Wishnick (1995)": ["photos/pf/dave-wishnick-1995-1995.jpg", "photos/1994-95-varsity.jpg", "Photo courtesy of the 1995 Spectrum yearbook (varsity team photo)"],
-  "Rich Park (1995)": ["photos/pf/rich-park-1995-1995.jpg", "photos/1994-95-varsity.jpg", "Photo courtesy of the 1995 Spectrum yearbook (varsity team photo)"],
+  "Rich Park (1995)": ["photos/pf/rich-park-1995-1995b.jpg", "photos/1994-95-varsity.jpg", "Photo courtesy of the 1995 Spectrum yearbook (varsity team photo)"],
   "Mat Javanshad (1995)": ["photos/pf/mat-javanshad-1995-1995.jpg", "photos/1994-95-varsity.jpg", "Photo courtesy of the 1995 Spectrum yearbook (varsity team photo)"],
   "Will Song (1996)": ["photos/pf/will-song-1996-1995.jpg", "photos/1994-95-varsity.jpg", "Photo courtesy of the 1995 Spectrum yearbook (varsity team photo)"],
   "John Hedrick (1995)": ["photos/pf/john-hedrick-1995-1995.jpg", "photos/1994-95-varsity.jpg", "Photo courtesy of the 1995 Spectrum yearbook (varsity team photo)"],
