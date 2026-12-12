@@ -44,6 +44,7 @@ _Last updated: 2026-12-11_
    - [ ] 🔎 OPRF invite 1999-01-23: new rows 4335-4341 (Match 4339-4345, from the Pioneer Press) may duplicate the unlabeled clips 1677 DiBasilio, 1678 Horvath, 1679 Schaab (John 2026-12-11: "if they turn out to be dupes we can fix it someday"). Until fixed, each of the three has one extra bout that day.
    - [ ] 🔎 Mahomet 1999 DiBasilio final vs Ruben Estrada: Pioneer Press 12-3, Pantagraph 11-3; score left blank (John didn't catch it on the video).
    - [ ] 🔎 1998-99 Ravenna's 1-2 second-round loss at Mahomet: not on John's tape yet.
+   - [ ] 🔎 1998-99 box scores that don't add up (finals kept as is, John 2026-12-11): Crystal Lake Central 12-31 (Sheet W 52-25; box lines 46-31; Jan 7 article says 52-21) · Buffalo Grove 12-31 (L 24-40; lines 21-40) · Maine South 11-25 (L 13-58; lines 13-55) · Waukegan 1-14 (Sheet L 27-35 = lines; box header and article say 34-27) · New Trier 1-29 (L 26-38; lines 27-38, blurry box).
    - [ ] 🔎 Stevenson 1998-12-05 (L 27-48): box score lines add to 33-42; it lists Niles West forfeit wins at 112 and 145, and one of them must be wrong. Neither entered (John 2026-12-11).
    - [ ] 🔎 Deerfield 1998-12-11 (T 36-36): box score adds to 30-36; one of the "double forfeits" (119 or 145) was probably a 6th Niles West forfeit win. 5 forfeit wins in (Match 4346-4350); the 6th left out (John 2026-12-11).
    - [ ] 🔎 Elk Grove 1999-01-09: Sheet W 34-24 (kept, John 2026-12-11); Pioneer Press Jan 14 1999 p69 says W 40-33.
