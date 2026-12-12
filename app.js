@@ -3077,9 +3077,9 @@ function recordData() {
   const byW = new Map(); for (const s of allStats) { if (!byW.has(s.w)) byW.set(s.w, []); byW.get(s.w).push(s); }
   const career = [...byW].map(([w, ss]) => {
     const sum = k => sumN(ss, k);
-    return { w, won: sum('won'), lost: ss.some(s => s.lost == null) ? null : sum('lost'), falls: sum('falls'), td: sum('td'), tp: sum('tp'), pts: sum('pts'), esc: sum('esc'), rev: sum('rev'), nfp: sumN(ss.map(s => ({ v: nfPts(s) })), 'v'), seasons: ss.length, est: ss.some(s => s.est), mv: Object.assign({}, ...ss.map(s => s.mv || {})) };
+    return { w, won: sum('won'), lost: ss.some(s => s.lost == null) ? null : sum('lost'), falls: sum('falls'), td: sum('td'), tp: sum('tp'), pts: sum('pts'), esc: sum('esc'), rev: sum('rev'), nfp: sumN(ss.map(s => ({ v: nfPts(s) })), 'v'), seasons: ss.length, est: ss.some(s => s.est), tpMin: ss.some(s => s.tpMin), mv: Object.assign({}, ...ss.map(s => s.mv || {})) };
   });
-  const sorted = (rows, b) => rows.map(r => ({ r, v: b.f ? b.f(r) : r[b.k], star: !!(r.est || r.mv?.[b.k]) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  const sorted = (rows, b) => rows.map(r => ({ r, v: b.f ? b.f(r) : r[b.k], star: !!(r.est || r.mv?.[b.k]), min: b.k === 'tp' && !!r.tpMin })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
   const pctSorted = rows => rows.filter(r => r.won != null && r.lost != null && r.won + r.lost >= 15).map(r => ({ r, v: r.won / (r.won + r.lost) })).sort((a, b) => b.v - a.v);
   return RB = { career, allStats, sorted, pctSorted };
 }
@@ -3113,7 +3113,7 @@ function recordRanks(w, max = 50) {
   const { career, allStats, sorted, pctSorted } = recordData(), out = [];
   for (const [t, rows] of [['season', allStats], ['career', career]]) {
     const lists = [...RB_BOARDS.map(b => [b.h, sorted(rows, b), v => v]), ['Win %', pctSorted(rows), v => (v * 100).toFixed(1) + '%']];
-    for (const [h, list, fmt] of lists) list.forEach((x, i) => { if (i < max && x.r.w === w) out.push({ t, h, rank: i + 1, v: fmt(x.v), season: t === 'season' ? x.r.season : null, est: x.star ?? x.r.est }); });
+    for (const [h, list, fmt] of lists) list.forEach((x, i) => { if (i < max && x.r.w === w) out.push({ t, h, rank: i + 1, v: (x.min ? '≥' : '') + fmt(x.v), season: t === 'season' ? x.r.season : null, est: x.star ?? x.r.est }); });
   }
   // fastest pins: the wrestler's best spot on each level's list (Varsity, JV/Soph, Freshman)
   for (const [lv, , lname] of PIN_LV.filter(([k]) => k !== 'all')) {
@@ -3175,12 +3175,12 @@ function pageRecords(params) {
     } else {
       const rows = tab === 'season' ? allStats : career;
       const label = x => tab === 'season' ? `${wLink(x.r.w)} <span class="muted small">${esc(x.r.season?.id || '')}</span>` : `${wLink(x.r.w)} <span class="muted small">${x.r.w.cls ? '’' + String(x.r.w.cls).slice(-2) + ' · ' : ''}${x.r.seasons} yr${x.r.seasons > 1 ? 's' : ''}</span>`;
-      const card = (title, list, fmt = v => v, key = title) => `<div class="card board" data-h="${esc(key)}"><h3><span>${title}</span><span class="bd-tab">${tab === 'season' ? 'Single season' : 'Career'}</span></h3><ol>${list.map((x, i) => `<li><span class="rk">${i + 1}</span><span class="who">${label(x)}</span><span class="val">${fmt(x.v)}${x.star ?? x.r.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''}</span></li>`).join('')}</ol></div>`;
+      const card = (title, list, fmt = v => v, key = title) => `<div class="card board" data-h="${esc(key)}"><h3><span>${title}</span><span class="bd-tab">${tab === 'season' ? 'Single season' : 'Career'}</span></h3><ol>${list.map((x, i) => `<li><span class="rk">${i + 1}</span><span class="who">${label(x)}</span><span class="val">${x.min ? `<span title="${TP_MIN_NOTE}">≥</span>` : ''}${fmt(x.v)}${x.star ?? x.r.est ? '<span class="est" title="from bouts on file only — likely incomplete">*</span>' : ''}</span></li>`).join('')}</ol></div>`;
       // boards with nothing to show are left out (e.g. takedowns on the girls side, where only bracket bouts exist)
       const cards = [...boards.map(b => [b.h, top(rows, b)]), ['Win % <span class="muted small">min 15 matches</span>', pct(rows), v => (v * 100).toFixed(1) + '%', 'Win %']].filter(([, l]) => l.length);
       const real = allStats.filter(s => !s.est), nEst = allStats.length - real.length;
       body = `${cards.length ? `<div class="grid cols-2 cols-3">${cards.map(([h, l, f, k]) => card(h, l, f, k)).join('')}</div>` : '<div class="card empty">No records yet.</div>'}
-        <p class="muted small" style="margin-top:14px">${real.length ? `Based on ${real.length} season-stat lines from ${new Set(real.map(s => s.season?.id)).size} seasons` : 'No season stat sheets yet'}${nEst ? `${real.length ? ', plus' : ' — using'} ${nEst} season${nEst > 1 ? 's' : ''} counted from bouts on file (* — likely incomplete)` : ''}.${allStats.some(s => s.mvN) ? ' Takedowns, escapes, reversals, near-fall points and total points marked * come only from matches with move-by-move scoring, mostly tournaments since 2016. Takedowns were worth 2 points until 2024-25, when they became 3, so total points aren’t even across eras.' : ''}</p>`;
+        <p class="muted small" style="margin-top:14px">${real.length ? `Based on ${real.length} season-stat lines from ${new Set(real.map(s => s.season?.id)).size} seasons` : 'No season stat sheets yet'}${nEst ? `${real.length ? ', plus' : ' — using'} ${nEst} season${nEst > 1 ? 's' : ''} counted from bouts on file (* — likely incomplete)` : ''}.${allStats.some(s => s.mvN) ? ' Takedowns, escapes, reversals, near-fall points and total points marked * come only from matches with move-by-move scoring, mostly tournaments since 2016. Takedowns were worth 2 points until 2024-25, when they became 3, so total points aren’t even across eras.' : ''}${allStats.some(s => s.tpMin) ? ' ' + TP_MIN_NOTE : ''}</p>`;
     }
     const picker = tab === 'honors' ? '' : `<div class="chips topn" role="group" aria-label="How many to show">${[[10, 'Top 10'], [25, 'Top 25'], [50, 'Top 50'], [0, 'All']].map(([v, l]) => `<button class="chip${v === n ? ' on' : ''}" data-n="${v}">${l}</button>`).join('')}</div>`;
     document.getElementById('rb').innerHTML = picker + body;
