@@ -58,7 +58,8 @@ async function fetchText(url, ms = 9000) {
   finally { clearTimeout(t); }
 }
 async function loadTab({ gid, file }) {
-  try { return { text: await fetchText(`${SHEET}?gid=${gid}&single=true&output=csv`), live: true }; }
+  // no Sheet yet (a new school's site): read the CSVs in data/
+  try { if (!SHEET) throw 0; return { text: await fetchText(`${SHEET}?gid=${gid}&single=true&output=csv`), live: true }; }
   catch { return { text: await fetchText(`data/${file}`), live: false }; }
 }
 
@@ -100,7 +101,9 @@ const mailLink = (text, subject = '', body = '') =>
 document.addEventListener('click', ev => {
   const a = ev.target.closest('a.mail'); if (!a) return;
   ev.preventDefault();
-  const q = [a.dataset.subject && 'subject=' + encodeURIComponent(a.dataset.subject), a.dataset.body && 'body=' + encodeURIComponent(a.dataset.body)].filter(Boolean).join('&');
+  // a second school's site shares the archive inbox: its subjects start with a tag, e.g. "[Niles East] Match 12: opponent"
+  const subj = a.dataset.subject && (SCHOOL.mailTag ? `[${SCHOOL.mailTag}] ` : '') + a.dataset.subject;
+  const q = [subj && 'subject=' + encodeURIComponent(subj), a.dataset.body && 'body=' + encodeURIComponent(a.dataset.body)].filter(Boolean).join('&');
   location.href = `mailto:${mailAddr()}${q ? '?' + q : ''}`;
 });
 const fbLink = (text = 'Facebook group') => `<a href="${FB_GROUP}" target="_blank" rel="noopener">${text}</a>`;
@@ -569,7 +572,7 @@ const scSlot = id => !SCORING ? `<span class="sc-slot" data-scid="${id}"></span>
 async function loadScoring() {
   const read = txt => parseCSV(txt).filter(r => /^\d+$/.test(r['Match_ID'] || '') && r['Move']);
   let rows = [];
-  try { rows = read(await fetchText(`${SHEET}?gid=${SCORING_TAB.gid}&single=true&output=csv`, 15000)); } catch { /* use the snapshot */ }
+  try { if (!SHEET) throw 0; rows = read(await fetchText(`${SHEET}?gid=${SCORING_TAB.gid}&single=true&output=csv`, 15000)); } catch { /* use the snapshot */ }
   if (!rows.length) try { rows = read(await fetchText(`data/${SCORING_TAB.file}`, 15000)); } catch { return; }
   const map = new Map();
   for (const r of rows) { const id = num(r['Match_ID']); if (!map.has(id)) map.set(id, []);
@@ -776,6 +779,11 @@ const searchBox = (val = '', ph = 'Search wrestlers, opponents, schools, seasons
 function pageHome(params) {
   if (SIDE === 'Girls' && !DB.events.size) {
     $app.innerHTML = `<section class="hero"><h1>${esc(SCHOOL.name)} Girls Wrestling</h1><p>Girls wrestling results are being added to the archive. Check back soon, or switch to <b>Boys</b> at the top.</p></section>`;
+    return;
+  }
+  // a new school's archive with nothing in it yet
+  if (!DB.events.size && !DB.wrestlers.size) {
+    $app.innerHTML = `<section class="hero"><h1>${esc(SCHOOL.name)} Wrestling</h1><p>Results, rosters and photos are being added to the archive. Check back soon.</p></section>`;
     return;
   }
   const vids = DB.matches.filter(m => m.video?.url && isBout(m)).length;  // bouts only, not award/intro clips
@@ -1463,7 +1471,7 @@ function pageOpps() {
   const W = rows.reduce((t, o) => t + o.won, 0), L = rows.reduce((t, o) => t + o.lost, 0), T = rows.reduce((t, o) => t + o.tied, 0);
   $app.innerHTML = `<h1>Head-to-head</h1>
     <p class="muted">${esc(SCHOOL.name)}'s all-time <b>varsity dual meet</b> record against every opponent. Tap a school to see every meeting.</p>
-    <div class="tiles"><div class="tile"><b>${record(W, L, T)}</b><span>all-time duals</span></div><div class="tile"><b>${pct3((W) / (W + L + T))}</b><span>win %</span></div><div class="tile"><b>${rows.length}</b><span>opponents</span></div></div>
+    <div class="tiles"><div class="tile"><b>${record(W, L, T)}</b><span>all-time duals</span></div><div class="tile"><b>${pct3(W + L + T ? W / (W + L + T) : null)}</b><span>win %</span></div><div class="tile"><b>${rows.length}</b><span>opponents</span></div></div>
     <label class="searchbox">${SEARCH_ICON}<input id="of" type="search" autocomplete="off" placeholder="Filter schools…"><button type="button" class="clr" aria-label="Clear search">&times;</button></label>
     <div class="desk-only">${table('ot', [], [], 'won', 'desc')}</div><div id="ol" class="list mob-only"></div>`;
   const cols = [
