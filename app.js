@@ -926,7 +926,7 @@ function pageWrestler(key, params) {
     <div class="sub">${w.cls ? `Class of ${esc(w.cls)}` : 'Class year unknown'}${(() => { const wts = [...new Set(w.stats.map(s => s.weight).filter(Boolean))]; return wts.length ? ` · ${esc(wts.join(', '))} lbs` : ''; })()}</div></div></div>
   ${memLine(w.memorial)}${linkBtns(w.links)}
   ${w.coach ? `<p class="small" style="margin:6px 0 0">Also coached at ${esc(SCHOOL.name)}: <a href="#/c/${enc(w.coach.name)}">${esc([...new Set(Object.values(w.coach.levels || {}))].join(' / ') || 'Assistant')} coach ${esc(spans(w.coach.asst))} →</a></p>` : ''}
-  ${w.note ? `<div class="note">${partnerLinks(esc(w.note))}</div>${partnerChip(w.note)}` : ''}
+  ${noteBlock(w.note)}
   <p class="small muted" style="margin:6px 0 0">Know something about ${esc(w.name)}? ${mailLink('Send a correction, record or photo', `About ${w.name}${w.cls ? ' (' + w.cls + ')' : ''}`)}</p>
   <div class="tiles">
     <div class="tile"><b>${hasOfficial ? recTile[0] : known.length ? record(...['W', 'L', 'T'].map(o => known.filter(m => m.outcome === o).length)) : '—'}</b><span>${hasOfficial ? recTile[1] : 'record (bouts on file)'}</span></div>
@@ -1654,6 +1654,22 @@ const partnerLinks = html => { const re = PARTNER_RE(); if (!re) return html;
   const nm = esc(SCHOOL.partner.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return html.replace(new RegExp(nm + '\\s*\\((' + SCHOOL.partner.prefix + '\\d{4})\\)', 'g'), (m, id) => `<a href="${partnerHref(id)}"${SCHOOL.partner.color ? ` style="color:${SCHOOL.partner.color};font-weight:600"` : ''}>${esc(SCHOOL.partner.name)}</a>`)
     .replace(new RegExp('(?<!wid/)\\b(' + SCHOOL.partner.prefix + '\\d{4})\\b', 'g'), id => `<a href="${partnerHref(id)}"${SCHOOL.partner.color ? ` style="color:${SCHOOL.partner.color};font-weight:600"` : ''}>profile</a>`); };
+// Career note: a sentence like "Also wrestled for Niles West (W0272) in 1980-81." becomes one button in that
+// school's colors ("Also wrestled for Niles West in 1980-81 →"); whatever else the note says stays in the note box
+const noteBlock = note => {
+  if (!note) return '';
+  let rest = String(note), chips = '';
+  const P = SCHOOL.partner;
+  if (P) {
+    const nm = P.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp('Also (wrestled|coached) (?:for|at) ' + nm + '\\s*\\((' + P.prefix + '\\d{4})\\)([^.]*)\\.?', 'g');
+    rest = rest.replace(re, (m, verb, id, tail) => {
+      chips += `<a class="chip" href="${partnerHref(id)}"${partnerStyle()}>${esc(`Also ${verb} for ${P.name}${tail}`)} →</a>`;
+      return '';
+    }).trim();
+  }
+  return (rest ? `<div class="note">${partnerLinks(esc(rest))}</div>${partnerChip(rest)}` : '') + (chips ? `<div class="plinks">${chips}</div>` : '');
+};
 const partnerChip = note => { const re = PARTNER_RE(); const ids = re ? [...new Set(String(note).match(re) || [])] : [];
   return ids.length ? `<div class="plinks">${ids.map(id => `<a class="chip" href="${partnerHref(id)}"${partnerStyle()}>${esc(SCHOOL.partner.name)} archive profile →</a>`).join('')}</div>` : ''; };
 function route() {
