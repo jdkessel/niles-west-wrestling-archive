@@ -792,13 +792,13 @@ function pageHome(params) {
   $app.innerHTML = `
   <section class="hero">
     <h1>${esc(SCHOOL.name)} ${SIDE === 'Girls' ? 'Girls ' : ''}Wrestling</h1>
-    <p>Preserving ${esc(SCHOOL.name)} wrestling history — results, stats and video since ${esc(first)}.</p>
+    <p>Preserving ${esc(SCHOOL.name)} wrestling history — results${vids ? ', stats and video' : ' and stats'} since ${esc(first)}.</p>
     ${searchBox(params?.get('q') || '')}
     <div class="stats-row">
       <div class="stat"><b>${DB.seasonList.length}</b><span>seasons</span></div>
       <div class="stat"><b>${DB.wrestlers.size}</b><span>wrestlers</span></div>
       <div class="stat"><b>${DB.events.size}</b><span>meets &amp; tournaments</span></div>
-      <div class="stat"><b>${vids.toLocaleString()}</b><span>matches on video</span></div>
+      ${vids ? `<div class="stat"><b>${vids.toLocaleString()}</b><span>matches on video</span></div>` : ''}
     </div>
   </section>
   <div id="results" class="results"></div>
