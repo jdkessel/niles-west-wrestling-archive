@@ -109,7 +109,8 @@ document.addEventListener('click', ev => {
 const fbLink = (text = 'Facebook group') => `<a href="${FB_GROUP}" target="_blank" rel="noopener">${text}</a>`;
 const contactFoot = () => `<div class="footer contact">Questions, corrections, photos or old results? ${mailLink('Email the archive', SCHOOL.title)}${FB_GROUP ? ` · Join the ${fbLink(`${SCHOOL.name} wrestling Facebook group`)}` : ''}${DB.memoriam?.length ? ' · <a href="#/memoriam">In memoriam</a>' : ''}</div>`;
 
-const linkBtns = links => links?.length ? `<div class="plinks">${links.map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : '';
+// outside pages open in a new tab (↗); links inside the archive (e.g. "east/#/wid/E0052", the Niles East page of a Niles West coach) stay in this tab (→)
+const linkBtns = links => links?.length ? `<div class="plinks">${links.map(l => /^https?:/i.test(l.url) ? `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>` : `<a class="chip" href="${esc(l.url)}">${esc(l.label)} →</a>`).join('')}</div>` : '';
 const confShort = n => (n || '').replace(/^Central Suburban League\s*-\s*(\w+) Division$/i, 'CSL $1');
 const medal = p => p === 1 ? '🥇' : p === 2 ? '🥈' : p === 3 ? '🥉' : '';
 const placeTxt = p => p ? `${medal(p)} ${ordinal(p)}`.trim() : 'Placed';
@@ -439,7 +440,7 @@ function build(t) {
   }
   // Links tab: outside pages about a wrestler or coach (Hall of Fame bios, articles…), shown as buttons on their page
   for (const r of t.links || []) {
-    const name = (r['Name'] || '').trim(), url = (r['URL'] || '').trim(); if (!name || !/^https?:\/\//i.test(url)) continue;
+    const name = (r['Name'] || '').trim(), url = (r['URL'] || '').trim(); if (!name || !/^(https?:\/\/|#\/|\.\.\/#\/|[a-z]+\/#\/)/i.test(url)) continue;   // web pages, or pages inside the archive (#/…, ../#/…, east/#/…)
     const who = DB.coaches.get(name) || DB.wrestlers.get(canon(name, 'Links'));
     if (who) (who.links ||= []).push({ label: (r['Label'] || '').trim() || url, url });
   }
