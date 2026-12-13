@@ -6,7 +6,8 @@ Edit the Sheet → refresh the site → changes appear (Google can take ~5 minut
 ## Files
 - `index.html` – page shell (header, phone tab bar)
 - `style.css` – look & feel. Team colors are the `--navy` / `--gold` lines at the top.
-- `app.js` – loads the Sheet tabs, joins them, draws every page. Sheet link + tab IDs are at the top.
+- `school.js` – this school's settings (name, Sheet link + tab IDs, email, links) and content (profile/season/coach photos, team-photo captions, award text). Loaded before app.js.
+- `app.js` – loads the Sheet tabs, joins them, draws every page. Same code for any school.
 - `data/*.csv` – backup snapshot used only if Google can't be reached.
 
 ## Tabs the site uses
@@ -28,8 +29,8 @@ pulls from Roster's "Search Name" column is the best way to prevent that.
 In this folder run `python -m http.server 8765`, then open http://localhost:8765
 (Opening index.html by double-clicking won't work — browsers block loading data from a file.)
 
-## After changing app.js or style.css
-Bump the `?v=` number on the two links in `index.html` (e.g. `?v=3` → `?v=4`) so phones load the new version instead of a cached copy.
+## After changing app.js, school.js or style.css
+Bump the `?v=` number on the links in `index.html` (e.g. `?v=3` → `?v=4`) so phones load the new version instead of a cached copy.
 (Changes to the Google Sheet don't need this.)
 
 ## Domain & keeping the site alive (for whoever maintains this next)
