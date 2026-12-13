@@ -1945,6 +1945,8 @@ const PROFILE_PHOTOS = {
   "George Rhee (1996)": ["photos/pf/george-rhee-1996-1995.jpg", "photos/1994-95-jv.jpg", "Photo courtesy of the 1995 Spectrum yearbook (JV team photo)"],
   "Brad Alper (1997)": ["photos/pf/brad-alper-1997-1995.jpg", "photos/1994-95-jv.jpg", "Photo courtesy of the 1995 Spectrum yearbook (JV team photo)"],
   "Andrew Pudosenov ()": ["photos/pf/andrew-pudosenov-1995.jpg", "photos/1994-95-jv.jpg", "Photo courtesy of the 1995 Spectrum yearbook (JV team photo)"],
+  "Nick Mitria (1997)": ["photos/pf/nick-mitria-1997-1995.jpg", "photos/1994-95-jv.jpg", "Photo courtesy of the 1995 Spectrum yearbook (JV team photo)"],
+  "Eric Vassilatos (1997)": ["photos/pf/eric-vassilatos-1997-1995.jpg", "photos/1994-95-jv.jpg", "Photo courtesy of the 1995 Spectrum yearbook (JV team photo)"],
   "Chris Karlin (1998)": ["photos/pf/chris-karlin-1998-1995.jpg", "photos/1994-95-freshman.jpg", "Photo courtesy of the 1995 Spectrum yearbook (freshman team photo)"],
   "Kraig Foyteck (1998)": ["photos/pf/kraig-foyteck-1998-b.jpg", "photos/1994-95-freshman.jpg", "Photo courtesy of the 1995 Spectrum yearbook (freshman team photo)"],
   "Hoor Bhanpuri (1998)": ["photos/pf/hoor-bhanpuri-1998-1995.jpg", "photos/1994-95-freshman.jpg", "Photo courtesy of the 1995 Spectrum yearbook (freshman team photo)"],
