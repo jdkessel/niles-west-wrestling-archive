@@ -3015,7 +3015,8 @@ function pageEvent(id) {
   ${e.placings?.length ? `<h2>Niles West placers <span class="muted small">· ${e.placings.length}</span></h2><div class="list">${e.placings.map(p => `<a class="row" href="#/w/${enc(p.w.key)}"><div class="main"><div class="title">${esc(p.w.name)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}</div></div><b>${placeTxt(p.place)}</b></a>`).join('')}</div>` : ''}
   ${e.teamScores?.length ? `<h2>Team standings <span class="muted small">· ${e.teamScores.length} teams${boysTwin ? ' · boys &amp; girls combined' : ''}</span></h2><div class="list">${e.teamScores.map(x => {
       const nwRow = /Niles\s*West/i.test(x.school);
-      return `<div class="row"${nwRow ? ' style="background:var(--gold-soft)"' : ''}><div class="main"><div class="title">${x.place ? `<span class="muted">${esc(ordinal(x.place))}</span> ` : ''}${nwRow ? '<b>' + esc(x.school) + '</b>' : esc(x.school)}</div></div><b>${esc(x.pts)}</b></div>`; }).join('')}</div>` : ''}
+      // Niles West row: pink tint + red left bar + red place/points (John, 2026-12-12)
+      return `<div class="row${nwRow ? ' nw-row' : ''}"><div class="main"><div class="title">${x.place ? `<span class="muted nw-hl">${esc(ordinal(x.place))}</span> ` : ''}${nwRow ? '<b>' + esc(x.school) + '</b>' : esc(x.school)}</div></div><b class="nw-hl">${esc(x.pts)}</b></div>`; }).join('')}</div>` : ''}
   ${(() => { const tp = dualPoints(e);
     // tournaments: bouts are grouped by wrestler (bracket order); when 2+ bouts have a video time, offer video order too
     // (default), untimed bouts after the timed ones in wrestler order (John, 2026-12-11)
