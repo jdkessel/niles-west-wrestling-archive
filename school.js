@@ -11,6 +11,7 @@ const SCHOOL = {
   fbGroup: 'https://www.facebook.com/groups/nileswesthighschoolwrestling',   // '' = no Facebook link
   mail: ['info', 'nileswestwrestlingarchive', 'com'],   // forwards to the archive Gmail (Porkbun email forwarding)
   youtube: 'https://www.youtube.com/results?search_query=Niles+West+Wrestling',   // '' = no YouTube link
+  partner: { prefix: 'E', name: 'Niles East', url: 'east/' },   // the other school's archive on this site: its IDs in career notes become links
   girls: true,                                  // false hides the Boys/Girls switch
   pinSources: "from three sources: wins by fall with a pin time in the bout records on file; the old Niles West wrestling website's quickest-pins lists for 1995-96 and 1996-97; and a 1983 paper pin record sheet (1980-81 to 1982-83, saved on that website's all-time page).",
 };

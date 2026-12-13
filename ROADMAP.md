@@ -306,6 +306,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-13 — **East ↔ West profile links** (John: "Yes, link both ways"; v=195): a Career Note that names the partner school's ID ("Also wrestled for Niles West (W0272)") now links to that profile, plus a "Niles West archive profile →" chip; new route `#/wid/<Wrestler_ID>` opens a wrestler by ID. Settings: `partner` in each school.js. NW side needs Career Notes on the 10 NW rows (waiting on John's OK).
 - 2026-12-13 — **Niles East 1978-79 profile photos** (John: "Yes, profile crops"; East v=194): 47 wrestlers + coaches Fred Richardi and Steve Poznansky, cropped from the yearbook team photos and named by caption row order only where the row count matched; rows that didn't match were skipped (listed in `yearbook-east-1978-79.md`).
 - 2026-12-13 — **Niles East 1978-79 photos** (John: "Yes, do the photos"; East v=193): 4 team photos with linked yearbook captions (Varsity, Seniors & coaches, Sophomore, Freshman) + 11 action photos in `site/east/photos/`, listed in `east/school.js`; Team Photo URL in the East Season_Summaries row 6.
 - 2026-12-13 — **Niles East 1979 yearbook** (pp. 126-129; John: "Apply with defaults"): 54 new East wrestlers E0039-E0092 (seniors 1979, soph team 1981, frosh team 1982), 8 linked to their NW IDs by Career Note, 1978-79 season summary (coach Fred Richardi, conference champs, soph 14-3, frosh 15-2), freshman coach Steve Poznansky. East v=192.
