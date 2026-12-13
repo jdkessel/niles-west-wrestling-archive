@@ -410,6 +410,8 @@ function build(t) {
       const full = s.standings.every(x => x.w != null && x.l != null);
       s.standings.sort((a, b) => (b.w ?? -1) - (a.w ?? -1) || (a.l ?? 99) - (b.l ?? 99) || a.school.localeCompare(b.school));
       if (full && nw && s.standings.length > 1) s.confPlace = 1 + s.standings.filter(x => pct(x) > pct(nw)).length;
+      // every record known: number the places like tournament team standings (ties share a place)
+      if (full) for (const x of s.standings) x.place = 1 + s.standings.filter(y => pct(y) > pct(x)).length;
     }
   }
   // Placements tab: individual tournament placings (from the old Access DB), linked to Events + Roster
@@ -1134,7 +1136,8 @@ function pageSeason(id) {
   ${s.standings?.length > 1 ? `<h2>Conference · ${esc(s.confName || '')}</h2>${s.standings.some(x => x.w != null) ? `<div class="list">${s.standings.map(x => {
       const nwRow = x.school === SCHOOL.name, rec = nwRow && s.confRec ? s.confRec : x;
       const name = DB.opps.has(x.school) ? `<a href="#/o/${enc(x.school)}">${esc(x.school)}</a>` : esc(x.school);
-      return `<div class="row"${nwRow ? ' style="background:var(--gold-soft)"' : ''}><div class="main"><div class="title">${nwRow ? '<b>' + esc(SCHOOL.name) + '</b>' : name}</div><div class="sub">${esc(x.city || '')}</div></div><b>${rec.w != null ? record(rec.w, rec.l, rec.t || 0) : '<span class="muted">—</span>'}</b></div>`; }).join('')}</div>`
+      // same look as tournament team standings: tinted row + left bar + colored place/record for our school
+      return `<div class="row${nwRow ? ' nw-row' : ''}"><div class="main"><div class="title">${x.place ? `<span class="muted nw-hl">${esc(ordinal(x.place))}</span> ` : ''}${nwRow ? '<b>' + esc(SCHOOL.name) + '</b>' : name}</div><div class="sub">${esc(x.city || '')}</div></div><b class="nw-hl">${rec.w != null ? record(rec.w, rec.l, rec.t || 0) : '<span class="muted">—</span>'}</b></div>`; }).join('')}</div>`
     : `<p class="muted">Members: ${s.standings.map(x => x.school === SCHOOL.name ? '<b>' + esc(SCHOOL.name) + '</b>' : DB.opps.has(x.school) ? `<a href="#/o/${enc(x.school)}">${esc(x.school)}</a>` : esc(x.school)).join(', ')}${s.confRec ? ` · ${esc(SCHOOL.name)} ${record(s.confRec.w, s.confRec.l, s.confRec.t)} in conference duals` : ''}</p>`}` : ''}
   <h2>Schedule &amp; results</h2>
   ${levels.length > 1 ? `<div class="chips" id="lv">${levels.map((l, j) => `<button class="chip ${j ? '' : 'on'}" data-l="${esc(l)}">${esc(l)}${lvRec(l) ? `<span class="chip-rec">${lvRec(l)}</span>` : ''}</button>`).join('')}</div>` : ''}
