@@ -274,6 +274,7 @@ Answer any time, in any order — even a one-word reply helps.
 - [ ] Site: tournament medals on wrestler pages (after Placements tab)
 
 ## 💡 Ideas backlog
+- **Schools list** (John, 2026-12-12; good idea, plan before building): a Schools tab with one row per school: School_ID, display name ("Niles North"), city, IHSA name ("Skokie (Niles North)"), other spellings seen ("Evanston Township High School", "Evanston (Twp.)", "ETHS"), years open, and what it became (merged into, split from, renamed, closed; e.g. Waukegan East + West → Waukegan; Niles East closed 1980). Existing rows keep the text as printed; the site maps every spelling to one school, so it can show one name everywhere and build a page per opponent (all-time dual record, head-to-head bouts, tournaments together). Two campuses of one school stay one school with a note. Start by listing every distinct school spelling in IndividualMatches, Events and Team_Scores, and have John OK the groupings (no guessing on merges).
 - **Managers & Wrestlettes** (John, 2026-12-08): collect names now, decide later how to show them (maybe a new tab + a 'Team helpers' list on each season page). Wrestlettes = girls who helped the team. Collected so far:
   - 1964-65 manager: B. Bergles; 1965-66 manager: A. Greenberg
   - 1966-67 manager: B. Lipman; 1967-68 manager: D. Jaffe; 1969-70 manager: D. Jaffe (Mgr., varsity photo)
