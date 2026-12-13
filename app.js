@@ -633,6 +633,9 @@ function withMoves(r) {
     const fl = !r.est && r.won != null && r.falls != null && !r.mv?.falls ? tpFloor(r) : 0;
     if (fl > p.tp) r = { ...r, tp: fl, tpMin: true };
     else if (p.tp || (r.est && p.n)) r = { ...r, tp: p.tp, mv: { ...r.mv, tp: true } }; }
+  // before 1980 a fall was worth a different number of team points, but every win was worth at least 3 (a decision)
+  // and a tie 2, so a typed season record still gives a minimum: 27-0 → ≥81 (John, 2026-12-13)
+  else if (r.tp == null && r.season && r.season.start < TP_FROM && !r.est && r.won) r = { ...r, tp: 3 * r.won + 2 * (r.tied || 0), tpMin: true, tpOld: true };
   const t = r.season ? moveTally(r.w, r.season, r.lvl) : { n: 0 }; if (!t.n) return r;
   const o = { ...r, mv: { ...r.mv }, mvN: t.n };
   for (const k of ['td', 'esc', 'rev', 'pts']) if (o[k] == null) { o[k] = t[k]; o.mv[k] = true; }
@@ -640,7 +643,9 @@ function withMoves(r) {
   return o;
 }
 const TP_MIN_NOTE = '≥ = at least: 6 team points for each fall in the season record, the other wins on file at their value (major 4, tech fall 5, forfeit 6), and 3 for each remaining win.';
-const mvCell = k => r => { const v = k === 'nf' ? nfPts(r) : r[k]; return v == null ? '<span class="muted">—</span>' : k === 'tp' && r.tpMin ? `<span title="${TP_MIN_NOTE}">≥${v}</span>` : v + (r.mv?.[k] ? STAR : ''); };
+const TP_OLD_NOTE = '≥ = at least: 3 team points for each win and 2 for each tie in the season record (before 1980 a fall was worth a different number of points, so only the minimum is shown).';
+const tpNote = rows => (rows.some(r => r.tpMin && !r.tpOld) ? ' ' + TP_MIN_NOTE : '') + (rows.some(r => r.tpOld) ? ' ' + TP_OLD_NOTE : '');
+const mvCell = k => r => { const v = k === 'nf' ? nfPts(r) : r[k]; return v == null ? '<span class="muted">—</span>' : k === 'tp' && r.tpMin ? `<span title="${r.tpOld ? TP_OLD_NOTE : TP_MIN_NOTE}">≥${v}</span>` : v + (r.mv?.[k] ? STAR : ''); };
 function scoringPanel(m) {
   const moves = SCORING.get(m.id), us = m.w ? m.w.name : SCHOOL.name, opp = m.opp || m.oppSchool || 'Opponent';
   const perName = p => /^OT/i.test(p) ? 'Overtime' + (p.slice(2) > 1 ? ' ' + p.slice(2) : '') : p ? 'Period ' + p : '';
@@ -919,7 +924,7 @@ function pageWrestler(key, params) {
   const EST = STAR, vRows = wsRows.filter(r => !(subLvl(r.level) && blankStat(r))).map(r => ({ ...r, lvl: '' })), lowRows = subRows(w);
   const wsViews = [['Varsity', vRows], ...SUB_LVLS.map(l => [l, lowRows.filter(r => r.lvl === l)])].filter(([, rs]) => rs.length);
   if (wsViews.length > 1) wsViews.push(['All', wsViews.flatMap(([, rs]) => rs)]);
-  const wsNote = rows => { const mvR = rows.filter(r => r.mvN); return !rows.some(r => r.est || r.mv || r.tpMin) ? '' : `<p class="muted small" style="margin-top:6px">* Counted from the bouts on file only${rows.some(r => r.qp) ? ' (and the team’s old quickest-pins lists)' : ''}, so likely incomplete. Not an official season record.${rows.some(r => r.mv?.tp) ? ' Team points: 6 for a fall or forfeit, 5 technical fall, 4 major decision, 3 decision, tournaments included.' : ''}${mvR.length ? ` Takedowns and other scoring come only from matches with a Scoring button (${mvR.sort((a, b) => a.season.start - b.season.start).map(r => `${r.season.id}${r.lvl ? ' ' + r.lvl : ''}: ${r.mvN} match${r.mvN > 1 ? 'es' : ''}`).join(', ')}).` : ''}${rows.some(r => r.tpMin) ? ' ' + TP_MIN_NOTE : ''}</p>`; };
+  const wsNote = rows => { const mvR = rows.filter(r => r.mvN); return !rows.some(r => r.est || r.mv || r.tpMin) ? '' : `<p class="muted small" style="margin-top:6px">${rows.some(r => r.est || r.mv) ? `* Counted from the bouts on file only${rows.some(r => r.qp) ? ' (and the team’s old quickest-pins lists)' : ''}, so likely incomplete. Not an official season record.` : ''}${rows.some(r => r.mv?.tp) ? ' Team points: 6 for a fall or forfeit, 5 technical fall, 4 major decision, 3 decision, tournaments included.' : ''}${mvR.length ? ` Takedowns and other scoring come only from matches with a Scoring button (${mvR.sort((a, b) => a.season.start - b.season.start).map(r => `${r.season.id}${r.lvl ? ' ' + r.lvl : ''}: ${r.mvN} match${r.mvN > 1 ? 'es' : ''}`).join(', ')}).` : ''}${tpNote(rows)}</p>`; };
 
   $app.innerHTML = `${crumbs('<a href="#/wrestlers">Wrestlers</a>', esc(w.name))}
   <div class="phead">${photoAvatar(PROFILE_PHOTOS[w.key], w.name, `<div class="avatar">${esc(initials(w.name))}</div>`)}<div><h1>${esc(w.name)}</h1>${hofTag(w) ? `<div>${hofTag(w).trim()}</div>` : ''}
@@ -1106,7 +1111,7 @@ function pageSeason(id) {
   for (let i = 0; i < statRows.length; i++) statRows[i] = withMoves(statRows[i]);
   const ssGroups = [['v', 'Varsity', ''], ['j', 'JV / Soph', 'JV / Soph'], ['fs', 'Frosh-Soph', 'Frosh-Soph'], ['f', 'Freshman', 'Freshman']]
     .map(([id, l, k]) => [id, l, statRows.filter(r => (r.lvl || '') === k)]).filter(g => g[2].length);
-  const starNote = rows => rows.some(r => r.est || r.mv || r.tpMin) ? `<p class="muted small" style="margin-top:6px">${rows.some(r => r.est || r.mv) ? '* Counted from the bouts on file only (newspaper and other sources), so likely incomplete. Not an official season record.' : ''}${rows.some(r => r.tpMin) ? ' ' + TP_MIN_NOTE : ''}</p>` : '';
+  const starNote = rows => rows.some(r => r.est || r.mv || r.tpMin) ? `<p class="muted small" style="margin-top:6px">${rows.some(r => r.est || r.mv) ? '* Counted from the bouts on file only (newspaper and other sources), so likely incomplete. Not an official season record.' : ''}${tpNote(rows)}</p>` : '';
   // lower-level dual records from the results on file (varsity's official record is the big tile)
   const lvRec = l => { if (l === 'Varsity') return ''; const d = s.events.filter(e => e.level === l && e.type === 'Dual'), c = o => d.filter(e => e.result === o).length; return c('W') + c('L') + c('T') ? `${c('W')}-${c('L')}${c('T') ? '-' + c('T') : ''}` : ''; };
   const photos = (s.photo || '').split(/\s*[;\n]\s*/).filter(Boolean).map((x, j) => { const m = x.match(/^([^:]{1,30}):\s*(?!\/\/)(.+)$/); return m && !/^https?$/i.test(m[1]) ? { label: m[1].trim(), url: m[2].trim() } : { label: j ? 'Photo ' + (j + 1) : 'Varsity', url: x.trim() }; });
