@@ -1451,6 +1451,7 @@ function pageCoach(name) {
   ${memLine(c.memorial)}${linkBtns(c.links)}
   ${c.name === 'Bob Porter' ? `<p class="small" style="margin:6px 0 0">🏅 The <a href="${awardHref('Robert E Porter Award')}">Robert E. Porter Award</a> is named in his honor.</p>` : ''}
   ${c.wrestler ? `<p class="small" style="margin:6px 0 0">Also wrestled for ${esc(SCHOOL.name)}: <a href="#/w/${enc(c.wrestler.key)}">${esc(c.wrestler.name)}${c.wrestler.cls ? ', Class of ' + esc(c.wrestler.cls) : ''} →</a></p>` : ''}
+  ${c.wrestler?.note ? noteBlock(c.wrestler.note, true) : ''}
   ${c.head.length ? `<div class="tiles">
     <div class="tile"><b>${c.head.length}</b><span>seasons as head coach</span></div>
     <div class="tile"><b>${r.n ? record(r.w, r.l, r.t) : '—'}</b><span>dual record${r.n && r.n < c.head.length ? ` (${r.n} of ${c.head.length} seasons known)` : ''}</span></div>
@@ -1656,7 +1657,7 @@ const partnerLinks = html => { const re = PARTNER_RE(); if (!re) return html;
     .replace(new RegExp('(?<!wid/)\\b(' + SCHOOL.partner.prefix + '\\d{4})\\b', 'g'), id => `<a href="${partnerHref(id)}"${SCHOOL.partner.color ? ` style="color:${SCHOOL.partner.color};font-weight:600"` : ''}>profile</a>`); };
 // Career note: a sentence like "Also wrestled for Niles West (W0272) in 1980-81." becomes one button in that
 // school's colors ("Also wrestled for Niles West in 1980-81 →"); whatever else the note says stays in the note box
-const noteBlock = note => {
+const noteBlock = (note, chipsOnly = false) => {
   if (!note) return '';
   let rest = String(note), chips = '';
   const P = SCHOOL.partner;
@@ -1668,6 +1669,7 @@ const noteBlock = note => {
       return '';
     }).trim();
   }
+  if (chipsOnly) return chips ? `<div class="plinks">${chips}</div>` : '';
   return (rest ? `<div class="note">${partnerLinks(esc(rest))}</div>${partnerChip(rest)}` : '') + (chips ? `<div class="plinks">${chips}</div>` : '');
 };
 const partnerChip = note => { const re = PARTNER_RE(); const ids = re ? [...new Set(String(note).match(re) || [])] : [];
