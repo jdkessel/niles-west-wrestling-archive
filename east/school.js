@@ -21,8 +21,59 @@ const SCHOOL = {
 // Content blocks (same names as in ../school.js); fill in as yearbook pages are processed.
 const WEEKLY = /(?!)/;            // weekly honors shown once per season with a count (none yet)
 const TOURN_ALIAS = {};
-const PROFILE_PHOTOS = {};
-const COACH_PHOTOS = {};
+const PROFILE_PHOTOS = {
+  "Bruce Earl ()": ["photos/pf/bruce-earl-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Steve Gershbein ()": ["photos/pf/steve-gershbein-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Dru Ulbert (1981)": ["photos/pf/dru-ulbert-1981-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "David Goldsmith ()": ["photos/pf/david-goldsmith-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Steve McManamon (1981)": ["photos/pf/steve-mcmanamon-1981-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Dan Sarasin (1980)": ["photos/pf/dan-sarasin-1980-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Paul Kahan (1981)": ["photos/pf/paul-kahan-1981-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Howard Walovitch ()": ["photos/pf/howard-walovitch-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Kelly Walls (1980)": ["photos/pf/kelly-walls-1980-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Hal Nagel ()": ["photos/pf/hal-nagel-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Steve Cooley ()": ["photos/pf/steve-cooley-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "George Kafkis (1979)": ["photos/pf/george-kafkis-1979-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Mark Pollack (1979)": ["photos/pf/mark-pollack-1979-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Al Poznansky (1979)": ["photos/pf/al-poznansky-1979-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Pete Rollick (1981)": ["photos/pf/pete-rollick-1981-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Hugh Sporer (1979)": ["photos/pf/hugh-sporer-1979-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Pete Govis (1981)": ["photos/pf/pete-govis-1981-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Victor Suarez (1979)": ["photos/pf/victor-suarez-1979-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "John LaManna (1979)": ["photos/pf/john-lamanna-1979-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Mark DeMar (1980)": ["photos/pf/mark-demar-1980-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Bill Stein ()": ["photos/pf/bill-stein-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Dan Weissberg ()": ["photos/pf/dan-weissberg-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Joe Suhajda (1981)": ["photos/pf/joe-suhajda-1981-1979.jpg", "photos/1978-79-sophomore.jpg", "Photo courtesy of the 1979 yearbook (sophomore team photo)"],
+  "Tim Cristpas (1981)": ["photos/pf/tim-cristpas-1981-1979.jpg", "photos/1978-79-sophomore.jpg", "Photo courtesy of the 1979 yearbook (sophomore team photo)"],
+  "Larry Redlin (1981)": ["photos/pf/larry-redlin-1981-1979.jpg", "photos/1978-79-sophomore.jpg", "Photo courtesy of the 1979 yearbook (sophomore team photo)"],
+  "Danny Weinberg (1981)": ["photos/pf/danny-weinberg-1981-1979.jpg", "photos/1978-79-sophomore.jpg", "Photo courtesy of the 1979 yearbook (sophomore team photo)"],
+  "Tom Hester (1981)": ["photos/pf/tom-hester-1981-1979.jpg", "photos/1978-79-sophomore.jpg", "Photo courtesy of the 1979 yearbook (sophomore team photo)"],
+  "Jim Ozawa (1981)": ["photos/pf/jim-ozawa-1981-1979.jpg", "photos/1978-79-sophomore.jpg", "Photo courtesy of the 1979 yearbook (sophomore team photo)"],
+  "Al Pos (1981)": ["photos/pf/al-pos-1981-1979.jpg", "photos/1978-79-sophomore.jpg", "Photo courtesy of the 1979 yearbook (sophomore team photo)"],
+  "Dave Carlson (1982)": ["photos/pf/dave-carlson-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Tim Christopoulos (1982)": ["photos/pf/tim-christopoulos-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Art Zygmun (1982)": ["photos/pf/art-zygmun-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Mike Isaacs (1982)": ["photos/pf/mike-isaacs-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Brian Seinfeld (1982)": ["photos/pf/brian-seinfeld-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Evan Oliff ()": ["photos/pf/evan-oliff-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "George Lee (1982)": ["photos/pf/george-lee-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Sinsuk Kang (1982)": ["photos/pf/sinsuk-kang-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Aaron Tire (1982)": ["photos/pf/aaron-tire-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Mike Wong (1982)": ["photos/pf/mike-wong-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Brian Swerdlow (1982)": ["photos/pf/brian-swerdlow-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Rick Kane (1982)": ["photos/pf/rick-kane-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Steve Potts (1982)": ["photos/pf/steve-potts-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Rick Van Roeyen (1982)": ["photos/pf/rick-van-roeyen-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Troy Heinkoff (1982)": ["photos/pf/troy-heinkoff-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Mac Patel (1982)": ["photos/pf/mac-patel-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Cris Mamaric (1982)": ["photos/pf/cris-mamaric-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+  "Mike Schwartz (1982)": ["photos/pf/mike-schwartz-1982-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+};
+const COACH_PHOTOS = {
+  "Fred Richardi": ["photos/pf/fred-richardi-1979.jpg", "photos/1978-79-varsity.jpg", "Photo courtesy of the 1979 yearbook (varsity team photo)"],
+  "Steve Poznansky": ["photos/pf/steve-poznansky-1979.jpg", "photos/1978-79-freshman.jpg", "Photo courtesy of the 1979 yearbook (freshman team photo)"],
+};
 const RECAP_SOURCES = { '1978-79': '1979 yearbook (pp. 126-129)' };
 const SEASON_PHOTOS = {
   '1978-79': { source: '1979 yearbook', team: '1979 yearbook', items: [
