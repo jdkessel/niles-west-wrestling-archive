@@ -24,7 +24,23 @@ const TOURN_ALIAS = {};
 const PROFILE_PHOTOS = {};
 const COACH_PHOTOS = {};
 const RECAP_SOURCES = { '1978-79': '1979 yearbook (pp. 126-129)' };
-const SEASON_PHOTOS = {};
-const TEAM_CAPTIONS = {};
+const SEASON_PHOTOS = {
+  '1978-79': { source: '1979 yearbook', team: '1979 yearbook', items: [
+    ['photos/1978-79-lamanna.jpg', "John LaManna claims victory"],
+    ['photos/1978-79-schmidt.jpg', "Don Schmidt controls opponent"],
+    ['photos/1978-79-demar.jpg', "Mark DeMar uses a take down move"],
+    ['photos/1978-79-suarez-wins.jpg', "Victor Suarez wins match"],
+    ['photos/1978-79-suarez-holds.jpg', "Victor Suarez holding opponent down"],
+    ['photos/1978-79-sarasin-rides.jpg', "Dan Sarasin rides opponent to the mat"],
+    ['photos/1978-79-victory.jpg', "A victorious Niles East wrestler"],
+    ['photos/1978-79-sarasin-throw.jpg', "Dan Sarasin attempts a throw"],
+    ['photos/1978-79-sylvan.jpg', "Steve Sylvan defeats his opponent"],
+    ['photos/1978-79-heinkoff.jpg', "Troy Heinkoff attempts a pin"],
+    ['photos/1978-79-rollick.jpg', "Pete Rollick pins his opponent"],
+  ] },
+};
+const TEAM_CAPTIONS = {
+  '1978-79': {"Varsity": [["Back row", ["Bruce Earl=Bruce Earl ()", "Steve Gershbein=Steve Gershbein ()", "Dru Ulbert=Dru Ulbert (1981)", "David Goldsmith=David Goldsmith ()", "Steve McManamon=Steve McManamon (1981)", "Dan Sarasin=Dan Sarasin (1980)", "Paul Kahan=Paul Kahan (1981)", "Howard Walovitch=Howard Walovitch ()", "Kelly Walls=Kelly Walls (1980)", "Hal Nagel=Hal Nagel ()", "Steve Cooley=Steve Cooley ()", "George Kafkis=George Kafkis (1979)", "Mark Pollack=Mark Pollack (1979)", "Al Poznansky=Al Poznansky (1979)"]], ["Middle row", ["Fred Richardi=@Fred Richardi", "Pete Rollick=Pete Rollick (1981)", "Hugh Sporer=Hugh Sporer (1979)", "Pete Govis=Pete Govis (1981)", "Victor Suarez=Victor Suarez (1979)", "John LaManna=John LaManna (1979)", "Mark DeMar=Mark DeMar (1980)", "Bill Stein=Bill Stein ()", "Dan Weissberg=Dan Weissberg ()"]], ["Front row", ["Howard Fogel=Howard Fogel ()", "Frank Mooradian=Frank Mooradian (1981)", "Rentao Nepomuceno=Renato Nepomuceno (1981)", "Mike Pechter=Mike Pechter (1981)", "Keith Hohs=Keith Hohs (1981)", "Steve Sylvan=Steve Sylvan (1981)", "Tom Hester=Tom Hester (1981)"]]], "Seniors & coaches": [["Left to right (as printed)", ["George Kafkis=George Kafkis (1979)", "Hugh Sporer=Hugh Sporer (1979)", "John LaManna=John LaManna (1979)", "Victor Suarez=Victor Suarez (1979)", "Mark Pollack=Mark Pollack (1979)", "Steve Poznansky=@Steve Poznansky", "Al Poznansky=Al Poznansky (1979)", "Fred Richardi=@Fred Richardi"]]], "Sophomore": [["Back row", ["Rich Portman=Rich Portman (1981)", "Dru Ulbert=Dru Ulbert (1981)", "Scott Isaacs=Scott Isaacs (1981)", "Evan Oliff=Evan Oliff ()", "Steve McManamon=Steve McManamon (1981)", "Paul Kahn=Paul Kahan (1981)", "Danny Regidor=Danny Regidor (1981)", "Coach Richardi=@Fred Richardi"]], ["Middle row", ["Joe Suhajda=Joe Suhajda (1981)", "Pete Rollick=Pete Rollick (1981)", "Pete Govis=Pete Govis (1981)", "Tim Cristpas=Tim Cristpas (1981)", "Larry Redlin=Larry Redlin (1981)", "Danny Weinberg=Danny Weinberg (1981)", "Tom Hester=Tom Hester (1981)", "Jim Ozawa=Jim Ozawa (1981)", "Al Pos=Al Pos (1981)"]], ["Front row", ["Frank Mooradian=Frank Mooradian (1981)", "Mark Williams=Mark Williams (1981)", "Renato Nepomuceno=Renato Nepomuceno (1981)", "Keith Hass=Keith Hohs (1981)", "Mike Pecter=Mike Pechter (1981)", "Steve Sylvan=Steve Sylvan (1981)"]]], "Freshman": [["Front row", ["Arthur Ritis=Arthur Ritis (1982)", "Steve Potts=Steve Potts (1982)", "Rick Van Roeyen=Rick Van Roeyen (1982)", "Troy Heinkoff=Troy Heinkoff (1982)", "Mac Patel=Mac Patel (1982)", "Cris Mamaric=Cris Mamaric (1982)", "Mike Schwartz=Mike Schwartz (1982)"]], ["Middle row", ["Evan Oliff=Evan Oliff ()", "George Lee=George Lee (1982)", "Sinsuk Kang=Sinsuk Kang (1982)", "Aaron Tire=Aaron Tire (1982)", "Mike Wong=Mike Wong (1982)", "Brian Swerdlow=Brian Swerdlow (1982)", "Rick Kane=Rick Kane (1982)"]], ["Back row", ["Dave Carlson=Dave Carlson (1982)", "Tim Christopoulos=Tim Christopoulos (1982)", "Art Zygman=Art Zygmun (1982)", "Mike Isaacs=Mike Isaacs (1982)", "Brian Seinfeld=Brian Seinfeld (1982)", "Coach S. Poznansky=@Steve Poznansky"]]]},
+};
 const HONOR_INFO = {};
 const AWARD_ORDER = [];
