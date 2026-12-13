@@ -110,7 +110,10 @@ const fbLink = (text = 'Facebook group') => `<a href="${FB_GROUP}" target="_blan
 const contactFoot = () => `<div class="footer contact">Questions, corrections, photos or old results? ${mailLink('Email the archive', SCHOOL.title)}${FB_GROUP ? ` · Join the ${fbLink(`${SCHOOL.name} wrestling Facebook group`)}` : ''}${DB.memoriam?.length ? ' · <a href="#/memoriam">In memoriam</a>' : ''}</div>`;
 
 // outside pages open in a new tab (↗); links inside the archive (e.g. "east/#/wid/E0052", the Niles East page of a Niles West coach) stay in this tab (→)
-const linkBtns = links => links?.length ? `<div class="plinks">${links.map(l => /^https?:/i.test(l.url) ? `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>` : `<a class="chip" href="${esc(l.url)}">${esc(l.label)} →</a>`).join('')}</div>` : '';
+// a button to the partner school's archive wears that school's colors (Niles East blue/gold on West pages, Niles West red on East pages)
+const partnerStyle = () => SCHOOL.partner?.color ? ` style="background:${SCHOOL.partner.color};color:#fff;border-color:${SCHOOL.partner.edge || SCHOOL.partner.color}"` : '';
+const isPartnerUrl = url => SCHOOL.partner && String(url).startsWith(SCHOOL.partner.url + '#/');
+const linkBtns = links => links?.length ? `<div class="plinks">${links.map(l => /^https?:/i.test(l.url) ? `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>` : `<a class="chip" href="${esc(l.url)}"${isPartnerUrl(l.url) ? partnerStyle() : ''}>${esc(l.label)} →</a>`).join('')}</div>` : '';
 const confShort = n => (n || '').replace(/^Central Suburban League\s*-\s*(\w+) Division$/i, 'CSL $1');
 const medal = p => p === 1 ? '🥇' : p === 2 ? '🥈' : p === 3 ? '🥉' : '';
 const placeTxt = p => p ? `${medal(p)} ${ordinal(p)}`.trim() : 'Placed';
@@ -1649,10 +1652,10 @@ const partnerHref = id => `${SCHOOL.partner.url}#/wid/${id}`;
 // "Niles West (W0272)" shows as a linked "Niles West" (no ID on screen); any other bare ID shows as a linked "profile"
 const partnerLinks = html => { const re = PARTNER_RE(); if (!re) return html;
   const nm = esc(SCHOOL.partner.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return html.replace(new RegExp(nm + '\\s*\\((' + SCHOOL.partner.prefix + '\\d{4})\\)', 'g'), (m, id) => `<a href="${partnerHref(id)}">${esc(SCHOOL.partner.name)}</a>`)
-    .replace(new RegExp('(?<!wid/)\\b(' + SCHOOL.partner.prefix + '\\d{4})\\b', 'g'), id => `<a href="${partnerHref(id)}">profile</a>`); };
+  return html.replace(new RegExp(nm + '\\s*\\((' + SCHOOL.partner.prefix + '\\d{4})\\)', 'g'), (m, id) => `<a href="${partnerHref(id)}"${SCHOOL.partner.color ? ` style="color:${SCHOOL.partner.color};font-weight:600"` : ''}>${esc(SCHOOL.partner.name)}</a>`)
+    .replace(new RegExp('(?<!wid/)\\b(' + SCHOOL.partner.prefix + '\\d{4})\\b', 'g'), id => `<a href="${partnerHref(id)}"${SCHOOL.partner.color ? ` style="color:${SCHOOL.partner.color};font-weight:600"` : ''}>profile</a>`); };
 const partnerChip = note => { const re = PARTNER_RE(); const ids = re ? [...new Set(String(note).match(re) || [])] : [];
-  return ids.length ? `<div class="plinks">${ids.map(id => `<a class="chip" href="${partnerHref(id)}">${esc(SCHOOL.partner.name)} archive profile →</a>`).join('')}</div>` : ''; };
+  return ids.length ? `<div class="plinks">${ids.map(id => `<a class="chip" href="${partnerHref(id)}"${partnerStyle()}>${esc(SCHOOL.partner.name)} archive profile →</a>`).join('')}</div>` : ''; };
 function route() {
   const raw = location.hash.slice(1) || '/';
   // #/wid/E0057: open a wrestler by Wrestler_ID (used by links from the partner school's site)
