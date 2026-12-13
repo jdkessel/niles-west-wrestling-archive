@@ -1645,7 +1645,11 @@ function notFound() { $app.innerHTML = `<div class="card empty"><h2>Not found</h
 // the other school's ID, e.g. "Also wrestled for Niles West (W0272)", links to that profile via #/wid/W0272
 const PARTNER_RE = () => SCHOOL.partner ? new RegExp('\\b(' + SCHOOL.partner.prefix + '\\d{4})\\b', 'g') : null;
 const partnerHref = id => `${SCHOOL.partner.url}#/wid/${id}`;
-const partnerLinks = html => { const re = PARTNER_RE(); return re ? html.replace(re, id => `<a href="${partnerHref(id)}">${id}</a>`) : html; };
+// "Niles West (W0272)" shows as a linked "Niles West" (no ID on screen); any other bare ID shows as a linked "profile"
+const partnerLinks = html => { const re = PARTNER_RE(); if (!re) return html;
+  const nm = esc(SCHOOL.partner.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return html.replace(new RegExp(nm + '\\s*\\((' + SCHOOL.partner.prefix + '\\d{4})\\)', 'g'), (m, id) => `<a href="${partnerHref(id)}">${esc(SCHOOL.partner.name)}</a>`)
+    .replace(new RegExp('(?<!wid/)\\b(' + SCHOOL.partner.prefix + '\\d{4})\\b', 'g'), id => `<a href="${partnerHref(id)}">profile</a>`); };
 const partnerChip = note => { const re = PARTNER_RE(); const ids = re ? [...new Set(String(note).match(re) || [])] : [];
   return ids.length ? `<div class="plinks">${ids.map(id => `<a class="chip" href="${partnerHref(id)}">${esc(SCHOOL.partner.name)} archive profile →</a>`).join('')}</div>` : ''; };
 function route() {
