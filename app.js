@@ -247,12 +247,12 @@ function build(t) {
       tp: nz(r['Team Points']), falls: nz(r['Falls']), ftd: nz(r['First Takedown']), td: nz(r['Takedowns']), esc: nz(r['Escapes']), rev: nz(r['Reverses']),
       nf2: nz(r['2-point Near Falls']), nf3: nz(r['3-point Near Falls']), pts: nz(r['Total Points']) };
     // a JV / freshman record typed in the Sheet (Level filled, W/L filled) is kept apart, so it never counts as varsity
-    if (subLvl(st.level) && !blankStat(st)) { (w.lowStats ||= []).push({ ...st });
+    if (subLvl(st.level) && !blankStat(st)) { (w.lowStats ||= []).push(st.typed = { ...st });
       for (const k of ['won', 'lost', 'tied', 'tp', 'falls', 'ftd', 'td', 'esc', 'rev', 'nf2', 'nf3', 'pts']) st[k] = null; }
     w.stats.push(st); if (s) s.stats.push(st);
   }
   // two rows for one season (a photo-caption row plus a record row): drop the rows with no weight and no numbers
-  const bare = st => !(st.weight || '').trim() && ['won', 'lost', 'tied', 'tp', 'falls', 'ftd', 'td', 'esc', 'rev', 'nf2', 'nf3', 'pts'].every(k => st[k] == null);
+  const bare = st => !st.typed && !(st.weight || '').trim() && ['won', 'lost', 'tied', 'tp', 'falls', 'ftd', 'td', 'esc', 'rev', 'nf2', 'nf3', 'pts'].every(k => st[k] == null);
   for (const w of DB.wrestlers.values()) for (const s of new Set(w.stats.map(x => x.season))) {
     const rows = w.stats.filter(x => x.season === s), empty = rows.filter(bare); if (!s || rows.length < 2 || !empty.length) continue;
     const drop = new Set(empty.length === rows.length ? empty.filter(x => x !== (empty.find(y => y.level) || empty[0])) : empty);
@@ -2885,15 +2885,17 @@ function pageSeason(id) {
   // Team Photo URL: one photo, or several as "Varsity: photos/a.jpg; JV: photos/b.jpg" (first is shown; chips switch)
   // individual stats: Season_Stats rows; a blank row (no record) or a varsity wrestler with bouts but no row gets a partial record from bouts on file (*)
   const boutWt = w => { const c = new Map(); for (const m of w.matches) if (m.event?.season === s && m.event.level === 'Varsity' && m.weight) c.set(m.weight, (c.get(m.weight) || 0) + 1); return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || ''; };
-  const statRows = s.stats.map(r => { if (!blankStat(r)) return r; const t = boutTally(r.w, s); return t.n ? { ...r, weight: r.weight || boutWt(r.w), won: t.won, lost: t.lost, tied: t.tied || null, falls: t.falls, est: true } : r; });
-  const listed = new Set(s.stats.map(r => r.w));
+  // Season_Stats Level → its own table, never mixed (John 2026-12-12): blank/Varsity, JV / Soph, Frosh-Soph, Freshman (same groups as wrestler pages)
+  const statRows = s.stats.map(r => { const lvl = subLvl(r.level) || undefined; if (r.typed) r = { ...r.typed }; if (lvl) r = { ...r, lvl };
+    if (!blankStat(r)) return r; const t = boutTally(r.w, s, lvl); return t.n ? { ...r, weight: r.weight || boutWt(r.w), won: t.won, lost: t.lost, tied: t.tied || null, falls: t.falls, est: true } : r; });
+  const listed = new Set(s.stats.filter(r => !subLvl(r.level)).map(r => r.w));
   for (const w of new Set(s.events.filter(e => e.level === 'Varsity').flatMap(e => e.matches.map(m => m.w)).filter(w => w && !listed.has(w)))) {
     const t = boutTally(w, s); if (t.n) statRows.push({ w, season: s, weight: boutWt(w), won: t.won, lost: t.lost, tied: t.tied || null, falls: t.falls, est: true });
   }
   for (let i = 0; i < statRows.length; i++) statRows[i] = withMoves(statRows[i]);
-  // Season_Stats rows whose Level is freshman/sophomore get their own table under the varsity list
-  const isLow = r => /fresh|frosh|soph/i.test(r.level || '');
-  const lowRows = statRows.filter(isLow); for (let i = statRows.length - 1; i >= 0; i--) if (isLow(statRows[i])) statRows.splice(i, 1);
+  const ssGroups = [['v', 'Varsity', ''], ['j', 'JV / Soph', 'JV / Soph'], ['fs', 'Frosh-Soph', 'Frosh-Soph'], ['f', 'Freshman', 'Freshman']]
+    .map(([id, l, k]) => [id, l, statRows.filter(r => (r.lvl || '') === k)]).filter(g => g[2].length);
+  const starNote = rows => rows.some(r => r.est || r.mv || r.tpMin) ? `<p class="muted small" style="margin-top:6px">${rows.some(r => r.est || r.mv) ? '* Counted from the bouts on file only (newspaper and other sources), so likely incomplete. Not an official season record.' : ''}${rows.some(r => r.tpMin) ? ' ' + TP_MIN_NOTE : ''}</p>` : '';
   // lower-level dual records from the results on file (varsity's official record is the big tile)
   const lvRec = l => { if (l === 'Varsity') return ''; const d = s.events.filter(e => e.level === l && e.type === 'Dual'), c = o => d.filter(e => e.result === o).length; return c('W') + c('L') + c('T') ? `${c('W')}-${c('L')}${c('T') ? '-' + c('T') : ''}` : ''; };
   const photos = (s.photo || '').split(/\s*[;\n]\s*/).filter(Boolean).map((x, j) => { const m = x.match(/^([^:]{1,30}):\s*(?!\/\/)(.+)$/); return m && !/^https?$/i.test(m[1]) ? { label: m[1].trim(), url: m[2].trim() } : { label: j ? 'Photo ' + (j + 1) : 'Varsity', url: x.trim() }; });
@@ -2921,9 +2923,8 @@ function pageSeason(id) {
   <h2>Schedule &amp; results</h2>
   ${levels.length > 1 ? `<div class="chips" id="lv">${levels.map((l, j) => `<button class="chip ${j ? '' : 'on'}" data-l="${esc(l)}">${esc(l)}${lvRec(l) ? `<span class="chip-rec">${lvRec(l)}</span>` : ''}</button>`).join('')}</div>` : ''}
   <div class="list" id="ev"></div>
-  ${statRows.length || lowRows.length ? `<h2>Individual stats</h2>${statRows.length && lowRows.length ? `<div class="chips" id="sslv"><button class="chip on" data-s="v">Varsity / JV<span class="chip-rec">${statRows.length}</span></button><button class="chip" data-s="f">Frosh-Soph<span class="chip-rec">${lowRows.length}</span></button></div>` : ''}` : ''}
-  ${statRows.length ? `<div id="ssv">${table('ss', [], [], 'won')}${statRows.some(r => r.est || r.mv || r.tpMin) ? `<p class="muted small" style="margin-top:6px">${statRows.some(r => r.est || r.mv) ? '* Counted from the bouts on file only (newspaper and other sources), so likely incomplete. Not an official season record.' : ''}${statRows.some(r => r.tpMin) ? ' ' + TP_MIN_NOTE : ''}</p>` : ''}</div>` : ''}
-  ${lowRows.length ? `<div id="ssf"${statRows.length ? ' hidden' : ''}>${table('ss2', [], [], 'name', 'asc')}</div>` : ''}
+  ${ssGroups.length ? `<h2>Individual stats</h2>${ssGroups.length > 1 ? `<div class="chips" id="sslv">${ssGroups.map(([id, l, rows], j) => `<button class="chip${j ? '' : ' on'}" data-s="${id}">${l}<span class="chip-rec">${rows.length}</span></button>`).join('')}</div>` : ''}` : ''}
+  ${ssGroups.map(([id, , rows], j) => `<div id="ss${id}"${j ? ' hidden' : ''}>${table('sst' + id, [], [], 'won')}${starNote(rows)}</div>`).join('')}
   <div class="pager">${prev ? `<a class="btn ghost" href="#/s/${enc(prev.id)}">‹ ${esc(prev.id)}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/s/${enc(next.id)}">${esc(next.id)} ›</a>` : ''}</div>`;
   const drawEv = lvl => { const ev = s.events.filter(e => !lvl || e.level === lvl); document.getElementById('ev').innerHTML = ev.map(eventRow).join('') || '<div class="empty">No events recorded.</div>'; };
   drawEv(levels.length > 1 ? levels[0] : null);
@@ -2941,10 +2942,9 @@ function pageSeason(id) {
     { k: 'tp', h: 'Team Pts', v: r => r.tp, html: mvCell('tp'), num: 1 },
     { k: 'pts', h: 'Total', v: r => r.pts, html: mvCell('pts'), num: 1, cls: 'hide-m' },
   ];
-  if (statRows.length) fillTable('ss', ssCols, statRows);
+  for (const [id, , rows] of ssGroups) fillTable('sst' + id, id === 'v' ? ssCols : ssCols.slice(0, 5), rows);
   const sslv = document.getElementById('sslv');
-  if (sslv) sslv.onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; sslv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); document.getElementById('ssv').hidden = b.dataset.s !== 'v'; document.getElementById('ssf').hidden = b.dataset.s !== 'f'; };
-  if (lowRows.length) fillTable('ss2', [...ssCols.slice(0, 3), { k: 'lvl', h: 'Level', v: r => r.level, html: r => esc(r.level) }, ...ssCols.slice(3, 5)], lowRows);
+  if (sslv) sslv.onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; sslv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); for (const [id] of ssGroups) document.getElementById('ss' + id).hidden = b.dataset.s !== id; };
 }
 
 /* Team points in a dual, counted from the bouts on file (John, 2026-12-11: "just want to see the points add up").
