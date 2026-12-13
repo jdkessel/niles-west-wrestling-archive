@@ -783,7 +783,7 @@ function pageHome(params) {
   }
   // a new school's archive with nothing in it yet
   if (!DB.events.size && !DB.wrestlers.size) {
-    $app.innerHTML = `<section class="hero"><h1>${esc(SCHOOL.name)} Wrestling</h1><p>Results, rosters and photos are being added to the archive. Check back soon.</p></section>`;
+    $app.innerHTML = `<section class="hero"><h1>${esc(SCHOOL.name)}${SCHOOL.mascot ? ' ' + esc(SCHOOL.mascot) : ''} Wrestling</h1><p>Results, rosters and photos are being added to the archive. Check back soon.</p></section>`;
     return;
   }
   const vids = DB.matches.filter(m => m.video?.url && isBout(m)).length;  // bouts only, not award/intro clips
