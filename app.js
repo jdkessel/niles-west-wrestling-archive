@@ -639,6 +639,7 @@ const mvCell = k => r => { const v = k === 'nf' ? nfPts(r) : r[k]; return v == n
 function scoringPanel(m) {
   const moves = SCORING.get(m.id), us = m.w ? m.w.name : 'Niles West', opp = m.opp || m.oppSchool || 'Opponent';
   const perName = p => /^OT/i.test(p) ? 'Overtime' + (p.slice(2) > 1 ? ' ' + p.slice(2) : '') : p ? 'Period ' + p : '';
+  const part = moves.some(x => /^video starts/i.test(x.move));   // only part of the bout is on video: no running score
   let a = 0, b = 0, cur = null, h = ''; const tot = {};
   for (const x of moves) {
     if (x.per !== cur) { h += `<div class="sc-per">${esc(perName(x.per))}</div>`; cur = x.per; }
@@ -646,7 +647,7 @@ function scoringPanel(m) {
     if (x.pts > 0) { (tot[x.move] ||= [0, 0])[x.us ? 0 : 1]++; }
     const label = x.move === 'Choice' ? `Chose ${x.detail.toLowerCase()}` : /not named/i.test(x.move) ? 'Points' : x.move;
     const chip = `<div class="sc-mv${x.pts ? '' : ' z'}"><span>${esc(label)}${x.detail && x.move !== 'Choice' ? `<small>${esc(x.detail)}</small>` : ''}</span>${x.pts ? `<b>${x.pts > 0 ? '+' : '−'}${Math.abs(x.pts)}</b>` : ''}</div>`;
-    h += `<div class="sc-ln"><div class="us">${x.us ? chip : ''}</div><div class="c">${x.clock ? `<i>${esc(x.clock)}</i>` : ''}${x.pts ? `<b>${a}–${b}</b>` : ''}</div><div class="op">${x.us ? '' : chip}</div></div>`;
+    h += `<div class="sc-ln"><div class="us">${x.us ? chip : ''}</div><div class="c">${x.clock ? `<i>${esc(x.clock)}</i>` : ''}${x.pts && !part ? `<b>${a}–${b}</b>` : ''}</div><div class="op">${x.us ? '' : chip}</div></div>`;
   }
   const how = { Fall: 'pin', TF: 'technical fall', MD: 'major decision', Inj: 'injury default', For: 'forfeit', DQ: 'disqualification' }[m.rtype] || (m.score && m.oscore ? 'decision' : '');
   const end = m.outcome === 'W' || m.outcome === 'L' ? `${m.outcome === 'W' ? us : opp} won${how ? ' by ' + how : ''}${m.score && m.oscore ? `, ${m.outcome === 'W' ? `${m.score}–${m.oscore}` : `${m.oscore}–${m.score}`}` : ''}${m.time ? ` (${m.time})` : ''}` : '';
@@ -655,7 +656,7 @@ function scoringPanel(m) {
   return `<div class="sc-panel"><div class="sc-ln sc-hd"><div class="us"><b>${esc(us)}</b></div><div class="c"></div><div class="op"><b>${esc(opp)}</b></div></div>${h}
     ${end ? `<div class="sc-end">${esc(end)}</div>` : ''}
     ${kinds.length ? `<table class="sc-tot">${kinds.map(([k, l]) => `<tr><td>${tot[k][0] || '–'}</td><th>${l}</th><td>${tot[k][1] || '–'}</td></tr>`).join('')}</table>` : ''}
-    <p class="muted small">${moves.some(x => x.clock) ? 'Times are what was left on the clock. ' : ''}${off ? 'The moves recorded don’t add up to the official score. ' : ''}${((r) => r.length ? `This match can also be referenced on ${esc(r.join(', '))}.` : '')([...new Set(moves.map(x => x.src).filter(Boolean))])}</p></div>`;
+    <p class="muted small">${moves.some(x => x.clock) ? 'Times are what was left on the clock. ' : ''}${part ? 'Only part of this match is on video, so these are the moves seen and there is no running score. ' : off ? 'The moves recorded don’t add up to the official score. ' : ''}${moves.some(x => /^video/i.test(x.src || '')) ? 'Scored by watching the match video. ' : ''}${((r) => r.length ? `This match can also be referenced on ${esc(r.join(', '))}.` : '')([...new Set(moves.map(x => x.src).filter(x => x && !/^video/i.test(x)))])}</p></div>`;
 }
 document.addEventListener('click', ev => {
   const btn = ev.target.closest('.sc-btn'); if (!btn) return;
