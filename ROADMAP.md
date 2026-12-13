@@ -150,7 +150,7 @@ Answer any time, in any order — even a one-word reply helps.
   - 1976-77 (1977 Reflections), to think about later:
     - 26-1-1 entered as the varsity dual record (John thinks varsity only). Who were the loss and the tie? A newspaper would settle it.
     - Coach Mike Hinske (assistant 1976-77, not on the faculty pages) and senior wrestler Dave Hinske (E0131): related? Was Mike a student teacher or volunteer?
-    - Coach levels: the photos show Steve Poznansky with the freshmen and Hartunian with the sophomores; Level left blank. Fill it in?
+    - Coach levels (filled 2026-12-13 from the photo captions: 1976-77 Steve Poznansky Freshman, Harootunian Sophomore; 1977-78 Harootunian Sophomore). Still unknown: Al Poznansky (varsity photos only, all 3 years), Mike Hinske 1976-77 (in both the varsity and freshman photos), Steve Poznansky 1977-78 (varsity photo only; Freshman in 1976-77 and 1978-79).
     - Daryl Ullberg (E0152, class unknown) vs Dru Ulbert (E0055, index "Ullberg, Drew", 1981): brothers? Is the 1979 spelling "Ulbert" wrong?
     - Class unknown: Daryl Ullberg E0152, Jay Walinski E0153 (varsity + soph photos, so probably 1979?), plus Casey/Purcell below.
     - Lee Feldstein and Tim Calahan aren't in the 1977 index; their class years come from the 1978 index.
