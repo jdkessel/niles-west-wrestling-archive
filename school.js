@@ -21,7 +21,10 @@ const WEEKLY = /^(chief of the week|alpha wolf)$/i;
 
 const TOURN_ALIAS = { 'Bulldog Invitational': 'Mahomet-Seymour Bulldog Invitational', 'Mahomet Seymour Tournament': 'Mahomet-Seymour Bulldog Invitational',
   'Bob Moore - Prettyman Tournament': 'Bob Moore Invitational', 'Glenbrook North': 'Glenbrook North Tournament', 'Niles West': 'Niles West Tournament',
-  'Glenbrook South Tournament': 'Rus Erb Tournament', 'Rus Erb Memorial Tournament': 'Rus Erb Tournament' };
+  'Glenbrook South Tournament': 'Rus Erb Tournament', 'Rus Erb Memorial Tournament': 'Rus Erb Tournament', 'Russ Erb Memorial Tournament': 'Rus Erb Tournament',
+  // 2026-12-13: names from Fogel's printouts kept in EventName; group them with the other years of the same meet
+  'Barrington Tournament': 'Bob Moore Invitational', 'Bob Moore Memorial': 'Bob Moore Invitational',
+  'Ralph Krupke Classic': 'Lake Park Tournament', 'Leyden "Eagle" Invitational': 'Leyden Tournament' };
 
 const PROFILE_PHOTOS = {
   'Robert Herkert (1962)': ['photos/herkert-profile.jpg', 'photos/1961-62-herkert-portrait.jpg', 'Photo courtesy of the 1962 Spectrum yearbook'],
