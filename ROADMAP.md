@@ -169,6 +169,7 @@ Answer any time, in any order — even a one-word reply helps.
     - Gilbert Tonsul (E0168, 1977) and NW's Rich Tonsul (W0236, 1982): related? Kenneth Hohs (E0165, 1976) and Keith Hohs (E0072/W1022, 1981)?
     - Dual record and conference finish not in the book ("most successful team in recent years").
     - Photos: varsity (p130), sophomore + freshman (p131), 6 action photos; not on the site yet.
+  - Howard Byram: IWCOA Hall of Fame 1990 (East Links row 5, John 2026-12-13). The bio says he started the program in 1953 and coached until 1971 (we have him as head coach only for 1960-61, 1963-64, 1965-66, 1966-67), with 28 state qualifiers, 15 place winners, 4 champions, "Niles was 2nd in the State" in 1961 (team standings for the 1961 state meet = Team_Scores to find), and over 200 dual wins. Fill in his other seasons from yearbooks.
   - 1972-73 (1973 yearbook), to think about later:
     - "M. Meridian" (E0236): probably Michael Mooradian (1975 index, Class of 1976)? "M. Livingston" (E0237): the index has only Jeffry Livingston (1976).
     - Class unknown: Michael Ament, Harold Frolkis, Stuart Secler (varsity), John Anderson, Christopher Novak (freshmen).
