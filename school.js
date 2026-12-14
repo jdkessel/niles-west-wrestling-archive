@@ -24,7 +24,7 @@ const TOURN_ALIAS = { 'Bulldog Invitational': 'Mahomet-Seymour Bulldog Invitatio
   'Glenbrook South Tournament': 'Rus Erb Tournament', 'Rus Erb Memorial Tournament': 'Rus Erb Tournament', 'Russ Erb Memorial Tournament': 'Rus Erb Tournament',
   // 2026-12-13: names from Fogel's printouts kept in EventName; group them with the other years of the same meet
   'Barrington Tournament': 'Bob Moore Invitational', 'Bob Moore Memorial': 'Bob Moore Invitational',
-  'Ralph Krupke Classic': 'Lake Park Tournament', 'Leyden "Eagle" Invitational': 'Leyden Tournament' };
+  'Ralph Krupke Classic': 'Lake Park Tournament', 'Ralph Krupke Invite': 'Lake Park Tournament', 'Leyden "Eagle" Invitational': 'Leyden Tournament' };
 
 const PROFILE_PHOTOS = {
   'Robert Herkert (1962)': ['photos/herkert-profile.jpg', 'photos/1961-62-herkert-portrait.jpg', 'Photo courtesy of the 1962 Spectrum yearbook'],
@@ -1461,7 +1461,7 @@ const SEASON_PHOTOS = {
     ["photos/1988-89-shapiro.jpg", "Senior Scott Shapiro overpowers his opponent and comes up with a victory"],
     ["photos/1988-89-spectators.jpg", "Wrestling has become a popular sport for students to take part in and watch"],
     ["photos/1988-89-amiel.jpg", "Howie Amiel takes his opponent down with an overhead lock"],
-    ["photos/1988-89-varsity.jpg", "A varsity wrestler takes down his opponent"],
+    ["photos/1988-89-takedown.jpg", "A varsity wrestler takes down his opponent"],
     ["photos/1988-89-murillo.jpg", "Junior Adrian Murillo wrestles his opponent as the referee signals"],
     ["photos/1988-89-referee.jpg", "Action from the 1989 Spectrum yearbook"],
     ["photos/1988-89-shimosawa.jpg", "Freshman Shintaro Shimosawa gives it his all for a victory"],
