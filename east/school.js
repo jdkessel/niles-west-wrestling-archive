@@ -14,7 +14,8 @@ const SCHOOL = {
   mail: ['info', 'nileswestwrestlingarchive', 'com'],   // same archive inbox as Niles West
   mailTag: 'Niles East',                       // email subjects start "[Niles East] …"
   youtube: '',                                 // '' = no YouTube link
-  partner: { prefix: 'W', name: 'Niles West', url: '../', color: '#c8102e' },     // the other school's archive on this site: its IDs in career notes become links
+  partner: { prefix: 'W', name: 'Niles West', url: '../', color: '#c8102e',
+    seasonsNote: 'In 1961-62 Niles Township split into two schools, Niles East and Niles West. The Niles West Indians (later Wolves) have their own' },     // the other school's archive on this site: its IDs in career notes become links
   girls: false,                                // no girls program: hides the Boys/Girls switch
   pinSources: 'from the bout records on file.',
 };

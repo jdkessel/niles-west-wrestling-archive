@@ -107,7 +107,7 @@ document.addEventListener('click', ev => {
   location.href = `mailto:${mailAddr()}${q ? '?' + q : ''}`;
 });
 const fbLink = (text = 'Facebook group') => `<a href="${FB_GROUP}" target="_blank" rel="noopener">${text}</a>`;
-const contactFoot = () => `<div class="footer contact">Questions, corrections, photos or old results? ${mailLink('Email the archive', SCHOOL.title)}${FB_GROUP ? ` · Join the ${fbLink(`${SCHOOL.name} wrestling Facebook group`)}` : ''}${DB.memoriam?.length ? ' · <a href="#/memoriam">In memoriam</a>' : ''}</div>`;
+const contactFoot = () => `<div class="footer contact">Questions, corrections, photos or old results? ${mailLink('Email the archive', SCHOOL.title)}${FB_GROUP ? ` · Join the ${fbLink(`${SCHOOL.name} wrestling Facebook group`)}` : ''}${DB.memoriam?.length ? ' · <a href="#/memoriam">In memoriam</a>' : ''}${SCHOOL.partner ? ` · <a href="${esc(SCHOOL.partner.url)}">${esc(SCHOOL.partner.name)} archive →</a>` : ''}</div>`;
 
 // outside pages open in a new tab (↗); links inside the archive (e.g. "east/#/wid/E0052", the Niles East page of a Niles West coach) stay in this tab (→)
 // a button to the partner school's archive wears that school's colors (Niles East blue/gold on West pages, Niles West red on East pages)
@@ -1012,7 +1012,7 @@ const seasonSeg = on => `<div class="seg"><a href="#/seasons"${on === 's' ? ' cl
 function pageSeasons(params) {
   const decades = [...new Set(DB.seasonList.map(s => decadeOf(s.start)))];
   let dec = params.get('d') || '';
-  $app.innerHTML = `<h1>Seasons</h1>${seasonSeg('s')}<div class="chips" id="dec"><button class="chip" data-d="">All</button>${decades.map(d => `<button class="chip" data-d="${d}">${d}s</button>`).join('')}</div><div class="grid cols-2 cols-3" id="sl"></div>`;
+  $app.innerHTML = `<h1>Seasons</h1>${seasonSeg('s')}<div class="chips" id="dec"><button class="chip" data-d="">All</button>${decades.map(d => `<button class="chip" data-d="${d}">${d}s</button>`).join('')}</div><div class="grid cols-2 cols-3" id="sl"></div>${SCHOOL.partner?.seasonsNote && SIDE !== 'Girls' ? `<p class="muted small" style="margin-top:14px">${esc(SCHOOL.partner.seasonsNote)} <a href="${esc(SCHOOL.partner.url)}#/seasons">${esc(SCHOOL.partner.name)} archive →</a></p>` : ''}`;
   const draw = () => {
     const list = DB.seasonList.filter(s => !dec || decadeOf(s.start) === +dec).reverse();
     document.getElementById('sl').innerHTML = list.map(s => {
