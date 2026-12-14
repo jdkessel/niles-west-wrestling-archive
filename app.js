@@ -116,7 +116,7 @@ const isPartnerUrl = url => SCHOOL.partner && String(url).startsWith(SCHOOL.part
 const linkBtns = links => links?.length ? `<div class="plinks">${links.map(l => /^https?:/i.test(l.url) ? `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>` : `<a class="chip" href="${esc(l.url)}"${isPartnerUrl(l.url) ? partnerStyle() : ''}>${esc(l.label)} →</a>`).join('')}</div>` : '';
 const confShort = n => (n || '').replace(/^Central Suburban League\s*-\s*(\w+) Division$/i, 'CSL $1');
 const medal = p => p === 1 ? '🥇' : p === 2 ? '🥈' : p === 3 ? '🥉' : '';
-const placeTxt = p => p ? `${medal(p)} ${ordinal(p)}`.trim() : 'Placed';
+const placeTxt = (p, txt) => p ? `${medal(p)} ${ordinal(p)}`.trim() : txt && isNaN(parseFloat(txt)) ? txt : 'Placed';
 // IHSA's archive of state brackets: one PDF per year (single class through 1973, then AA, then 3A from 2009)
 const ihsaPdf = e => {
   if (!e?.season || !/state/i.test(`${e.id} ${e.name}`) || /sectional|regional/i.test(`${e.id} ${e.name}`)) return '';
@@ -422,7 +422,7 @@ function build(t) {
   DB.placings = [];
   for (const r of t.placements || []) {
     const e = DB.events.get((r['Event ID'] || '').trim()), w = DB.wrestlers.get(canon(r['Wrestler'], 'Placements')); if (!e || !w) continue;
-    const p = { e, w, weight: (r['Weight'] || '').trim(), place: num(r['Place']) || null };
+    const p = { e, w, weight: (r['Weight'] || '').trim(), place: num(r['Place']) || null, ptxt: (r['Place'] || '').trim() };   // ptxt: a written place like "White Cons. Champion"
     DB.placings.push(p); (w.placings ||= []).push(p); (e.placings ||= []).push(p);
   }
   for (const w of DB.wrestlers.values()) w.placings?.sort((a, b) => (a.e.date || 0) - (b.e.date || 0));
@@ -952,7 +952,7 @@ function pageWrestler(key, params) {
   ${w.accolades.length ? `<h2>Honors</h2><div>${honorList(w.accolades).sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="${awardHref(a.type)}" title="${esc([awardInfo(a.type)?.short, a.weeks ? a.weeks.join('; ') : ''].filter(Boolean).join(' — '))}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div><p class="muted small" style="margin-top:6px"><a href="#/awards">What these honors mean →</a></p>` : ''}
   ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
     ${plv.length > 1 ? `<div class="chips" id="plv" role="group" aria-label="Show placings at one level"><button class="chip on" data-l="" aria-pressed="true">All<span class="chip-rec">${w.placings.length}</span></button>${plv.map(l => `<button class="chip" data-l="${esc(l)}" aria-pressed="false">${esc(l)}<span class="chip-rec">${w.placings.filter(p => (p.e.level || 'Varsity') === l).length}</span></button>`).join('')}</div>` : ''}
-    <div class="list" id="pls">${w.placings.map(p => `<a class="row" data-l="${esc(p.e.level || 'Varsity')}" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}${lvlTag(p.e)}</div><div class="sub">${esc(eTitle(p.e).replace(/\s*\((JV|Freshman|Sophomore)\)$/, ''))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
+    <div class="list" id="pls">${w.placings.map(p => `<a class="row" data-l="${esc(p.e.level || 'Varsity')}" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place, p.ptxt)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}${lvlTag(p.e)}</div><div class="sub">${esc(eTitle(p.e).replace(/\s*\((JV|Freshman|Sophomore)\)$/, ''))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
   ${wsViews.length ? `<h2>Season by season${wsViews.length === 1 && wsViews[0][0] !== 'Varsity' ? ` <span class="muted small">· ${esc(wsViews[0][0])}</span>` : ''}</h2>${wsViews.length > 1 ? `<div class="chips" id="wslv" role="group" aria-label="Show one level">${wsViews.map(([l], i) => `<button class="chip${i ? '' : ' on'}" data-i="${i}" aria-pressed="${!i}">${esc(l)}</button>`).join('')}</div>` : ''}${table('ws', [], [], 'season', 'asc')}<div id="wsnote"></div>` : ''}
   <h2>Matches${w.matches.length ? ` <span class="muted small">· ${w.matches.length}${(t => t > w.matches.length ? ` of ${t} on file` : '')(w.stats.length && w.won != null && w.lost != null ? w.won + w.lost + (w.tied || 0) : 0)}${w.videos && w.videos < w.matches.length ? ` · ${w.videos} on video` : ''}</span>` : ''}</h2>
   ${bySeason.size > 1 ? `<div class="chips" id="wsel" role="group" aria-label="Show one season"><button class="chip on" data-s="">All</button>${[...bySeason].map(([sid, ms]) => { const s = DB.seasons.get(sid), y = s ? schoolYr(w, s) : ''; return `<button class="chip" data-s="${esc(sid)}">${esc(sid)}${y ? ` · ${y}` : ''} <span class="muted small">${ms.length}</span></button>`; }).join('')}</div>` : ''}
@@ -1235,7 +1235,7 @@ function pageEvent(id) {
     ${e.tourn && DB.tourns.get(e.tourn)?.years.size > 1 ? `<a class="chip" href="#/t/${enc(e.tourn)}">Every year of ${esc(e.tourn)} →</a>` : ''}
     ${e.type === 'Dual' && DB.opps.has(e.opp) ? `<a class="chip" href="#/o/${enc(e.opp)}">All-time vs. ${esc(oppName(e.opp))} · ${record(DB.opps.get(e.opp).won, DB.opps.get(e.opp).lost, DB.opps.get(e.opp).tied)}</a>` : ''}</div>
   ${boysTwin ? `<p class="small" style="margin:0 0 6px">Girls wrestled their own brackets at the same tournament as the boys; the team standings were kept as one combined boys-and-girls list. <a href="#/e/${enc(boysTwin.id)}" data-side="Boys">See the boys results →</a></p>` : ''}
-  ${e.placings?.length ? `<h2>${esc(SCHOOL.name)} placers <span class="muted small">· ${e.placings.length}</span></h2><div class="list">${e.placings.map(p => `<a class="row" href="#/w/${enc(p.w.key)}"><div class="main"><div class="title">${esc(p.w.name)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}</div></div><b>${placeTxt(p.place)}</b></a>`).join('')}</div>` : ''}
+  ${e.placings?.length ? `<h2>${esc(SCHOOL.name)} placers <span class="muted small">· ${e.placings.length}</span></h2><div class="list">${e.placings.map(p => `<a class="row" href="#/w/${enc(p.w.key)}"><div class="main"><div class="title">${esc(p.w.name)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}</div></div><b>${placeTxt(p.place, p.ptxt)}</b></a>`).join('')}</div>` : ''}
   ${e.teamScores?.length ? `<h2>Team standings <span class="muted small">· ${e.teamScores.length} teams${boysTwin ? ' · boys &amp; girls combined' : ''}</span></h2><div class="list">${e.teamScores.map(x => {
       const nwRow = US_RE.test(x.school);
       // Niles West row: pink tint + red left bar + red place/points (John, 2026-12-12)
