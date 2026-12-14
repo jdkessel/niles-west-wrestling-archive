@@ -235,7 +235,7 @@ function build(t) {
     const e = DB.events.get(r['Event_ID']);
     // Clips (MatchType Misc / Awards) like "Introduction" stay on the event page and the Extras page,
     // but don't get a wrestler page and aren't flagged on the Data check
-    const isClip = r['MatchType'] && r['MatchType'] !== 'Match';
+    const isClip = r['MatchType'] && !/^(match|exhibition)$/i.test(r['MatchType']);
     // "NW Wrestler ()" = a Niles West wrestler nobody has identified yet; any guess lives in the ID Guess column
     const unknown = /^NW Wrestler\s*(\(\))?$/i.test((r['NW Wrestler'] || '').trim());
     const key = canon(r['NW Wrestler'], 'IndividualMatches', isClip || unknown);
@@ -250,6 +250,9 @@ function build(t) {
     // "Prev Dec" (previous decision): a bracket spot settled by an earlier result; no bout was wrestled and it isn't counted in records
     m.prevDec = /prev/i.test(m.rtype || '');
     if (m.prevDec) m.pdTo = ((r['Raw Description Line'] || '').match(/:\s*(.+?) over /) || [])[1] || '';
+    // MatchType "Exhibition": a real bout shown with the meet, but not counted in records, team scores or stats (John, 2026-12-13)
+    m.exh = /^exhib/i.test(m.mtype || '');
+    m.noCount = m.prevDec || m.exh;
     DB.matches.push(m); if (e) e.matches.push(m); if (w) { if (isClip) (w.clips ||= []).push(m); else w.matches.push(m); }
   }
   for (const r of t.stats) {
@@ -522,7 +525,7 @@ const lvlTag = e => e && e.level && e.level !== 'Varsity' ? ` <span class="lvl" 
 const SUB_LVLS = ['JV / Soph', 'Frosh-Soph', 'Freshman'];
 const subLvl = l => { l = l || ''; return /fr(osh|esh\w*)\W*soph/i.test(l) ? 'Frosh-Soph' : /fresh|frosh/i.test(l) ? 'Freshman' : /jv|junior varsity|soph/i.test(l) ? 'JV / Soph' : ''; };
 const atLvl = (e, lvl) => lvl ? subLvl(e.level) === lvl : e.level === 'Varsity';
-const isBout = m => !m.mtype || m.mtype === 'Match';
+const isBout = m => !m.mtype || m.mtype === 'Match' || m.exh;
 const eBouts = e => e.matches.filter(isBout);
 // a "Dual Team Tournament" event with one opponent is really a dual: show it as "vs. Holy Cross" with the tournament name underneath
 const isDualLike = e => !!e && (e.type === 'Dual' || (!!e.opp && /dual/i.test(e.name || '')));
@@ -549,7 +552,7 @@ function matchRow(m, opts = {}) {
   const who = opts.showWrestler ? `<div class="title">${m.openFF ? esc(m.label) : m.unknown ? `<span class="unk" title="Unidentified ${esc(SCHOOL.name)} wrestler">?</span>${idNW}${m.guess ? ` <span class="muted small">· possibly ${esc(m.guess.replace(/\?+$/, ''))}</span>` : ''}` : esc(m.w ? m.w.name : m.label)}${m.weight ? ` <span class="muted small">${esc(wtTxt(m.weight))}</span>` : ''}${opts.noLevel ? '' : lvlTag(e)}</div>`
     : `<div class="title">${esc(eTitle(e))}${lvlTag(e)}${dualTag(e)}</div>`;
   const oppBits = [m.opp, m.oppSchool].filter(Boolean).join(', ');
-  const kind = m.mtype && m.mtype !== 'Match' ? m.mtype : m.round;
+  const kind = m.exh ? ['Exhibition', m.round].filter(Boolean).join(' · ') : m.mtype && m.mtype !== 'Match' ? m.mtype : m.round;
   if (m.prevDec) m = { ...m, rtype: `previous decision${m.pdTo ? ' to ' + m.pdTo : ''} · not wrestled, not counted`, outcome: '' };
   const vs = isBout(m) ? 'vs. ' : '';
   // opponent not named yet: show "vs. ?" plus a small "name them?" email link (opponents' families see the site too)
@@ -565,7 +568,7 @@ function matchRow(m, opts = {}) {
   return `<div class="row match">
     ${d ? `<div class="when">${MONTHS[d.getMonth()]}<b>${d.getDate()}</b>${opts.year ? d.getFullYear() : ''}</div>` : ''}
     <div class="main">${href ? `<a href="${href}" style="color:inherit">${who}</a>` : who}<div class="sub">${esc(sub) || '&nbsp;'}${idOpp}</div>${evLine}${opts.extra ? opts.extra(m) : ''}${isBout(m) ? scSlot(m.id) : ''}</div>
-    ${m.prevDec ? '<span class="badge n" title="Previous decision: settled by an earlier bout, not wrestled and not counted in records">PD</span>' : badge(m.outcome)} ${watchBtn(m.video?.url)}</div>`;
+    ${m.prevDec ? '<span class="badge n" title="Previous decision: settled by an earlier bout, not wrestled and not counted in records">PD</span>' : m.exh ? `<span class="badge n" title="Exhibition: wrestled, but not counted in records or the team score${m.outcome ? ' (' + (m.outcome === 'W' ? 'won' : m.outcome === 'L' ? 'lost' : 'tied') + ')' : ''}">EX</span>` : badge(m.outcome)} ${watchBtn(m.video?.url)}</div>`;
 }
 
 /* ---------------- match scoring (Match_Scoring tab) ----------------
@@ -595,7 +598,7 @@ const nfPts = s => s.nfp ?? (s.nf2 == null && s.nf3 == null ? null : (s.nf2 || 0
 function moveTally(w, s, lvl) {
   const r = { n: 0, td: 0, esc: 0, rev: 0, nfp: 0, pts: 0 }; if (!SCORING) return r;
   for (const m of w.matches) {
-    if (m.event?.season !== s || !isBout(m) || m.prevDec || !atLvl(m.event, lvl) || !SCORING.has(m.id)) continue;
+    if (m.event?.season !== s || !isBout(m) || m.noCount || !atLvl(m.event, lvl) || !SCORING.has(m.id)) continue;
     r.n++;
     for (const x of SCORING.get(m.id)) if (x.us) { r.pts += x.pts;
       if (x.move === 'Takedown') r.td++; else if (x.move === 'Escape') r.esc++; else if (x.move === 'Reversal') r.rev++; else if (x.move === 'Near fall') r.nfp += x.pts; }
@@ -615,7 +618,7 @@ function winPoints(m) {
 }
 function teamPts(w, s, lvl) {
   const r = { n: 0, wins: 0, tp: 0 };
-  for (const m of w.matches) { if (m.event?.season !== s || !isBout(m) || m.prevDec || !atLvl(m.event, lvl) || !/^[WLT]$/.test(m.outcome || '')) continue;
+  for (const m of w.matches) { if (m.event?.season !== s || !isBout(m) || m.noCount || !atLvl(m.event, lvl) || !/^[WLT]$/.test(m.outcome || '')) continue;
     r.n++; if (m.outcome === 'W') r.wins++; r.tp += winPoints(m); }
   return r;
 }
@@ -623,7 +626,7 @@ function teamPts(w, s, lvl) {
 // real value (MD 4, TF 5, forfeit 6...), plus 3 for each win still unaccounted for, plus 2 per typed tie
 function tpFloor(r) {
   const falls = Math.min(r.falls, r.won); let n = 0, p = 0;
-  for (const m of r.w.matches) { if (m.event?.season !== r.season || !isBout(m) || m.prevDec || !atLvl(m.event, r.lvl) || m.outcome !== 'W' || /^fall/i.test(m.rtype || '')) continue;
+  for (const m of r.w.matches) { if (m.event?.season !== r.season || !isBout(m) || m.noCount || !atLvl(m.event, r.lvl) || m.outcome !== 'W' || /^fall/i.test(m.rtype || '')) continue;
     if (n < r.won - falls) { n++; p += winPoints(m); } }
   return 6 * falls + p + 3 * (r.won - falls - n) + 2 * (r.tied || 0);
 }
@@ -895,7 +898,7 @@ function subRows(w) {
       for (const x of [...bouts.filter(m => m.event.season === s), ...qp]) if (x.weight) c.set(x.weight, (c.get(x.weight) || 0) + 1);
       const weight = ty?.weight || listed.find(r => r.season === s && r.weight)?.weight || [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
       if (ty) { out.push(withMoves({ ...ty, w, lvl, weight })); continue; }
-      const t = boutTally(w, s, lvl), n = t.n + qp.length, unk = bouts.filter(m => m.event.season === s && !m.prevDec && !/^[WLT]$/.test(m.outcome || '') && !qp.some(q => samePin(q, m))).length;   // unk: on video, result never recorded
+      const t = boutTally(w, s, lvl), n = t.n + qp.length, unk = bouts.filter(m => m.event.season === s && !m.noCount && !/^[WLT]$/.test(m.outcome || '') && !qp.some(q => samePin(q, m))).length;   // unk: on video, result never recorded
       if (!n) { out.push({ w, season: s, lvl, weight, unk, won: null, lost: null, tied: null }); continue; }
       out.push(withMoves({ w, season: s, lvl, weight, won: t.won + qp.length, lost: t.lost, tied: t.tied || null, falls: t.falls + qp.length, est: true, qp: qp.length, qpins: qp, unk,
         ...(s.start >= TP_FROM ? { tp: teamPts(w, s, lvl).tp + 6 * qp.length, mv: { tp: true } } : {}) }));
@@ -909,7 +912,7 @@ function pageWrestler(key, params) {
   if (!w) return notFound();
   const falls = sumN(w.stats, 'falls');
   const recTile = w.won != null && w.lost == null ? [w.won, 'career wins (losses not recorded)'] : [record(w.won, w.lost, w.tied), 'career record' + (w.recIncomplete ? ' (some seasons incomplete)' : '')];
-  const known = w.matches.filter(m => 'WLT'.includes(m.outcome) && m.outcome);
+  const known = w.matches.filter(m => 'WLT'.includes(m.outcome) && m.outcome && !m.noCount);
   const hl = +params.get('m');
   const bySeason = new Map();
   for (const m of w.matches) { const k = m.event?.season?.id || 'Unknown season'; if (!bySeason.has(k)) bySeason.set(k, []); bySeason.get(k).push(m); }
@@ -1202,7 +1205,7 @@ function boutTeamPts(m) {
 }
 function dualPoints(e) {
   if (e.type !== 'Dual' || !(parseInt(e.season?.id) >= 1975)) return null;
-  const bouts = eBouts(e).filter(m => !m.prevDec);
+  const bouts = eBouts(e).filter(m => !m.noCount);
   if (!bouts.length) return null;
   const line = new Map(); let us = 0, them = 0, unk = 0;
   for (const m of bouts) {
@@ -1288,7 +1291,7 @@ const blankStat = s => s.won == null && s.lost == null && s.tied == null;
 function boutTally(w, s, lvl) {
   const r = { won: 0, lost: 0, tied: 0, falls: 0, n: 0 };
   for (const m of w.matches) {
-    if (m.event?.season !== s || !isBout(m) || m.prevDec || !atLvl(m.event, lvl) || !/^[WLT]$/.test(m.outcome || '')) continue;
+    if (m.event?.season !== s || !isBout(m) || m.noCount || !atLvl(m.event, lvl) || !/^[WLT]$/.test(m.outcome || '')) continue;
     r.n++; if (m.outcome === 'W') { r.won++; if (m.rtype === 'Fall') r.falls++; } else if (m.outcome === 'L') r.lost++; else r.tied++;
   }
   return r;
@@ -1301,7 +1304,7 @@ function recordData() {
   const have = new Set(allStats.filter(s => !blankStat(s)).map(s => s.w.name + '|' + s.season?.id)), est = new Map();
   for (const m of DB.matches) {
     const s = m.event?.season;
-    if (!m.w || !s || !isBout(m) || m.prevDec || m.event.level !== 'Varsity' || !/^[WL]$/.test(m.outcome || '')) continue;
+    if (!m.w || !s || !isBout(m) || m.noCount || m.event.level !== 'Varsity' || !/^[WL]$/.test(m.outcome || '')) continue;
     const k = m.w.name + '|' + s.id; if (have.has(k)) continue;
     let r = est.get(k); if (!r) est.set(k, r = { w: m.w, season: s, won: 0, lost: 0, falls: 0, est: true });
     if (m.outcome === 'W') { r.won++; if (m.rtype === 'Fall') r.falls++; } else r.lost++;
@@ -1570,7 +1573,7 @@ function pageTourn(name) {
 }
 
 /* Extras: video clips that aren't bouts (MatchType = Misc or Awards) */
-const isExtra = m => m.mtype && m.mtype !== 'Match' && m.video?.url;
+const isExtra = m => m.mtype && m.mtype !== 'Match' && !m.exh && m.video?.url;
 const clipRow = m => {
   const e = m.event, d = e?.date, title = (m.label || '').replace(/\s*\(\)\s*$/, '');
   return `<div class="row match">${d ? `<div class="when">${MONTHS[d.getMonth()]}<b>${d.getDate()}</b>${d.getFullYear()}</div>` : ''}
