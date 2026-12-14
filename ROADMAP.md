@@ -379,6 +379,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-14 — **Niles East 1970s team and profile photos** (v=219): team photos with linked captions for 1969-70 to 1977-78 (21 photos; 1970-71 varsity is the pyramid, captions as printed), 140 wrestler + 7 coach profile crops by caption row order (rows where detection misfired skipped, incl. the whole 1977-78 varsity because of the wrestlettes). John to look over `niles-east-1970s-profile-check.jpg`.
 - 2026-12-14 — **Niles East 1960s yearbooks applied** (v=218; `yearbook-east-1960s.md`): Roster E0332-E0522, 22 NW crossover links, seasons 1959-60 to 1968-69, coaches, 10 placeholder events, West-dual score conflicts noted. Team photos for every level (24, `east/photos/<season>-<level>.jpg`) with captions, and 159 wrestler + 4 coach profile crops, matched by caption row order (rows where detection misfired were skipped; John to look over `niles-east-1960s-profile-check.jpg`).
 - 2026-12-14 — **Kessel North Chicago pin = 0:41** (John): Match 1381 Time 0:51 → 0:41; Fastest pins listed the bout twice (bout row 0:51 + Quick_Pins 0:41).
 - 2026-12-14 — **YouTube chapters updated** (John: "go for it"): 1999 Argo sectional video foSuyknajS8: 10:48 "Jarrett Spiegel (135lbs) vs Doug Sowa (Gordon Tech)", 16:55 "David Brodsky (171lbs) vs Duane Mahone (Proviso West)". Studio showed "Changes saved".
