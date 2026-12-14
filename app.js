@@ -221,6 +221,10 @@ function build(t) {
   }
   for (const r of t.summaries) {
     const s = S(r['Season']); if (!s) continue;
+    // Level column (2026-12-14): blank or "Varsity" = the season's main row; JV / Sophomore / Freshman rows only add that
+    // level's season record (shown on the season page), never the head coach, varsity record or recap
+    const lvl = (r['Level'] || '').trim();
+    if (lvl && !/^varsity$/i.test(lvl)) { if (r['Dual Record']) (s.lowRecs ||= []).push({ level: lvl, rec: r['Dual Record'] }); continue; }
     Object.assign(s, { coach: r['Head Coach'], assistants: r['Assistant Coaches'], dual: r['Dual Record'], conf: r['Conference Finish'],
       photo: r['Team Photo URL'], recap: r['Season Recap'], team: r['Team Name'] });
   }
@@ -1134,6 +1138,7 @@ function pageSeason(id) {
     <div class="tile"><b>${s.events.length}</b><span>events</span></div>
     <div class="tile"><b>${s.events.reduce((n, e) => n + eBouts(e).length, 0)}</b><span>bouts recorded</span></div>
   </div>
+  ${s.lowRecs?.length ? `<p class="small" style="margin:10px 0 0"><span class="muted">Other levels:</span> ${s.lowRecs.slice().sort((a, b) => ['jv', 'sophomore', 'freshman / sophomore', 'freshman'].indexOf(a.level.toLowerCase()) - ['jv', 'sophomore', 'freshman / sophomore', 'freshman'].indexOf(b.level.toLowerCase())).map(x => `${esc(x.level)} <b>${esc(x.rec.replace(/^Won (\d+), Lost (\d+)(?:, Tied (\d+))?$/, (m, w, l, t) => record(+w, +l, +(t || 0))))}</b>`).join(' · ')}</p>` : ''}
   ${s.recap ? `<div class="card" style="margin-top:12px">${esc(s.recap)}${RECAP_SOURCES[s.id] ? `<div class="muted small" style="margin-top:6px">Summary based on the ${esc(RECAP_SOURCES[s.id])}; quoted words are the yearbook's.</div>` : ''}</div>` : ''}
   ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3><a href="${awardHref(t)}" style="color:inherit" title="${esc(awardInfo(t)?.short || '')}">${honorIcon(t)} ${esc(t)}</a></h3>${ws.map(x => wLink(x) + (x.xN ? ` <span class="muted small">×${x.xN}</span>` : '') + (schoolYr(x, s) ? ` <span class="muted small">${schoolYr(x, s)}</span>` : '')).join(', ')}</div>`).join('')}</div>` : ''}
   ${seasonGallery(s.id)}
