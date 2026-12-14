@@ -1181,7 +1181,7 @@ function pageSeason(id) {
  * counts as unknown, so the running score stops there and the total says how many are missing.
  * Running score follows the page's bout order, which may not be the real order when Start_Weight isn't known. */
 // bracket order of a round name; no round listed = early (same order the tournament bout lists use)
-const ROUND_ORDER = ['1st round', '2nd round', 'quarter-finals', 'semi-finals', 'consolation', 'consolation semi-finals', 'consolation finals', '1st place match', '3rd place match', '5th place match'];
+const ROUND_ORDER = ['pigtail', '1st round', '2nd round', 'quarter-finals', 'semi-finals', 'consolation', 'consolation semi-finals', 'consolation finals', '1st place match', '3rd place match', '5th place match'];
 // "Early Round" = a bout known to come before every named round (e.g. "pinned his first two opponents") but not which round
 function roundRank(m) {
   if (!m.round) return -1;
