@@ -182,6 +182,7 @@ function applyIds(t, former) {
   const main = new Map();
   for (const r of t.roster) { const id = r['Wrestler_ID'], was = FORMER.get(rosterKey(r)), own = !was || was === id; if (id && (!main.has(id) || (own && !main.get(id).own))) main.set(id, { r, own }); }
   t.roster = t.roster.filter(r => {
+    if (!(r['Wrestler Name'] || '').trim()) return false;   // a cleared row (retired ID, e.g. a coach who was never a wrestler) is no one
     const id = r['Wrestler_ID']; if (!id) return true;
     const key = rosterKey(r);
     if (main.get(id).r !== r) { FORMER.set(key, id); return false; }
