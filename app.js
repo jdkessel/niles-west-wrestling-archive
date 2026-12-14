@@ -1198,6 +1198,26 @@ function medalSplit(list, rows) {
   if (k <= 0 || !list.slice(k).every(isMedal)) return rows(list);
   return rows(list.slice(0, k)) + DIVIDER('🏅 Medal round <span>· finals and place matches</span>') + rows(list.slice(k));
 }
+// "By round" view (John, 2026-12-14): every bout grouped under its round, in bracket order; bouts with no round
+// listed go last under "Round not listed". Chronological stays the default (video order, Medal round divider only).
+const ROUND_GROUPS = ['Pigtail', 'Early round', '1st round', '2nd round', 'Quarterfinals', 'Semifinals', 'Consolation', 'Medal round'];
+const roundGroup = m => { const r = (m.round || '').trim();
+  if (!r) return '';
+  if (isMedal(m)) return 'Medal round';
+  if (/pigtail/i.test(r)) return 'Pigtail';
+  if (/early round/i.test(r)) return 'Early round';
+  if (/cons|wrestle-?back/i.test(r)) return 'Consolation';
+  if (/semi/i.test(r)) return 'Semifinals';
+  if (/quarter/i.test(r)) return 'Quarterfinals';
+  if (/^(1st|first) round|champ\.? round 1|^round 1$/i.test(r)) return '1st round';
+  if (/^(2nd|second) round|champ\.? round 2|^round 2$/i.test(r)) return '2nd round';
+  return r; };
+function byRound(list, rows) {
+  const groups = new Map(); for (const m of list) { const g = roundGroup(m); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(m); }
+  const rank = g => { const i = ROUND_GROUPS.indexOf(g); return g === '' ? 999 : i < 0 ? 50 : i; };
+  return [...groups.keys()].sort((a, b) => rank(a) - rank(b)).map(g => DIVIDER(g === 'Medal round' ? '🏅 Medal round <span>· finals and place matches</span>' : g ? esc(g) : 'Round not listed', g ? '' : 'quiet') + rows(groups.get(g))).join('');
+}
+window.ordPick = b => { b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); ['bv', 'bw', 'br'].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = id !== b.dataset.t; }); };
 function boutTeamPts(m) {
   const o = m.outcome, t = (m.rtype || '').toLowerCase();
   if (o === 'T') return 2;
@@ -1277,9 +1297,11 @@ function pageEvent(id) {
     }
     const tail = unplaced.length;
     const rows = list => list.map(m => matchRow(m, { showWrestler: true, noLevel: true, extra: tp ? x => tp.line.get(x) || '' : null }).replace(/<div class="when">.*?<\/div>/, '')).join('');
-    const toggle = canVid ? `<div class="small" style="margin:-4px 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="muted">Order:</span><button class="chip on" data-ord="v" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this));document.getElementById('bv').hidden=false;document.getElementById('bw').hidden=true">Chronological</button><button class="chip" data-ord="w" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this));document.getElementById('bv').hidden=true;document.getElementById('bw').hidden=false">By wrestler</button>${!hasVid ? `<span class="muted" style="flex-basis:100%">From bracket rounds${tail ? `; ${tail} with no round listed last` : ''}</span>` : timed.length < bouts.length ? `<span class="muted" style="flex-basis:100%">${bouts.length - timed.length} not on video${tail ? `, ${tail} with order unknown listed last` : ', placed by round'}</span>` : ''}</div>` : '';
+    const hasRounds = tourn && bouts.some(m => roundGroup(m));
+    const chip = (t, label, on) => `<button class="chip${on ? ' on' : ''}" data-t="${t}" onclick="ordPick(this)">${label}</button>`;
+    const toggle = canVid || hasRounds ? `<div class="small" style="margin:-4px 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="muted">Order:</span>${canVid ? chip('bv', 'Chronological', true) : ''}${chip('bw', 'By wrestler', !canVid)}${hasRounds ? chip('br', 'By round', false) : ''}${!canVid ? '' : !hasVid ? `<span class="muted" style="flex-basis:100%">From bracket rounds${tail ? `; ${tail} with no round listed last` : ''}</span>` : timed.length < bouts.length ? `<span class="muted" style="flex-basis:100%">${bouts.length - timed.length} not on video${tail ? `, ${tail} with order unknown listed last` : ', placed by round'}</span>` : ''}</div>` : '';
     return `<h2>Bouts${bouts.length ? ` <span class="muted small">· ${bouts.length}</span>` : ''}</h2>${tp ? tp.summary : ''}${toggle}
-  ${bouts.length ? (canVid ? `<div class="list" id="bv">${medalSplit(vidList, rows)}${tail ? DIVIDER(hasVid ? 'Not on video · order unknown' : 'No round listed · order unknown', 'quiet') + rows(unplaced) : ''}</div><div class="list" id="bw" hidden>${rows(bouts)}</div>` : `<div class="list">${rows(bouts)}</div>`) : '<div class="card empty">No individual bouts recorded for this event.</div>'}`; })()}
+  ${bouts.length ? (canVid ? `<div class="list" id="bv">${medalSplit(vidList, rows)}${tail ? DIVIDER(hasVid ? 'Not on video · order unknown' : 'No round listed · order unknown', 'quiet') + rows(unplaced) : ''}</div><div class="list" id="bw" hidden>${rows(bouts)}</div>` : `<div class="list" id="bw">${rows(bouts)}</div>`) : '<div class="card empty">No individual bouts recorded for this event.</div>'}${hasRounds ? `<div class="list" id="br" hidden>${byRound(canVid ? [...vidList, ...unplaced] : bouts, rows)}</div>` : ''}`; })()}
   ${clips.length ? `<h2>Video clips <span class="muted small">· ${clips.length} · awards, intros &amp; more</span></h2><div class="list">${clips.map(m => matchRow(m, { showWrestler: true, noLevel: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : ''}`;
 }
 
