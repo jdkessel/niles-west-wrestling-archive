@@ -36,6 +36,8 @@ const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
 const CHEV = '<span class="chev">›</span>';
 const SEARCH_ICON = '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 
+// School-neutral column names (John 2026-12-14). Older sheets and data snapshots used Niles West names; read them as the new ones.
+const HEAD_ALIAS = { 'NW Wrestler': 'Wrestler', 'NW_Score': 'Our_Score', 'NW_Place': 'Our_Place' };
 function parseCSV(t) {
   const rows = []; let row = [], f = '', q = false;
   for (let i = 0; i < t.length; i++) {
@@ -47,7 +49,7 @@ function parseCSV(t) {
     else if (c !== '\r') f += c;
   }
   if (f || row.length) { row.push(f); rows.push(row); }
-  const head = (rows.shift() || []).map(s => s.trim());
+  const head = (rows.shift() || []).map(s => s.trim()).map(s => HEAD_ALIAS[s] || s);
   return rows.filter(r => r.some(x => x.trim()))
     .map(r => Object.fromEntries(head.map((k, i) => [k, (r[i] || '').trim()])));
 }
@@ -175,7 +177,7 @@ function canon(raw, tab, quiet) {
 const ID_KEY = new Map(), FORMER = new Map();          // ID → current "Name (Year)"; earlier "Name (Year)" → ID
 // Placeholder for an unidentified wrestler of ours (IndividualMatches): "Unknown Wrestler ()"; older rows say "NW Wrestler ()" or "NE Wrestler ()"
 const UNKNOWN_RE = /^(Unknown|NW|NE) Wrestler\s*(\(\))?$/i;
-const ID_FIELDS = { matches: 'NW Wrestler', stats: 'Wrestler', accolades: 'NW Wrestler', placements: 'Wrestler', quickpins: 'Wrestler', staff: 'Wrestler', memoriam: 'Name', links: 'Name' };
+const ID_FIELDS = { matches: 'Wrestler', stats: 'Wrestler', accolades: 'Wrestler', placements: 'Wrestler', quickpins: 'Wrestler', staff: 'Wrestler', memoriam: 'Name', links: 'Name' };
 const formerKey = k => ID_KEY.get(FORMER.get(k)) || k;  // the current key of whoever had this name
 function applyIds(t, former) {
   for (const r of former || []) if (r['Name'] && !FORMER.has(r['Name'])) FORMER.set(r['Name'], r['Wrestler_ID']);
@@ -233,8 +235,8 @@ function build(t) {
   for (const r of t.events) {
     const s = S(r['Season']);
     const e = { id: r['Event ID'], date: parseDate(r['Date']), season: s, gender: r['BoysOrGirls'], level: r['Level'] || 'Varsity', type: r['Type'],
-      name: r['EventName'], opp: r['Opponent'], host: r['HostSite'], result: r['Result'], nw: r['NW_Score'], os: r['Opp_Score'],
-      place: r['NW_Place'], teams: r['Total Teams'], video: r['Full Video URL'], conf: r['Conference'] === 'TRUE', startW: (r['Start_Weight'] || '').trim(), matches: [] };
+      name: r['EventName'], opp: r['Opponent'], host: r['HostSite'], result: r['Result'], nw: r['Our_Score'], os: r['Opp_Score'],
+      place: r['Our_Place'], teams: r['Total Teams'], video: r['Full Video URL'], conf: r['Conference'] === 'TRUE', startW: (r['Start_Weight'] || '').trim(), matches: [] };
     DB.events.set(e.id, e); if (s) s.events.push(e);
   }
   for (const r of t.matches) {
@@ -244,10 +246,10 @@ function build(t) {
     const isClip = r['MatchType'] && !/^(match|exhibition)$/i.test(r['MatchType']);
     // "Unknown Wrestler ()" = one of our wrestlers nobody has identified yet (school-neutral, John 2026-12-14; the older
     // "NW Wrestler ()" / "NE Wrestler ()" placeholders still work); any guess lives in the ID Guess column
-    const unknown = UNKNOWN_RE.test((r['NW Wrestler'] || '').trim());
-    const key = canon(r['NW Wrestler'], 'IndividualMatches', isClip || unknown);
+    const unknown = UNKNOWN_RE.test((r['Wrestler'] || '').trim());
+    const key = canon(r['Wrestler'], 'IndividualMatches', isClip || unknown);
     const w = unknown ? null : ROSTER.has(key) || !isClip ? W(key) : null;
-    const m = { id: num(r['Match_ID']), event: e, w, label: r['NW Wrestler'], weight: r['Weight'], opp: r['Opp_Wrestler'], oppSchool: r['Opp_School'] || e?.opp || '',
+    const m = { id: num(r['Match_ID']), event: e, w, label: r['Wrestler'], weight: r['Weight'], opp: r['Opp_Wrestler'], oppSchool: r['Opp_School'] || e?.opp || '',
       outcome: r['Outcome'], rtype: r['ResultType'], time: r['Time'], score: r['Score'], oscore: r['OpponentScore'],
       video: yt(r['YouTubeLink']), mtype: r['MatchType'], round: r['BracketRound'], unknown, guess: (r['ID Guess'] || '').trim() };
     if (unknown) m.label = 'Unidentified wrestler';
@@ -280,7 +282,7 @@ function build(t) {
     w.stats = w.stats.filter(x => !drop.has(x)); s.stats = s.stats.filter(x => !drop.has(x));
   }
   for (const r of t.accolades) {
-    const w = W(canon(r['NW Wrestler'], 'Accolades')); const s = S(r['Season']); if (!w) continue;
+    const w = W(canon(r['Wrestler'], 'Accolades')); const s = S(r['Season']); if (!w) continue;
     const a = { w, season: s, type: r['Accolade Type'], notes: r['Notes'] };
     w.accolades.push(a); if (s) s.accolades.push(a);
   }
@@ -814,7 +816,7 @@ function pageHome(params) {
   $app.innerHTML = `
   <section class="hero">
     <h1>${esc(SCHOOL.name)} ${SIDE === 'Girls' ? 'Girls ' : ''}Wrestling</h1>
-    <p>Preserving ${esc(SCHOOL.name)} wrestling history — results${vids ? ', stats and video' : ' and stats'} since ${esc(first)}.</p>
+    <p>Preserving ${esc(SCHOOL.name)} wrestling history — results${vids ? ', stats and video' : ' and stats'} ${SCHOOL.closed ? `from ${esc(first)} to ${SCHOOL.closed}` : `since ${esc(first)}`}.</p>
     ${searchBox(params?.get('q') || '')}
     <div class="stats-row">
       <div class="stat"><b>${DB.seasonList.length}</b><span>seasons</span></div>
@@ -1813,7 +1815,7 @@ function sideFilter(t) {
   const evSeason = new Map(t.events.map(r => [r['Event ID'], r['Season']]));
   PIONEERS = t.roster.filter(r => /^girl on the boys team/i.test((r['Career Note'] || '').trim())).map(r => {
     const key = (r['Search Name'] || '').trim() || `${r['Wrestler Name'].trim()} (${(r['ClassOf'] || '').trim()})`;
-    const seasons = t.matches.filter(m => (m['NW Wrestler'] || '').trim() === key).map(m => evSeason.get(m['Event_ID'])).filter(Boolean).sort();
+    const seasons = t.matches.filter(m => (m['Wrestler'] || '').trim() === key).map(m => evSeason.get(m['Event_ID'])).filter(Boolean).sort();
     return { key, name: r['Wrestler Name'].trim(), cls: (r['ClassOf'] || '').trim(), season: seasons[0] || '', note: r['Career Note'].trim().replace(/^girl on the boys team\s*[—–-]?\s*/i, '') };
   }).sort((a, b) => (a.season || '9999').localeCompare(b.season || '9999'));
   BOY_EVENTS = t.events.filter(r => !isGirls(r['BoysOrGirls'])).map(r => ({ id: r['Event ID'], date: r['Date'], name: (r['EventName'] || '').trim() }));
@@ -1827,7 +1829,7 @@ function sideFilter(t) {
     teamscores: (t.teamscores || []).filter(r => keep(gEv.has(r['Event ID']))),
     roster: t.roster.filter(r => keep(isGirls(r['BoysOrGirls']))),
     stats: t.stats.filter(r => keep(gW.has((r['Wrestler'] || '').trim()))),
-    accolades: t.accolades.filter(r => keep(gW.has((r['NW Wrestler'] || '').trim()))),
+    accolades: t.accolades.filter(r => keep(gW.has((r['Wrestler'] || '').trim()))),
     ...(g ? { summaries: [], staff: [], standings: [], memoriam: [], links: [], quickpins: [] } : {}) };
 }
 function sideToggle() {

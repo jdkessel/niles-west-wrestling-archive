@@ -7,6 +7,7 @@ const SCHOOL = {
   sheet: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2xi3mDWfjuu4BnBG_dT48gkW-n_3_qiJo2Cg7Gzkfh619HdgvCZXgDIoabopX6uSqfkRenU3FB5AQ/pub',
   // edit link: Google Sheet 1DcYrS_FSGhJ8ZDLTqQzvBsUTMWBU9J_hkHl-6tHlFEk ("Niles East Wrestling Archive"); same tab gids as Niles West
   mascot: 'Trojans',
+  closed: 1980,                                // last season 1979-80: the home page says "from 1951 to 1980" instead of "since 1951"
   gids: { events: 0, matches: 189243341, stats: 554488905, summaries: 904814565, accolades: 2031887200, roster: 1848966924,
     memoriam: 777000001, links: 777000002, staff: 777000003, standings: 777000004, placements: 777000005, teamscores: 777000006,
     quickpins: 1695993402, scoring: 777000007 },
