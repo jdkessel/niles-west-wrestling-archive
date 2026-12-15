@@ -25,6 +25,11 @@ const SCHOOL = {
 const WEEKLY = /(?!)/;            // weekly honors shown once per season with a count (none yet)
 const TOURN_ALIAS = {};
 const PROFILE_PHOTOS = {
+  "L. Files ()": ["photos/pf/l-files-1961.jpg", "photos/1960-61-sophomore.jpg", "Photo courtesy of the 1961 yearbook (sophomore team photo)"],
+  "Charles Giovannelli (1963)": ["photos/pf/charles-giovannelli-1963-1961.jpg", "photos/1960-61-sophomore.jpg", "Photo courtesy of the 1961 yearbook (sophomore team photo)"],
+  "Harvey Muslin (1963)": ["photos/pf/harvey-muslin-1963-1961.jpg", "photos/1960-61-sophomore.jpg", "Photo courtesy of the 1961 yearbook (sophomore team photo)"],
+  "Willard Eames (1961)": ["photos/pf/willard-eames-1961-1961.jpg", "photos/1960-61-varsity.jpg", "Photo courtesy of the 1961 yearbook (varsity team photo)"],
+  "Bruce Dilg (1961)": ["photos/pf/bruce-dilg-1961-1961.jpg", "photos/1960-61-varsity.jpg", "Photo courtesy of the 1961 yearbook (varsity team photo)"],
   "Charles Buerk (1954)": ["photos/pf/charles-buerk-1954-1952.jpg", "photos/1951-52-sophomore.jpg", "Photo courtesy of the 1952 yearbook (sophomore team photo)"],
   "Jim Kelch (1954)": ["photos/pf/jim-kelch-1954-1952.jpg", "photos/1951-52-sophomore.jpg", "Photo courtesy of the 1952 yearbook (sophomore team photo)"],
   "Jerry Portugal ()": ["photos/pf/jerry-portugal-1952.jpg", "photos/1951-52-varsity.jpg", "Photo courtesy of the 1952 yearbook (varsity team photo)"],
@@ -617,6 +622,7 @@ const PROFILE_PHOTOS = {
   "Colin Slowik (1981)": ["photos/pf/colin-slowik-1981-1978.jpg", "photos/1977-78-freshman.jpg", "Photo courtesy of the 1978 yearbook (freshman team photo)"],
 };
 const COACH_PHOTOS = {
+  "Whitlatch": ["photos/pf/whitlatch-1961.jpg", "photos/1960-61-varsity.jpg", "Photo courtesy of the 1961 yearbook (varsity team photo)"],
   "Maggio": ["photos/pf/maggio-1958.jpg", "photos/1957-58-frosh-soph.jpg", "Photo courtesy of the 1958 yearbook (frosh-soph team photo)"],
   "Anderson": ["photos/pf/anderson-1961.jpg", "photos/1960-61-sophomore.jpg", "Photo courtesy of the 1961 yearbook (sophomore team photo)"],
   "Carlo Traficano": ["photos/pf/carlo-traficano-1953.jpg", "photos/1952-53-frosh-soph.jpg", "Photo courtesy of the 1953 yearbook (frosh-soph team photo)"],
