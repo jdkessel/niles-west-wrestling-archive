@@ -173,6 +173,8 @@ function canon(raw, tab, quiet) {
  * data/former_names.csv lists the names each ID has had, so photos, captions and old links still find a renamed wrestler.
  * It only ever grows: when code here uses a new "Name (Year)", add that name to the file. */
 const ID_KEY = new Map(), FORMER = new Map();          // ID → current "Name (Year)"; earlier "Name (Year)" → ID
+// Placeholder for an unidentified wrestler of ours (IndividualMatches): "Unknown Wrestler ()"; older rows say "NW Wrestler ()" or "NE Wrestler ()"
+const UNKNOWN_RE = /^(Unknown|NW|NE) Wrestler\s*(\(\))?$/i;
 const ID_FIELDS = { matches: 'NW Wrestler', stats: 'Wrestler', accolades: 'NW Wrestler', placements: 'Wrestler', quickpins: 'Wrestler', staff: 'Wrestler', memoriam: 'Name', links: 'Name' };
 const formerKey = k => ID_KEY.get(FORMER.get(k)) || k;  // the current key of whoever had this name
 function applyIds(t, former) {
@@ -240,8 +242,9 @@ function build(t) {
     // Clips (MatchType Misc / Awards) like "Introduction" stay on the event page and the Extras page,
     // but don't get a wrestler page and aren't flagged on the Data check
     const isClip = r['MatchType'] && !/^(match|exhibition)$/i.test(r['MatchType']);
-    // "NW Wrestler ()" = a Niles West wrestler nobody has identified yet; any guess lives in the ID Guess column
-    const unknown = /^NW Wrestler\s*(\(\))?$/i.test((r['NW Wrestler'] || '').trim());
+    // "Unknown Wrestler ()" = one of our wrestlers nobody has identified yet (school-neutral, John 2026-12-14; the older
+    // "NW Wrestler ()" / "NE Wrestler ()" placeholders still work); any guess lives in the ID Guess column
+    const unknown = UNKNOWN_RE.test((r['NW Wrestler'] || '').trim());
     const key = canon(r['NW Wrestler'], 'IndividualMatches', isClip || unknown);
     const w = unknown ? null : ROSTER.has(key) || !isClip ? W(key) : null;
     const m = { id: num(r['Match_ID']), event: e, w, label: r['NW Wrestler'], weight: r['Weight'], opp: r['Opp_Wrestler'], oppSchool: r['Opp_School'] || e?.opp || '',
@@ -458,7 +461,7 @@ function build(t) {
     if (who) (who.links ||= []).push({ label: (r['Label'] || '').trim() || url, url });
   }
   DB.coachList = [...DB.coaches.values()].sort((a, b) => (a.head[0] || a.asst[0]).start - (b.head[0] || b.asst[0]).start);
-  for (const [k, w] of DB.wrestlers) if (/^NW Wrestler$/i.test(w.name) || ((/\?/.test(w.name) || /^NW /.test(w.name)) && !w.matches.length && !w.stats.length && !w.accolades.length)) DB.wrestlers.delete(k);
+  for (const [k, w] of DB.wrestlers) if (UNKNOWN_RE.test(w.name) || ((/\?/.test(w.name) || /^NW /.test(w.name)) && !w.matches.length && !w.stats.length && !w.accolades.length)) DB.wrestlers.delete(k);
   // Roster entries that only label a video clip ("Captains and Ref"): no ID, no class year, nothing but Misc clips. They aren't
   // wrestlers, so no profile and no place in the wrestlers list; the clip stays on its meet page, in Moments & extras and in search
   const hasId = new Set(ID_KEY.values());
@@ -1620,7 +1623,7 @@ function pageClips(params) {
 }
 
 const idLink = m => `<div class="sub">${mailLink('✉️ I know who this is', `Match ${m.id}: unidentified wrestler`, `Match ${m.id}\n${eTitle(m.event)} ${m.event?.date ? fmtDate(m.event.date) : ''}\n${mailCtx(m)}${m.guess ? 'Current guess: ' + m.guess + '\n' : ''}\nThe ${SCHOOL.name} wrestler is: `)}</div>`;
-/* Help identify: bouts whose Niles West wrestler is still "NW Wrestler ()" */
+/* Help identify: bouts whose wrestler is still the "Unknown Wrestler ()" placeholder */
 function pageIdentify() {
   const all = DB.matches.filter(m => m.unknown && !m.openFF).sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0) || a.id - b.id);
   const bySeason = new Map();
