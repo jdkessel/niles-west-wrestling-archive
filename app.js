@@ -36,6 +36,15 @@ const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
 const CHEV = '<span class="chev">›</span>';
 const SEARCH_ICON = '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 
+// Our own photo files keep their names when re-cropped, so add the build number (app.js?v=N) to their URLs:
+// browsers then fetch the new crop after each release instead of showing a cached old one (John 2026-12-14)
+const ASSET_V = ((document.currentScript && document.currentScript.src) || '').match(/[?&]v=(\d+)/)?.[1] || '';
+const bustUrl = u => ASSET_V && u && /^(\.\.\/)?photos\//.test(u) && !/[?#]/.test(u) ? `${u}?v=${ASSET_V}` : u;
+function bustPhotoTables() {
+  for (const T of [typeof PROFILE_PHOTOS !== 'undefined' && PROFILE_PHOTOS, typeof COACH_PHOTOS !== 'undefined' && COACH_PHOTOS]) if (T)
+    for (const v of Object.values(T)) if (Array.isArray(v)) { v[0] = bustUrl(v[0]); v[1] = bustUrl(v[1]); }
+}
+bustPhotoTables();
 // School-neutral column names (John 2026-12-14). Older sheets and data snapshots used Niles West names; read them as the new ones.
 const HEAD_ALIAS = { 'NW Wrestler': 'Wrestler', 'NW_Score': 'Our_Score', 'NW_Place': 'Our_Place' };
 function parseCSV(t) {
@@ -1129,7 +1138,7 @@ function pageSeason(id) {
   const starNote = rows => rows.some(r => r.est || r.mv || r.tpMin) ? `<p class="muted small" style="margin-top:6px">${rows.some(r => r.est || r.mv) ? '* Counted from the bouts on file only (newspaper and other sources), so likely incomplete. Not an official season record.' : ''}${tpNote(rows)}</p>` : '';
   // lower-level dual records from the results on file (varsity's official record is the big tile)
   const lvRec = l => { if (l === 'Varsity') return ''; const d = s.events.filter(e => e.level === l && e.type === 'Dual'), c = o => d.filter(e => e.result === o).length; return c('W') + c('L') + c('T') ? `${c('W')}-${c('L')}${c('T') ? '-' + c('T') : ''}` : ''; };
-  const photos = (s.photo || '').split(/\s*[;\n]\s*/).filter(Boolean).map((x, j) => { const m = x.match(/^([^:]{1,30}):\s*(?!\/\/)(.+)$/); return m && !/^https?$/i.test(m[1]) ? { label: m[1].trim(), url: m[2].trim() } : { label: j ? 'Photo ' + (j + 1) : 'Varsity', url: x.trim() }; });
+  const photos = (s.photo || '').split(/\s*[;\n]\s*/).filter(Boolean).map((x, j) => { const m = x.match(/^([^:]{1,30}):\s*(?!\/\/)(.+)$/); return m && !/^https?$/i.test(m[1]) ? { label: m[1].trim(), url: bustUrl(m[2].trim()) } : { label: j ? 'Photo ' + (j + 1) : 'Varsity', url: bustUrl(x.trim()) }; });
   $app.innerHTML = `${crumbs('<a href="#/seasons">Seasons</a>', esc(s.id))}
   <h1>${esc(s.id)} Season</h1>
   <div class="muted">${[s.team ? esc(s.team) : '', s.coach ? 'Head coach ' + cLink(s.coach) : '',
