@@ -175,7 +175,7 @@ Answer any time, in any order — even a one-word reply helps.
     - 1962 district: The Life says Evanston 83, Team_Scores has 82; 1962 sectional: The Life says East 7th of 16, Team_Scores has East tied 6th (21). Check the other source.
     - Class years unknown: Al Letzkus, Bob Weinstein, Mike Kagan, Bill Richardson (about 1963), Al Stern. 1961-62 final record (6-7 before the district) and 1962-63 record.
   - 1950s yearbooks (applied 2026-12-14, `archive-work/yearbook-east-1950s.md`), to think about later:
-    - Was 1951-52 the first season? (earliest wrestling page; 1955 book calls 1954-55 a success "for the first time"). A 1951-52 local paper may say.
+    - ✅ First season = 1951-52: Daily Herald (Arlington Heights) Jan 25 1952, Niles "competing in the mat sport for the first time this year". 1951-52 newspaper rows wait on John (`archive-work/newspaper-east-1951-52.md`).
     - Byram's IWCOA bio says he started the program in 1953, but the 1952 and 1953 books show Carlo Traficano as coach (1951-53).
     - 1951-52 and 1952-53 records (none printed); the 1951-52 schedule is in the Season_Summaries Source Note.
     - ~130 undated 1954-59 duals (score lists in the Source Notes), as for the 1960s.
@@ -384,6 +384,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
 ## ✅ Done
+- 2026-12-14 — **Team_Helpers tab** (John: "Yes, make the tab") in both Sheets (gid 777000008: Season, Name, Role, Level, Class Of, Wrestler_ID, Source Note): NW 27 rows, East 46 rows, copied from `archive-work/team-helpers.md`. CLAUDE.md rule 8 says to add helpers there whenever a source tags them. No site page yet.
 - 2026-12-14 — **Niles East 1950s yearbooks applied** (John: "yes apply it"; `yearbook-east-1950s.md`): 20 pages filed (1951-52 to 1958-59). Roster E0523-E0670 (148), E0016 William → Bill McGrath (former_names), notes on E0338/E0346/E0366/E0367/E0368; Season_Summaries 8 varsity + 7 lower-level rows (Traficano 1951-53, Byram from 1953-54); Assistant_Coaches Odlivak, Maggio, Swalec; Accolades Carroll MVP, Miresse Capt, Feuerzeig MVP, Chez MVP, McGrath Capt; Season_Stats Feuerzeig 13-2; 3 placeholder events (1955 and 1956 sectionals, 1959 Waukegan Inv.), Placements Esbrook 2nd and Jaster 3rd; state team places 1957 29th, 1958 31st. `team-helpers.md` started; CLAUDE.md rule 8 now says always capture helpers. Team/profile photos still to do.
 - 2026-12-14 — **Niles East 1970s team and profile photos** (v=219): team photos with linked captions for 1969-70 to 1977-78 (21 photos; 1970-71 varsity is the pyramid, captions as printed), 140 wrestler + 7 coach profile crops by caption row order (rows where detection misfired skipped, incl. the whole 1977-78 varsity because of the wrestlettes). John to look over `niles-east-1970s-profile-check.jpg`.
 - 2026-12-14 — **Niles East 1960s yearbooks applied** (v=218; `yearbook-east-1960s.md`): Roster E0332-E0522, 22 NW crossover links, seasons 1959-60 to 1968-69, coaches, 10 placeholder events, West-dual score conflicts noted. Team photos for every level (24, `east/photos/<season>-<level>.jpg`) with captions, and 159 wrestler + 4 coach profile crops, matched by caption row order (rows where detection misfired were skipped; John to look over `niles-east-1960s-profile-check.jpg`).
