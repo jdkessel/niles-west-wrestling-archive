@@ -7,7 +7,7 @@ const SCHOOL = {
   sheet: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRTqlhxpjjeElhIYzpsOYkWxeMhPKSQrFtePVH8u8Hrnc33_oaPri88wmf8CF5IyK6QqVTHfIR77hGE/pub',
   gids: { events: 0, matches: 189243341, stats: 554488905, summaries: 904814565, accolades: 2031887200, roster: 1848966924,
     memoriam: 777000001, links: 777000002, staff: 777000003, standings: 777000004, placements: 777000005, teamscores: 777000006,
-    quickpins: 1695993402, scoring: 777000007 },
+    quickpins: 1695993402, scoring: 777000007, notes: 777000009 },
   fbGroup: 'https://www.facebook.com/groups/nileswesthighschoolwrestling',   // '' = no Facebook link
   mail: ['info', 'nileswestwrestlingarchive', 'com'],   // forwards to the archive Gmail (Porkbun email forwarding)
   youtube: 'https://www.youtube.com/results?search_query=Niles+West+Wrestling',   // '' = no YouTube link

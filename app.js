@@ -21,6 +21,7 @@ const TABS = {
   placements:{ gid: SCHOOL.gids.placements,  file: 'Placements.csv' },
   teamscores:{ gid: SCHOOL.gids.teamscores,  file: 'Team_Scores.csv' },
   quickpins: { gid: SCHOOL.gids.quickpins, file: 'Quick_Pins.csv' },
+  notes:     { gid: SCHOOL.gids.notes, file: 'People_Notes.csv', optional: true },   // People_Notes: sourced facts about a wrestler or coach ("About" on their page)
 };
 
 /* ---------------- helpers ---------------- */
@@ -70,10 +71,13 @@ async function fetchText(url, ms = 9000) {
   try { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error(r.status); return await r.text(); }
   finally { clearTimeout(t); }
 }
-async function loadTab({ gid, file }) {
+async function loadTab({ gid, file, optional }) {
   // no Sheet yet (a new school's site): read the CSVs in data/
-  try { if (!SHEET) throw 0; return { text: await fetchText(`${SHEET}?gid=${gid}&single=true&output=csv`), live: true }; }
-  catch { return { text: await fetchText(`data/${file}`), live: false }; }
+  try { if (!SHEET || gid == null) throw 0; return { text: await fetchText(`${SHEET}?gid=${gid}&single=true&output=csv`), live: true }; }
+  catch {
+    try { return { text: await fetchText(`data/${file}`), live: !!optional }; }
+    catch (e) { if (optional) return { text: '', live: true }; throw e; }   // a newer tab a school doesn't have yet is simply empty
+  }
 }
 
 function normSeason(s) {               // "1961-1962" / "1961 - 62" → "1961-62"
@@ -138,6 +142,7 @@ const ihsaPdf = e => {
 };
 const memTag = mem => mem ? ' <span class="mem-tag">In memoriam</span>' : '';
 // 🏅 tag for anyone whose Links tab entries include a Hall of Fame (e.g. National Wrestling Hall of Fame)
+const aboutBlock = notes => notes?.length ? `<div class="note about"><div class="small muted" style="font-weight:600;margin-bottom:4px">About</div>${notes.map(n => `<p style="margin:0 0 6px">${esc(n)}</p>`).join('')}</div>` : '';   // People_Notes rows
 const hofTag = who => who?.links?.some(l => /hall of fame/i.test(l.label)) ? ' <span class="mem-tag hof-tag">🏅 Hall of Fame</span>' : '';
 const memLine = mem => !mem ? '' : `<div class="memoriam"><b>In memoriam</b>${mem.died ? ` · ${esc(mem.died)}` : ''}${mem.tribute ? `<div>${esc(mem.tribute)}</div>` : ''}${mem.link ? ` · <a href="${esc(mem.link)}" target="_blank" rel="noopener">Obituary</a>` : ''}</div>`;
 
@@ -188,7 +193,7 @@ function canon(raw, tab, quiet) {
 const ID_KEY = new Map(), FORMER = new Map();          // ID → current "Name (Year)"; earlier "Name (Year)" → ID
 // Placeholder for an unidentified wrestler of ours (IndividualMatches): "Unknown Wrestler ()"; older rows say "NW Wrestler ()" or "NE Wrestler ()"
 const UNKNOWN_RE = /^(Unknown|NW|NE) Wrestler\s*(\(\))?$/i;
-const ID_FIELDS = { matches: 'Wrestler', stats: 'Wrestler', accolades: 'Wrestler', placements: 'Wrestler', quickpins: 'Wrestler', staff: 'Wrestler', memoriam: 'Name', links: 'Name' };
+const ID_FIELDS = { matches: 'Wrestler', stats: 'Wrestler', accolades: 'Wrestler', placements: 'Wrestler', quickpins: 'Wrestler', staff: 'Wrestler', memoriam: 'Name', links: 'Name', notes: 'Name' };
 const formerKey = k => ID_KEY.get(FORMER.get(k)) || k;  // the current key of whoever had this name
 function applyIds(t, former) {
   for (const r of former || []) if (r['Name'] && !FORMER.has(r['Name'])) FORMER.set(r['Name'], r['Wrestler_ID']);
@@ -472,6 +477,12 @@ function build(t) {
     const name = (r['Name'] || '').trim(), url = (r['URL'] || '').trim(); if (!name || !/^(https?:\/\/|#\/|\.\.\/#\/|[a-z]+\/#\/)/i.test(url)) continue;   // web pages, or pages inside the archive (#/…, ../#/…, east/#/…)
     const who = DB.coaches.get(name) || DB.wrestlers.get(canon(name, 'Links'));
     if (who) (who.links ||= []).push({ label: (r['Label'] || '').trim() || url, url });
+  }
+  // People_Notes tab: one sourced fact per row about a wrestler or coach (Name = "Name (Year)" or the coach's name; Source Note isn't shown)
+  for (const r of t.notes || []) {
+    const name = (r['Name'] || '').trim(), note = (r['Note'] || '').trim(); if (!name || !note) continue;
+    const who = DB.coaches.get(name) || DB.wrestlers.get(canon(name, 'People_Notes'));
+    if (who) (who.about ||= []).push(note);
   }
   DB.coachList = [...DB.coaches.values()].sort((a, b) => (a.head[0] || a.asst[0]).start - (b.head[0] || b.asst[0]).start);
   for (const [k, w] of DB.wrestlers) if (UNKNOWN_RE.test(w.name) || ((/\?/.test(w.name) || /^NW /.test(w.name)) && !w.matches.length && !w.stats.length && !w.accolades.length)) DB.wrestlers.delete(k);
@@ -957,7 +968,7 @@ function pageWrestler(key, params) {
     <div class="sub">${w.cls ? `Class of ${esc(w.cls)}` : 'Class year unknown'}${(() => { const wts = [...new Set(w.stats.map(s => s.weight).filter(Boolean))]; return wts.length ? ` · ${esc(wts.join(', '))} lbs` : ''; })()}</div></div></div>
   ${memLine(w.memorial)}${linkBtns(w.links)}
   ${w.coach ? `<p class="small" style="margin:6px 0 0">Also coached at ${esc(SCHOOL.name)}: <a href="#/c/${enc(w.coach.name)}">${esc([...new Set(Object.values(w.coach.levels || {}))].join(' / ') || 'Assistant')} coach ${esc(spans(w.coach.asst))} →</a></p>` : ''}
-  ${noteBlock(w.note)}
+  ${noteBlock(w.note)}${aboutBlock(w.about)}
   <p class="small muted" style="margin:6px 0 0">Know something about ${esc(w.name)}? ${mailLink('Send a correction, record or photo', `About ${w.name}${w.cls ? ' (' + w.cls + ')' : ''}`)}</p>
   <div class="tiles">
     <div class="tile"><b>${hasOfficial ? recTile[0] : known.length ? record(...['W', 'L', 'T'].map(o => known.filter(m => m.outcome === o).length)) : '—'}</b><span>${hasOfficial ? recTile[1] : 'record (bouts on file)'}</span></div>
@@ -1506,7 +1517,7 @@ function pageCoach(name) {
   ${memLine(c.memorial)}${linkBtns(c.links)}
   ${c.name === 'Bob Porter' ? `<p class="small" style="margin:6px 0 0">🏅 The <a href="${awardHref('Robert E Porter Award')}">Robert E. Porter Award</a> is named in his honor.</p>` : ''}
   ${c.wrestler ? `<p class="small" style="margin:6px 0 0">Also wrestled for ${esc(SCHOOL.name)}: <a href="#/w/${enc(c.wrestler.key)}">${esc(c.wrestler.name)}${c.wrestler.cls ? ', Class of ' + esc(c.wrestler.cls) : ''} →</a></p>` : ''}
-  ${c.wrestler?.note ? noteBlock(c.wrestler.note, true) : ''}
+  ${c.wrestler?.note ? noteBlock(c.wrestler.note, true) : ''}${aboutBlock(c.about)}
   ${c.head.length ? `<div class="tiles">
     <div class="tile"><b>${c.head.length}</b><span>seasons as head coach</span></div>
     <div class="tile"><b>${r.n ? record(r.w, r.l, r.t) : '—'}</b><span>dual record${r.n && r.n < c.head.length ? ` (${r.n} of ${c.head.length} seasons known)` : ''}</span></div>
