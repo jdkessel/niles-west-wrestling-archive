@@ -846,7 +846,7 @@ function pageHome(params) {
       <a class="tile" href="#/t"><b>🏛️</b>Tournaments<br><span>Every tournament, every year</span></a>
       <a class="tile" href="#/c"><b>📋</b>Coaches<br><span>Every head &amp; assistant coach</span></a>
       <a class="tile" href="#/clips"><b>🎬</b>Moments &amp; extras<br><span>Warm-ups, intros, awards</span></a>
-      <a class="tile" href="#/id"><b>🔎</b>Help identify<br><span>Know who's in these clips?</span></a>
+      <a class="tile" href="#/id"><b>🔎</b>Help identify<br><span>Know an unnamed wrestler?</span></a>
       <a class="tile" href="#/memoriam"><b>🕯️</b>In memoriam<br><span>Remembering wrestlers &amp; coaches</span></a>
     </div>
     ${SIDE === 'Girls' && PIONEERS.length ? `<h2>Girls on the boys team</h2>
@@ -1642,7 +1642,7 @@ function pageIdentify() {
   const bySeason = new Map();
   for (const m of all) { const s = m.event?.season?.id || 'Unknown season'; if (!bySeason.has(s)) bySeason.set(s, []); bySeason.get(s).push(m); }
   $app.innerHTML = `<h1>Help identify</h1>
-    <p class="muted">${all.length} bouts on video have a ${esc(SCHOOL.name)} wrestler nobody has named yet. Recognize someone? Post in the ${fbLink('Facebook group')} or tap <b>I know who this is</b> to email the archive, and it'll be updated. "Possibly" means there's a guess that still needs confirming.</p>
+    <p class="muted">${all.length} bouts have a ${esc(SCHOOL.name)} wrestler nobody has named yet. Recognize someone? Post in the ${fbLink('Facebook group')} or tap <b>I know who this is</b> to email the archive, and it'll be updated. "Possibly" means there's a guess that still needs confirming.</p>
     <div class="chips">${[...bySeason].map(([s, ms]) => `<a class="chip" href="#id-${enc(s)}" onclick="document.getElementById('id-${esc(s)}').scrollIntoView();return false">${esc(s)} (${ms.length})</a>`).join('')}</div>
     ${[...bySeason].map(([s, ms]) => `<h2 id="id-${esc(s)}">${esc(s)}</h2><div class="list">${ms.map(m => matchRow(m, { showWrestler: true, year: true, extra: idLink })).join('')}</div>`).join('') || '<div class="card empty">Everyone is identified!</div>'}`;
 }
