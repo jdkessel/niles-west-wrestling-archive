@@ -1853,6 +1853,9 @@ const HONOR_INFO = {
   'danny kim memorial scholarship': { name: 'Danny Kim Memorial Scholarship', short: 'A scholarship for Niles West wrestlers given in memory of Danny Kim, a 1994-95 captain.',
     text: ['Danny Kim (Class of 1995) was a captain of the 1994-95 team and a Robert E. Porter Award winner. After he died in 1998, the Daniel Kim Foundation was established by his family to raise money for scholarships for Niles West wrestlers. The first Danny Kim Memorial Scholarship was awarded in 1999.'],
     source: 'Niles West Wrestling banquet programs, 2001-2002' },
+  'ken gerdes iii memorial leadership award': { name: 'Ken Gerdes III Memorial Leadership Award', short: 'A statewide award from the Ken Gerdes III Memorial Foundation for senior wrestlers who give back to Illinois wrestling.',
+    text: ['Given each year since 1997 by the Ken Gerdes III Memorial Foundation, which works with the Illinois Wrestling Coaches and Officials Association (IWCOA). It goes to high school seniors who wrestle, have made a contribution to the wrestling community, and are recommended by a high school coach or official.'],
+    source: 'IWCOA All-State banquet programs, 2014-2016' },
   'adrian aponte memorial scholarship': { name: 'Adrian Aponte Memorial Scholarship', short: 'A scholarship for Niles West wrestlers given in memory of Julio Adrian Aponte, a 1999-2000 captain.',
     text: ['Given in memory of Julio Adrian Aponte (Class of 2000), a three-time varsity letter winner and captain of the 1999-2000 team. It was first awarded in 2000.'],
     source: 'Niles West Wrestling banquet programs, 2001-2002' },
@@ -1885,4 +1888,4 @@ const HONOR_INFO = {
   'student athlete leadership council': { name: 'Student Athlete Leadership Council', short: 'Served on the school Student Athlete Leadership Council.',
     text: ['Listed in the 1993-94 banquet program ("Student Athlete Leadership Council 1992 - 1994").'], source: 'Niles West Wrestling banquet program, 1993-94' },
 };
-const AWARD_ORDER = ['mvp', 'robert e porter award', 'james swanson award', 'captain', 'all-conference', 'state champion', 'state placer', 'state qualifier', 'danny kim memorial scholarship', 'adrian aponte memorial scholarship', 'chief of the week', 'alpha wolf', 'desire to train award', 'varsity letter', 'most proficient', 'most improved', 'best team member', 'most pins', 'most humorous', "le' competitor supreme", 'csl scholar athlete', 'njaa scholar athlete', 'student athlete leadership council'];
+const AWARD_ORDER = ['mvp', 'robert e porter award', 'james swanson award', 'captain', 'all-conference', 'state champion', 'state placer', 'state qualifier', 'ken gerdes iii memorial leadership award', 'danny kim memorial scholarship', 'adrian aponte memorial scholarship', 'chief of the week', 'alpha wolf', 'desire to train award', 'varsity letter', 'most proficient', 'most improved', 'best team member', 'most pins', 'most humorous', "le' competitor supreme", 'csl scholar athlete', 'njaa scholar athlete', 'student athlete leadership council'];
