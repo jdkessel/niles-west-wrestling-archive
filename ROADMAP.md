@@ -385,6 +385,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Team photos + season recaps on season pages (needs Season_Summaries filled in)
 - "On this day" in Niles West wrestling history on the home page
 - Share buttons / nicer link previews when texting a wrestler's page
+- 2026-12-15 — **Niles East: Art Kraft one coach page** (John; East school.js v=230): the 1961-62 sophomore caption tag and the profile photo used plain "Kraft", which made a second coach page; both now point at "Art Kraft" (the Assistant_Coaches name). In_Memoriam row added: died November 29, 1985 (John).
 - Simple "submit a correction" form for alumni
 - Extras: optional `Clip Note` / people-in-clip column so fun clips are searchable by who appears in them
 
