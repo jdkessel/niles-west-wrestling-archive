@@ -969,6 +969,7 @@ function pageWrestler(key, params) {
   ${memLine(w.memorial)}${linkBtns(w.links)}
   ${w.coach ? `<p class="small" style="margin:6px 0 0">Also coached at ${esc(SCHOOL.name)}: <a href="#/c/${enc(w.coach.name)}">${esc([...new Set(Object.values(w.coach.levels || {}))].join(' / ') || 'Assistant')} coach ${esc(spans(w.coach.asst))} →</a></p>` : ''}
   ${noteBlock(w.note)}${aboutBlock(w.about)}
+  ${BOTH_SIDES.has(w.key) ? (o => `<p class="small" style="margin:6px 0 0">Also wrestled in ${o.toLowerCase()} events: <a href="#/w/${enc(w.key)}" data-side="${o}">See ${esc(w.name)} on the ${o.toLowerCase()} side →</a></p>`)(SIDE === 'Girls' ? 'Boys' : 'Girls') : ''}
   <p class="small muted" style="margin:6px 0 0">Know something about ${esc(w.name)}? ${mailLink('Send a correction, record or photo', `About ${w.name}${w.cls ? ' (' + w.cls + ')' : ''}`)}</p>
   <div class="tiles">
     <div class="tile"><b>${hasOfficial ? recTile[0] : known.length ? record(...['W', 'L', 'T'].map(o => known.filter(m => m.outcome === o).length)) : '—'}</b><span>${hasOfficial ? recTile[1] : 'record (bouts on file)'}</span></div>
@@ -1832,7 +1833,7 @@ const SIDE = localStorage.getItem('side') === 'Girls' ? 'Girls' : 'Boys';
 const isGirls = v => (v || '').trim().toLowerCase() === 'girls';
 // cross-side bits the filtered data can't see: girls who wrestled on the boys team (Roster Career Note starts
 // "Girl on the boys team"), and boys events, so a girls bracket held at the same tournament can point to them
-let PIONEERS = [], BOY_EVENTS = [];
+let PIONEERS = [], BOY_EVENTS = [], BOTH_SIDES = new Set();
 function sideFilter(t) {
   const evSeason = new Map(t.events.map(r => [r['Event ID'], r['Season']]));
   PIONEERS = t.roster.filter(r => /^girl on the boys team/i.test((r['Career Note'] || '').trim())).map(r => {
@@ -1844,12 +1845,17 @@ function sideFilter(t) {
   const gEv = new Set(t.events.filter(r => isGirls(r['BoysOrGirls'])).map(r => r['Event ID']));
   const gW = new Set(t.roster.filter(r => isGirls(r['BoysOrGirls'])).flatMap(r => [r['Search Name'], `${r['Wrestler Name']} (${r['ClassOf'] || ''})`].filter(Boolean)));
   const g = SIDE === 'Girls', keep = inGirls => inGirls === g;
+  // a wrestler with bouts on both sides (e.g. a girl in a boys dual and a girls tournament the same season) shows on both
+  const rkey = r => (r['Search Name'] || '').trim() || `${(r['Wrestler Name'] || '').trim()} (${(r['ClassOf'] || '').trim()})`;
+  const wOn = inG => new Set(t.matches.filter(m => gEv.has(m['Event_ID']) === inG).map(m => (m['Wrestler'] || '').trim()).filter(k => k && !/^(unknown|nw) wrestler\b/i.test(k)));
+  const here = wOn(g), there = wOn(!g);
+  BOTH_SIDES = new Set(t.roster.filter(r => here.has(rkey(r)) && there.has(rkey(r))).map(rkey));
   return { ...t,
     events: t.events.filter(r => keep(gEv.has(r['Event ID']))),
     matches: t.matches.filter(r => keep(gEv.has(r['Event_ID']))),
     placements: (t.placements || []).filter(r => keep(gEv.has(r['Event ID']))),
     teamscores: (t.teamscores || []).filter(r => keep(gEv.has(r['Event ID']))),
-    roster: t.roster.filter(r => keep(isGirls(r['BoysOrGirls']))),
+    roster: t.roster.filter(r => keep(isGirls(r['BoysOrGirls'])) || here.has(rkey(r))),
     stats: t.stats.filter(r => keep(gW.has((r['Wrestler'] || '').trim()))),
     accolades: t.accolades.filter(r => keep(gW.has((r['Wrestler'] || '').trim()))),
     ...(g ? { summaries: [], staff: [], standings: [], memoriam: [], links: [], quickpins: [] } : {}) };
