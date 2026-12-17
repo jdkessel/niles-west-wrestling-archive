@@ -590,7 +590,7 @@ function matchRow(m, opts = {}) {
   const unkOpp = isBout(m) && !m.opp && e && !m.prevDec && !/^for/i.test(m.rtype || '');   // a forfeit has no opponent to name
   const oppTxt = unkOpp ? 'vs. ?' + (m.oppSchool && (opts.showWrestler || e.type !== 'Dual') ? ' (' + oppName(m.oppSchool) + ')' : '')
     : opts.showWrestler ? (oppBits ? vs + oppBits : '') : (m.opp ? vs + m.opp + (e?.type !== 'Dual' && m.oppSchool ? ' (' + oppName(m.oppSchool) + ')' : '') : '');
-  const sub = [oppTxt, kind, m.rtype, m.score && m.oscore ? `${m.score}–${m.oscore}` : '', m.time]
+  const sub = [oppTxt, kind, /^(m ?for|mff)$/i.test(m.rtype || '') ? 'Medical forfeit' : m.rtype, m.score && m.oscore ? `${m.score}–${m.oscore}` : '', m.time]
     .filter(Boolean).join(' · ');
   const idOpp = unkOpp ? ` <span class="idq">${mailLink('name them?', `Match ${m.id}: opponent`, `Match ${m.id}\n${eTitle(e)} ${d ? fmtDate(d) : ''}\n${SCHOOL.name}: ${m.w ? m.w.name : m.label || ''}${m.weight ? ' (' + m.weight + ')' : ''}\n${m.oppSchool ? 'Opponent school: ' + m.oppSchool + '\n' : ''}${mailCtx(m)}\nThe opponent was: `)}</span>` : '';
   const href = opts.showWrestler && m.w ? `#/w/${enc(m.w.key)}` : opts.showWrestler && m.unknown ? '' : e ? `#/e/${enc(e.id)}` : '';
@@ -642,7 +642,7 @@ function moveTally(w, s, lvl) {
 const TP_FROM = 1980;   // earlier meets scored a fall differently, so older seasons stay blank
 function winPoints(m) {
   if (m.outcome === 'T') return 2; if (m.outcome !== 'W') return 0;
-  if (/^(fall|for|inj|dq|def)/i.test(m.rtype || '')) return 6; if (/^tf/i.test(m.rtype || '')) return 5; if (/^md/i.test(m.rtype || '')) return 4;
+  if (/^(fall|for|m ?for|mff|inj|dq|def)/i.test(m.rtype || '')) return 6; if (/^tf/i.test(m.rtype || '')) return 5; if (/^md/i.test(m.rtype || '')) return 4;
   if (/^(dec|ot|sv|tb|ut)/i.test(m.rtype || '')) return 3;
   const d = m.score && m.oscore ? num(m.score) - num(m.oscore) : 0;
   return d >= 15 ? 5 : d >= 8 ? 4 : 3;
@@ -696,7 +696,7 @@ function scoringPanel(m) {
     const chip = `<div class="sc-mv${x.pts ? '' : ' z'}"><span>${esc(label)}${x.detail && x.move !== 'Choice' ? `<small>${esc(x.detail)}</small>` : ''}</span>${x.pts ? `<b>${x.pts > 0 ? '+' : '−'}${Math.abs(x.pts)}</b>` : ''}</div>`;
     h += `<div class="sc-ln"><div class="us">${x.us ? chip : ''}</div><div class="c">${x.clock ? `<i>${esc(x.clock)}</i>` : ''}${x.pts && !part ? `<b>${a}–${b}</b>` : ''}</div><div class="op">${x.us ? '' : chip}</div></div>`;
   }
-  const how = { Fall: 'pin', TF: 'technical fall', MD: 'major decision', Inj: 'injury default', For: 'forfeit', DQ: 'disqualification' }[m.rtype] || (m.score && m.oscore ? 'decision' : '');
+  const how = { Fall: 'pin', TF: 'technical fall', MD: 'major decision', Inj: 'injury default', For: 'forfeit', 'M FOR': 'medical forfeit', DQ: 'disqualification' }[m.rtype] || (m.score && m.oscore ? 'decision' : '');
   const end = m.outcome === 'W' || m.outcome === 'L' ? `${m.outcome === 'W' ? us : opp} won${how ? ' by ' + how : ''}${m.score && m.oscore ? `, ${m.outcome === 'W' ? `${m.score}–${m.oscore}` : `${m.oscore}–${m.score}`}` : ''}${m.time ? ` (${m.time})` : ''}` : '';
   const off = m.score && m.oscore && (num(m.score) !== a || num(m.oscore) !== b);
   const kinds = [['Takedown', 'Takedowns'], ['Escape', 'Escapes'], ['Reversal', 'Reversals'], ['Near fall', 'Near falls'], ['Penalty point', 'Penalty points']].filter(([k]) => tot[k]);
@@ -1250,7 +1250,7 @@ function boutTeamPts(m) {
   const o = m.outcome, t = (m.rtype || '').toLowerCase();
   if (o === 'T') return 2;
   if (o !== 'W' && o !== 'L') return null;
-  if (/^(fall|for|inj|dq|def)/.test(t)) return 6;
+  if (/^(fall|for|m ?for|mff|inj|dq|def)/.test(t)) return 6;   // M FOR = medical forfeit
   if (t === 'tf') return 5;
   if (t === 'md') return 4;
   if (/^(dec|ot|sv|rd)$/.test(t)) return 3;
