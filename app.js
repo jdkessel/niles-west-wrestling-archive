@@ -858,11 +858,11 @@ function pageHome(params) {
       <a class="tile" href="#/c"><b>📋</b>Coaches<br><span>Every head &amp; assistant coach</span></a>
       <a class="tile" href="#/clips"><b>🎬</b>Moments &amp; extras<br><span>Warm-ups, intros, awards</span></a>
       <a class="tile" href="#/id"><b>🔎</b>Help identify<br><span>Know an unnamed wrestler?</span></a>
-      <a class="tile" href="#/memoriam"><b>🕯️</b>In memoriam<br><span>Remembering wrestlers &amp; coaches</span></a>
+      <a class="tile" href="#/memoriam"${SIDE === 'Girls' ? ' data-side="Boys"' : ''}><b>🕯️</b>In memoriam<br><span>Remembering wrestlers &amp; coaches</span></a>
     </div>
     ${SIDE === 'Girls' && PIONEERS.length ? `<h2>Girls on the boys team</h2>
     <p class="muted small" style="margin-top:-4px">Before ${esc(SCHOOL.name)} had girls wrestling, these girls wrestled for the boys team. Their matches count on the Boys side.</p>
-    <div class="list">${PIONEERS.map((p, i) => `<a class="row" href="#/w/${enc(p.key)}" data-side="Boys">${listAvatar(PROFILE_PHOTOS[p.key], p.name)}<div class="main"><div class="title">${esc(p.name)}${p.cls ? ` <span class="muted small">Class of ${esc(p.cls)}</span>` : ''}${i === 0 ? ' <span class="badge first">first known</span>' : ''}</div><div class="sub">${esc([p.season, p.note].filter(Boolean).join(' · '))}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
+    <div class="list">${PIONEERS.map((p, i) => `<a class="row" href="#/w/${enc(p.key)}" data-side="Boys">${listAvatar(PROFILE_PHOTOS[p.key], p.name)}<div class="main"><div class="title">${esc(p.name)}${p.cls ? ` <span class="muted small">Class of ${esc(p.cls)}</span>` : ''}${i === 0 ? ' <span class="badge first">first known</span>' : ''}${memTag(p.mem)}</div><div class="sub">${esc([p.season, p.note].filter(Boolean).join(' · '))}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
     <h2>Jump to a decade</h2>
     <div class="chips">${decades.map(d => `<a class="chip" href="#/seasons?d=${d}">${d}s</a>`).join('')}</div>
     <h2>Latest video additions</h2>
@@ -1829,7 +1829,10 @@ window.addEventListener('hashchange', () => {
 /* Boys / Girls: the whole site shows one side at a time (default Boys), so records, leaderboards and seasons never mix.
  * An event is girls when its BoysOrGirls column says Girls; its bouts, placers and team scores go with it.
  * Season_Stats and Accolades follow the wrestler's Roster BoysOrGirls. A girl who wrestled in boys events is Boys. */
-const SIDE = localStorage.getItem('side') === 'Girls' ? 'Girls' : 'Boys';
+// The side is in the URL ("/?girls#/..."), so links can be shared and Back returns to the side you came from.
+const SIDE = new URLSearchParams(location.search).has('girls') ? 'Girls' : 'Boys';
+try { localStorage.removeItem('side'); } catch (e) {}   // the old way of remembering the side
+const sideUrl = (side, hash) => location.pathname + (side === 'Girls' ? '?girls' : '') + (hash || '#/');
 const isGirls = v => (v || '').trim().toLowerCase() === 'girls';
 // cross-side bits the filtered data can't see: girls who wrestled on the boys team (Roster Career Note starts
 // "Girl on the boys team"), and boys events, so a girls bracket held at the same tournament can point to them
@@ -1839,7 +1842,8 @@ function sideFilter(t) {
   PIONEERS = t.roster.filter(r => /^girl on the boys team/i.test((r['Career Note'] || '').trim())).map(r => {
     const key = (r['Search Name'] || '').trim() || `${r['Wrestler Name'].trim()} (${(r['ClassOf'] || '').trim()})`;
     const seasons = t.matches.filter(m => (m['Wrestler'] || '').trim() === key).map(m => evSeason.get(m['Event_ID'])).filter(Boolean).sort();
-    return { key, name: r['Wrestler Name'].trim(), cls: (r['ClassOf'] || '').trim(), season: seasons[0] || '', note: r['Career Note'].trim().replace(/^girl on the boys team\s*[—–-]?\s*/i, '') };
+    const mem = (t.memoriam || []).some(m => !/coach/i.test(m['Role'] || '') && (m['Name'] || '').trim().toLowerCase() === key.toLowerCase());
+    return { key, name: r['Wrestler Name'].trim(), cls: (r['ClassOf'] || '').trim(), season: seasons[0] || '', mem, note: r['Career Note'].trim().replace(/^girl on the boys team\s*[—–-]?\s*/i, '') };
   }).sort((a, b) => (a.season || '9999').localeCompare(b.season || '9999'));
   BOY_EVENTS = t.events.filter(r => !isGirls(r['BoysOrGirls'])).map(r => ({ id: r['Event ID'], date: r['Date'], name: (r['EventName'] || '').trim() }));
   const gEv = new Set(t.events.filter(r => isGirls(r['BoysOrGirls'])).map(r => r['Event ID']));
@@ -1866,10 +1870,8 @@ function sideToggle() {
   el.innerHTML = ['Boys', 'Girls'].map(s => `<button type="button" data-s="${s}" class="${s === SIDE ? 'on' : ''}" aria-pressed="${s === SIDE}">${s}</button>`).join('');
   el.onclick = ev => {
     const s = ev.target.closest('button')?.dataset.s; if (!s || s === SIDE) return;
-    localStorage.setItem('side', s);
     // a boys wrestler/event/season page won't exist on the girls side (and vice versa): go to that side's home
-    if (/^#\/(w|e|s|o|c|t\/)/.test(location.hash)) location.hash = '#/';
-    location.reload();
+    location.assign(sideUrl(s, /^#\/(w|e|s|o|c|t\/)/.test(location.hash) ? '#/' : location.hash));
   };
   document.body.classList.toggle('girls', SIDE === 'Girls');
 }
@@ -1880,7 +1882,7 @@ document.addEventListener('click', ev => { const b = ev.target.closest('.searchb
 // a link into the other side (data-side="Boys"/"Girls"): switch, then open that page
 document.addEventListener('click', ev => {
   const a = ev.target.closest('a[data-side]'); if (!a || a.dataset.side === SIDE) return;
-  ev.preventDefault(); localStorage.setItem('side', a.dataset.side); location.hash = a.getAttribute('href'); location.reload();
+  ev.preventDefault(); location.assign(sideUrl(a.dataset.side, a.getAttribute('href')));
 });
 (async function init() {
   try {
