@@ -297,3 +297,36 @@ body.lb-open{overflow:hidden}
 /* team standings: Niles West row (John, 2026-12-12) */
 .list .row.nw-row{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--brand)}
 .row.nw-row .nw-hl{color:var(--brand);font-weight:700}
+
+/* Seasons page: one line per season under decade headings (2026-12-18) */
+.sl-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.sl-tools .searchbox{flex:1 1 200px;max-width:260px}
+.sl-tools .searchbox input{padding:9px 0}
+.sl-tools .seg{margin-bottom:0}
+.sl-cls{display:flex;align-items:center;gap:6px;font-size:.9rem;color:var(--muted)}
+.sl-cls select{font:inherit;font-size:16px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.sdec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 2px 6px;scroll-margin-top:calc(var(--tb,60px) + 8px)}
+.sdec h2{margin:0;color:var(--brand)}
+.slist a.srow{display:grid;grid-template-columns:84px minmax(0,1fr) 84px minmax(0,230px) 16px;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);color:var(--ink);scroll-margin-top:calc(var(--tb,60px) + 60px)}
+.slist a.srow:first-child{border-top:0}
+.slist a.srow:hover{background:#f8fafc;text-decoration:none}
+.srow .sy{font-weight:800;color:var(--brand)}
+.srow .sy small{display:block;font-size:.7rem;font-weight:600}
+.srow .sc{color:var(--muted);font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .sr{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.srow .sr .w{color:var(--win)}.srow .sr .l{color:var(--loss)}
+.srow .sr.none{color:#b0b8c6;font-weight:400;font-size:.85rem}
+.srow .sx{color:var(--muted);font-size:.8rem;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .chev{color:#b0b8c6}
+.slist a.srow.mine{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--brand)}
+.slist a.srow.flash{animation:sflash 1.8s}
+@keyframes sflash{0%,40%{background:#ffe08a}100%{background:transparent}}
+@media (max-width:640px){
+  .slist a.srow{grid-template-columns:72px minmax(0,1fr) auto 14px;row-gap:1px;padding:9px 12px}
+  .srow .sy{grid-row:1 / 3}
+  .srow .sc{grid-column:2;grid-row:1}
+  .srow .sr{grid-column:3;grid-row:1}
+  .srow .sx{grid-column:2 / 4;grid-row:2;text-align:left;font-size:.76rem}
+  .srow .chev{grid-column:4;grid-row:1 / 3}
+  .sl-tools .searchbox{max-width:none}
+}

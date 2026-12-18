@@ -1037,26 +1037,54 @@ function pageWrestler(key, params) {
 
 // Seasons and Tournaments are two views of the same schedule, so they share one switch
 const seasonSeg = on => `<div class="seg"><a href="#/seasons"${on === 's' ? ' class="on"' : ''}>By season</a><a href="#/t"${on === 't' ? ' class="on"' : ''}>By tournament</a></div>`;
+/* Seasons: one line per season under decade headings (John 2026-12-18), newest or oldest first,
+ * "Find a year" (1997 or 97 = the 1996-97 season) and "My class" (highlights that class's four seasons). */
+const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function seasonRec(s) {
+  const m = (s.dual || '').match(/Won (\d+), Lost (\d+)(?:, Tied (\d+))?/i);
+  if (m) return { w: +m[1], l: +m[2], t: +(m[3] || 0) };
+  const d = s.events.filter(e => e.type === 'Dual' && e.level === 'Varsity'), c = k => d.filter(e => e.result === k).length;
+  return c('W') + c('L') + c('T') ? { w: c('W'), l: c('L'), t: c('T'), est: true } : null;
+}
 function pageSeasons(params) {
-  const decades = [...new Set(DB.seasonList.map(s => decadeOf(s.start)))];
-  let dec = params.get('d') || '';
-  $app.innerHTML = `<h1>Seasons</h1>${seasonSeg('s')}<div class="chips" id="dec"><button class="chip" data-d="">All</button>${decades.map(d => `<button class="chip" data-d="${d}">${d}s</button>`).join('')}</div><div class="grid cols-2 cols-3" id="sl"></div>${SCHOOL.partner?.seasonsNote && SIDE !== 'Girls' ? `<p class="muted small" style="margin-top:14px">${esc(SCHOOL.partner.seasonsNote)} <a href="${esc(SCHOOL.partner.url)}#/seasons">${esc(SCHOOL.partner.name)} archive →</a></p>` : ''}`;
-  const draw = () => {
-    const list = DB.seasonList.filter(s => !dec || decadeOf(s.start) === +dec).reverse();
-    document.getElementById('sl').innerHTML = list.map(s => {
-      const duals = s.events.filter(e => e.type === 'Dual' && e.level === 'Varsity');
-      const w = duals.filter(e => e.result === 'W').length, l = duals.filter(e => e.result === 'L').length, t = duals.filter(e => e.result === 'T').length;
-      const bouts = s.events.reduce((n, e) => n + eBouts(e).length, 0), vids = s.events.reduce((n, e) => n + e.matches.filter(m => isBout(m) && m.video?.url).length, 0);
-      return `<a class="card season-card" href="#/s/${enc(s.id)}"><div class="yr">${esc(s.id)}</div>
-        <div class="muted small">${esc(s.coach ? 'Coach ' + s.coach : '')}</div>
-        <div style="margin-top:6px">${s.dual ? esc(s.dual) : w + l + t ? `Duals ${record(w, l, t)}` : '<span class="muted">No results yet</span>'}</div>
-        <div class="muted small" style="margin-top:4px">${[s.events.length ? s.events.length + (s.events.length > 1 ? ' events' : ' event') : '', bouts ? bouts + (bouts > 1 ? ' bouts' : ' bout') : '', vids ? `<span title="Bouts with video">🎥 ${vids}</span>` : '', s.accolades.length ? '🏅 ' + honorList(s.accolades).length : ''].filter(Boolean).join(' · ')}</div></a>`;
-    }).join('');
-    document.querySelectorAll('#dec .chip').forEach(c => c.classList.toggle('on', c.dataset.d === dec));
-    history.replaceState(null, '', `#/seasons${dec ? '?d=' + dec : ''}`);
+  const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const get = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+  let order = get('seasonOrder') === 'old' ? 'old' : 'new', cls = get('myClass');
+  const yrs = DB.seasonList.map(s => s.start).filter(Boolean), lo = Math.min(...yrs) + 1, hi = Math.max(...yrs) + 4;
+  const classOpts = Array.from({ length: hi - lo + 1 }, (_, i) => hi - i).map(y => `<option${String(y) === cls ? ' selected' : ''}>${y}</option>`).join('');
+  $app.innerHTML = `<h1>Seasons</h1>${seasonSeg('s')}
+    <div class="sl-tools"><div class="searchbox"><input id="sfind" type="search" inputmode="numeric" placeholder="Find a year: 1997" autocomplete="off"></div>
+      <div class="seg sl-order" id="sord"><button type="button" data-o="new">Newest first</button><button type="button" data-o="old">Oldest first</button></div>
+      <label class="sl-cls">My class <select id="scls"><option value="">—</option>${classOpts}</select></label></div>
+    <div class="chips" id="dec"></div><div id="sl"></div>
+    <p class="muted small" id="slnote" style="margin-top:10px"></p>
+    ${SCHOOL.partner?.seasonsNote && SIDE !== 'Girls' ? `<p class="muted small" style="margin-top:14px">${esc(SCHOOL.partner.seasonsNote)} <a href="${esc(SCHOOL.partner.url)}#/seasons">${esc(SCHOOL.partner.name)} archive →</a></p>` : ''}`;
+  const yrOf = s => { if (!cls || !s.start) return ''; return ['Senior', 'Junior', 'Sophomore', 'Freshman'][+cls - s.start - 1] || ''; };
+  const line = s => {
+    const r = seasonRec(s), y = yrOf(s), nDuals = r?.est ? r.w + r.l + r.t : 0;
+    const bouts = s.events.reduce((n, e) => n + eBouts(e).length, 0), vids = s.events.reduce((n, e) => n + e.matches.filter(m => isBout(m) && m.video?.url).length, 0);
+    const extra = [s.events.length ? pl(s.events.length, 'event') : '', bouts ? pl(bouts, 'bout') : '', vids ? `<span title="Bouts with video">🎥 ${vids}</span>` : '', s.accolades.length ? `<span title="Honors">🏅 ${honorList(s.accolades).length}</span>` : ''].filter(Boolean).join(' · ');
+    return `<a class="srow${y ? ' mine' : ''}" id="sy${s.start}" href="#/s/${enc(s.id)}"><span class="sy">${esc(s.id)}${y ? `<small>${y}</small>` : ''}</span>
+      <span class="sc">${esc(s.coach ? 'Coach ' + s.coach : '')}</span>
+      <span class="sr${r ? '' : ' none'}"${r ? ` aria-label="Won ${r.w}, Lost ${r.l}${r.t ? ', Tied ' + r.t : ''}"` : ''}${r?.est ? ` title="Counted from the ${pl(nDuals, 'dual')} on file"` : ''}>${r ? `<span class="w">${r.w}</span>-<span class="l">${r.l}</span>${r.t ? '-' + r.t : ''}${r.est ? '*' : ''}` : 'No record yet'}</span>
+      <span class="sx">${extra}</span>${CHEV}</a>`;
   };
-  document.getElementById('dec').onclick = e => { if (e.target.dataset.d !== undefined) { dec = e.target.dataset.d; draw(); } };
+  const draw = () => {
+    const list = order === 'old' ? [...DB.seasonList] : [...DB.seasonList].reverse(), decs = [...new Set(list.map(s => decadeOf(s.start)))];
+    document.getElementById('dec').innerHTML = decs.map(d => `<button class="chip" type="button" data-d="${d}">${d}s</button>`).join('');
+    document.getElementById('sl').innerHTML = decs.map(d => { const ss = list.filter(s => decadeOf(s.start) === d), rs = ss.map(seasonRec).filter(Boolean), sum = k => rs.reduce((n, r) => n + r[k], 0);
+      return `<div class="sdec" id="sd${d}"><h2>${d}s</h2><span class="muted small">${pl(ss.length, 'season')}${rs.length ? ` · duals ${record(sum('w'), sum('l'), sum('t'))}` : ''}</span></div><div class="list slist">${ss.map(line).join('')}</div>`; }).join('');
+    document.getElementById('slnote').textContent = list.some(s => seasonRec(s)?.est) ? '* No season record entered yet; counted from the varsity duals on file, so it may be incomplete.' : '';
+    document.querySelectorAll('#sord button').forEach(b => b.classList.toggle('on', b.dataset.o === order));
+  };
+  const flash = el => { if (!el) return; el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
+  document.getElementById('sord').onclick = e => { const o = e.target.closest('button')?.dataset.o; if (!o || o === order) return; order = o; store('seasonOrder', o); draw(); };
+  document.getElementById('scls').onchange = e => { cls = e.target.value; store('myClass', cls); draw(); flash(document.querySelector('.srow.mine')); };
+  document.getElementById('dec').onclick = e => { const d = e.target.closest('button')?.dataset.d; if (d) document.getElementById('sd' + d)?.scrollIntoView({ behavior: 'smooth' }); };
+  document.getElementById('sfind').oninput = e => { let v = e.target.value.replace(/\D/g, ''); if (v.length === 2) v = (+v > 50 ? '19' : '20') + v; if (v.length !== 4) return;
+    const s = DB.seasonList.find(x => x.start + 1 === +v) || DB.seasonList.find(x => x.start === +v); if (s) flash(document.getElementById('sy' + s.start)); };
   draw();
+  const d = params.get('d'); if (d) requestAnimationFrame(() => document.getElementById('sd' + d)?.scrollIntoView());
 }
 
 /* Profile photos on wrestler pages, keyed "Name (ClassOf)": [square crop, full-size photo, credit]. Tap to enlarge. */
