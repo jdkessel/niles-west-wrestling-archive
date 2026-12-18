@@ -419,6 +419,7 @@ Answer any time, in any order — even a one-word reply helps.
 - **Family links + Geni profiles** (John likes the idea, later): small "Family" tab (Person A, Person B, Relationship) → "Brother of Howard Fogel" etc. on pages (Fogels, Porters, Goulds, Rayans, Ravennas, Robertsons, Kozlowskis…). Geni links maybe as a hidden view only John sees (e.g. a switch). Caution: anything in the *published* Sheet is publicly readable even if the site hides it — keep Geni links for living people out of published tabs (unpublished tab, or deceased only).
 - IHSA archive has state brackets as PDFs (ihsa.org/archive/wr/PDF-Brackets/State%20Wrestling%20YYYY-AA.pdf): mine them for every NW state qualifier's bouts (search "Niles" / "Skokie").
 - Embedded YouTube player on match rows (watch without leaving the site)
+- 2026-12-18 — **Dual team-score note moved below the bout list** (John: cluttery at the top; v=237): "Team score from the bouts on file … final score … running score follows …" now sits under the bouts.
 - Team photos + season recaps on season pages (needs Season_Summaries filled in)
 - "On this day" in Niles West wrestling history on the home page
 - 2026-12-18 — **Forfeit label shortened** (John: too wordy; v=236): a forfeit given up now reads "Niles West forfeit" (was "No Niles West wrestler (forfeit)"); the East site says "Niles East forfeit".

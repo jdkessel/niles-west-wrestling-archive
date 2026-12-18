@@ -1318,7 +1318,7 @@ function dualPoints(e) {
   }
   const fin = e.nw && e.os && !isNaN(parseFloat(e.nw)) && !isNaN(parseFloat(e.os)) ? [parseFloat(e.nw), parseFloat(e.os)] : null;
   const match = fin && !unk && fin[0] === us && fin[1] === them;
-  const summary = `<p class="small muted" style="margin:-4px 0 8px">Team score from the bouts on file: <b>${us}–${them}</b>${unk ? ` plus ${unk} bout${unk > 1 ? 's' : ''} with an unknown result type` : ''}${fin ? ` · final score ${fin[0]}–${fin[1]}${match ? ' ✓' : ''}` : ''}. Double forfeits and team penalty points aren't counted. ${e.startW ? `The first bout was at ${esc(wtTxt(e.startW))}, so the running score follows the real order.` : 'Starting weight not known, so the running score follows the order shown.'}</p>`;
+  const summary = `<p class="small muted" style="margin:10px 0 0">Team score from the bouts on file: <b>${us}–${them}</b>${unk ? ` plus ${unk} bout${unk > 1 ? 's' : ''} with an unknown result type` : ''}${fin ? ` · final score ${fin[0]}–${fin[1]}${match ? ' ✓' : ''}` : ''}. Double forfeits and team penalty points aren't counted. ${e.startW ? `The first bout was at ${esc(wtTxt(e.startW))}, so the running score follows the real order.` : 'Starting weight not known, so the running score follows the order shown.'}</p>`;
   return { line, summary };
 }
 
@@ -1376,8 +1376,8 @@ function pageEvent(id) {
     const hasRounds = tourn && bouts.some(m => roundGroup(m));
     const chip = (t, label, on) => `<button class="chip${on ? ' on' : ''}" data-t="${t}" onclick="ordPick(this)">${label}</button>`;
     const toggle = canVid || hasRounds ? `<div class="small" style="margin:-4px 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="muted">Order:</span>${canVid ? chip('bv', 'Chronological', true) : ''}${chip('bw', 'By wrestler', !canVid)}${hasRounds ? chip('br', 'By round', false) : ''}${!canVid ? '' : !hasVid ? `<span class="muted" style="flex-basis:100%">From bracket rounds${tail ? `; ${tail} with no round listed last` : ''}</span>` : timed.length < bouts.length ? `<span class="muted" style="flex-basis:100%">${bouts.length - timed.length} not on video${tail ? `, ${tail} with order unknown listed last` : ', placed by round'}</span>` : ''}</div>` : '';
-    return `<h2>Bouts${bouts.length ? ` <span class="muted small">· ${bouts.length}</span>` : ''}</h2>${tp ? tp.summary : ''}${toggle}
-  ${bouts.length ? (canVid ? `<div class="list" id="bv">${medalSplit(vidList, rows)}${tail ? DIVIDER(hasVid ? 'Not on video · order unknown' : 'No round listed · order unknown', 'quiet') + rows(unplaced) : ''}</div><div class="list" id="bw" hidden>${rows(bouts)}</div>` : `<div class="list" id="bw">${rows(bouts)}</div>`) : '<div class="card empty">No individual bouts recorded for this event.</div>'}${hasRounds ? `<div class="list" id="br" hidden>${byRound(canVid ? [...vidList, ...unplaced] : bouts, rows)}</div>` : ''}`; })()}
+    return `<h2>Bouts${bouts.length ? ` <span class="muted small">· ${bouts.length}</span>` : ''}</h2>${toggle}
+  ${bouts.length ? (canVid ? `<div class="list" id="bv">${medalSplit(vidList, rows)}${tail ? DIVIDER(hasVid ? 'Not on video · order unknown' : 'No round listed · order unknown', 'quiet') + rows(unplaced) : ''}</div><div class="list" id="bw" hidden>${rows(bouts)}</div>` : `<div class="list" id="bw">${rows(bouts)}</div>`) : '<div class="card empty">No individual bouts recorded for this event.</div>'}${hasRounds ? `<div class="list" id="br" hidden>${byRound(canVid ? [...vidList, ...unplaced] : bouts, rows)}</div>` : ''}${tp ? tp.summary : ''}`; })()}
   ${clips.length ? `<h2>Video clips <span class="muted small">· ${clips.length} · awards, intros &amp; more</span></h2><div class="list">${clips.map(m => matchRow(m, { showWrestler: true, noLevel: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : ''}`;
 }
 
