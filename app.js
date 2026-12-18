@@ -287,7 +287,7 @@ function build(t) {
     if (unknown) m.label = 'Unidentified wrestler';
     // a forfeit loss on the placeholder: nobody wrestled for Niles West, so there's no one to identify
     m.openFF = unknown && /^for/i.test(m.rtype || '') && m.outcome === 'L';
-    if (m.openFF) m.label = `No ${SCHOOL.name} wrestler (forfeit)`;
+    if (m.openFF) m.label = `${SCHOOL.name} forfeit`;
     // "Prev Dec" (previous decision): a bracket spot settled by an earlier result; no bout was wrestled and it isn't counted in records
     // Flo event id named in the bout's source text ("FloWrestling 27xT3GIg9fzhIUm0 ..."): linked from the event page
     const fid = ((r['Raw Description Line'] || '').match(/FloWrestling\s+(\d{7,9}|[0-9A-Za-z]{16})\b/) || [])[1];

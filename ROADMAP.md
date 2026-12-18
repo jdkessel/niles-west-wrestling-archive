@@ -419,6 +419,7 @@ Answer any time, in any order — even a one-word reply helps.
 - Embedded YouTube player on match rows (watch without leaving the site)
 - Team photos + season recaps on season pages (needs Season_Summaries filled in)
 - "On this day" in Niles West wrestling history on the home page
+- 2026-12-18 — **Forfeit label shortened** (John: too wordy; v=236): a forfeit given up now reads "Niles West forfeit" (was "No Niles West wrestler (forfeit)"); the East site says "Niles East forfeit".
 - 2026-12-15 — **Niles East: Art Kraft one coach page** (John; East school.js v=230): the 1961-62 sophomore caption tag and the profile photo used plain "Kraft", which made a second coach page; both now point at "Art Kraft" (the Assistant_Coaches name). In_Memoriam row added: died November 29, 1985 (John).
 - Share buttons / nicer link previews when texting a wrestler's page
 - Simple "submit a correction" form for alumni
