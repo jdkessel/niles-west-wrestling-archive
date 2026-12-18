@@ -140,6 +140,22 @@ const ihsaPdf = e => {
   const y = num(e.season.id) + 1;
   return `https://www.ihsa.org/archive/wr/PDF-Brackets/${encodeURIComponent(`State Wrestling ${y}${y <= 1973 ? '' : y <= 2008 ? '-AA' : '-3A'}`)}.pdf`;
 };
+// links to where an event's results can be checked (FloWrestling, TrackWrestling, IWCOA, IHSA), from the Events
+// Source Note URLs and the Flo event ids in its bouts' source text (John 2026-12-18: link each event to Flo)
+const srcLinks = e => {
+  const out = new Map();
+  for (const u of (e.src || '').match(/https?:\/\/[^\s;,)"]+/g) || []) {
+    const f = u.match(/flowrestling\.org\/(?:nextgen\/)?events\/(\w+)/);
+    if (f) out.set('flo:' + f[1], ['FloWrestling', `https://www.flowrestling.org/events/${f[1]}`]);
+    else if (/trackwrestling\.com/i.test(u)) out.set(u, ['TrackWrestling', u]);
+    else if (/iwcoa\./i.test(u)) out.set(u, ['IWCOA', u]);
+    else if (/ihsa\.org/i.test(u)) out.set(u, ['IHSA', u]);
+  }
+  for (const f of e.floIds || []) if (!out.has('flo:' + f)) out.set('flo:' + f, ['FloWrestling', `https://www.flowrestling.org/events/${f}`]);
+  const n = {}; [...out.values()].forEach(([l]) => n[l] = (n[l] || 0) + 1);
+  const k = {};
+  return [...out.values()].map(([l, u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(u)}">View on ${esc(l)}${n[l] > 1 ? ' ' + (k[l] = (k[l] || 0) + 1) : ''} ↗</a>`).join('');
+};
 const memTag = mem => mem ? ' <span class="mem-tag">In memoriam</span>' : '';
 // 🏅 tag for anyone whose Links tab entries include a Hall of Fame (e.g. National Wrestling Hall of Fame)
 const aboutBlock = notes => notes?.length ? `<div class="note about"><div class="small muted" style="font-weight:600;margin-bottom:4px">About</div>${notes.map(n => `<p style="margin:0 0 6px">${esc(n)}</p>`).join('')}</div>` : '';   // People_Notes rows
@@ -252,7 +268,7 @@ function build(t) {
     const s = S(r['Season']);
     const e = { id: r['Event ID'], date: parseDate(r['Date']), season: s, gender: r['BoysOrGirls'], level: r['Level'] || 'Varsity', type: r['Type'],
       name: r['EventName'], opp: r['Opponent'], host: r['HostSite'], result: r['Result'], nw: r['Our_Score'], os: r['Opp_Score'],
-      place: r['Our_Place'], teams: r['Total Teams'], video: r['Full Video URL'], conf: r['Conference'] === 'TRUE', startW: (r['Start_Weight'] || '').trim(), matches: [] };
+      place: r['Our_Place'], teams: r['Total Teams'], video: r['Full Video URL'], conf: r['Conference'] === 'TRUE', startW: (r['Start_Weight'] || '').trim(), matches: [], src: r['Source Note'] || '', floIds: new Set() };
     DB.events.set(e.id, e); if (s) s.events.push(e);
   }
   for (const r of t.matches) {
@@ -273,6 +289,9 @@ function build(t) {
     m.openFF = unknown && /^for/i.test(m.rtype || '') && m.outcome === 'L';
     if (m.openFF) m.label = `No ${SCHOOL.name} wrestler (forfeit)`;
     // "Prev Dec" (previous decision): a bracket spot settled by an earlier result; no bout was wrestled and it isn't counted in records
+    // Flo event id named in the bout's source text ("FloWrestling 27xT3GIg9fzhIUm0 ..."): linked from the event page
+    const fid = ((r['Raw Description Line'] || '').match(/FloWrestling\s+(\d{7,9}|[0-9A-Za-z]{16})\b/) || [])[1];
+    if (fid && e) e.floIds.add(fid);
     m.prevDec = /prev/i.test(m.rtype || '');
     if (m.prevDec) m.pdTo = ((r['Raw Description Line'] || '').match(/:\s*(.+?) over /) || [])[1] || '';
     // MatchType "Exhibition": a real bout shown with the meet, but not counted in records, team scores or stats (John, 2026-12-13)
@@ -1313,6 +1332,7 @@ function pageEvent(id) {
   <div class="muted">${[fmtDate(d), e.type === 'Dual' && e.name ? e.name : '', e.level, e.gender, e.host ? 'at ' + e.host : '', e.conf ? 'Conference' : '', e.type === 'Dual' && e.startW ? 'Started at ' + wtTxt(e.startW) : ''].filter(Boolean).map(esc).join(' · ')}</div>
   <div style="margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${eResult(e)} ${e.video ? watchBtn(e.video, 'Watch full meet') : ''}
     ${ihsaPdf(e) ? `<a class="chip" href="${ihsaPdf(e)}" target="_blank" rel="noopener">📄 IHSA state bracket (PDF) ↗</a>` : ''}
+    ${srcLinks(e)}
     ${e.tourn && DB.tourns.get(e.tourn)?.years.size > 1 ? `<a class="chip" href="#/t/${enc(e.tourn)}">Every year of ${esc(e.tourn)} →</a>` : ''}
     ${e.type === 'Dual' && DB.opps.has(e.opp) ? `<a class="chip" href="#/o/${enc(e.opp)}">All-time vs. ${esc(oppName(e.opp))} · ${record(DB.opps.get(e.opp).won, DB.opps.get(e.opp).lost, DB.opps.get(e.opp).tied)}</a>` : ''}</div>
   ${boysTwin ? `<p class="small" style="margin:0 0 6px">Girls wrestled their own brackets at the same tournament as the boys; the team standings were kept as one combined boys-and-girls list. <a href="#/e/${enc(boysTwin.id)}" data-side="Boys">See the boys results →</a></p>` : ''}
