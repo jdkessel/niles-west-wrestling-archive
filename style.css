@@ -329,3 +329,6 @@ body.lb-open{overflow:hidden}
   .srow .chev{grid-column:4;grid-row:1 / 3}
   .sl-tools .searchbox{max-width:none}
 }
+/* Total row under the season-by-season table (2026-12-18) */
+.rt tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0;background:#f8fafc}
+@media (max-width:640px){.rt tfoot{display:block;width:100%}.rt tfoot td:empty{display:none}.rt tfoot tr{background:#f8fafc;border-top:2px solid var(--line)}.rt tfoot td{border:0}}

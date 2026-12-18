@@ -736,9 +736,10 @@ document.addEventListener('click', ev => {
 function table(id, cols, rows, sortKey, dir = 'desc') {
   return `<div class="tbl-wrap"><table class="rt" id="${id}" data-sort="${sortKey}" data-dir="${dir}">
     <thead><tr>${cols.map(c => `<th class="${c.num ? 'num' : ''}" data-k="${c.k}">${c.h}</th>`).join('')}</tr></thead>
-    <tbody></tbody></table></div>`;
+    <tbody></tbody><tfoot></tfoot></table></div>`;
 }
-function fillTable(id, cols, rows) {
+// foot (optional): a totals row; each column gives its cell with c.foot (html), blank when missing
+function fillTable(id, cols, rows, foot) {
   const tb = document.getElementById(id); if (!tb) return;
   tb.querySelector('thead tr').innerHTML = cols.map(c => `<th class="${c.num ? 'num' : ''} ${c.cls === 'hide-m' ? 'hide-m' : ''}" data-k="${c.k}">${c.h}</th>`).join('');
   const draw = () => {
@@ -747,6 +748,8 @@ function fillTable(id, cols, rows) {
     tb.querySelectorAll('th').forEach(th => th.dataset.k === k ? th.dataset.dir = tb.dataset.dir : delete th.dataset.dir);
     tb.querySelector('tbody').innerHTML = sorted.map(r => `<tr>${cols.map(c => `<td class="${c.num ? 'num' : ''} ${c.cls || ''}" data-label="${c.h}">${c.html ? c.html(r) : c.v(r) == null ? '<span class="muted">—</span>' : esc(c.v(r))}</td>`).join('')}</tr>`).join('');
   };
+  const tf = tb.querySelector('tfoot');
+  if (tf) tf.innerHTML = foot ? `<tr class="tot">${cols.map(c => `<td class="${c.num ? 'num' : ''} ${c.cls || ''}" data-label="${c.h}">${c.foot ?? ''}</td>`).join('')}</tr>` : '';
   tb.querySelectorAll('th').forEach(th => th.onclick = () => {
     if (tb.dataset.sort === th.dataset.k) tb.dataset.dir = tb.dataset.dir === 'asc' ? 'desc' : 'asc';
     else { tb.dataset.sort = th.dataset.k; tb.dataset.dir = cols.find(c => c.k === th.dataset.k).num ? 'desc' : 'asc'; }
@@ -1028,7 +1031,14 @@ function pageWrestler(key, params) {
   const drawWs = i => {
     const [name, rows] = wsViews[i], varsity = name === 'Varsity', has = k => rows.some(r => r[k] != null);
     const tb = document.getElementById('ws'); tb.dataset.sort = 'season'; tb.dataset.dir = 'asc';
-    fillTable('ws', [
+    // Total row (John 2026-12-18): sums of the seasons shown; * when any season in it is counted from bouts on file, ≥ when a team-points season is a minimum
+    // a season listed twice (two weights) where one line is counted from the bouts on file repeats the same bouts: count each season once
+    const sk = r => (r.season?.id || '') + '|' + (r.lvl || ''), tRows = rows.filter((r, i) => !r.est || !rows.some((o, j) => j !== i && sk(o) === sk(r) && (!o.est && !blankStat(o) || o.est && j < i)));
+    const tsum = (f, star) => { const v = tRows.map(f).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) + (tRows.some(r => f(r) != null && star(r)) ? EST : '') : '<span class="muted">—</span>'; };
+    const rr = tRows.filter(r => !blankStat(r)), tRec = rr.length ? record(sumN(rr, 'won') || 0, sumN(rr, 'lost') || 0, sumN(rr, 'tied') || null) + (rr.some(r => r.est) ? EST : '') : '<span class="muted">—</span>';
+    const tMv = k => tsum(k === 'nf' ? nfPts : r => r[k], r => r.mv?.[k] || r.est && k === 'falls');
+    const tTp = (v => tRows.some(r => r.tp != null && r.tpMin) ? `<span title="${TP_MIN_NOTE}">≥${v}</span>` : v)(tsum(r => r.tp, r => r.mv?.tp));
+    const cols = [
       { k: 'season', h: 'Season', v: r => r.season?.start || 0, html: r => sLink(r.season), cls: 'lead' },
       ...(name === 'All' ? [{ k: 'lvl', h: 'Level', v: r => r.lvl ? SUB_LVLS.indexOf(r.lvl) + 1 : 0, html: r => esc(r.lvl || 'Varsity') }] : []),
       { k: 'yr', h: 'Yr', v: r => YEARS.indexOf(schoolYr(w, r.season)), html: r => schoolYr(w, r.season) || '—' },
@@ -1040,7 +1050,10 @@ function pageWrestler(key, params) {
       ...(rows.some(r => nfPts(r) != null) ? [{ k: 'nf', h: 'NF Pts', v: nfPts, html: mvCell('nf'), num: 1 }] : []),
       ...(varsity || has('tp') ? [{ k: 'tp', h: 'Team Pts', v: r => r.tp, html: mvCell('tp'), num: 1 }] : []),
       ...(varsity || has('pts') ? [{ k: 'pts', h: 'Total Pts', v: r => r.pts, html: mvCell('pts'), num: 1, cls: rows.some(r => r.mvN) ? '' : 'hide-m' }] : []),
-    ], rows);
+    ];
+    const foot = { season: 'Total', rec: tRec, falls: tsum(r => r.falls, r => r.est || r.mv?.falls), td: tMv('td'), esc: tMv('esc'), rev: tMv('rev'), nf: tMv('nf'), tp: tTp, pts: tMv('pts') };
+    cols.forEach(c => c.foot = foot[c.k]);
+    fillTable('ws', cols, rows, rows.length > 1);
     document.getElementById('wsnote').innerHTML = wsNote(rows) + (ps => ps.length ? `<p class="muted small" style="margin-top:6px"><b>Pins counted from the old quickest-pins lists:</b> ${ps.map(q => `${esc(q.seasonTxt)} ${esc(q.level)}, ${esc(q.time)}${q.school ? ' vs. ' + esc(q.school) : ''}${q.date ? ' on ' + esc(fmtDate(q.date)) : ''}${w.matches.some(m => q.date && +(m.event?.date || 0) === +q.date && subLvl(m.event.level) === subLvl(q.level) && !m.outcome && !m.oppSchool && !m.event.opp) ? ' (may be one of that day’s “no result” videos)' : ''}`).join(' · ')}.</p>` : '')(rows.flatMap(r => r.qpins || [])) + (rows.some(r => r.unk) ? `<p class="muted small" style="margin-top:6px">“No result” means the match is on file (usually a video) but nobody has written down who won. Know one? ${mailLink('Tell us', `Match results: ${w.name}`)}</p>` : '');
   };
   if (wsViews.length) drawWs(0);
