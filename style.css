@@ -314,7 +314,6 @@ body.lb-open{overflow:hidden}
 .srow .sy small{display:block;font-size:.7rem;font-weight:600}
 .srow .sc{color:var(--muted);font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srow .sr{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.srow .sr .w{color:var(--win)}.srow .sr .l{color:var(--loss)}
 .srow .sr.none{color:#b0b8c6;font-weight:400;font-size:.85rem}
 .srow .sx{color:var(--muted);font-size:.8rem;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srow .chev{color:#b0b8c6}
