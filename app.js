@@ -834,7 +834,7 @@ function pageHome(params) {
   }
   const vids = DB.matches.filter(m => m.video?.url && isBout(m)).length;  // bouts only, not award/intro clips
   const first = DB.seasonList[0]?.id.slice(0, 4);
-  const decades = [...new Set(DB.seasonList.map(s => decadeOf(s.start)))];
+  const decades = [...new Set(DB.seasonList.map(s => decadeOf(s.start + 1)))];
   $app.innerHTML = `
   <section class="hero">
     <h1>${esc(SCHOOL.name)} ${SIDE === 'Girls' ? 'Girls ' : ''}Wrestling</h1>
@@ -1037,7 +1037,7 @@ function pageWrestler(key, params) {
 
 // Seasons and Tournaments are two views of the same schedule, so they share one switch
 const seasonSeg = on => `<div class="seg"><a href="#/seasons"${on === 's' ? ' class="on"' : ''}>By season</a><a href="#/t"${on === 't' ? ' class="on"' : ''}>By tournament</a></div>`;
-/* Seasons: one line per season under decade headings (John 2026-12-18), newest or oldest first,
+/* Seasons: one line per season under decade headings by the season's END year, like class years and IHSA state meets (John 2026-12-18), newest or oldest first,
  * "Find a year" (1997 or 97 = the 1996-97 season) and "My class" (highlights that class's four seasons). */
 const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 function seasonRec(s) {
@@ -1070,9 +1070,9 @@ function pageSeasons(params) {
       <span class="sx">${extra}</span>${CHEV}</a>`;
   };
   const draw = () => {
-    const list = order === 'old' ? [...DB.seasonList] : [...DB.seasonList].reverse(), decs = [...new Set(list.map(s => decadeOf(s.start)))];
+    const list = order === 'old' ? [...DB.seasonList] : [...DB.seasonList].reverse(), decs = [...new Set(list.map(s => decadeOf(s.start + 1)))];
     document.getElementById('dec').innerHTML = decs.map(d => `<button class="chip" type="button" data-d="${d}">${d}s</button>`).join('');
-    document.getElementById('sl').innerHTML = decs.map(d => { const ss = list.filter(s => decadeOf(s.start) === d), rs = ss.map(seasonRec).filter(Boolean), sum = k => rs.reduce((n, r) => n + r[k], 0);
+    document.getElementById('sl').innerHTML = decs.map(d => { const ss = list.filter(s => decadeOf(s.start + 1) === d), rs = ss.map(seasonRec).filter(Boolean), sum = k => rs.reduce((n, r) => n + r[k], 0);
       return `<div class="sdec" id="sd${d}"><h2>${d}s</h2><span class="muted small">${pl(ss.length, 'season')}${rs.length ? ` · duals ${record(sum('w'), sum('l'), sum('t'))}` : ''}</span></div><div class="list slist">${ss.map(line).join('')}</div>`; }).join('');
     document.getElementById('slnote').textContent = list.some(s => seasonRec(s)?.est) ? '* No season record entered yet; counted from the varsity duals on file, so it may be incomplete.' : '';
     document.querySelectorAll('#sord button').forEach(b => b.classList.toggle('on', b.dataset.o === order));
