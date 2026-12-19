@@ -572,8 +572,8 @@ const pct3 = v => v == null ? '—' : v.toFixed(3).replace(/^0/, '');
 const LVL_SHORT = { JV: 'JV', Freshman: 'Frosh', Sophomore: 'Soph' };
 const lvlTag = e => e && e.level && e.level !== 'Varsity' ? ` <span class="lvl" title="${esc(e.level)}">${esc(LVL_SHORT[e.level] || e.level)}</span>` : '';
 // team levels below varsity, as grouped on wrestler pages ('' = varsity or not stated)
-const SUB_LVLS = ['JV / Soph', 'Frosh-Soph', 'Freshman'];
-const subLvl = l => { l = l || ''; return /fr(osh|esh\w*)\W*soph/i.test(l) ? 'Frosh-Soph' : /fresh|frosh/i.test(l) ? 'Freshman' : /jv|junior varsity|soph/i.test(l) ? 'JV / Soph' : ''; };
+const SUB_LVLS = ['JV', 'Sophomore', 'Frosh-Soph', 'Freshman'];   // JV and Sophomore kept apart (John 2026-12-18)
+const subLvl = l => { l = l || ''; return /fr(osh|esh\w*)\W*soph/i.test(l) ? 'Frosh-Soph' : /fresh|frosh/i.test(l) ? 'Freshman' : /jv|junior varsity/i.test(l) ? 'JV' : /soph/i.test(l) ? 'Sophomore' : ''; };
 const atLvl = (e, lvl) => lvl ? subLvl(e.level) === lvl : e.level === 'Varsity';
 const isBout = m => !m.mtype || m.mtype === 'Match' || m.exh;
 const eBouts = e => e.matches.filter(isBout);
@@ -1217,7 +1217,7 @@ function pageSeason(id) {
     const t = boutTally(w, s); if (t.n) statRows.push({ w, season: s, weight: boutWt(w), won: t.won, lost: t.lost, tied: t.tied || null, falls: t.falls, est: true });
   }
   for (let i = 0; i < statRows.length; i++) statRows[i] = withMoves(statRows[i]);
-  const ssGroups = [['v', 'Varsity', ''], ['j', 'JV / Soph', 'JV / Soph'], ['fs', 'Frosh-Soph', 'Frosh-Soph'], ['f', 'Freshman', 'Freshman']]
+  const ssGroups = [['v', 'Varsity', ''], ['j', 'JV', 'JV'], ['so', 'Sophomore', 'Sophomore'], ['fs', 'Frosh-Soph', 'Frosh-Soph'], ['f', 'Freshman', 'Freshman']]
     .map(([id, l, k]) => [id, l, statRows.filter(r => (r.lvl || '') === k)]).filter(g => g[2].length);
   const starNote = rows => rows.some(r => r.est || r.mv || r.tpMin) ? `<p class="muted small" style="margin-top:6px">${rows.some(r => r.est || r.mv) ? '* Counted from the bouts on file only (newspaper and other sources), so likely incomplete. Not an official season record.' : ''}${tpNote(rows)}</p>` : '';
   // lower-level dual records from the results on file (varsity's official record is the big tile)
@@ -1479,7 +1479,7 @@ function recordRanks(w, max = 50) {
     const lists = [...RB_BOARDS.map(b => [b.h, sorted(rows, b), v => v]), ['Win %', pctSorted(rows), v => (v * 100).toFixed(1) + '%']];
     for (const [h, list, fmt] of lists) list.forEach((x, i) => { if (i < max && x.r.w === w) out.push({ t, h, rank: i + 1, v: (x.min ? '≥' : '') + fmt(x.v), season: t === 'season' ? x.r.season : null, est: x.star ?? x.r.est }); });
   }
-  // fastest pins: the wrestler's best spot on each level's list (Varsity, JV/Soph, Freshman)
+  // fastest pins: the wrestler's best spot on each level's list (Varsity, JV/Soph, Freshman; the pin lists keep JV and sophomore together)
   for (const [lv, , lname] of PIN_LV.filter(([k]) => k !== 'all')) {
     const list = fastPins().filter(x => x.lvl === lv), pi = list.findIndex(x => x.w === w);
     if (pi > -1 && pi < max) out.push({ t: 'pins', lv, lname, h: 'Fastest pins', rank: pi + 1, v: list[pi].time, season: list[pi].season });
