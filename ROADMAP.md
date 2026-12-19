@@ -23,6 +23,11 @@ _Last updated: 2026-12-18_
 - **What is CSL B Mania?** (John 2026-12-18): entered as Level JV (mostly freshmen/sophomores, a few juniors and seniors). Ask the right person (a CSL coach) what the meet is for and whether JV fits. Events 2025-12-02-CSL-B-Mania, 2026-12-01-CSL-B-Mania.
 - **Jacobs 2024-12-21 duplicate** (Jacobs-2): same question as Evanston.
 - **Jeff Berger? (Match 246, 1993 Leyden, video yWEnevK9EIE at 1:11:35, chapter "NW Wrestler Jeff Berger?")** (John 2026-12-18: "not sure... hard for me to tell", then "leave the berger bout as is... add it to the puzzle list"): the Sheet row stays Jeff Berger (1993) and the YouTube line keeps its "?". Needs another source (Leyden lineup, newspaper, a teammate) to confirm.
+- **Ana Celerin, Dec 9 2026 girls tri at Maine South** (2026-12-18): Flo shows a Maine South girl pinning someone at 135 and at 235 but not who; one may be Celerin. Ask the coach or check the girls' stats; add the bout once known.
+- **Re-check Flo for the girls Glenbrooks dual (Dec 17 2026) and girls quad (Dec 18 2026)** (2026-12-18): not on Flo yet. Gather bouts + scoring when they appear; also re-check recent events for corrected results.
+- **Meets John will check himself on Flo** (2026-12-18: none of the 4 leads in `flo-not-found.md` held our bouts): 2025-12-20 JV Wrestling Quad at Niles West (maybe inside Maine East Invite Flo 14920745); 2020-02-01 CSL frosh + JV conference meets; 2013 CSL frosh tournaments (2013-01-26, 2013-12-10).
+- **Other home frosh/JV meets not found on Flo** (2026-12-18): Freshman Invites 2019-2025, Frosh Double Duals, the 2019 IWCOA/IWKAF girls meet. Idea: Flo's schedule page by date, looking for "Niles West High School" as venue. Full list `flo-not-found.md`.
+- **Scoring not yet looked at** (2026-12-18): the 2016-02-06 regional, and older events in `flo-scoring-missing-2026-12-18.md` section A that were only spot-checked. Most Flo bouts that old have no moves.
 
 ## ❓ Open questions for John
 - ~~Jamie Joseph-Saxon W1714 = Jamie Saxon-Joseph W0454?~~ MERGED 2026-12-17 (John: "Joseph-Saxon. Same person I think"): W0454 renamed **Jamie Joseph-Saxon**, W1714 retired.
