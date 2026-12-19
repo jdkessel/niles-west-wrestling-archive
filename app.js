@@ -1453,8 +1453,8 @@ function recordData() {
 const pinSecs = t => { const m = /^(\d{1,2}):(\d\d)$/.exec(String(t || '').trim()); return m ? +m[1] * 60 + +m[2] : null; };
 // Niles West vs. Niles West bouts (e.g. two NW entries in one bracket) don't count: too easy to set up (John, 2026-12-08)
 const nwVsNw = school => US_START.test(String(school || '').trim());
-const pinLvl = l => /fresh|frosh/i.test(l || '') ? 'Freshman' : /jv|soph/i.test(l || '') ? 'JV' : 'Varsity';
-const PIN_LV = [['Varsity', 'Varsity', 'Varsity'], ['JV', 'JV/Soph', 'JV / Soph'], ['Freshman', 'Frosh', 'Freshman'], ['all', 'All', 'All levels']];
+const pinLvl = l => /fresh|frosh/i.test(l || '') ? 'Freshman' : /jv|junior varsity/i.test(l || '') ? 'JV' : /soph/i.test(l || '') ? 'Sophomore' : 'Varsity';
+const PIN_LV = [['Varsity', 'Varsity', 'Varsity'], ['JV', 'JV', 'JV'], ['Sophomore', 'Soph', 'Sophomore'], ['Freshman', 'Frosh', 'Freshman'], ['all', 'All', 'All levels']];
 let PINS = null;
 function fastPins() {
   if (PINS) return PINS;
@@ -1479,7 +1479,7 @@ function recordRanks(w, max = 50) {
     const lists = [...RB_BOARDS.map(b => [b.h, sorted(rows, b), v => v]), ['Win %', pctSorted(rows), v => (v * 100).toFixed(1) + '%']];
     for (const [h, list, fmt] of lists) list.forEach((x, i) => { if (i < max && x.r.w === w) out.push({ t, h, rank: i + 1, v: (x.min ? '≥' : '') + fmt(x.v), season: t === 'season' ? x.r.season : null, est: x.star ?? x.r.est }); });
   }
-  // fastest pins: the wrestler's best spot on each level's list (Varsity, JV/Soph, Freshman; the pin lists keep JV and sophomore together)
+  // fastest pins: the wrestler's best spot on each level's list (Varsity, JV, Sophomore, Freshman)
   for (const [lv, , lname] of PIN_LV.filter(([k]) => k !== 'all')) {
     const list = fastPins().filter(x => x.lvl === lv), pi = list.findIndex(x => x.w === w);
     if (pi > -1 && pi < max) out.push({ t: 'pins', lv, lname, h: 'Fastest pins', rank: pi + 1, v: list[pi].time, season: list[pi].season });
@@ -1509,7 +1509,7 @@ function pageRecords(params) {
       const wts = [...new Set(atLv.map(wk))].filter(k => k !== '?').sort((a, b) => pinWtKey(a) - pinWtKey(b));
       if (wt && !wts.includes(wt)) wt = '';
       const all = wt ? atLv.filter(x => wk(x) === wt) : atLv;
-      const lvTag = x => lv === 'all' && x.lvl !== 'Varsity' ? ` <span class="lvl">${x.lvl === 'Freshman' ? 'Frosh' : /^soph/i.test(x.lraw || '') ? 'Soph' : 'JV'}</span>` : '';
+      const lvTag = x => lv === 'all' && x.lvl !== 'Varsity' ? ` <span class="lvl">${x.lvl === 'Freshman' ? 'Frosh' : x.lvl === 'Sophomore' ? 'Soph' : 'JV'}</span>` : '';
       const who = x => x.w ? wLink(x.w) : esc(x.label);
       const when = x => { const d = x.date ? fmtDate(x.date) : x.season?.id || x.seasonTxt || ''; return x.e ? `<a href="#/e/${enc(x.e.id)}">${esc(d || 'event')}</a>` : esc(d); };
       const sub = (x, wt = true) => [wt && x.weight ? esc(wtTxt(x.weight)) : '', x.school ? 'vs. ' + esc(x.opp ? `${x.opp}, ${x.school}` : x.school) : '', when(x)].filter(Boolean).join(' · ');
