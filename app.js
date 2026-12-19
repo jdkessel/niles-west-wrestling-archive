@@ -600,7 +600,7 @@ function matchRow(m, opts = {}) {
   // Niles West wrestler not named yet: "?" plus a "name them?" email link, same as an unknown opponent
   const idNW = m.unknown && !m.openFF ? ` <span class="idq">${mailLink('name them?', `Match ${m.id}: ${SCHOOL.name} wrestler`, `Match ${m.id}\n${eTitle(e)} ${d ? fmtDate(d) : ''}\n${m.weight ? 'Weight: ' + m.weight + '\n' : ''}Opponent: ${[m.opp, m.oppSchool].filter(Boolean).join(', ') || '?'}\n${mailCtx(m)}\nThe ${SCHOOL.name} wrestler was: `)}</span>` : '';
   const who = opts.showWrestler ? `<div class="title">${m.openFF ? esc(m.label) : m.unknown ? `<span class="unk" title="Unidentified ${esc(SCHOOL.name)} wrestler">?</span>${idNW}${m.guess ? ` <span class="muted small">· possibly ${esc(m.guess.replace(/\?+$/, ''))}</span>` : ''}` : esc(m.w ? m.w.name : m.label)}${m.weight ? ` <span class="muted small">${esc(wtTxt(m.weight))}</span>` : ''}${opts.noLevel ? '' : lvlTag(e)}</div>`
-    : `<div class="title">${esc(eTitle(e))}${lvlTag(e)}${dualTag(e)}</div>`;
+    : `<div class="title">${esc(eTitle(e))}${m.weight ? ` <span class="muted small">${esc(wtTxt(m.weight))}</span>` : ''}${lvlTag(e)}${dualTag(e)}</div>`;   // weight on wrestler pages too (John 2026-12-18)
   const oppBits = [m.opp, m.oppSchool].filter(Boolean).join(', ');
   const kind = m.exh ? ['Exhibition', m.round].filter(Boolean).join(' · ') : m.mtype && m.mtype !== 'Match' ? m.mtype : m.round;
   if (m.prevDec) m = { ...m, rtype: `previous decision${m.pdTo ? ' to ' + m.pdTo : ''} · not wrestled, not counted`, outcome: '' };
@@ -971,11 +971,21 @@ function pageWrestler(key, params) {
   for (const m of w.matches) { const k = m.event?.season?.id || 'Unknown season'; if (!bySeason.has(k)) bySeason.set(k, []); bySeason.get(k).push(m); }
   // season by season: Season_Stats rows; a blank row, or a varsity season with bouts but no row, gets a partial record from bouts on file (*)
   const hasOfficial = w.stats.some(s => !blankStat(s));
-  const wsRows = w.stats.map(r => { if (!blankStat(r) || !r.season) return r; const t = boutTally(w, r.season); return t.n ? { ...r, won: t.won, lost: t.lost, tied: t.tied || null, falls: t.falls, est: true } : r; });
+  const wsRows = w.stats.map(r => { if (!blankStat(r) || !r.season || subLvl(r.level)) return r;   // a JV / freshman row is shown under its own level, never filled from varsity bouts
+    const t = boutTally(w, r.season); return t.n ? { ...r, won: t.won, lost: t.lost, tied: t.tied || null, falls: t.falls, est: true } : r; });
   for (const s of new Set(w.matches.map(m => m.event?.season).filter(s => s && !w.stats.some(r => r.season === s)))) {
     const t = boutTally(w, s); if (!t.n) continue;
     const c = new Map(); for (const m of w.matches) if (m.event?.season === s && m.event.level === 'Varsity' && m.weight) c.set(m.weight, (c.get(m.weight) || 0) + 1);
     wsRows.push({ season: s, weight: [...c].sort((a, b) => b[1] - a[1])[0]?.[0] || '', won: t.won, lost: t.lost, tied: t.tied || null, falls: t.falls, est: true });
+  }
+  // one line per season (John 2026-12-18): rows for two weights in the same season merge into one, weights "189/275".
+  // Typed records add up; a line counted from the bouts on file covers the whole season, so it is only used when nothing was typed
+  for (const key of new Set(wsRows.map(r => r.season && (r.season.id + '|' + (subLvl(r.level) || ''))).filter(Boolean))) {
+    const grp = wsRows.filter(r => r.season && r.season.id + '|' + (subLvl(r.level) || '') === key); if (grp.length < 2) continue;
+    const typed = grp.filter(r => !r.est && !blankStat(r)), base = typed.length ? typed : [grp.find(r => r.est) || grp[0]];
+    const m = { ...base[0], weight: [...new Set(grp.map(r => (r.weight || '').trim()).filter(Boolean))].join('/') };
+    if (base.length > 1) for (const k of ['won', 'lost', 'tied', 'tp', 'falls', 'ftd', 'td', 'esc', 'rev', 'nf2', 'nf3', 'pts']) m[k] = sumN(base, k);
+    wsRows.splice(wsRows.indexOf(grp[0]), 1, m); for (const r of grp.slice(1)) wsRows.splice(wsRows.indexOf(r), 1);
   }
   for (let i = 0; i < wsRows.length; i++) wsRows[i] = withMoves({ ...wsRows[i], w });
   // chips above the table: Varsity, then any lower levels we have. A freshman-team listing with no varsity record belongs under Freshman
