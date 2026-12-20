@@ -1,743 +1,1268 @@
-Event ID,Wrestler,Weight,Place,Access ID
-1962-02-17-District,Robert Herkert (1962),165,1,244
-1962-02-24-Sectional,Robert Herkert (1962),165,1,171
-1962-03-03-State,Robert Herkert (1962),165,1,160
-1963-02-16-District,Steve Brown (),HWT,1,260
-1963-02-16-District,Walter Kummerow (1964),133,1,259
-1963-02-16-District,Ray Hendrickson (),120,2,262
-1963-02-16-District,Russ Lain (1964),,2,261
-1963-02-23-Sectional,Steve Brown (),HWT,1,263
-1967-01-01-District,John Beutler (1968),103,1,242
-1967-01-01-District,Mark Yohanna (1967),112,1,243
-1967-01-01-Sectional,John Beutler (1968),103,1,172
-1968-01-01-District,Pat Garrett (1969),145,1,245
-1969-01-01-District,Marc Gilbert (1970),127,1,246
-1969-01-01-District,Pat Caracciolo (1969),138,1,247
-1970-01-01-District,Marc Gilbert (1970),130,1,248
-1970-01-01-District,Pete Witt (1971),155,1,249
-1970-01-01-Sectional,Marc Gilbert (1970),130,,173
-1970-01-01-State,Marc Gilbert (1970),130,4,159
-1971-01-01-District,Ray Lain (),167,1,250
-1972-01-01-District,Ray Lain (),167,1,251
-1974-01-01-District,Paul Frazee (1974),132,1,252
-1974-01-01-Sectional,Paul Frazee (1974),132,2,174
-1974-01-01-State,Paul Frazee (1974),132,2,158
-1975-01-01-District,Jim Springer (),145,1,253
-1975-01-01-District,Bob Porter (1977),,2,282
-1976-01-01-District,Bill Porter (1978),105,1,255
-1976-01-01-District,Bob Porter (1977),98,1,254
-1976-01-01-Sectional,Bill Porter (1978),105,1,176
-1976-01-01-Sectional,Bob Porter (1977),98,1,175
-1976-01-01-State,Bill Porter (1978),105,2,162
-1976-01-01-State,Bob Porter (1977),98,3,165
-1977-01-01-District,Bill Porter (1978),112,1,257
-1977-01-01-District,Bob Porter (1977),105,1,256
-1977-01-01-Sectional,Bill Porter (1978),112,2,178
-1977-01-01-Sectional,Bob Porter (1977),105,2,177
-1977-01-01-State,Bill Porter (1978),112,2,163
-1978-01-01-District,Bill Porter (1978),119,1,258
-1978-01-01-Sectional,Bill Porter (1978),119,1,179
-1978-01-01-State,Bill Porter (1978),119,3,164
-1981-01-01-District,Nick Rowe (1981),132,1,95
-1981-01-01-District,Steve McManamon (1981),167,1,97
-1981-01-01-District,Steve Sylvan (1981),119,1,94
-1981-01-01-District,Art Zygmun (1982),HWT,2,192
-1981-01-01-District,Mike Pechtar (1981),112,2,186
-1981-01-01-District,Paul Kahan (1981),145,2,189
-1981-01-01-District,Al Selemon (1981),167,3,191
-1981-01-01-District,Chris Mamaril (1982),98,3,185
-1981-01-01-District,Rick Van Roeyen (1982),138,3,188
-1981-01-01-District,Tom McCarthy (1983),126,3,187
-1981-01-01-District,Steve Melewske (1981),155,4,190
-1981-01-01-Niles-West,Art Zygmun (1982),HWT,1,102
-1981-01-01-Niles-West,Rick Van Roeyen (1982),,1,100
-1981-01-01-Niles-West,Steve Sylvan (1981),,1,101
-1981-01-01-Sectional,Steve Sylvan (1981),119,1,93
-1981-01-01-Sectional,Art Zygmun (1982),HWT,,99
-1981-01-01-Sectional,Paul Kahan (1981),145,,96
-1981-01-01-Sectional,Steve McManamon (1981),167,,98
-1982-01-01-C.-O.-Feutz-Wrestling-Classic,Art Zygmun (1982),HWT,1,103
-1982-01-01-District,Bill LaManna (1984),98,1,88
-1982-01-01-District,Rick Van Roeyen (1982),132,1,90
-1982-01-01-District,Steve Brooks (1983),126,1,89
-1982-01-01-District,Tom McCarthy (1983),138,1,91
-1982-01-01-District,Dave Gershbein (1984),155,2,196
-1982-01-01-District,Art Zygmun (1982),HWT,3,197
-1982-01-01-District,Chris Mamaril (1982),105,3,193
-1982-01-01-District,Jim Carnow (1983),119,3,194
-1982-01-01-District,Sam Lobue (1982),145,3,195
-1982-01-01-Leyden,Art Zygmun (1982),HWT,1,104
-1982-01-01-Niles-West,Rick Van Roeyen (1982),,1,105
-1982-01-01-Sectional,Art Zygmun (1982),HWT,1,87
-1982-01-01-Sectional,Rick Van Roeyen (1982),132,1,86
-1982-01-01-Sectional,Bill LaManna (1984),98,,85
-1982-01-01-State,Rick Van Roeyen (1982),132,3,168
-1983-01-01-C.-O.-Feutz-Wrestling-Classic,Bill LaManna (1984),,1,108
-1983-01-01-Niles-West,Dan Rotblatt (1984),,1,111
-1983-01-01-Niles-West,Tom McCarthy (1983),,1,109
-1983-01-01-Regional,Bill LaManna (1984),105,1,107
-1983-01-01-Regional,Steve Brooks (1983),126,1,112
-1983-01-01-Regional,Tom McCarthy (1983),138,1,110
-1983-01-01-Regional,Mike Lochner (1985),112,2,199
-1983-01-01-Regional,Alex Govis (1983),132,3,200
-1983-01-01-Regional,Brad Kolar (1985),145,3,201
-1983-01-01-Regional,Tony Tripicchio (1984),HWT,3,203
-1983-01-01-Regional,Dan Rotblatt (1984),98,4,198
-1983-01-01-Regional,Tim Abed (1983),185,4,202
-1983-01-01-Sectional,Bill LaManna (1984),105,,180
-1983-01-01-Sectional,Tom McCarthy (1983),138,,181
-1984-01-01-C.-O.-Feutz-Wrestling-Classic,Bill LaManna (1984),,1,122
-1984-01-01-Leyden-Tournament,Bill LaManna (1984),,1,121
-1984-01-01-Regional,Bill LaManna (1984),112,1,206
-1984-01-01-Regional,Dan Rotblatt (1984),105,1,205
-1984-01-01-Regional,Jose Gonzalez (1984),132,1,209
-1984-01-01-Regional,Matt Unterberger (1985),98,1,204
-1984-01-01-Regional,Mike Lochner (1985),119,1,207
-1984-01-01-Regional,Phil Lotsoff (1984),138,1,210
-1984-01-01-Regional,Robert Gershbein (1985),126,1,208
-1984-01-01-Regional,Tony Tripicchio (1984),HWT,1,214
-1984-01-01-Regional,Brad Kolar (1985),145,2,211
-1984-01-01-Regional,Steve Erickson (1984),185,3,213
-1984-01-01-Regional,Doug St. Marie (1986),155,4,212
-1984-01-01-Sectional,Bill LaManna (1984),112,1,182
-1984-01-01-Sectional,Dan Rotblatt (1984),105,3,120
-1984-01-01-State,Bill LaManna (1984),112,5,161
-1985-01-01-C.-O.-Feutz-Wrestling-Classic,Matt Unterberger (1985),,1,118
-1985-01-01-Regional,Dean Bravos (1986),119,1,218
-1985-01-01-Regional,Eric Nutting (1986),126,1,219
-1985-01-01-Regional,Matt Unterberger (1985),105,1,216
-1985-01-01-Regional,Mike Lochner (1985),112,1,217
-1985-01-01-Regional,Brad Kolar (1985),145,2,221
-1985-01-01-Regional,Doug St. Marie (1986),155,2,222
-1985-01-01-Regional,Robert Gershbein (1985),132,2,220
-1985-01-01-Regional,Scott Binstock (1986),98,2,215
-1985-01-01-Regional,JJ McCulloh (1987),HWT,3,224
-1985-01-01-Regional,Ed Mirkovic (1986),167,4,223
-1985-01-01-Russ-Erb-Memorial-Tournament,Matt Unterberger (1985),,1,117
-1985-01-01-Sectional,Matt Unterberger (1985),105,1,114
-1985-01-01-Sectional,Dean Bravos (1986),119,3,116
-1985-01-01-State,Matt Unterberger (1985),105,3,115
-1985-11-29-C.-O.-Feutz-Wrestling-Classic,Barry Albach (1986),98,1,1
-1985-11-29-C.-O.-Feutz-Wrestling-Classic,Dean Bravos (1986),119,1,2
-1985-12-27-Russ-Erb-Memorial-Tournament,Doug St. Marie (1986),167,1,3
-1986-01-01-Regional,Barry Albach (1986),98,1,5
-1986-01-01-Regional,Doug St. Marie (1986),167,1,8
-1986-01-01-Regional,Mike Wiltgen (1986),138,1,7
-1986-01-01-Regional,Scott Binstock (1986),105,1,6
-1986-01-01-Regional,Dean Bravos (1986),119,2,10
-1986-01-01-Regional,Ed Mirkovic (1986),185,2,13
-1986-01-01-Regional,Eric Nutting (1986),132,2,11
-1986-01-01-Regional,Gregory Rudin (1988),112,2,9
-1986-01-01-Regional,Craig Brabec (1986),155,3,12
-1986-01-01-Regional,Andy Rudin (1987),145,4,225
-1986-01-01-Sectional,Barry Albach (1986),98,2,16
-1986-01-01-Sectional,Doug St. Marie (1986),167,2,15
-1986-01-01-Sectional,Eric Nutting (1986),132,2,14
-1986-01-11-Leyden-Tournament,Doug St. Marie (1986),167,1,4
-1987-01-01-C.-O.-Feutz-Wrestling-Classic,Gregory Rudin (1988),112,3,27
-1987-01-01-C.-O.-Feutz-Wrestling-Classic,Marc Tadelman (1990),105,3,26
-1987-01-01-C.-O.-Feutz-Wrestling-Classic,Andy Rudin (1987),155,4,28
-1987-01-01-C.-O.-Feutz-Wrestling-Classic,John Lee (1988),98,4,25
-1987-01-01-Glenbrook-North-Tournament,Gregory Rudin (1988),112,2,30
-1987-01-01-Glenbrook-North-Tournament,John Lee (1988),105,2,29
-1987-01-01-Glenbrook-North-Tournament,Pat Cattern (1987),132,3,32
-1987-01-01-Glenbrook-North-Tournament,George Santillan (1988),119,4,31
-1987-01-01-Leyden,John Lee (1988),98,1,33
-1987-01-01-Leyden,Pat Cattern (1987),132,1,36
-1987-01-01-Leyden,George Santillan (1988),119,2,35
-1987-01-01-Leyden,Marc Tadelman (1990),112,2,34
-1987-01-01-Regional,Gregory Rudin (1988),105,1,18
-1987-01-01-Regional,John Lee (1988),98,1,17
-1987-01-01-Regional,Marc Tadelman (1990),112,1,19
-1987-01-01-Regional,George Santillan (1988),119,2,20
-1987-01-01-Regional,Pat Cattern (1987),132,2,21
-1987-01-01-Regional,Angelo Tsagalis (1988),HWT,3,24
-1987-01-01-Regional,Eric Brabec (),185,3,23
-1987-01-01-Regional,Scott D'Agostino (1988),126,3,22
-1987-01-01-Regional,Mike Gershbein (1988),167,4,226
-1987-01-01-Sectional,Gregory Rudin (1988),105,,183
-1987-01-01-Sectional,Scott D'Agostino (1988),126,,184
-1987-01-01-State,Gregory Rudin (1988),105,4,166
-1988-01-01-C.-O.-Feutz-Wrestling-Classic,Mike Naumann (1988),155,2,38
-1988-01-01-C.-O.-Feutz-Wrestling-Classic,Preston Clark (1988),138,2,37
-1988-01-01-C.-O.-Feutz-Wrestling-Classic,Angelo Tsagalis (1988),HWT,3,39
-1988-01-01-Leyden,Gregory Rudin (1988),112,1,46
-1988-01-01-Leyden,Marc Tadelman (1990),119,1,47
-1988-01-01-Leyden,Preston Clark (1988),138,1,48
-1988-01-01-Leyden,George Santillan (1988),132,2,49
-1988-01-01-Regional,Angelo Tsagalis (1988),HWT,1,53
-1988-01-01-Regional,Gregory Rudin (1988),112,1,51
-1988-01-01-Regional,John Lee (1988),105,1,50
-1988-01-01-Regional,Scott D'Agostino (1988),126,1,52
-1988-01-01-Regional,Marc Tadelman (1990),119,2,54
-1988-01-01-Regional,Mike Gershbein (1988),167,2,57
-1988-01-01-Regional,Mike Naumann (1988),155,2,56
-1988-01-01-Regional,Preston Clark (1988),138,2,55
-1988-01-01-Regional,Brett Youstra (1989),145,3,59
-1988-01-01-Regional,George Santillan (1988),132,3,58
-1988-01-01-Russ-Erb-Memorial-Tournament,Gregory Rudin (1988),112,1,41
-1988-01-01-Russ-Erb-Memorial-Tournament,John Lee (1988),105,1,40
-1988-01-01-Russ-Erb-Memorial-Tournament,Angelo Tsagalis (1988),HWT,2,44
-1988-01-01-Russ-Erb-Memorial-Tournament,George Santillan (1988),132,2,42
-1988-01-01-Russ-Erb-Memorial-Tournament,Mike Naumann (1988),155,2,45
-1988-01-01-Russ-Erb-Memorial-Tournament,Scott D'Agostino (1988),126,2,43
-1988-01-01-Sectional,John Lee (1988),105,2,60
-1988-01-01-Sectional,Gregory Rudin (1988),112,3,61
-1988-01-01-Sectional,Scott D'Agostino (1988),126,3,62
-1988-01-01-State,Gregory Rudin (1988),112,3,63
-1989-01-01-C.-O.-Feutz-Wrestling-Classic,Marc Tadelman (1990),119,1,70
-1989-01-01-C.-O.-Feutz-Wrestling-Classic,Bill Tsagalis (1990),275,4,72
-1989-01-01-C.-O.-Feutz-Wrestling-Classic,Bob Pine (1989),103,4,69
-1989-01-01-C.-O.-Feutz-Wrestling-Classic,Matt Stern (1990),135,4,71
-1989-01-01-Leyden,Marc Tadelman (1990),119,1,65
-1989-01-01-Leyden,Matt Stern (1990),135,2,76
-1989-01-01-Leyden,Bill Tsagalis (1990),275,3,78
-1989-01-01-Leyden,Brett Youstra (1989),152,3,77
-1989-01-01-Regional,Brett Youstra (1989),152,1,67
-1989-01-01-Regional,Matt Stern (1990),135,2,79
-1989-01-01-Regional,Kevin Hansen (1989),140,3,80
-1989-01-01-Regional,Bill Tsagalis (1990),275,4,83
-1989-01-01-Regional,Howie Amiel (1990),130,4,82
-1989-01-01-Regional,Larry Wishnick (1989),125,4,81
-1989-01-01-Russ-Erb-Memorial-Tournament,Brett Youstra (1989),152,1,66
-1989-01-01-Russ-Erb-Memorial-Tournament,Kevin Hansen (1989),140,3,74
-1989-01-01-Russ-Erb-Memorial-Tournament,Bill Tsagalis (1990),275,5,75
-1989-01-01-Russ-Erb-Memorial-Tournament,Scott Shapiro (1989),103,5,73
-1989-01-01-Sectional,Brett Youstra (1989),152,1,68
-1990-01-01-Sectional,Marc Tadelman (1990),125,1,170
-1990-01-01-State,Marc Tadelman (1990),125,3,167
-1993-02-06-Regional-Tournament-At-Niles-North,Mark Davino (1993),145,3,142
-1993-02-06-Regional-Tournament-At-Niles-North,Sol Ashbach (1993),112,3,141
-1993-02-06-Regional-Tournament-At-Niles-North,Abe Rayan (1994),125,4,229
-1993-02-06-Regional-Tournament-At-Niles-North,Danny Kim (1995),103,4,227
-1993-02-06-Regional-Tournament-At-Niles-North,Dave Wishnick (1995),119,4,228
-1993-02-06-Regional-Tournament-At-Niles-North,Nick Sideris (1993),160,4,230
-1993-02-06-Regional-Tournament-At-Niles-North,Tom Wantanabe (),189,4,231
-1994-02-05-Regional-Tournament-At-Niles-North,Abe Rayan (1994),130,2,139
-1994-02-05-Regional-Tournament-At-Niles-North,Eddie Rayan (1994),119,2,140
-1994-02-05-Regional-Tournament-At-Niles-North,Dave Wishnick (1995),125,3,138
-1994-02-05-Regional-Tournament-At-Niles-North,Mike Jameson (1994),135,4,232
-1994-02-11-Sectional-Tournament-At-Conant,Eddie Rayan (1994),,4,331
-1995-02-05-Regional,Dave Wishnick (1995),130,1,137
-1995-02-05-Regional,Danny Kim (1995),112,3,136
-1996-02-03-Regional-Tournament-At-New-Trier,Adam Kriticos (1998),135,2,134
-1996-02-03-Regional-Tournament-At-New-Trier,Breandan Holmes (1998),103,2,133
-1996-02-03-Regional-Tournament-At-New-Trier,Albert Goldstein (1998),140,3,135
-1996-02-03-Regional-Tournament-At-New-Trier,Brian Gitlin (1998),112,4,233
-1996-02-03-Regional-Tournament-At-New-Trier,Kent Kozlowski (1996),130,4,235
-1996-02-03-Regional-Tournament-At-New-Trier,Matt Smith (1997),119,4,234
-1996-02-03-Regional-Tournament-At-New-Trier,Nick Cimmarusti (1997),160,4,236
-1996-11-29-Barrington-Tournament,Nick Cimmarusti (1997),160,1,237
-1996-12-20-33rd-Rus-Erb-Tournament-At-Glenbrook-South,Nick Cimmarusti (1997),171,3,238
-1996-12-23-Lake-Park-Tournament,Nick Cimmarusti (1997),160,1,239
-1997-01-18-Bulldog-Invitational,Breandan Holmes (1998),103,1,241
-1997-01-18-Bulldog-Invitational,Nick Cimmarusti (1997),160,2,240
-1997-02-08-Regional,Breandan Holmes (1998),103,2,130
-1997-02-08-Regional,Nick Cimmarusti (1997),160,2,131
-1997-02-08-Regional,Matt Smith (1997),125,4,332
-1997-02-15-Sectional,Nick Cimmarusti (1997),160,3,132
-1997-11-29-Bob-Moore-Invitational,Albert Goldstein (1998),160,2,322
-1997-11-29-Bob-Moore-Invitational,Breandan Holmes (1998),103,3,323
-1997-11-29-Bob-Moore-Invitational,Jarrett Spiegel (1999),130,7,275
-1997-12-22-Lake-Park-Tournament,Mike Schaab (1999),119,3,270
-1997-12-22-Lake-Park-Tournament,Breandan Holmes (1998),112,4,324
-1997-12-22-Lake-Park-Tournament,Joe Ravenna (1999),189,4,278
-1997-12-22-Lake-Park-Tournament,Sean Henrick (1998),171,6,325
-1998-01-17-Mahomet-Seymour-Tournament,Breandan Holmes (1998),103,1,326
-1998-01-17-Mahomet-Seymour-Tournament,Mike Schaab (1999),119,3,269
-1998-01-17-Mahomet-Seymour-Tournament,Jarrett Spiegel (1999),130,5,274
-1998-01-17-Mahomet-Seymour-Tournament,Joe Ravenna (1999),189,5,280
-1998-01-17-Mahomet-Seymour-Tournament,Slava Medvin (1999),215,6,328
-1998-01-17-Mahomet-Seymour-Tournament,Tony Rusinak (2000),112,6,327
-1998-01-24-Oak-Park---River-Forest,Breandan Holmes (1998),103,1,144
-1998-01-24-Oak-Park---River-Forest,Jarrett Spiegel (1999),130,3,273
-1998-01-24-Oak-Park---River-Forest,Joe Ravenna (1999),189,3,281
-1998-01-24-Oak-Park---River-Forest,Mike Schaab (1999),119,3,268
-1998-01-24-Oak-Park---River-Forest,Slava Medvin (1999),215,3,330
-1998-01-24-Oak-Park---River-Forest,George Horvath (2000),112,6,329
-1998-02-07-Regional,Breandan Holmes (1998),103,1,123
-1998-02-07-Regional,Jarrett Spiegel (1999),130,1,126
-1998-02-07-Regional,Mike Schaab (1999),119,1,125
-1998-02-07-Regional,Albert Goldstein (1998),160,2,127
-1998-02-07-Regional,Joe Ravenna (1999),189,2,128
-1998-02-07-Regional,George Horvath (2000),112,3,124
-1998-02-07-Regional,Slava Medvin (1999),215,3,129
-1998-02-14-Sectional,Breandan Holmes (1998),103,3,143
-1998-12-22-Lake-Park-Tournament,George Horvath (2000),119,2,266
-1998-12-22-Lake-Park-Tournament,Brian DiBasilio (2000),103,4,264
-1998-12-22-Lake-Park-Tournament,Joe Ravenna (1999),189,4,321
-1998-12-22-Lake-Park-Tournament,Dave Brodsky (1999),171,6,276
-1999-01-16-Mahomet-Seymour-Tournament,Brian DiBasilio (2000),103,2,265
-1999-01-16-Mahomet-Seymour-Tournament,George Horvath (2000),119,5,267
-1999-01-16-Mahomet-Seymour-Tournament,Joe Ravenna (1999),189,6,279
-1999-01-16-Mahomet-Seymour-Tournament,Tony Rusinak (2000),112,6,271
-1999-01-23-Oak-Park-River-Forest-Tournament,Brian DiBasilio (2000),103,1,153
-1999-01-23-Oak-Park-River-Forest-Tournament,George Horvath (2000),119,1,154
-1999-01-23-Oak-Park-River-Forest-Tournament,Mike Schaab (1999),125,1,155
-1999-01-23-Oak-Park-River-Forest-Tournament,Joe Ravenna (1999),189,2,156
-1999-01-23-Oak-Park-River-Forest-Tournament,Slava Medvin (1999),215,2,157
-1999-01-23-Oak-Park-River-Forest-Tournament,Dave Brodsky (1999),171,4,277
-1999-01-23-Oak-Park-River-Forest-Tournament,Jarrett Spiegel (1999),135,4,272
-1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,Brian DiBasilio (2000),103,1,146
-1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,Slava Medvin (1999),215,1,152
-1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,Dave Brodsky (1999),171,2,150
-1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,George Horvath (2000),119,2,147
-1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,Joe Ravenna (1999),189,2,151
-1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,Mike Schaab (1999),125,2,148
-1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,Jarrett Spiegel (1999),135,3,149
-1999-02-12-Ihsa-Sectional-Tournament-At-Argo,Brian DiBasilio (2000),103,3,169
-1999-11-26-Barrington-Tournament,Brian DiBasilio (2000),103,3,311
-1999-11-26-Barrington-Tournament,Chris Ravenna (2002),125,7,312
-1999-12-21-Lake-Park-Tournament,George Horvath (2000),119,1,314
-1999-12-21-Lake-Park-Tournament,Brian DiBasilio (2000),103,2,313
-1999-12-21-Lake-Park-Tournament,Tony Rusinak (2000),130,6,315
-2000-01-15-Mahomet-Seymour-Tournament,Brian DiBasilio (2000),103,2,316
-2000-01-15-Mahomet-Seymour-Tournament,George Horvath (2000),119,2,317
-2000-01-29-Csl-Conference-Tournament-At-Waukegan,George Horvath (2000),119,1,319
-2000-01-29-Csl-Conference-Tournament-At-Waukegan,Brian DiBasilio (2000),103,2,318
-2000-01-29-Csl-Conference-Tournament-At-Waukegan,Emmanuel Simon (2002),189,4,320
-2000-02-12-Sectional-Tournament-At-Leyden,Brian DiBasilio (2000),103,1,283
-2000-02-12-Sectional-Tournament-At-Leyden,George Horvath (2000),119,1,284
-2000-02-19-Ihsa-State-Tournament-Brian-Dibasilio-And-George-Horvath,Brian DiBasilio (2000),103,5,286
-2000-11-24-Barrington-Tournament,Chris Ravenna (2002),130,1,287
-2000-11-24-Barrington-Tournament,Aaron Bendel (2003),125,3,289
-2000-11-24-Barrington-Tournament,Larry Masarsky (2002),140,4,288
-2000-12-24-Lake-Park-Tournament,Aaron Bendel (2003),125,3,303
-2000-12-24-Lake-Park-Tournament,Larry Masarsky (2002),140,3,309
-2000-12-24-Lake-Park-Tournament,Chris Ravenna (2002),130,4,305
-2000-12-24-Lake-Park-Tournament,Michael Holmes (2003),119,6,300
-2000-12-24-Lake-Park-Tournament,Shaun Kimura (2001),135,6,307
-2001-01-13-Mahomet-Seymour-Tournament,Chris Ravenna (2002),130,1,304
-2001-01-13-Mahomet-Seymour-Tournament,Aaron Bendel (2003),125,4,302
-2001-01-13-Mahomet-Seymour-Tournament,Jack Gould (2004),112,6,299
-2001-01-13-Mahomet-Seymour-Tournament,Shaun Kimura (2001),135,6,306
-2001-01-27-Csl-Conference-Tournament-At-Highland-Park,Aaron Bendel (2003),125,2,301
-2001-01-27-Csl-Conference-Tournament-At-Highland-Park,Larry Masarsky (2002),140,3,308
-2001-02-03-Regional-Tournament-At-Niles-North,Chris Ravenna (2002),130,1,292
-2001-02-03-Regional-Tournament-At-Niles-North,Aaron Bendel (2003),125,2,291
-2001-02-03-Regional-Tournament-At-Niles-North,Jack Gould (2004),112,2,290
-2001-02-03-Regional-Tournament-At-Niles-North,Larry Masarsky (2002),140,2,294
-2001-02-03-Regional-Tournament-At-Niles-North,Sergio Alzate (2003),152,3,295
-2001-02-03-Regional-Tournament-At-Niles-North,Adil Kolovic (2003),171,4,297
-2001-02-03-Regional-Tournament-At-Niles-North,David Kramarz (2002),160,4,296
-2001-02-03-Regional-Tournament-At-Niles-North,Shaun Kimura (2001),135,4,293
-2001-02-09-Sectional-Tournament-At-Morton,Chris Ravenna (2002),130,1,298
-2001-11-24-Bob-Moore---Prettyman-Tournament,Aaron Bendel (2003),140,2,359
-2001-11-24-Bob-Moore---Prettyman-Tournament,Marty Gould (2005),103,2,336
-2001-11-24-Bob-Moore---Prettyman-Tournament,Matt Uyeno (2002),215,5,360
-2001-11-24-Bob-Moore---Prettyman-Tournament,Chris Ravenna (2002),135,6,361
-2001-11-24-Bob-Moore---Prettyman-Tournament,Larry Masarsky (2002),152,6,362
-2001-12-23-Lake-Park-Tournament,Chris Ravenna (2002),135,1,365
-2001-12-23-Lake-Park-Tournament,Aaron Bendel (2003),140,2,366
-2001-12-23-Lake-Park-Tournament,Larry Masarsky (2002),145,3,367
-2001-12-23-Lake-Park-Tournament,Chris Neitlich (2003),160,4,368
-2001-12-23-Lake-Park-Tournament,Sean Finnerman (2003),130,5,364
-2001-12-23-Lake-Park-Tournament,Adil Kolovic (2003),171,6,369
-2001-12-23-Lake-Park-Tournament,Chris Kimura (2002),125,6,363
-2002-01-12-Bulldog-Invitational,Marty Gould (2005),103,1,335
-2002-01-12-Bulldog-Invitational,Chris Ravenna (2002),135,2,346
-2002-01-12-Bulldog-Invitational,Jack Gould (2004),119,2,370
-2002-01-12-Bulldog-Invitational,Larry Masarsky (2002),145,2,351
-2002-01-12-Bulldog-Invitational,Chris Kimura (2002),125,3,341
-2002-01-12-Bulldog-Invitational,Emmanuel Simon (2002),215,5,372
-2002-01-12-Bulldog-Invitational,Adil Kolovic (2003),171,6,371
-2002-01-25-Central-Suburban-League,Aaron Bendel (2003),140,1,348
-2002-01-25-Central-Suburban-League,Chris Ravenna (2002),135,1,345
-2002-01-25-Central-Suburban-League,Larry Masarsky (2002),145,1,350
-2002-01-25-Central-Suburban-League,Marty Gould (2005),103,1,333
-2002-01-25-Central-Suburban-League,Adil Kolovic (2003),171,2,356
-2002-01-25-Central-Suburban-League,Chris Kimura (2002),125,3,340
-2002-01-25-Central-Suburban-League,Jack Gould (2004),119,3,338
-2002-02-02-Regional,Aaron Bendel (2003),140,1,347
-2002-02-02-Regional,Chris Ravenna (2002),135,1,344
-2002-02-02-Regional,Jack Gould (2004),119,1,337
-2002-02-02-Regional,Larry Masarsky (2002),145,1,349
-2002-02-02-Regional,Matt Uyeno (2002),189,1,357
-2002-02-02-Regional,Adil Kolovic (2003),171,2,355
-2002-02-02-Regional,Chris Kimura (2002),125,2,339
-2002-02-02-Regional,Marty Gould (2005),103,2,334
-2002-02-02-Regional,Sergio Alzate (2003),152,2,352
-2002-02-02-Regional,Chris Neitlich (2003),160,3,353
-2002-02-02-Regional,Emmanuel Simon (2002),215,3,358
-2002-02-09-Sectional,Chris Ravenna (2002),135,2,343
-2002-02-09-Sectional,Adil Kolovic (2003),171,3,354
-2004-02-20-State,Marty Gould (2005),130,5,
-2005-02-18-State,Marty Gould (2005),135,3,
-2008-02-15-State,Stephen Robertson (2011),112,2,
-2013-02-14-State,Vaughn Monreal-Berner (2013),182,6,
-2002-02-09-Sectional,Marty Gould (2005),103,3,
-2003-02-08-Regional,Marc Klein (2005),103,1,
-2003-02-08-Regional,Jordan Rothstein (),112,4,
-2003-02-08-Regional,Marty Gould (2005),119,1,
-2003-02-08-Regional,Jack Gould (2004),130,1,
-2003-02-08-Regional,Dan Carnow (),135,3,
-2003-02-08-Regional,Aaron Bendel (2003),140,1,
-2003-02-08-Regional,Sergio Alzate (2003),152,1,
-2003-02-08-Regional,Adil Kolovic (2003),189,1,
-2003-02-14-Ihsa-Sectional-Tournament,Marc Klein (2005),103,1,
-2003-02-14-Ihsa-Sectional-Tournament,Marty Gould (2005),119,1,
-2003-02-14-Ihsa-Sectional-Tournament,Jack Gould (2004),130,1,
-2003-02-14-Ihsa-Sectional-Tournament,Aaron Bendel (2003),140,1,
-2003-02-14-Ihsa-Sectional-Tournament,Sergio Alzate (2003),152,2,
-2003-02-14-Ihsa-Sectional-Tournament,Adil Kolovic (2003),189,1,
-2004-02-07-Regional,Jon Eng (2006),103,4,
-2004-02-07-Regional,Marc Klein (2005),112,1,
-2004-02-07-Regional,Marty Gould (2005),130,1,
-2004-02-07-Regional,Jack Gould (2004),135,2,
-2004-02-07-Regional,Vlad Bezuyevskiy (2004),140,4,
-2004-02-07-Regional,Lewis Hutchison (2005),160,1,
-2004-02-07-Regional,Tommy Maddex (2005),215,2,
-2004-02-14-Sectional,Marc Klein (2005),112,3,
-2004-02-14-Sectional,Marty Gould (2005),130,1,
-2004-02-14-Sectional,Jack Gould (2004),135,2,
-2004-02-14-Sectional,Lewis Hutchison (2005),160,1,
-2004-02-14-Sectional,Tommy Maddex (2005),215,4,
-2005-02-07-Regional,David Gould (2008),103,2,
-2005-02-07-Regional,Jon Eng (2006),112,3,
-2005-02-07-Regional,Marc Klein (2005),125,1,
-2005-02-07-Regional,John Alsterda (2006),130,4,
-2005-02-07-Regional,Marty Gould (2005),135,1,
-2005-02-07-Regional,Lewis Hutchison (2005),160,1,
-2005-02-07-Regional,Tommy Maddex (2005),215,1,
-2005-02-12-Sectional,Marc Klein (2005),125,4,
-2005-02-12-Sectional,Marty Gould (2005),135,2,
-2005-02-12-Sectional,Lewis Hutchison (2005),160,1,
-2005-02-12-Sectional,Tommy Maddex (2005),215,3,
-2006-02-11-Sectional,David Robertson (2008),103,3,
-2006-02-11-Sectional,John Alsterda (2006),145,4,
-2006-02-04-Regional,David Robertson (2008),103,2,
-2006-02-04-Regional,David Gould (2008),112,2,
-2006-02-04-Regional,Jon Eng (2006),119,4,
-2006-02-04-Regional,John Alsterda (2006),145,3,
-2007-02-10-Sectional,David Robertson (2008),112,4,
-2007-02-10-Sectional,David Gould (2008),119,2,
-2007-02-03-Regional,Jeremy Dover (2007),103,3,
-2007-02-03-Regional,David Robertson (2008),112,1,
-2007-02-03-Regional,David Gould (2008),119,1,
-2007-02-03-Regional,Kevin Alsterda (2008),135,4,
-2007-02-03-Regional,Bud Hayes (2008),171,3,
-2007-02-03-Regional,Dan Howe (2007),285,4,
-2008-02-02-Regional,Ben Rosen (2010),103,1,
-2008-02-02-Regional,Stephen Robertson (2011),112,1,
-2008-02-02-Regional,David Gould (2008),119,1,
-2008-02-02-Regional,David Robertson (2008),125,1,
-2008-02-02-Regional,Eric Ronning (2010),130,4,
-2008-02-02-Regional,Tim Kosiba (2008),145,2,
-2008-02-02-Regional,Bud Hayes (2008),171,2,
-2008-02-02-Regional,Zach Igra (2008),215,4,
-2008-02-02-Regional,George Lanzourakis (2008),285,1,
-2008-02-09-Sectional,Ben Rosen (2010),103,4,
-2008-02-09-Sectional,Stephen Robertson (2011),112,1,
-2008-02-09-Sectional,David Gould (2008),119,2,
-2009-02-07-Regional,Ben Rosen (2010),112,1,
-2009-02-07-Regional,Jamal Johnson (2009),125,1,
-2009-02-07-Regional,Mike Bahrmasel (2010),130,1,
-2009-02-07-Regional,Patrick Conrad (2009),140,3,
-2009-02-07-Regional,Eric Ronning (2010),145,3,
-2009-02-07-Regional,Anthony Suarez (2010),160,3,
-2009-02-07-Regional,Ken Sanchez (2009),215,3,
-2009-02-14-Sectional,Jamal Johnson (2009),125,3,
-2011-02-05-Regional,Nick Vickers (2014),103,2,
-2011-02-05-Regional,Steve Apple (2013),112,1,
-2011-02-05-Regional,Carlos Trujillo (2013),119,4,
-2011-02-05-Regional,Tom Williams (2013),125,2,
-2011-02-05-Regional,Matt De La Vega (2014),130,4,
-2011-02-05-Regional,Elias Shiheiber (2011),135,2,
-2011-02-05-Regional,Nick Yonan (2013),140,3,
-2011-02-05-Regional,Sam Conrad (2013),152,4,
-2011-02-05-Regional,Anthony Underwood (2013),160,1,
-2011-02-05-Regional,Vaughn Monreal-Berner (2013),171,2,
-2011-02-05-Regional,David Shields (2011),189,1,
-2011-02-05-Regional,Ameen Salehitezangi (2011),215,2,
-2011-02-05-Regional,Denis Gargovic (2014),285,4,
-2012-02-11-Sectional,Vaughn Monreal-Berner (2013),182,5,
-2012-02-04-Regional,Nick Vickers (2014),106,3,
-2012-02-04-Regional,Tom Williams (2013),126,1,
-2012-02-04-Regional,Isaac Reinemann (2014),132,4,
-2012-02-04-Regional,Andrew Matias (2012),160,4,
-2012-02-04-Regional,Anthony Underwood (2013),170,2,
-2012-02-04-Regional,Vaughn Monreal-Berner (2013),182,1,
-2013-02-02-Regional,Scott Pechter (2016),106,2,
-2013-02-02-Regional,Alex Elkhatib (2016),113,4,
-2013-02-02-Regional,Steve Apple (2013),120,1,
-2013-02-02-Regional,Isaac Reinemann (2014),132,2,
-2013-02-02-Regional,Tom Williams (2013),138,1,
-2013-02-02-Regional,Marc Coss (2013),145,4,
-2013-02-02-Regional,Brian Knorr (2014),160,3,
-2013-02-02-Regional,Vaughn Monreal-Berner (2013),182,1,
-2013-02-02-Regional,Denis Gargovic (2014),285,2,
-2013-02-09-Sectional,Vaughn Monreal-Berner (2013),182,2,
-2014-02-15-Sectional,Isaac Reinemann (2014),138,3,
-2014-02-08-Regional,Scott Pechter (2016),120,2,
-2014-02-08-Regional,Isaac Reinemann (2014),138,1,
-2014-02-08-Regional,David Apple (2017),145,4,
-2014-02-08-Regional,Ramone Lewis (2014),152,4,
-2014-02-08-Regional,Brian Knorr (2014),160,3,
-2014-02-08-Regional,John Isaac (2015),170,4,
-2014-02-08-Regional,Brian Stranz (2015),182,4,
-2014-02-08-Regional,Carlos Diaz (2014),195,4,
-2014-02-08-Regional,George Tripkos (2015),220,4,
-2015-02-14-Sectional,George Tripkos (2015),220,5,
-2015-02-07-Regional,Neil O'Shaughnessy (2017),132,4,
-2015-02-07-Regional,David Apple (2017),145,4,
-2015-02-07-Regional,Cameron Greenstein (2015),152,4,
-2015-02-07-Regional,George Tripkos (2015),220,2,
-2015-02-07-Regional,Rafael Awad (2015),285,4,
-2000-02-05-Regional-Tournament-At-Notre-Dame,Brian DiBasilio (2000),103,2,
-2000-02-05-Regional-Tournament-At-Notre-Dame,George Horvath (2000),119,1,
-2000-02-05-Regional-Tournament-At-Notre-Dame,Chris Ravenna (2002),125,3,
-2000-02-05-Regional-Tournament-At-Notre-Dame,Tony Rusinak (2000),130,3,
-2000-02-05-Regional-Tournament-At-Notre-Dame,Larry Masarsky (2002),135,3,
-2000-02-05-Regional-Tournament-At-Notre-Dame,Artem Boldetskiy (2001),140,4,
-2016-02-06-Regional,Kristian Pehar (2016),113,4,
-2016-02-06-Regional,Scott Pechter (2016),132,1,
-2016-02-06-Regional,Neil O'Shaughnessy (2017),138,2,
-2016-02-06-Regional,Bruce Blumenthal (2017),145,4,
-2016-02-06-Regional,Aidan Montoya (2017),220,4,
-2017-02-04-Regional,Philip Rapoport (2017),132,4,
-2017-02-04-Regional,Daniel Pimentel (2017),138,4,
-2017-02-04-Regional,Neil O'Shaughnessy (2017),145,1,
-2017-02-04-Regional,Bruce Blumenthal (2017),160,2,
-2017-02-04-Regional,Mohammed Sami (2019),170,4,
-2017-02-04-Regional,Aidan Montoya (2017),195,4,
-2018-02-03-Regional,Omar Abbas (2020),106,4,
-2018-02-03-Regional,Ismail Patel (2020),120,3,
-2018-02-03-Regional,Patrick O'Dwyer (2018),160,4,
-2018-02-03-Regional,Mohammed Sami (2019),170,2,
-2018-02-03-Regional,Omar Alali (2019),182,4,
-2018-02-03-Regional,Marc Surpris (2019),220,4,
-2019-02-02-Regional,Omar Abbas (2020),106,3,
-2019-02-02-Regional,Milton Michael (2020),138,4,
-2019-02-02-Regional,Marcos Nateras (2020),145,4,
-2019-02-02-Regional,Daniel Ramirez (2020),160,4,
-2019-02-02-Regional,Mohammed Sami (2019),170,2,
-2020-02-08-Regional,Tariq Paul (2020),132,3,
-2020-02-08-Regional,Ismail Patel (2020),138,4,
-2020-02-08-Regional,Milton Michael (2020),145,3,
-2020-02-08-Regional,Marcos Nateras (2020),152,4,
-2020-02-08-Regional,Mustafa Sami (2021),160,3,
-2020-02-08-Regional,Mateo Arroyo (2020),170,4,
-2020-02-08-Regional,Alfonso Hanson (2020),285,4,
-2022-02-05-Regional,Josh Logsdon (2023),120,4,
-2022-02-05-Regional,Ivan Gonzalez (2024),160,4,
-2023-02-04-Regional,Hesham Ghiasuddin (2024),106,4,
-2023-02-04-Regional,Josh Logsdon (2023),120,3,
-2023-02-04-Regional,Josh Chupich (2023),145,4,
-2023-02-04-Regional,Alex De Los Reyes (2023),170,2,
-2023-02-04-Regional,Braedon Manogura (2023),220,2,
-2024-02-03-Regional,Hesham Ghiasuddin (2024),106,3,
-2024-02-03-Regional,Ivan Gonzalez (2024),157,3,
-2024-02-03-Regional,Peter Mestousis (2024),175,3,
-2025-02-08-Regional,Lucas Youmara (2028),138,2,
-2025-02-08-Regional,Qaisar Sadat (2027),144,4,
-2025-02-08-Regional,Sebastian Gordon (2025),150,4,
-2025-02-08-Regional,Manny Olojo (2025),285,3,
-2017-01-21-CSL-Conference-Tournament,Daniel Pimentel (2017),138,5,
-2017-01-21-CSL-Conference-Tournament,Neil O'Shaughnessy (2017),145,1,
-2017-01-21-CSL-Conference-Tournament,Bruce Blumenthal (2017),160,2,
-2019-01-19-CSL-Conference-Tournament,Omar Abbas (2020),106,2,
-2019-01-19-CSL-Conference-Tournament,Ismail Patel (2020),126,6,
-2019-01-19-CSL-Conference-Tournament,Tariq Paul (2020),132,3,
-2019-01-19-CSL-Conference-Tournament,Milton Michael (2020),138,5,
-2019-01-19-CSL-Conference-Tournament,Mustafa Sami (2021),152,6,
-2019-01-19-CSL-Conference-Tournament,Mohammed Sami (2019),170,2,
-2016-01-23-CSL-Conference-Tournament,Kristian Pehar (2016),113,2,
-2016-01-23-CSL-Conference-Tournament,Scott Pechter (2016),132,3,
-2016-01-23-CSL-Conference-Tournament,Neil O'Shaughnessy (2017),138,3,
-2016-01-23-CSL-Conference-Tournament,Bruce Blumenthal (2017),145,6,
-2016-01-23-CSL-Conference-Tournament,David Apple (2017),152,5,
-2019-12-21-Porter-Invitational,Tariq Paul (2020),132,5,
-2019-12-21-Porter-Invitational,Ismail Patel (2020),138,2,
-2019-12-21-Porter-Invitational,Isaiah Iverson (2020),138,8,
-2019-12-21-Porter-Invitational,Milton Michael (2020),145,7,
-2019-12-21-Porter-Invitational,Zulfo Mehmedovic (2021),152,8,
-2019-12-21-Porter-Invitational,Mustafa Sami (2021),160,6,
-2020-01-25-CSL-Conference-Tournament,Omar Abbas (2020),106,3,
-2020-01-25-CSL-Conference-Tournament,Tariq Paul (2020),132,4,
-2020-01-25-CSL-Conference-Tournament,Ismail Patel (2020),138,3,
-2020-01-25-CSL-Conference-Tournament,Milton Michael (2020),145,6,
-2020-01-25-CSL-Conference-Tournament,Marcos Nateras (2020),152,5,
-2021-12-18-Porter-Invitational,Ivan Gonzalez (2024),152,8,
-2022-01-22-CSL-Conference-Tournament,Josh Logsdon (2023),120,6,
-2022-01-22-CSL-Conference-Tournament,Armani Aranda (2023),132,6,
-2018-12-15-Porter-Invitational,Ismail Patel (2020),126,6,
-2018-12-15-Porter-Invitational,Jimmy O'Dell (2019),145,8,
-2018-12-15-Porter-Invitational,Mohammed Sami (2019),160,5,
-2018-12-15-Porter-Invitational,Alfonso Hanson (2020),285,7,
-2017-12-16-Porter-Invitational,Mohammed Sami (2019),170,6,
-2018-01-20-CSL-Conference-Tournament,Omar Abbas (2020),106,6,
-2018-01-20-CSL-Conference-Tournament,Mohammed Sami (2019),170,3,
-2022-12-17-Porter-Invitational,Alex De Los Reyes (2023),170,9,
-2022-12-17-Porter-Invitational,Braedon Manogura (2023),220,4,
-2023-01-21-CSL-Conference-Tournament,Hesham Ghiasuddin (2024),106,6,
-2023-01-21-CSL-Conference-Tournament,Josh Logsdon (2023),120,5,
-2023-01-21-CSL-Conference-Tournament,Braedon Manogura (2023),220,2,
-2023-12-16-Porter-Invitational,Hesham Ghiasuddin (2024),106,9,
-2023-12-16-Porter-Invitational,Ivan Gonzalez (2024),157,4,
-2023-12-16-Porter-Invitational,Alex Hernandez (2025),285,7,
-2024-01-20-CSL-Conference-Tournament,Hesham Ghiasuddin (2024),106,5,
-2024-01-20-CSL-Conference-Tournament,Daud Chaudhry (2027),113,4,
-2024-01-20-CSL-Conference-Tournament,Alex Hernandez (2025),285,5,
-2024-12-14-Porter-Invitational,Sebastian Gordon (2025),150,6,
-2024-12-14-Porter-Invitational,Mikel Horne (2027),190,6,
-2025-01-25-CSL-Conference-Tournament,Fayyaz Munshi (2025),120,5,
-2025-01-25-CSL-Conference-Tournament,Lucas Youmara (2028),138,6,
-2025-01-25-CSL-Conference-Tournament,Manny Olojo (2025),285,2,
-2025-12-13-Porter-Invitational,Daud Chaudhry (2027),144,5,
-2025-12-13-Porter-Invitational,Piero Ruiz (2026),144,6,
-2025-12-13-Porter-Invitational,Joshua Mreana (2027),165,4,
-2026-01-24-CSL-Conference-Tournament,Nikolas Mestousis (2026),175,6,
-2024-01-20-CSL-Conference-Tournament-Girls,Briana Regules (2024),100,2,
-2024-01-20-CSL-Conference-Tournament-Girls,Zoe Pomeranets (2026),110,1,
-2024-01-20-CSL-Conference-Tournament-Girls,Maya Silverwood (2027),115,5,
-2024-01-20-CSL-Conference-Tournament-Girls,Sarah Al Radi (2027),120,2,
-2024-01-20-CSL-Conference-Tournament-Girls,Alexis Mendoza (2027),125,3,
-2024-01-20-CSL-Conference-Tournament-Girls,Ari Leon (2024),235,2,
-2025-01-25-CSL-Conference-Tournament-Girls,Chinyari Parrish (2028),110,4,
-2025-01-25-CSL-Conference-Tournament-Girls,Maya Silverwood (2027),120,5,
-2025-01-25-CSL-Conference-Tournament-Girls,Ari Uribe (2028),130,6,
-2025-01-25-CSL-Conference-Tournament-Girls,Zainab Nathani (2027),135,3,
-2025-01-25-CSL-Conference-Tournament-Girls,Leilani Flores (2028),190,6,
-2026-01-23-CSL-Conference-Tournament-Girls,Khadija Hussain (2029),100,4,
-2026-01-23-CSL-Conference-Tournament-Girls,Nour Al Radi (2027),115,3,
-2026-01-23-CSL-Conference-Tournament-Girls,Katia Dorf (2029),125,6,
-2026-01-23-CSL-Conference-Tournament-Girls,Sarah Al Radi (2027),135,1,
-2026-01-23-CSL-Conference-Tournament-Girls,Nicole Okzersik (2029),170,4,
-2026-01-23-CSL-Conference-Tournament-Girls,Ana Celerin (2029),190,5,
-2022-02-11-Sectional-Girls,Al Ghala Al Radi (2023),135,1,
-2022-02-25-State-Girls,Al Ghala Al Radi (2023),135,3,
-2023-02-10-Sectional-Girls,Al Ghala Al Radi (2023),140,1,
-2024-01-26-Regional-Girls,Zoe Pomeranets (2026),110,2,
-2024-01-26-Regional-Girls,Ari Leon (2024),235,3,
-2023-02-24-State-Girls,Al Ghala Al Radi (2023),140,5,
-1986-01-11-Leyden-Tournament,Barry Albach (1986),105,2,
-1986-01-11-Leyden-Tournament,Scott Binstock (1986),112,5,
-1986-01-11-Leyden-Tournament,Dean Bravos (1986),126,3,
-1986-01-11-Leyden-Tournament,Mike Wiltgen (1986),145,2,
-1986-01-11-Leyden-Tournament,Ed Mirkovic (1986),185,5,
-1986-01-01-Sectional,Gregory Rudin (1988),112,4,
-1986-01-01-Sectional,Mike Wiltgen (1986),138,4,
-1962-01-01-Prospect-Holiday-Tournament,Robert Herkert (1962),165,1,
-1962-01-01-Prospect-Holiday-Tournament,Jerry Kahn (),180,1,
-1962-01-01-Prospect-Holiday-Tournament,Gary Lindemann (),112,2,
-1962-01-01-Prospect-Holiday-Tournament,Ray Hendrickson (),120,3,
-1962-01-01-Prospect-Holiday-Tournament,Steve Shipka (),127,3,
-1962-01-01-Prospect-Holiday-Tournament,Earl Hoffenberg (),145,3,
-1962-01-01-Prospect-Holiday-Tournament,Lyle Mink (),138,4,
-1962-01-01-Prospect-Holiday-Tournament,Steve Brown (),HWT,4,
-1962-02-17-District,Jerry Kahn (),180,2,
-1962-02-17-District,Steve Brown (),HWT,2,
-2001-01-27-Csl-Conference-Tournament-At-Highland-Park,Chris Ravenna (2002),130,1,
-2001-01-27-Csl-Conference-Tournament-At-Highland-Park,Shaun Kimura (2001),135,6,
-2001-01-27-Csl-Conference-Tournament-At-Highland-Park,Matt Uyeno (2002),189,6,
-2001-11-24-Bob-Moore---Prettyman-Tournament,Damien Kulikowski (2004),130,8,
-2002-01-25-Central-Suburban-League,Emmanuel Simon (2002),215,5,
-2002-01-01-New-Trier-JV,Sean Finnerman (2003),130,1,
-2002-01-01-New-Trier-JV,Ryan Brkljacic (2004),152,1,
-2002-01-01-New-Trier-JV,Chris Kimura (2002),135,1,
-2002-01-01-New-Trier-JV,Dino Kalabogias (2003),160,1,
-2002-01-01-New-Trier-JV,Chris Neitlich (2003),171,1,
-2002-01-01-New-Trier-JV,Jeff Elster (),135,4,
-2002-01-01-New-Trier-JV,Rendell Padilla (2003),140,4,
-2002-01-01-New-Trier-JV,Mike Artemchik (),275,4,
-2002-01-01-Buffalo-Grove-JV,Ryan Brkljacic (2004),152,1,
-2002-01-01-Buffalo-Grove-JV,Chris Neitlich (2003),160,1,
-2002-01-01-Glenbard-South-Freshman,Marc Klein (2005),97,1,
-2002-01-01-Glenbard-South-Freshman,Steve VanderPorten (2005),119,1,
-2002-01-01-Glenbard-South-Freshman,Jon Kollath (2005),125,3,
-2002-01-01-Glenbard-South-Freshman,Vlad Borun (2005),130,3,
-2002-01-01-Glenbard-South-Freshman,Stephen Park (2005),140,3,
-2002-01-01-Glenbard-South-Freshman,Dave Bowman (2005),145,1,
-2002-01-01-Glenbard-South-Freshman,Max Lee (2005),152,2,
-2002-01-01-Glenbard-South-Freshman,Dmitry Pikovskiy (2005),171,1,
-2002-01-01-Glenbard-South-Freshman,Peter Yoon (2005),171,2,
-2002-01-01-Glenbard-South-Freshman,Mike Croon (2005),189,3,
-2002-01-01-Glenbard-South-Freshman,Tommy Maddex (2005),215,2,
-2002-01-01-Glenbard-South-Freshman,Max Estes (2005),275,2,
-2002-01-01-Deerfield-Freshman,Dave Bowman (2005),145,1,
-2002-01-01-Deerfield-Freshman,Tommy Maddex (2005),215,2,
-2002-01-01-Deerfield-Freshman,Vlad Borun (2005),130,3,
-2002-01-01-Deerfield-Freshman,Tim O'Reilly (2005),112,3,
-2002-01-01-Deerfield-Freshman,Tim Payne (2005),130,3,
-2002-01-01-Deerfield-Freshman,Marc Klein (2005),95,3,
-2002-01-01-Maine-East-Sophomore,Samir Bektasevic (2004),130,3,
-2002-01-01-Notre-Dame-Sophomore,Marc Klein (2005),98,1,
-2002-01-01-Notre-Dame-Sophomore,Brian McGovern (2004),112,4,
-2002-01-01-Notre-Dame-Sophomore,"Edward ""EJ"" Rouzin-Moy ()",119,4,
-2002-01-01-Notre-Dame-Sophomore,Samir Bektasevic (2004),125,1,
-2002-01-01-Notre-Dame-Sophomore,Damien Kulikowski (2004),130,2,
-2002-01-01-Notre-Dame-Sophomore,Jon Levine (2004),145,2,
-2002-01-01-Notre-Dame-Sophomore,Ryan Brkljacic (2004),152,2,
-2001-01-01-Buffalo-Grove-JV,David Hawk (2003),119,2,
-2001-01-01-Buffalo-Grove-JV,Kaushal Patel (2001),125,1,
-2001-01-01-Buffalo-Grove-JV,Chris Kimura (2002),125,1,
-2001-01-01-Buffalo-Grove-JV,Sean Finnerman (2003),130,1,
-2001-01-01-Buffalo-Grove-JV,Sergio Alzate (2003),152,2,
-2001-01-01-Buffalo-Grove-JV,Chris Neitlich (2003),160,2,
-2001-01-01-Buffalo-Grove-JV,Shabbaz Ahmed (2003),275,2,
-2001-01-01-Deerfield-Freshman,Garret Kozlowski (),95,1,
-2001-01-01-Deerfield-Freshman,"Edward ""EJ"" Rouzin-Moy ()",112,3,
-2001-01-01-Deerfield-Freshman,Damien Kulikowski (2004),125,1,
-2001-01-01-Deerfield-Freshman,Shaun Ralph (),140,3,
-2001-01-01-Deerfield-Freshman,Ryan Brkljacic (2004),145,1,
-2001-01-01-Maine-East-JV,Jack Gould (2004),112,1,
-2001-01-01-Maine-East-JV,Sean Finnerman (2003),125,3,
-2001-01-01-Maine-East-JV,Robert Finnerman (),130,3,
-2001-01-01-Maine-East-JV,Sergio Alzate (2003),152,4,
-2001-01-01-Maine-East-JV,Chris Neitlich (2003),160,3,
-2001-01-01-Maine-East-JV,Adil Kolovic (2003),171,1,
-2001-01-01-Homewood-Flossmoor-Freshman,Garret Kozlowski (),98,1,
-2001-01-01-Homewood-Flossmoor-Freshman,Damien Kulikowski (2004),125,1,
-2001-01-01-Oak-Park-Freshman,Joey Galambos (),119,3,
-2001-01-01-Oak-Park-Freshman,Jack Gould (2004),125,1,
-2001-01-01-Oak-Park-Freshman,Damien Kulikowski (2004),130,2,
-2001-01-01-Oak-Park-Freshman,Charlie Gockenbach (),145,1,
-2001-01-01-Oak-Park-Freshman,Ryan Brkljacic (2004),152,1,
-2001-01-01-Oak-Park-Freshman,Adrian Briones (),215,2,
-2001-01-01-CSL-Conference-JV,Dino Kalabogias (2003),145,2,
-2001-01-01-CSL-Conference-JV,Sergio Alzate (2003),145,2,
-2001-01-01-CSL-Conference-JV,Chris Neitlich (2003),160,1,
-2001-01-01-CSL-Conference-Freshman,Joey Galambos (),119,2,
-2001-01-01-CSL-Conference-Freshman,Damien Kulikowski (2004),125,1,
-2001-01-01-CSL-Conference-Freshman,Charlie Gockenbach (),145,1,
-2001-01-01-CSL-Conference-Freshman,Ryan Brkljacic (2004),152,2,
-2000-01-01-New-Trier-JV,Emmanuel Simon (2002),189,1,
-2000-01-01-New-Trier-JV,Shaun Kimura (2001),135,1,
-2000-01-01-New-Trier-JV,Dan Stock (2002),103,1,
-2000-01-01-Maine-East-JV,Larry Masarsky (2002),135,1,
-2000-01-01-Maine-East-JV,Chris Ravenna (2002),119,1,
-2000-01-01-Maine-East-JV,Emmanuel Simon (2002),189,2,
-2000-01-01-Maine-East-JV,Dan Stock (2002),103,1,
-2000-01-01-Maine-East-JV,David Kramarz (2002),152,4,
-2000-01-01-Notre-Dame-JV,Emmanuel Simon (2002),189,1,
-2000-01-01-Notre-Dame-JV,Aaron Bendel (2003),112,2,
-2000-01-01-Notre-Dame-JV,David Kramarz (2002),152,4,
-2000-01-01-Glenbard-South-Freshman,Aaron Bendel (2003),112,1,
-2000-01-01-Glenbard-South-Freshman,Chris Neitlich (2003),160,2,
-2000-01-01-Glenbard-South-Freshman,Adil Kolovic (2003),160,3,
-2000-01-01-Deerfield-Freshman,Aaron Bendel (2003),112,1,
-2000-01-01-Homewood-Flossmoor-Freshman,Aaron Bendel (2003),112,1,
-2000-01-01-Oak-Park-Freshman,Aaron Bendel (2003),112,1,
-1984-01-01-Sectional,Tony Tripicchio (1984),HWT,4,
-1997-11-29-Bob-Moore-Invitational,Joe Ravenna (1999),189,7,
-1962-12-21-Prospect-Holiday-Tournament,Joe Pitzer (),154,1,
-1962-12-21-Prospect-Holiday-Tournament,Steve Brown (),HWT,1,
-1962-12-21-Prospect-Holiday-Tournament,Walter Kummerow (1964),133,2,
-1962-12-21-Prospect-Holiday-Tournament,Howard Simon (),112,3,
-1965-01-01-District,Robert Mueller (1965),,2,
-1965-01-01-District,Rich Lee (1967),95,2,
-1966-01-01-District,Mark Yohanna (1967),112,2,
-1966-01-01-District,Chuck Friedman (1966),138,2,
-1966-01-01-Sectional,Mark Yohanna (1967),112,4,
-1967-01-01-District,Terry Weiss (),,2,
-1967-01-01-District,Larry Zeman (1968),,3,
-1967-01-01-Sectional,Mark Yohanna (1967),112,3,
-1968-01-01-Sectional,Pat Garrett (1969),145,3,
-1976-01-01-District,B. Martin (),,3,
-1976-01-01-District,L. Atsaves (),,3,
-1976-01-01-District,D. Casey (),,4,
-1977-01-01-Niles-East-Tournament,Bill Porter (1978),112,1,
-1977-01-01-Sophomore-Notre-Dame-Tournament,Steve Edwards (1979),,1,
-1977-01-01-Sophomore-Notre-Dame-Tournament,Steve Binder (1979),,,
-1977-01-01-Sophomore-Notre-Dame-Tournament,Bruce Sienkowski (),,,
-1977-01-01-Sophomore-Notre-Dame-Tournament,Mitch Abrams (1979),,,
+Event ID,Wrestler,Weight,Place,Access ID,Wrestler_ID,Source Note
+1962-02-17-District,Robert Herkert (1962),165,1,244,W0242,
+1962-02-24-Sectional,Robert Herkert (1962),165,1,171,W0242,
+1962-03-03-State,Robert Herkert (1962),165,1,160,W0242,
+1963-02-16-District,Steve Brown (1963),HWT,1,260,W0269,
+1963-02-16-District,Walter Kummerow (1964),133,1,259,W0290,
+1963-02-16-District,Ray Hendrickson (),120,2,262,W0232,
+1963-02-16-District,Russ Lain (1964),,2,261,W0248,
+1963-02-23-Sectional,Steve Brown (1963),HWT,1,263,W0269,
+1967-01-01-District,John Beutler (1968),103,1,242,W0144,
+1967-01-01-District,Mark Yohanna (1967),112,1,243,W0181,
+1967-01-01-Sectional,John Beutler (1968),103,1,172,W0144,
+1968-01-01-District,Pat Garrett (1969),145,1,245,W0591,
+1969-01-01-District,Marc Gilbert (1970),127,1,246,W0173,
+1969-01-01-District,Pat Caracciolo (1969),138,1,247,W0212,
+1970-01-01-District,Marc Gilbert (1970),130,1,248,W0173,
+1970-01-01-District,Pete Witt (1971),155,1,249,W0213,
+1970-01-01-Sectional,Marc Gilbert (1970),130,2,173,W0173,
+1970-01-01-State,Marc Gilbert (1970),130,4,159,W0173,
+1971-01-01-District,Ray Lain (),167,1,250,W0233,
+1972-01-01-District,Ray Lain (),167,1,251,W0233,
+1974-01-01-District,Paul Frazee (1974),132,1,252,W0219,
+1974-01-01-Sectional,Paul Frazee (1974),132,2,174,W0219,
+1974-01-01-State,Paul Frazee (1974),132,2,158,W0219,
+1975-01-01-District,Jim Springer (),145,1,253,W0133,
+1975-01-01-District,Bob Porter (1977),,2,282,W0034,
+1976-01-01-District,Bill Porter (1978),105,1,255,W0028,
+1976-01-01-District,Bob Porter (1977),98,1,254,W0034,
+1976-01-01-Sectional,Bill Porter (1978),105,2,176,W0028,2nd per IHSA 1976 state PDF (John 2026-12-13). The 1993-94 banquet program champions list calls him sectional champion; went with the IHSA PDF.
+1976-01-01-Sectional,Bob Porter (1977),98,1,175,W0034,
+1976-01-01-State,Bill Porter (1978),105,2,162,W0028,
+1976-01-01-State,Bob Porter (1977),98,3,165,W0034,
+1977-01-01-District,Bill Porter (1978),112,1,257,W0028,
+1977-01-01-District,Bob Porter (1977),105,1,256,W0034,
+1977-01-01-Sectional,Bill Porter (1978),112,2,178,W0028,
+1977-01-01-Sectional,Bob Porter (1977),105,2,177,W0034,
+1977-01-01-State,Bill Porter (1978),112,2,163,W0028,
+1978-01-01-District,Bill Porter (1978),119,1,258,W0028,
+1978-01-01-Sectional,Bill Porter (1978),119,1,179,W0028,
+1978-01-01-State,Bill Porter (1978),119,3,164,W0028,
+1981-01-01-District,Nick Rowe (1981),132,1,95,W0208,
+1981-01-01-District,Steve McManamon (1981),167,1,97,W0272,
+1981-01-01-District,Steve Sylvan (1981),119,1,94,W0276,
+1981-01-01-District,Art Zygmun (1982),HWT,2,192,W0020,
+1981-01-01-District,Mike Pechter (1981),112,2,186,W0201,
+1981-01-01-District,Paul Kahan (1981),145,2,189,W0220,"2nd: 1993-94 banquet program p8 (1981 regional team list, '145 P KAHAN 2ND'). The 1995-96 banquet program says 1st."
+1981-01-01-District,Al Selemon (1981),185,3,191,W0008,"185 (was 167): 1995-96 banquet program, 1993-94 program p8, Season_Stats; John 2026-12-13."
+1981-01-01-District,Chris Mamaril (1982),98,3,185,W0054,
+1981-01-01-District,Rick Van Roeyen (1982),138,3,188,W0240,
+1981-01-01-District,Tom McCarthy (1983),126,3,187,W0283,
+1981-01-01-District,Steve Melewske (1981),155,4,190,W0273,
+1981-01-01-Niles-West,Art Zygmun (1982),HWT,1,102,W0020,
+1981-01-01-Niles-West,Rick Van Roeyen (1982),,1,100,W0240,
+1981-01-01-Niles-West,Steve Sylvan (1981),,1,101,W0276,
+1981-01-01-Sectional,Steve Sylvan (1981),119,1,93,W0276,
+1981-01-01-Sectional,Art Zygmun (1982),HWT,3,99,W0020,3rd at West Leyden sectional: IHSA 1981 state PDF (John 2026-12-13)
+1981-01-01-Sectional,Paul Kahan (1981),145,2,96,W0220,2nd at West Leyden sectional: IHSA 1981 state PDF (John 2026-12-13)
+1981-01-01-Sectional,Steve McManamon (1981),167,3,98,W0272,3rd at West Leyden sectional: IHSA 1981 state PDF (John 2026-12-13)
+1982-01-01-C.-O.-Feutz-Wrestling-Classic,Art Zygmun (1982),HWT,1,103,W0020,
+1982-01-01-District,Bill LaManna (1984),98,1,88,W0027,
+1982-01-01-District,Rick Van Roeyen (1982),132,1,90,W0240,
+1982-01-01-District,Steve Brooks (1983),126,1,89,W0268,
+1982-01-01-District,Tom McCarthy (1983),138,1,91,W0283,
+1982-01-01-District,Dave Gershbein (1984),155,2,196,W0076,
+1982-01-01-District,Art Zygmun (1982),HWT,3,197,W0020,
+1982-01-01-District,Chris Mamaril (1982),105,3,193,W0054,
+1982-01-01-District,Jim Carnow (1983),119,3,194,W0131,
+1982-01-01-District,Sam Lobue (1982),145,3,195,W0250,
+1982-01-01-Leyden,Art Zygmun (1982),HWT,1,104,W0020,
+1982-01-01-Niles-West,Rick Van Roeyen (1982),,1,105,W0240,
+1982-01-01-Sectional,Art Zygmun (1982),HWT,1,87,W0020,
+1982-01-01-Sectional,Rick Van Roeyen (1982),132,1,86,W0240,
+1982-01-01-Sectional,Bill LaManna (1984),98,,85,W0027,
+1982-01-01-State,Rick Van Roeyen (1982),132,3,168,W0240,
+1983-01-01-C.-O.-Feutz-Wrestling-Classic,Bill LaManna (1984),,1,108,W0027,
+1983-01-01-Niles-West,Dan Rotblatt (1984),,1,111,W0068,
+1983-01-01-Niles-West,Tom McCarthy (1983),,1,109,W0283,
+1983-01-01-Regional,Bill LaManna (1984),105,1,107,W0027,
+1983-01-01-Regional,Steve Brooks (1983),126,1,112,W0268,
+1983-01-01-Regional,Tom McCarthy (1983),138,1,110,W0283,
+1983-01-01-Regional,Mike Lochner (1985),112,2,199,W0199,
+1983-01-01-Regional,Alex Govis (1983),132,3,200,W0012,
+1983-01-01-Regional,Brad Kolar (1985),145,3,201,W0038,
+1983-01-01-Regional,Tony Tripicchio (1984),HWT,3,203,W0287,
+1983-01-01-Regional,Dan Rotblatt (1984),98,4,198,W0068,
+1983-01-01-Regional,Tim Abed (1983),185,4,202,W0279,
+1983-01-01-Sectional,Bill LaManna (1984),105,,180,W0027,
+1983-01-01-Sectional,Tom McCarthy (1983),138,,181,W0283,
+1984-01-01-C.-O.-Feutz-Wrestling-Classic,Bill LaManna (1984),,1,122,W0027,
+1984-01-01-Leyden-Tournament,Bill LaManna (1984),,1,121,W0027,
+1984-01-01-Regional,Bill LaManna (1984),112,1,206,W0027,
+1984-01-01-Regional,Dan Rotblatt (1984),105,1,205,W0068,
+1984-01-01-Regional,Jose Gonzalez (1984),132,1,209,W0151,
+1984-01-01-Regional,Matt Unterberger (1985),98,1,204,W0191,
+1984-01-01-Regional,Mike Lochner (1985),119,1,207,W0199,
+1984-01-01-Regional,Phil Lotsoff (1984),138,1,210,W0225,
+1984-01-01-Regional,Robert Gershbein (1985),126,1,208,W0241,
+1984-01-01-Regional,Tony Tripicchio (1984),HWT,1,214,W0287,
+1984-01-01-Regional,Brad Kolar (1985),145,2,211,W0038,
+1984-01-01-Regional,Steve Erickson (1984),185,3,213,W0270,
+1984-01-01-Regional,Doug St. Marie (1986),155,4,212,W0088,
+1984-01-01-Sectional,Bill LaManna (1984),112,1,182,W0027,
+1984-01-01-Sectional,Dan Rotblatt (1984),105,3,120,W0068,
+1984-01-01-State,Bill LaManna (1984),112,5,161,W0027,
+1985-01-01-C.-O.-Feutz-Wrestling-Classic,Matt Unterberger (1985),,1,118,W0191,
+1985-01-01-Regional,Dean Bravos (1986),119,1,218,W0082,
+1985-01-01-Regional,Eric Nutting (1986),126,1,219,W0102,
+1985-01-01-Regional,Matt Unterberger (1985),105,1,216,W0191,
+1985-01-01-Regional,Mike Lochner (1985),112,1,217,W0199,
+1985-01-01-Regional,Brad Kolar (1985),145,2,221,W0038,
+1985-01-01-Regional,Doug St. Marie (1986),155,2,222,W0088,
+1985-01-01-Regional,Robert Gershbein (1985),132,2,220,W0241,
+1985-01-01-Regional,Scott Binstock (1986),98,2,215,W0253,
+1985-01-01-Regional,JJ McCulloh (1987),HWT,3,224,W0137,
+1985-01-01-Regional,Ed Mirkovic (1986),167,4,223,W0091,
+1985-01-01-Russ-Erb-Memorial-Tournament,Matt Unterberger (1985),,1,117,W0191,
+1985-01-01-Sectional,Matt Unterberger (1985),105,1,114,W0191,
+1985-01-01-Sectional,Dean Bravos (1986),119,3,116,W0082,
+1985-01-01-State,Matt Unterberger (1985),105,3,115,W0191,
+1985-11-29-C.-O.-Feutz-Wrestling-Classic,Barry Albach (1986),98,1,1,W0023,
+1985-11-29-C.-O.-Feutz-Wrestling-Classic,Dean Bravos (1986),119,1,2,W0082,
+1985-12-27-Russ-Erb-Memorial-Tournament,Doug St. Marie (1986),167,1,3,W0088,
+1986-01-01-Regional,Barry Albach (1986),98,1,5,W0023,
+1986-01-01-Regional,Doug St. Marie (1986),167,1,8,W0088,
+1986-01-01-Regional,Mike Wiltgen (1986),138,1,7,W0203,
+1986-01-01-Regional,Scott Binstock (1986),105,1,6,W0253,
+1986-01-01-Regional,Dean Bravos (1986),119,2,10,W0082,
+1986-01-01-Regional,Ed Mirkovic (1986),185,2,13,W0091,
+1986-01-01-Regional,Eric Nutting (1986),132,2,11,W0102,
+1986-01-01-Regional,Gregory Rudin (1988),112,2,9,W0115,
+1986-01-01-Regional,Craig Brabec (1986),155,3,12,W0061,
+1986-01-01-Regional,Andy Rudin (1987),145,4,225,W0017,
+1986-01-01-Sectional,Barry Albach (1986),98,2,16,W0023,
+1986-01-01-Sectional,Doug St. Marie (1986),167,2,15,W0088,
+1986-01-01-Sectional,Eric Nutting (1986),132,2,14,W0102,
+1986-01-11-Leyden-Tournament,Doug St. Marie (1986),167,1,4,W0088,
+1987-01-01-C.-O.-Feutz-Wrestling-Classic,Gregory Rudin (1988),112,3,27,W0115,
+1987-01-01-C.-O.-Feutz-Wrestling-Classic,Marc Tadelman (1990),105,3,26,W0175,
+1987-01-01-C.-O.-Feutz-Wrestling-Classic,Andy Rudin (1987),155,4,28,W0017,
+1987-01-01-C.-O.-Feutz-Wrestling-Classic,John Lee (1988),98,4,25,W0147,
+1987-01-01-Glenbrook-North-Tournament,Gregory Rudin (1988),112,2,30,W0115,
+1987-01-01-Glenbrook-North-Tournament,John Lee (1988),105,2,29,W0147,
+1987-01-01-Glenbrook-North-Tournament,Pat Cattern (1987),132,3,32,W0215,
+1987-01-01-Glenbrook-North-Tournament,George Santillan (1988),119,4,31,W0113,
+1987-01-01-Leyden,John Lee (1988),98,1,33,W0147,
+1987-01-01-Leyden,Pat Cattern (1987),132,1,36,W0215,
+1987-01-01-Leyden,George Santillan (1988),119,2,35,W0113,
+1987-01-01-Leyden,Marc Tadelman (1990),112,2,34,W0175,
+1987-01-01-Regional,Gregory Rudin (1988),105,1,18,W0115,
+1987-01-01-Regional,John Lee (1988),98,1,17,W0147,
+1987-01-01-Regional,Marc Tadelman (1990),112,1,19,W0175,
+1987-01-01-Regional,George Santillan (1988),119,2,20,W0113,
+1987-01-01-Regional,Pat Cattern (1987),132,2,21,W0215,
+1987-01-01-Regional,Angelo Tsagalis (1988),HWT,3,24,W0019,
+1987-01-01-Regional,Eric Brabec (),185,3,23,W0099,
+1987-01-01-Regional,Scott D'Agostino (1988),126,3,22,W0254,
+1987-01-01-Regional,Mike Gershbein (1988),167,4,226,W0196,
+1987-01-01-Sectional,Gregory Rudin (1988),105,,183,W0115,
+1987-01-01-Sectional,Scott D'Agostino (1988),126,,184,W0254,
+1987-01-01-State,Gregory Rudin (1988),105,4,166,W0115,
+1988-01-01-C.-O.-Feutz-Wrestling-Classic,Mike Naumann (1988),155,2,38,W1125,
+1988-01-01-C.-O.-Feutz-Wrestling-Classic,Preston Clark (1988),138,2,37,W0228,
+1988-01-01-C.-O.-Feutz-Wrestling-Classic,Angelo Tsagalis (1988),HWT,3,39,W0019,
+1988-01-01-Leyden,Gregory Rudin (1988),112,1,46,W0115,
+1988-01-01-Leyden,Marc Tadelman (1990),119,1,47,W0175,
+1988-01-01-Leyden,Preston Clark (1988),138,1,48,W0228,
+1988-01-01-Leyden,George Santillan (1988),132,2,49,W0113,
+1988-01-01-Regional,Angelo Tsagalis (1988),HWT,1,53,W0019,
+1988-01-01-Regional,Gregory Rudin (1988),112,1,51,W0115,
+1988-01-01-Regional,John Lee (1988),105,1,50,W0147,
+1988-01-01-Regional,Scott D'Agostino (1988),126,1,52,W0254,
+1988-01-01-Regional,Marc Tadelman (1990),119,2,54,W0175,
+1988-01-01-Regional,Mike Gershbein (1988),167,2,57,W0196,
+1988-01-01-Regional,Mike Naumann (1988),155,2,56,W1125,
+1988-01-01-Regional,Preston Clark (1988),138,2,55,W0228,
+1988-01-01-Regional,Brett Youstra (1989),145,3,59,W0041,
+1988-01-01-Regional,George Santillan (1988),132,3,58,W0113,
+1988-01-01-Russ-Erb-Memorial-Tournament,Gregory Rudin (1988),112,1,41,W0115,
+1988-01-01-Russ-Erb-Memorial-Tournament,John Lee (1988),105,1,40,W0147,
+1988-01-01-Russ-Erb-Memorial-Tournament,Angelo Tsagalis (1988),HWT,2,44,W0019,
+1988-01-01-Russ-Erb-Memorial-Tournament,George Santillan (1988),132,2,42,W0113,
+1988-01-01-Russ-Erb-Memorial-Tournament,Mike Naumann (1988),155,2,45,W1125,
+1988-01-01-Russ-Erb-Memorial-Tournament,Scott D'Agostino (1988),126,2,43,W0254,
+1988-01-01-Sectional,John Lee (1988),105,2,60,W0147,
+1988-01-01-Sectional,Gregory Rudin (1988),112,3,61,W0115,
+1988-01-01-Sectional,Scott D'Agostino (1988),126,3,62,W0254,
+1988-01-01-State,Gregory Rudin (1988),112,3,63,W0115,
+1989-01-01-C.-O.-Feutz-Wrestling-Classic,Marc Tadelman (1990),119,1,70,W0175,
+1989-01-01-C.-O.-Feutz-Wrestling-Classic,Bill Tsagalis (1990),275,4,72,W0030,
+1989-01-01-C.-O.-Feutz-Wrestling-Classic,Bob Pine (1989),103,4,69,W0033,
+1989-01-01-C.-O.-Feutz-Wrestling-Classic,Matt Stern (1990),135,4,71,W0190,
+1989-01-01-Leyden,Marc Tadelman (1990),119,1,65,W0175,
+1989-01-01-Leyden,Matt Stern (1990),135,2,76,W0190,
+1989-01-01-Leyden,Bill Tsagalis (1990),275,3,78,W0030,
+1989-01-01-Leyden,Brett Youstra (1989),152,3,77,W0041,
+1989-01-01-Regional,Brett Youstra (1989),152,1,67,W0041,
+1989-01-01-Regional,Matt Stern (1990),135,2,79,W0190,
+1989-01-01-Regional,Kevin Hansen (1989),140,3,80,W0163,
+1989-01-01-Regional,Bill Tsagalis (1990),275,4,83,W0030,
+1989-01-01-Regional,Howie Amiel (1990),130,4,82,W0117,
+1989-01-01-Regional,Larry Wishnick (1989),125,4,81,W0168,
+1989-01-01-Russ-Erb-Memorial-Tournament,Brett Youstra (1989),152,1,66,W0041,
+1989-01-01-Russ-Erb-Memorial-Tournament,Kevin Hansen (1989),140,3,74,W0163,
+1989-01-01-Russ-Erb-Memorial-Tournament,Bill Tsagalis (1990),275,5,75,W0030,
+1989-01-01-Russ-Erb-Memorial-Tournament,Scott Shapiro (1989),103,5,73,W0255,
+1989-01-01-Sectional,Brett Youstra (1989),152,1,68,W0041,
+1990-01-01-Sectional,Marc Tadelman (1990),125,1,170,W0175,
+1990-01-01-State,Marc Tadelman (1990),125,3,167,W0175,
+1993-02-06-Regional-Tournament-At-Niles-North,Mark Davino (1993),145,3,142,W0177,
+1993-02-06-Regional-Tournament-At-Niles-North,Sol Ashbach (1993),112,3,141,W0266,
+1993-02-06-Regional-Tournament-At-Niles-North,Abe Rayan (1994),125,4,229,W0003,
+1993-02-06-Regional-Tournament-At-Niles-North,Danny Kim (1995),103,4,227,W0071,
+1993-02-06-Regional-Tournament-At-Niles-North,Dave Wishnick (1995),119,4,228,W0078,
+1993-02-06-Regional-Tournament-At-Niles-North,Nick Sideris (1993),160,4,230,W0209,
+1993-02-06-Regional-Tournament-At-Niles-North,Tom Watanabe (1995),189,4,231,W1160,
+1994-02-05-Regional-Tournament-At-Niles-North,Abe Rayan (1994),130,2,139,W0003,
+1994-02-05-Regional-Tournament-At-Niles-North,Eddie Rayan (1994),119,2,140,W0092,
+1994-02-05-Regional-Tournament-At-Niles-North,Dave Wishnick (1995),125,3,138,W0078,
+1994-02-05-Regional-Tournament-At-Niles-North,Mike Jameson (1994),135,4,232,W0197,
+1994-02-11-Sectional-Tournament-At-Conant,Eddie Rayan (1994),,4,331,W0092,
+1995-02-05-Regional,Dave Wishnick (1995),130,1,137,W0078,
+1995-02-05-Regional,Danny Kim (1995),112,3,136,W0071,
+1996-02-03-Regional-Tournament-At-New-Trier,Adam Kriticos (1998),135,2,134,W0004,
+1996-02-03-Regional-Tournament-At-New-Trier,Breandan Holmes (1998),103,2,133,W0040,
+1996-02-03-Regional-Tournament-At-New-Trier,Albert Goldstein (1998),140,3,135,W0009,
+1996-02-03-Regional-Tournament-At-New-Trier,Brian Gitlin (1998),112,4,233,W0043,
+1996-02-03-Regional-Tournament-At-New-Trier,Kent Kozlowski (1996),130,4,235,W0159,
+1996-02-03-Regional-Tournament-At-New-Trier,Matt Smith (1997),119,4,234,W0189,
+1996-02-03-Regional-Tournament-At-New-Trier,Nick Cimmarusti (1997),160,4,236,W0204,
+1996-11-29-Barrington-Tournament,Nick Cimmarusti (1997),160,1,237,W0204,
+1996-12-20-33rd-Rus-Erb-Tournament-At-Glenbrook-South,Nick Cimmarusti (1997),171,3,238,W0204,
+1996-12-23-Lake-Park-Tournament,Nick Cimmarusti (1997),160,1,239,W0204,
+1997-01-18-Bulldog-Invitational,Breandan Holmes (1998),103,1,241,W0040,
+1997-01-18-Bulldog-Invitational,Nick Cimmarusti (1997),160,2,240,W0204,
+1997-02-08-Regional,Breandan Holmes (1998),103,2,130,W0040,
+1997-02-08-Regional,Nick Cimmarusti (1997),160,2,131,W0204,
+1997-02-08-Regional,Matt Smith (1997),125,4,332,W0189,
+1997-02-15-Sectional,Nick Cimmarusti (1997),160,3,132,W0204,
+1997-11-29-Bob-Moore-Invitational,Albert Goldstein (1998),160,2,322,W0009,
+1997-11-29-Bob-Moore-Invitational,Breandan Holmes (1998),103,3,323,W0040,
+1997-11-29-Bob-Moore-Invitational,Jarrett Spiegel (1999),130,7,275,W0123,
+1997-12-22-Lake-Park-Tournament,Mike Schaab (1999),119,3,270,W0202,
+1997-12-22-Lake-Park-Tournament,Breandan Holmes (1998),112,4,324,W0040,
+1997-12-22-Lake-Park-Tournament,Joe Ravenna (1999),189,4,278,W0141,
+1997-12-22-Lake-Park-Tournament,Sean Henrick (1998),171,6,325,W0257,
+1998-01-17-Mahomet-Seymour-Tournament,Breandan Holmes (1998),103,1,326,W0040,
+1998-01-17-Mahomet-Seymour-Tournament,Mike Schaab (1999),119,3,269,W0202,
+1998-01-17-Mahomet-Seymour-Tournament,Jarrett Spiegel (1999),130,5,274,W0123,
+1998-01-17-Mahomet-Seymour-Tournament,Joe Ravenna (1999),189,6,280,W0141,
+1998-01-17-Mahomet-Seymour-Tournament,Slava Medvin (1999),215,6,328,W0265,
+1998-01-17-Mahomet-Seymour-Tournament,Tony Rusinak (2000),112,6,327,W0286,
+1998-01-24-Oak-Park---River-Forest,Breandan Holmes (1998),103,1,144,W0040,
+1998-01-24-Oak-Park---River-Forest,Jarrett Spiegel (1999),130,3,273,W0123,
+1998-01-24-Oak-Park---River-Forest,Joe Ravenna (1999),189,3,281,W0141,
+1998-01-24-Oak-Park---River-Forest,Mike Schaab (1999),119,3,268,W0202,
+1998-01-24-Oak-Park---River-Forest,Slava Medvin (1999),215,3,330,W0265,
+1998-01-24-Oak-Park---River-Forest,George Horvath (2000),112,6,329,W0110,
+1998-02-07-Regional,Breandan Holmes (1998),103,1,123,W0040,
+1998-02-07-Regional,Jarrett Spiegel (1999),130,1,126,W0123,
+1998-02-07-Regional,Mike Schaab (1999),119,1,125,W0202,
+1998-02-07-Regional,Albert Goldstein (1998),160,2,127,W0009,
+1998-02-07-Regional,Joe Ravenna (1999),189,2,128,W0141,
+1998-02-07-Regional,George Horvath (2000),112,3,124,W0110,
+1998-02-07-Regional,Slava Medvin (1999),215,3,129,W0265,
+1998-02-14-Sectional,Breandan Holmes (1998),103,3,143,W0040,
+1998-12-22-Lake-Park-Tournament,George Horvath (2000),119,2,266,W0110,
+1998-12-22-Lake-Park-Tournament,Brian DiBasilio (2000),103,4,264,W0042,
+1998-12-22-Lake-Park-Tournament,Joe Ravenna (1999),189,4,321,W0141,
+1998-12-22-Lake-Park-Tournament,Dave Brodsky (1999),171,6,276,W0074,
+1999-01-16-Mahomet-Seymour-Tournament,Brian DiBasilio (2000),103,2,265,W0042,
+1999-01-16-Mahomet-Seymour-Tournament,George Horvath (2000),119,5,267,W0110,
+1999-01-16-Mahomet-Seymour-Tournament,Joe Ravenna (1999),189,6,279,W0141,
+1999-01-16-Mahomet-Seymour-Tournament,Tony Rusinak (2000),112,6,271,W0286,
+1999-01-23-Oak-Park-River-Forest-Tournament,Brian DiBasilio (2000),103,1,153,W0042,
+1999-01-23-Oak-Park-River-Forest-Tournament,George Horvath (2000),119,1,154,W0110,
+1999-01-23-Oak-Park-River-Forest-Tournament,Mike Schaab (1999),125,1,155,W0202,
+1999-01-23-Oak-Park-River-Forest-Tournament,Joe Ravenna (1999),189,2,156,W0141,
+1999-01-23-Oak-Park-River-Forest-Tournament,Slava Medvin (1999),215,2,157,W0265,
+1999-01-23-Oak-Park-River-Forest-Tournament,Dave Brodsky (1999),171,4,277,W0074,
+1999-01-23-Oak-Park-River-Forest-Tournament,Jarrett Spiegel (1999),135,4,272,W0123,
+1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,Brian DiBasilio (2000),103,1,146,W0042,
+1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,Slava Medvin (1999),215,1,152,W0265,
+1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,Dave Brodsky (1999),171,2,150,W0074,
+1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,George Horvath (2000),119,2,147,W0110,
+1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,Joe Ravenna (1999),189,2,151,W0141,
+1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,Mike Schaab (1999),125,2,148,W0202,
+1999-02-06-Ihsa-Regional-Tournament-At-Niles-North,Jarrett Spiegel (1999),135,3,149,W0123,
+1999-02-12-Ihsa-Sectional-Tournament-At-Argo,Brian DiBasilio (2000),103,3,169,W0042,
+1999-11-26-Barrington-Tournament,Brian DiBasilio (2000),103,3,311,W0042,
+1999-11-26-Barrington-Tournament,Chris Ravenna (2002),125,7,312,W0056,
+1999-12-21-Lake-Park-Tournament,George Horvath (2000),119,1,314,W0110,
+1999-12-21-Lake-Park-Tournament,Brian DiBasilio (2000),103,2,313,W0042,
+1999-12-21-Lake-Park-Tournament,Tony Rusinak (2000),130,6,315,W0286,
+2000-01-15-Mahomet-Seymour-Tournament,Brian DiBasilio (2000),103,2,316,W0042,
+2000-01-15-Mahomet-Seymour-Tournament,George Horvath (2000),119,2,317,W0110,
+2000-01-29-Csl-Conference-Tournament-At-Waukegan,George Horvath (2000),119,1,319,W0110,
+2000-01-29-Csl-Conference-Tournament-At-Waukegan,Brian DiBasilio (2000),103,2,318,W0042,
+2000-01-29-Csl-Conference-Tournament-At-Waukegan,Emmanuel Simon (2002),189,4,320,W0097,
+2000-02-12-Sectional-Tournament-At-Leyden,Brian DiBasilio (2000),103,1,283,W0042,
+2000-02-12-Sectional-Tournament-At-Leyden,George Horvath (2000),119,1,284,W0110,
+2000-02-19-Ihsa-State-Tournament-Brian-Dibasilio-And-George-Horvath,Brian DiBasilio (2000),103,5,286,W0042,
+2000-11-24-Barrington-Tournament,Chris Ravenna (2002),130,1,287,W0056,
+2000-11-24-Barrington-Tournament,Aaron Bendel (2003),125,3,289,W0001,
+2000-11-24-Barrington-Tournament,Larry Masarsky (2002),140,4,288,W0167,
+2000-12-24-Lake-Park-Tournament,Aaron Bendel (2003),125,3,303,W0001,
+2000-12-24-Lake-Park-Tournament,Larry Masarsky (2002),140,3,309,W0167,
+2000-12-24-Lake-Park-Tournament,Chris Ravenna (2002),130,4,305,W0056,
+2000-12-24-Lake-Park-Tournament,Michael Holmes (2003),119,6,300,W0194,
+2000-12-24-Lake-Park-Tournament,Shaun Kimura (2001),135,6,307,W0262,
+2001-01-13-Mahomet-Seymour-Tournament,Chris Ravenna (2002),130,1,304,W0056,
+2001-01-13-Mahomet-Seymour-Tournament,Aaron Bendel (2003),125,4,302,W0001,
+2001-01-13-Mahomet-Seymour-Tournament,Jack Gould (2004),112,6,299,W0121,
+2001-01-13-Mahomet-Seymour-Tournament,Shaun Kimura (2001),135,6,306,W0262,
+2001-01-27-Csl-Conference-Tournament-At-Highland-Park,Aaron Bendel (2003),125,2,301,W0001,
+2001-01-27-Csl-Conference-Tournament-At-Highland-Park,Larry Masarsky (2002),140,3,308,W0167,
+2001-02-03-Regional-Tournament-At-Niles-North,Chris Ravenna (2002),130,1,292,W0056,
+2001-02-03-Regional-Tournament-At-Niles-North,Aaron Bendel (2003),125,2,291,W0001,
+2001-02-03-Regional-Tournament-At-Niles-North,Jack Gould (2004),112,2,290,W0121,
+2001-02-03-Regional-Tournament-At-Niles-North,Larry Masarsky (2002),140,2,294,W0167,
+2001-02-03-Regional-Tournament-At-Niles-North,Sergio Alzate (2003),152,3,295,W0259,
+2001-02-03-Regional-Tournament-At-Niles-North,Adil Kolovic (2003),171,4,297,W0005,
+2001-02-03-Regional-Tournament-At-Niles-North,David Kramarz (2002),160,4,296,W0080,
+2001-02-03-Regional-Tournament-At-Niles-North,Shaun Kimura (2001),135,4,293,W0262,
+2001-02-09-Sectional-Tournament-At-Morton,Chris Ravenna (2002),130,1,298,W0056,
+2001-11-24-Bob-Moore---Prettyman-Tournament,Aaron Bendel (2003),140,2,359,W0001,
+2001-11-24-Bob-Moore---Prettyman-Tournament,Marty Gould (2005),103,2,336,W0183,
+2001-11-24-Bob-Moore---Prettyman-Tournament,Matt Uyeno (2002),215,5,360,W0192,
+2001-11-24-Bob-Moore---Prettyman-Tournament,Chris Ravenna (2002),135,6,361,W0056,
+2001-11-24-Bob-Moore---Prettyman-Tournament,Larry Masarsky (2002),152,6,362,W0167,
+2001-12-23-Lake-Park-Tournament,Chris Ravenna (2002),135,1,365,W0056,
+2001-12-23-Lake-Park-Tournament,Aaron Bendel (2003),140,2,366,W0001,
+2001-12-23-Lake-Park-Tournament,Larry Masarsky (2002),145,3,367,W0167,
+2001-12-23-Lake-Park-Tournament,Chris Neitlich (2003),160,4,368,W0055,
+2001-12-23-Lake-Park-Tournament,Sean Finnerman (2003),130,5,364,W0256,
+2001-12-23-Lake-Park-Tournament,Adil Kolovic (2003),171,6,369,W0005,
+2001-12-23-Lake-Park-Tournament,Chris Kimura (2002),125,6,363,W0052,
+2002-01-12-Bulldog-Invitational,Marty Gould (2005),103,1,335,W0183,
+2002-01-12-Bulldog-Invitational,Chris Ravenna (2002),135,2,346,W0056,
+2002-01-12-Bulldog-Invitational,Jack Gould (2004),119,2,370,W0121,
+2002-01-12-Bulldog-Invitational,Larry Masarsky (2002),145,2,351,W0167,
+2002-01-12-Bulldog-Invitational,Chris Kimura (2002),125,3,341,W0052,
+2002-01-12-Bulldog-Invitational,Emmanuel Simon (2002),215,5,372,W0097,
+2002-01-12-Bulldog-Invitational,Adil Kolovic (2003),171,6,371,W0005,
+2002-01-25-Central-Suburban-League,Aaron Bendel (2003),140,1,348,W0001,
+2002-01-25-Central-Suburban-League,Chris Ravenna (2002),135,1,345,W0056,
+2002-01-25-Central-Suburban-League,Larry Masarsky (2002),145,1,350,W0167,
+2002-01-25-Central-Suburban-League,Marty Gould (2005),103,1,333,W0183,
+2002-01-25-Central-Suburban-League,Adil Kolovic (2003),171,2,356,W0005,
+2002-01-25-Central-Suburban-League,Chris Kimura (2002),125,3,340,W0052,
+2002-01-25-Central-Suburban-League,Jack Gould (2004),119,3,338,W0121,
+2002-02-02-Regional,Aaron Bendel (2003),140,1,347,W0001,
+2002-02-02-Regional,Chris Ravenna (2002),135,1,344,W0056,
+2002-02-02-Regional,Jack Gould (2004),119,1,337,W0121,
+2002-02-02-Regional,Larry Masarsky (2002),145,1,349,W0167,
+2002-02-02-Regional,Matt Uyeno (2002),189,1,357,W0192,
+2002-02-02-Regional,Adil Kolovic (2003),171,2,355,W0005,
+2002-02-02-Regional,Chris Kimura (2002),125,2,339,W0052,
+2002-02-02-Regional,Marty Gould (2005),103,2,334,W0183,
+2002-02-02-Regional,Sergio Alzate (2003),152,2,352,W0259,
+2002-02-02-Regional,Chris Neitlich (2003),160,3,353,W0055,
+2002-02-02-Regional,Emmanuel Simon (2002),215,3,358,W0097,
+2002-02-09-Sectional,Chris Ravenna (2002),135,2,343,W0056,
+2002-02-09-Sectional,Adil Kolovic (2003),171,3,354,W0005,
+2004-02-20-State,Marty Gould (2005),130,5,,W0183,
+2005-02-18-State,Marty Gould (2005),135,3,,W0183,
+2008-02-15-State,Stephen Robertson (2011),112,2,,W0298,
+2013-02-14-State,Vaughn Monreal-Berner (2013),182,6,,W0299,
+2002-02-09-Sectional,Marty Gould (2005),103,3,,W0183,
+2003-02-08-Regional,Marc Klein (2005),103,1,,W0174,
+2003-02-08-Regional,Jordan Rothstein (),112,4,,W0150,
+2003-02-08-Regional,Marty Gould (2005),119,1,,W0183,
+2003-02-08-Regional,Jack Gould (2004),130,1,,W0121,
+2003-02-08-Regional,Dan Carnow (),135,3,,W0063,
+2003-02-08-Regional,Aaron Bendel (2003),140,1,,W0001,
+2003-02-08-Regional,Sergio Alzate (2003),152,1,,W0259,
+2003-02-08-Regional,Adil Kolovic (2003),189,1,,W0005,
+2003-02-14-Ihsa-Sectional-Tournament,Marc Klein (2005),103,1,,W0174,
+2003-02-14-Ihsa-Sectional-Tournament,Marty Gould (2005),119,1,,W0183,
+2003-02-14-Ihsa-Sectional-Tournament,Jack Gould (2004),130,1,,W0121,
+2003-02-14-Ihsa-Sectional-Tournament,Aaron Bendel (2003),140,1,,W0001,
+2003-02-14-Ihsa-Sectional-Tournament,Sergio Alzate (2003),152,2,,W0259,
+2003-02-14-Ihsa-Sectional-Tournament,Adil Kolovic (2003),189,1,,W0005,
+2004-02-07-Regional,Jon Eng (2006),103,4,,W0303,
+2004-02-07-Regional,Marc Klein (2005),112,1,,W0174,
+2004-02-07-Regional,Marty Gould (2005),130,1,,W0183,
+2004-02-07-Regional,Jack Gould (2004),135,2,,W0121,
+2004-02-07-Regional,Vlad Bezuyevskiy (2004),140,4,,W0288,
+2004-02-07-Regional,Lewis Hutchinson (2005),160,1,,W1336,
+2004-02-07-Regional,Tommy Maddex (2005),215,2,,W0295,
+2004-02-14-Sectional,Marc Klein (2005),112,3,,W0174,
+2004-02-14-Sectional,Marty Gould (2005),130,1,,W0183,
+2004-02-14-Sectional,Jack Gould (2004),135,2,,W0121,
+2004-02-14-Sectional,Lewis Hutchinson (2005),160,1,,W1336,
+2004-02-14-Sectional,Tommy Maddex (2005),215,4,,W0295,
+2005-02-07-Regional,David Gould (2008),103,2,,W0297,
+2005-02-07-Regional,Jon Eng (2006),112,3,,W0303,
+2005-02-07-Regional,Marc Klein (2005),125,1,,W0174,
+2005-02-07-Regional,John Alsterda (2006),130,4,,W0304,
+2005-02-07-Regional,Marty Gould (2005),135,1,,W0183,
+2005-02-07-Regional,Lewis Hutchinson (2005),160,1,,W1336,
+2005-02-07-Regional,Tommy Maddex (2005),215,1,,W0295,
+2005-02-12-Sectional,Marc Klein (2005),125,4,,W0174,
+2005-02-12-Sectional,Marty Gould (2005),135,2,,W0183,
+2005-02-12-Sectional,Lewis Hutchinson (2005),160,1,,W1336,
+2005-02-12-Sectional,Tommy Maddex (2005),215,3,,W0295,
+2006-02-11-Sectional,David Robertson (2008),103,3,,W0296,
+2006-02-11-Sectional,John Alsterda (2006),145,4,,W0304,
+2006-02-04-Regional,David Robertson (2008),103,2,,W0296,
+2006-02-04-Regional,David Gould (2008),112,2,,W0297,
+2006-02-04-Regional,Jon Eng (2006),119,4,,W0303,
+2006-02-04-Regional,John Alsterda (2006),145,3,,W0304,
+2007-02-10-Sectional,David Robertson (2008),112,4,,W0296,
+2007-02-10-Sectional,David Gould (2008),119,2,,W0297,
+2007-02-03-Regional,Jeremy Dover (2007),103,3,,W0305,
+2007-02-03-Regional,David Robertson (2008),112,1,,W0296,
+2007-02-03-Regional,David Gould (2008),119,1,,W0297,
+2007-02-03-Regional,Kevin Alsterda (2008),135,4,,W0306,
+2007-02-03-Regional,"William ""Bud"" Hayes (2008)",171,3,,W0307,
+2007-02-03-Regional,Dan Howe (2007),285,4,,W0308,
+2008-02-02-Regional,Ben Rosen (2010),103,1,,W0301,
+2008-02-02-Regional,Stephen Robertson (2011),112,1,,W0298,
+2008-02-02-Regional,David Gould (2008),119,1,,W0297,
+2008-02-02-Regional,David Robertson (2008),125,1,,W0296,
+2008-02-02-Regional,Eric Ronning (2010),130,4,,W0309,
+2008-02-02-Regional,Tim Kosiba (2008),145,2,,W0310,
+2008-02-02-Regional,"William ""Bud"" Hayes (2008)",171,2,,W0307,
+2008-02-02-Regional,Zach Igra (2008),215,4,,W0311,
+2008-02-02-Regional,George Lanzourakis (2008),285,1,,W0312,
+2008-02-09-Sectional,Ben Rosen (2010),103,4,,W0301,
+2008-02-09-Sectional,Stephen Robertson (2011),112,1,,W0298,
+2008-02-09-Sectional,David Gould (2008),119,2,,W0297,
+2009-02-07-Regional,Ben Rosen (2010),112,1,,W0301,
+2009-02-07-Regional,Jamal Johnson (2009),125,1,,W0300,
+2009-02-07-Regional,Mike Bahrmasel (2010),130,1,,W0313,
+2009-02-07-Regional,Patrick Conrad (2009),140,3,,W0314,
+2009-02-07-Regional,Eric Ronning (2010),145,3,,W0309,
+2009-02-07-Regional,Anthony Suarez (2010),160,3,,W0315,
+2009-02-07-Regional,Ken Sanchez (2009),215,3,,W0316,
+2009-02-14-Sectional,Jamal Johnson (2009),125,3,,W0300,
+2011-02-05-Regional,Nick Vickers (2014),103,2,,W0317,
+2011-02-05-Regional,Steve Apple (2013),112,1,,W0318,
+2011-02-05-Regional,Carlos Trujillo (2013),119,4,,W0319,
+2011-02-05-Regional,Tom Williams (2013),125,2,,W0320,
+2011-02-05-Regional,Matt De La Vega (2014),130,4,,W0321,
+2011-02-05-Regional,Elias Shiheiber (2011),135,2,,W0322,
+2011-02-05-Regional,Nick Yonan (2013),140,3,,W0323,
+2011-02-05-Regional,Sam Conrad (2013),152,4,,W0324,
+2011-02-05-Regional,Anthony Underwood (2013),160,1,,W0325,
+2011-02-05-Regional,Vaughn Monreal-Berner (2013),171,2,,W0299,
+2011-02-05-Regional,David Shields (2011),189,1,,W0326,
+2011-02-05-Regional,Ameen Salehitezangi (2011),215,2,,W0327,
+2011-02-05-Regional,Denis Gargovic (2014),285,4,,W0328,
+2012-02-11-Sectional,Vaughn Monreal-Berner (2013),182,5,,W0299,
+2012-02-04-Regional,Nick Vickers (2014),106,3,,W0317,
+2012-02-04-Regional,Tom Williams (2013),126,1,,W0320,
+2012-02-04-Regional,Isaac Reinemann (2014),132,4,,W0302,
+2012-02-04-Regional,Andrew Matias (2012),160,4,,W0329,
+2012-02-04-Regional,Anthony Underwood (2013),170,2,,W0325,
+2012-02-04-Regional,Vaughn Monreal-Berner (2013),182,1,,W0299,
+2013-02-02-Regional,Scott Pechter (2016),106,2,,W0330,
+2013-02-02-Regional,Alex Elkhatib (2016),113,4,,W0331,
+2013-02-02-Regional,Steve Apple (2013),120,1,,W0318,
+2013-02-02-Regional,Isaac Reinemann (2014),132,2,,W0302,
+2013-02-02-Regional,Tom Williams (2013),138,1,,W0320,
+2013-02-02-Regional,Marc Coss (2013),145,4,,W0332,
+2013-02-02-Regional,Brian Knorr (2014),160,3,,W0333,
+2013-02-02-Regional,Vaughn Monreal-Berner (2013),182,1,,W0299,
+2013-02-02-Regional,Denis Gargovic (2014),285,2,,W0328,
+2013-02-09-Sectional,Vaughn Monreal-Berner (2013),182,2,,W0299,
+2014-02-15-Sectional,Isaac Reinemann (2014),138,3,,W0302,
+2014-02-08-Regional,Scott Pechter (2016),120,2,,W0330,
+2014-02-08-Regional,Isaac Reinemann (2014),138,1,,W0302,
+2014-02-08-Regional,David Apple (2017),145,4,,W0334,
+2014-02-08-Regional,Ramone Lewis (2014),152,4,,W0335,
+2014-02-08-Regional,Brian Knorr (2014),160,3,,W0333,
+2014-02-08-Regional,John Isaac (2015),170,4,,W0336,
+2014-02-08-Regional,Brian Stranz (2015),182,4,,W0337,
+2014-02-08-Regional,Carlos Diaz (2014),195,4,,W0338,
+2014-02-08-Regional,George Tripkos (2015),220,4,,W0339,
+2015-02-14-Sectional,George Tripkos (2015),220,5,,W0339,
+2015-02-07-Regional,Neil O'Shaughnessy (2017),132,4,,W0340,
+2015-02-07-Regional,David Apple (2017),145,4,,W0334,
+2015-02-07-Regional,Cameron Greenstein (2015),152,4,,W0341,
+2015-02-07-Regional,George Tripkos (2015),220,2,,W0339,
+2015-02-07-Regional,Rafael Awad (2015),285,4,,W0342,
+2000-02-05-Regional-Tournament-At-Notre-Dame,Brian DiBasilio (2000),103,2,,W0042,
+2000-02-05-Regional-Tournament-At-Notre-Dame,George Horvath (2000),119,1,,W0110,
+2000-02-05-Regional-Tournament-At-Notre-Dame,Chris Ravenna (2002),125,3,,W0056,
+2000-02-05-Regional-Tournament-At-Notre-Dame,Tony Rusinak (2000),130,3,,W0286,
+2000-02-05-Regional-Tournament-At-Notre-Dame,Larry Masarsky (2002),135,3,,W0167,
+2000-02-05-Regional-Tournament-At-Notre-Dame,Artem Boldetskiy (2001),140,4,,W0021,
+2016-02-06-Regional,Kristian Pehar (2016),113,4,,W0343,
+2016-02-06-Regional,Scott Pechter (2016),132,1,,W0330,
+2016-02-06-Regional,Neil O'Shaughnessy (2017),138,2,,W0340,
+2016-02-06-Regional,Bruce Blumenthal (2017),145,4,,W0344,
+2016-02-06-Regional,Aidan Montoya (2017),220,4,,W0345,
+2017-02-04-Regional,Philip Rapoport (2017),132,4,,W0350,
+2017-02-04-Regional,Daniel Pimentel (2017),138,4,,W0351,
+2017-02-04-Regional,Neil O'Shaughnessy (2017),145,1,,W0340,
+2017-02-04-Regional,Bruce Blumenthal (2017),160,2,,W0344,
+2017-02-04-Regional,Mohammed Sami (2019),170,4,,W0352,
+2017-02-04-Regional,Aidan Montoya (2017),195,4,,W0345,
+2018-02-03-Regional,Omar Abbas (2020),106,4,,W0359,
+2018-02-03-Regional,Ismail Patel (2020),120,3,,W0360,
+2018-02-03-Regional,Patrick O'Dwyer (2018),160,4,,W0357,
+2018-02-03-Regional,Mohammed Sami (2019),170,2,,W0352,
+2018-02-03-Regional,Omar Alali (2019),182,4,,W0361,
+2018-02-03-Regional,Marc Surpris (2019),220,4,,W0362,
+2019-02-02-Regional,Omar Abbas (2020),106,3,,W0359,
+2019-02-02-Regional,Milton Michael (2020),138,4,,W0363,
+2019-02-02-Regional,Marcos Nateras (2020),145,4,,W0365,
+2019-02-02-Regional,Daniel Ramirez (2020),160,4,,W0370,
+2019-02-02-Regional,Mohammed Sami (2019),170,2,,W0352,
+2020-02-08-Regional,Tariq Paul (2020),132,3,,W0364,
+2020-02-08-Regional,Ismail Patel (2020),138,4,,W0360,
+2020-02-08-Regional,Milton Michael (2020),145,3,,W0363,
+2020-02-08-Regional,Marcos Nateras (2020),152,4,,W0365,
+2020-02-08-Regional,Mustafa Sami (2021),160,3,,W0371,
+2020-02-08-Regional,Mateo Arroyo (2020),170,4,,W0374,
+2020-02-08-Regional,Alfonso Hanson (2020),285,4,,W0373,
+2022-02-05-Regional,Josh Logsdon (2023),120,4,,W0375,
+2022-02-05-Regional,Ivan Gonzalez (2024),160,4,,W0381,
+2023-02-04-Regional,Hesham Ghiasuddin (2024),106,4,,W0386,
+2023-02-04-Regional,Josh Logsdon (2023),120,3,,W0375,
+2023-02-04-Regional,Josh Chupich (2023),145,4,,W0383,
+2023-02-04-Regional,Alex De Los Reyes (2023),170,2,,W0384,
+2023-02-04-Regional,Braedon Manogura (2023),220,2,,W0387,
+2024-02-03-Regional,Hesham Ghiasuddin (2024),106,3,,W0386,
+2024-02-03-Regional,Ivan Gonzalez (2024),157,3,,W0381,
+2024-02-03-Regional,Peter Mestousis (2024),175,3,,W0392,
+2025-02-08-Regional,Lucas Youmara (2028),138,2,,W0399,
+2025-02-08-Regional,Qaisar Sadat (2027),144,4,,W0400,
+2025-02-08-Regional,Sebastian Gordon (2025),150,4,,W0396,
+2025-02-08-Regional,Manny Olojo (2025),285,3,,W0401,
+2017-01-21-CSL-Conference-Tournament,Daniel Pimentel (2017),138,5,,W0351,
+2017-01-21-CSL-Conference-Tournament,Neil O'Shaughnessy (2017),145,1,,W0340,
+2017-01-21-CSL-Conference-Tournament,Bruce Blumenthal (2017),160,2,,W0344,
+2019-01-19-CSL-Conference-Tournament,Omar Abbas (2020),106,2,,W0359,
+2019-01-19-CSL-Conference-Tournament,Ismail Patel (2020),126,6,,W0360,
+2019-01-19-CSL-Conference-Tournament,Tariq Paul (2020),132,3,,W0364,
+2019-01-19-CSL-Conference-Tournament,Milton Michael (2020),138,5,,W0363,
+2019-01-19-CSL-Conference-Tournament,Mustafa Sami (2021),152,6,,W0371,
+2019-01-19-CSL-Conference-Tournament,Mohammed Sami (2019),170,2,,W0352,
+2016-01-23-CSL-Conference-Tournament,Kristian Pehar (2016),113,2,,W0343,
+2016-01-23-CSL-Conference-Tournament,Scott Pechter (2016),132,3,,W0330,
+2016-01-23-CSL-Conference-Tournament,Neil O'Shaughnessy (2017),138,3,,W0340,
+2016-01-23-CSL-Conference-Tournament,Bruce Blumenthal (2017),145,6,,W0344,
+2016-01-23-CSL-Conference-Tournament,David Apple (2017),152,5,,W0334,
+2019-12-21-Porter-Invitational,Tariq Paul (2020),132,5,,W0364,
+2019-12-21-Porter-Invitational,Ismail Patel (2020),138,2,,W0360,
+2019-12-21-Porter-Invitational,Isaiah Iverson (2020),138,8,,W0355,
+2019-12-21-Porter-Invitational,Milton Michael (2020),145,7,,W0363,
+2019-12-21-Porter-Invitational,Zulfo Mehmedovic (2021),152,8,,W0411,
+2019-12-21-Porter-Invitational,Mustafa Sami (2021),160,6,,W0371,
+2020-01-25-CSL-Conference-Tournament,Omar Abbas (2020),106,3,,W0359,
+2020-01-25-CSL-Conference-Tournament,Tariq Paul (2020),132,4,,W0364,
+2020-01-25-CSL-Conference-Tournament,Ismail Patel (2020),138,3,,W0360,
+2020-01-25-CSL-Conference-Tournament,Milton Michael (2020),145,6,,W0363,
+2020-01-25-CSL-Conference-Tournament,Marcos Nateras (2020),152,5,,W0365,
+2021-12-18-Porter-Invitational,Ivan Gonzalez (2024),152,8,,W0381,
+2022-01-22-CSL-Conference-Tournament,Josh Logsdon (2023),120,6,,W0375,
+2022-01-22-CSL-Conference-Tournament,Armani Aranda (2023),132,6,,W0419,
+2018-12-15-Porter-Invitational,Ismail Patel (2020),126,6,,W0360,
+2018-12-15-Porter-Invitational,Jimmy O'Dell (2019),145,8,,W0410,
+2018-12-15-Porter-Invitational,Mohammed Sami (2019),160,5,,W0352,
+2018-12-15-Porter-Invitational,Alfonso Hanson (2020),285,7,,W0373,
+2017-12-16-Porter-Invitational,Mohammed Sami (2019),170,6,,W0352,
+2018-01-20-CSL-Conference-Tournament,Omar Abbas (2020),106,6,,W0359,
+2018-01-20-CSL-Conference-Tournament,Mohammed Sami (2019),170,3,,W0352,
+2022-12-17-Porter-Invitational,Alex De Los Reyes (2023),170,9,,W0384,
+2022-12-17-Porter-Invitational,Braedon Manogura (2023),220,4,,W0387,
+2023-01-21-CSL-Conference-Tournament,Hesham Ghiasuddin (2024),106,6,,W0386,
+2023-01-21-CSL-Conference-Tournament,Josh Logsdon (2023),120,5,,W0375,
+2023-01-21-CSL-Conference-Tournament,Braedon Manogura (2023),220,2,,W0387,
+2023-12-16-Porter-Invitational,Hesham Ghiasuddin (2024),106,9,,W0386,
+2023-12-16-Porter-Invitational,Ivan Gonzalez (2024),157,4,,W0381,
+2023-12-16-Porter-Invitational,Alex Hernandez (2025),285,7,,W0421,
+2024-01-20-CSL-Conference-Tournament,Hesham Ghiasuddin (2024),106,5,,W0386,
+2024-01-20-CSL-Conference-Tournament,Daud Chaudhry (2027),113,4,,W0422,
+2024-01-20-CSL-Conference-Tournament,Alex Hernandez (2025),285,5,,W0421,
+2024-12-14-Porter-Invitational,Sebastian Gordon (2025),150,6,,W0396,
+2024-12-14-Porter-Invitational,Mikel Horne (2027),190,6,,W0424,
+2025-01-25-CSL-Conference-Tournament,Fayyaz Munshi (2025),120,5,,W0402,
+2025-01-25-CSL-Conference-Tournament,Lucas Youmara (2028),138,6,,W0399,
+2025-01-25-CSL-Conference-Tournament,Manny Olojo (2025),285,2,,W0401,
+2025-12-13-Porter-Invitational,Daud Chaudhry (2027),144,5,,W0422,
+2025-12-13-Porter-Invitational,Piero Ruiz (2026),144,6,,W0427,
+2025-12-13-Porter-Invitational,Joshua Mreana (2027),165,4,,W0404,
+2026-01-24-CSL-Conference-Tournament,Nikolas Mestousis (2026),175,6,,W0397,
+2024-01-20-CSL-Conference-Tournament-Girls,Briana Regules (2024),100,2,,W0441,
+2024-01-20-CSL-Conference-Tournament-Girls,Zoe Pomeranets (2026),110,1,,W0439,
+2024-01-20-CSL-Conference-Tournament-Girls,Maya Silverwood (2027),115,5,,W0442,
+2024-01-20-CSL-Conference-Tournament-Girls,Sarah Al Radi (2027),120,2,,W0436,
+2024-01-20-CSL-Conference-Tournament-Girls,Alexis Mendoza (2027),125,3,,W0438,
+2024-01-20-CSL-Conference-Tournament-Girls,Ari Leon (2024),235,2,,W0437,
+2025-01-25-CSL-Conference-Tournament-Girls,Chinyari Parrish (2028),110,4,,W0445,
+2025-01-25-CSL-Conference-Tournament-Girls,Maya Silverwood (2027),120,5,,W0442,
+2025-01-25-CSL-Conference-Tournament-Girls,Ari Uribe (2028),130,6,,W0446,
+2025-01-25-CSL-Conference-Tournament-Girls,Zainab Nathani (2027),135,3,,W0444,
+2025-01-25-CSL-Conference-Tournament-Girls,Leilani Flores (2028),190,6,,W0443,
+2026-01-23-CSL-Conference-Tournament-Girls,Khadija Hussain (2029),100,4,,W0451,
+2026-01-23-CSL-Conference-Tournament-Girls,Nour Al Radi (2027),115,3,,W0447,
+2026-01-23-CSL-Conference-Tournament-Girls,Katia Dorf (2029),125,6,,W0450,
+2026-01-23-CSL-Conference-Tournament-Girls,Sarah Al Radi (2027),135,1,,W0436,
+2026-01-23-CSL-Conference-Tournament-Girls,Nicole Okzersik (2029),170,4,,W0453,
+2026-01-23-CSL-Conference-Tournament-Girls,Ana Celerin (2029),190,5,,W0449,
+2022-02-11-Sectional-Girls,Al Ghala Al Radi (2023),135,1,,W0455,
+2022-02-25-State-Girls,Al Ghala Al Radi (2023),135,3,,W0455,
+2023-02-10-Sectional-Girls,Al Ghala Al Radi (2023),140,1,,W0455,
+2024-01-26-Regional-Girls,Zoe Pomeranets (2026),110,2,,W0439,
+2024-01-26-Regional-Girls,Ari Leon (2024),235,3,,W0437,
+2023-02-24-State-Girls,Al Ghala Al Radi (2023),140,5,,W0455,
+1986-01-11-Leyden-Tournament,Barry Albach (1986),105,2,,W0023,
+1986-01-11-Leyden-Tournament,Scott Binstock (1986),112,5,,W0253,
+1986-01-11-Leyden-Tournament,Dean Bravos (1986),126,3,,W0082,
+1986-01-11-Leyden-Tournament,Mike Wiltgen (1986),145,2,,W0203,
+1986-01-11-Leyden-Tournament,Ed Mirkovic (1986),185,5,,W0091,
+1986-01-01-Sectional,Gregory Rudin (1988),112,4,,W0115,
+1986-01-01-Sectional,Mike Wiltgen (1986),138,4,,W0203,
+1962-01-01-Prospect-Holiday-Tournament,Robert Herkert (1962),165,1,,W0242,
+1962-01-01-Prospect-Holiday-Tournament,Jerry Kahn (),180,1,,W0129,
+1962-01-01-Prospect-Holiday-Tournament,Gary Lindemann (),112,2,,W0108,
+1962-01-01-Prospect-Holiday-Tournament,Ray Hendrickson (),120,3,,W0232,
+1962-01-01-Prospect-Holiday-Tournament,Steve Shipka (),127,3,,W0275,
+1962-01-01-Prospect-Holiday-Tournament,Earl Hoffenberg (),145,3,,W0090,
+1962-01-01-Prospect-Holiday-Tournament,Lyle Mink (),138,4,,W0170,
+1962-01-01-Prospect-Holiday-Tournament,Steve Brown (1963),HWT,4,,W0269,
+1962-02-17-District,Jerry Kahn (),180,2,,W0129,
+1962-02-17-District,Steve Brown (1963),HWT,2,,W0269,
+2001-01-27-Csl-Conference-Tournament-At-Highland-Park,Chris Ravenna (2002),130,1,,W0056,
+2001-01-27-Csl-Conference-Tournament-At-Highland-Park,Shaun Kimura (2001),135,6,,W0262,
+2001-01-27-Csl-Conference-Tournament-At-Highland-Park,Matt Uyeno (2002),189,6,,W0192,
+2001-11-24-Bob-Moore---Prettyman-Tournament,Damien Kulikowski (2004),130,8,,W0062,
+2002-01-25-Central-Suburban-League,Emmanuel Simon (2002),215,5,,W0097,
+2002-01-01-New-Trier-JV,Sean Finnerman (2003),130,1,,W0256,
+2002-01-01-New-Trier-JV,Ryan Brkljacic (2004),152,1,,W0462,
+2002-01-01-New-Trier-JV,Chris Kimura (2002),135,1,,W0052,
+2002-01-01-New-Trier-JV,Dino Kalabogias (2003),160,1,,W0086,
+2002-01-01-New-Trier-JV,Chris Neitlich (2003),171,1,,W0055,
+2002-01-01-New-Trier-JV,Jeff Elster (),135,4,,W0477,
+2002-01-01-New-Trier-JV,Rendell Padilla (2003),140,4,,W0234,
+2002-01-01-New-Trier-JV,Mike Artemchik (),275,4,,W0478,
+2002-01-01-Buffalo-Grove-JV,Ryan Brkljacic (2004),152,1,,W0462,
+2002-01-01-Buffalo-Grove-JV,Chris Neitlich (2003),160,1,,W0055,
+2002-01-01-Glenbard-South-Freshman,Marc Klein (2005),97,1,,W0174,
+2002-01-01-Glenbard-South-Freshman,Steve VanderPorten (2005),119,1,,W0463,
+2002-01-01-Glenbard-South-Freshman,Jon Kollath (2005),125,3,,W0464,
+2002-01-01-Glenbard-South-Freshman,Vlad Borun (2005),130,3,,W0465,
+2002-01-01-Glenbard-South-Freshman,Stephen Park (2005),140,3,,W0466,
+2002-01-01-Glenbard-South-Freshman,Dave Bowman (2005),145,1,,W0467,
+2002-01-01-Glenbard-South-Freshman,Max Lee (2005),152,2,,W0468,
+2002-01-01-Glenbard-South-Freshman,Dmitry Pikovskiy (2005),171,1,,W0469,
+2002-01-01-Glenbard-South-Freshman,Peter Yoon (2005),171,2,,W0470,
+2002-01-01-Glenbard-South-Freshman,Mike Croon (2005),189,3,,W0471,
+2002-01-01-Glenbard-South-Freshman,Tommy Maddex (2005),215,2,,W0295,
+2002-01-01-Glenbard-South-Freshman,Max Estes (2005),275,2,,W0472,
+2002-01-01-Deerfield-Freshman,Dave Bowman (2005),145,1,,W0467,
+2002-01-01-Deerfield-Freshman,Tommy Maddex (2005),215,2,,W0295,
+2002-01-01-Deerfield-Freshman,Vlad Borun (2005),130,3,,W0465,
+2002-01-01-Deerfield-Freshman,Tim O'Reilly (2005),112,3,,W0473,
+2002-01-01-Deerfield-Freshman,Tim Payne (2005),130,3,,W0474,
+2002-01-01-Deerfield-Freshman,Marc Klein (2005),95,3,,W0174,
+2002-01-01-Maine-East-Sophomore,Samir Bektasevic (2004),130,3,,W0252,
+2002-01-01-Notre-Dame-Sophomore,Marc Klein (2005),98,1,,W0174,
+2002-01-01-Notre-Dame-Sophomore,Brian McGovern (2004),112,4,,W0475,
+2002-01-01-Notre-Dame-Sophomore,"Edward ""EJ"" Rouzin-Moy ()",119,4,,W0093,
+2002-01-01-Notre-Dame-Sophomore,Samir Bektasevic (2004),125,1,,W0252,
+2002-01-01-Notre-Dame-Sophomore,Damien Kulikowski (2004),130,2,,W0062,
+2002-01-01-Notre-Dame-Sophomore,Jon Levine (2004),145,2,,W0476,
+2002-01-01-Notre-Dame-Sophomore,Ryan Brkljacic (2004),152,2,,W0462,
+2001-01-01-Buffalo-Grove-JV,David Hawk (2003),119,2,,W0079,
+2001-01-01-Buffalo-Grove-JV,Kaushal Patel (2001),125,1,,W0157,
+2001-01-01-Buffalo-Grove-JV,Chris Kimura (2002),125,1,,W0052,
+2001-01-01-Buffalo-Grove-JV,Sean Finnerman (2003),130,1,,W0256,
+2001-01-01-Buffalo-Grove-JV,Sergio Alzate (2003),152,2,,W0259,
+2001-01-01-Buffalo-Grove-JV,Chris Neitlich (2003),160,2,,W0055,
+2001-01-01-Buffalo-Grove-JV,Shahbaz Ahmed (2003),275,2,,W0260,
+2001-01-01-Deerfield-Freshman,Garret Kozlowski (),95,1,,W0480,
+2001-01-01-Deerfield-Freshman,"Edward ""EJ"" Rouzin-Moy ()",112,3,,W0093,
+2001-01-01-Deerfield-Freshman,Damien Kulikowski (2004),125,1,,W0062,
+2001-01-01-Deerfield-Freshman,Shaun Ralph (),140,3,,W0481,
+2001-01-01-Deerfield-Freshman,Ryan Brkljacic (2004),145,1,,W0462,
+2001-01-01-Maine-East-JV,Jack Gould (2004),112,1,,W0121,
+2001-01-01-Maine-East-JV,Sean Finnerman (2003),125,3,,W0256,
+2001-01-01-Maine-East-JV,Robert Finnerman (),130,3,,W0479,
+2001-01-01-Maine-East-JV,Sergio Alzate (2003),152,4,,W0259,
+2001-01-01-Maine-East-JV,Chris Neitlich (2003),160,3,,W0055,
+2001-01-01-Maine-East-JV,Adil Kolovic (2003),171,1,,W0005,
+2001-01-01-Homewood-Flossmoor-Freshman,Garret Kozlowski (),98,1,,W0480,
+2001-01-01-Homewood-Flossmoor-Freshman,Damien Kulikowski (2004),125,1,,W0062,
+2001-01-01-Oak-Park-Freshman,Joey Galambos (),119,3,,W0482,
+2001-01-01-Oak-Park-Freshman,Jack Gould (2004),125,1,,W0121,
+2001-01-01-Oak-Park-Freshman,Damien Kulikowski (2004),130,2,,W0062,
+2001-01-01-Oak-Park-Freshman,Charlie Gockenbach (),145,1,,W0483,
+2001-01-01-Oak-Park-Freshman,Ryan Brkljacic (2004),152,1,,W0462,
+2001-01-01-Oak-Park-Freshman,Adrian Briones (),215,2,,W0484,
+2001-01-01-CSL-Conference-JV,Dino Kalabogias (2003),145,2,,W0086,
+2001-01-01-CSL-Conference-JV,Sergio Alzate (2003),145,2,,W0259,
+2001-01-01-CSL-Conference-JV,Chris Neitlich (2003),160,1,,W0055,
+2001-01-01-CSL-Conference-Freshman,Joey Galambos (),119,2,,W0482,
+2001-01-01-CSL-Conference-Freshman,Damien Kulikowski (2004),125,1,,W0062,
+2001-01-01-CSL-Conference-Freshman,Charlie Gockenbach (),145,1,,W0483,
+2001-01-01-CSL-Conference-Freshman,Ryan Brkljacic (2004),152,2,,W0462,
+2000-01-01-New-Trier-JV,Emmanuel Simon (2002),189,1,,W0097,
+2000-01-01-New-Trier-JV,Shaun Kimura (2001),135,1,,W0262,
+2000-01-01-New-Trier-JV,Dan Stock (2002),103,1,,W0070,
+2000-01-01-Maine-East-JV,Larry Masarsky (2002),135,1,,W0167,
+2000-01-01-Maine-East-JV,Chris Ravenna (2002),119,1,,W0056,
+2000-01-01-Maine-East-JV,Emmanuel Simon (2002),189,2,,W0097,
+2000-01-01-Maine-East-JV,Dan Stock (2002),103,1,,W0070,
+2000-01-01-Maine-East-JV,David Kramarz (2002),152,4,,W0080,
+2000-01-01-Notre-Dame-JV,Emmanuel Simon (2002),189,1,,W0097,
+2000-01-01-Notre-Dame-JV,Aaron Bendel (2003),112,2,,W0001,
+2000-01-01-Notre-Dame-JV,David Kramarz (2002),152,4,,W0080,
+2000-01-01-Glenbard-South-Freshman,Aaron Bendel (2003),112,1,,W0001,
+2000-01-01-Glenbard-South-Freshman,Chris Neitlich (2003),160,2,,W0055,
+2000-01-01-Glenbard-South-Freshman,Adil Kolovic (2003),160,3,,W0005,
+2000-01-01-Deerfield-Freshman,Aaron Bendel (2003),112,1,,W0001,
+2000-01-01-Homewood-Flossmoor-Freshman,Aaron Bendel (2003),112,1,,W0001,
+2000-01-01-Oak-Park-Freshman,Aaron Bendel (2003),112,1,,W0001,
+1984-01-01-Sectional,Tony Tripicchio (1984),HWT,4,,W0287,
+1997-11-29-Bob-Moore-Invitational,Joe Ravenna (1999),189,7,,W0141,
+1962-12-21-Prospect-Holiday-Tournament,Joe Pitzer (),154,1,,W0491,
+1962-12-21-Prospect-Holiday-Tournament,Steve Brown (1963),HWT,1,,W0269,
+1962-12-21-Prospect-Holiday-Tournament,Walter Kummerow (1964),133,2,,W0290,
+1962-12-21-Prospect-Holiday-Tournament,Howard Simon (),112,3,,W0461,
+1965-01-01-District,Robert Mueller (1965),,2,,W0243,
+1965-01-01-District,Rich Lee (1967),95,2,,W0229,
+1966-01-01-District,Mark Yohanna (1967),112,2,,W0181,
+1966-01-01-District,Chuck Friedman (1966),138,2,,W0045,
+1966-01-01-Sectional,Mark Yohanna (1967),112,4,,W0181,
+1967-01-01-District,Terry Weiss (),,2,,W0536,
+1967-01-01-District,Larry Zeman (1968),,3,,W0564,
+1967-01-01-Sectional,Mark Yohanna (1967),112,3,,W0181,
+1968-01-01-Sectional,Pat Garrett (1969),145,3,,W0591,
+1976-01-01-District,B. Martin (),,3,,W0860,
+1976-01-01-District,L. Atsaves (),,3,,W0865,
+1976-01-01-District,D. Casey (),,4,,W0859,
+1977-01-01-Niles-East-Tournament,Bill Porter (1978),112,1,,W0028,
+1977-01-01-Sophomore-Notre-Dame-Tournament,Steve Edwards (1979),,1,,W0919,
+1977-01-01-Sophomore-Notre-Dame-Tournament,Steve Binder (1979),,,,W0925,
+1977-01-01-Sophomore-Notre-Dame-Tournament,Bruce Sienkowski (),,,,W0044,
+1977-01-01-Sophomore-Notre-Dame-Tournament,Mitch Abrams (1979),,,,W0922,
+2022-12-17-Porter-Invitational,Yousif Zakeria (2024),220,8,,W0391,
+1998-01-24-Oak-Park---River-Forest,Julio Adrian Aponte (2000),140,5,,W0154,
+1998-01-24-Oak-Park---River-Forest,Ross Kozlowski (2000),145,5,,W0486,
+1998-01-24-Oak-Park---River-Forest,Dan Flood (1998),135,6,,W0065,
+2003-02-01-Csl-Conference-Tournament-At-Niles-North,Marc Klein (2005),103,2,,W0174,
+2003-02-01-Csl-Conference-Tournament-At-Niles-North,Jack Gould (2004),130,1,,W0121,
+2003-02-01-Csl-Conference-Tournament-At-Niles-North,Aaron Bendel (2003),140,2,,W0001,
+2003-02-01-Csl-Conference-Tournament-At-Niles-North,Sergio Alzate (2003),152,1,,W0259,
+2003-02-01-Csl-Conference-Tournament-At-Niles-North,Adil Kolovic (2003),189,1,,W0005,
+2000-01-01-CSL-Conference-Freshman,Sergio Alzate (2003),152,1,,W0259,
+2000-01-01-CSL-Conference-Freshman,Chris Neitlich (2003),152,3,,W0055,
+1974-01-01-District,Ron Wilson (1974),185,2,,W0754,
+1990-01-01-Regional,Marc Tadelman (1990),125,2,,W0175,
+1995-12-23-Lake-Park-Tournament,Breandan Holmes (1998),103,5,,W0040,
+1996-01-13-Mahomet-Seymour-Invitational,Breandan Holmes (1998),103,3,,W0040,
+1996-01-13-Mahomet-Seymour-Invitational,Nick Cimmarusti (1997),160,5,,W0204,
+1993-11-26-Barrington-Tournament,Eddie Rayan (1994),119,4,,W0092,1993-94 banquet program p5-6 (bio and Tournament Placers: Barrington 119 FOURTH)
+1993-11-26-Barrington-Tournament,Dave Wishnick (1995),125,7,,W0078,1993-94 banquet program p6 (Barrington 125 SEVENTH)
+1993-11-26-Barrington-Tournament,Mike Jameson (1994),130,9,,W0197,1993-94 banquet program p6 (Barrington 130 NINTH)
+1993-11-26-Barrington-Tournament,Abe Rayan (1994),135,9,,W0003,1993-94 banquet program p6 (Barrington 135 NINTH)
+1993-12-17-Glenbrook-South-Tournament,Eddie Rayan (1994),119,4,,W0092,1993-94 banquet program p5-6 (Glenbrook South 119 FOURTH)
+1993-12-17-Glenbrook-South-Tournament,Abe Rayan (1994),135,White Cons. Champion,,W0003,"1993-94 banquet program p6 (Glenbrook South 135 'WHITE CONS'): won the white consolation bracket, not a numbered place"
+1994-01-08-Leyden-Tournament,Kent Kozlowski (1996),112,5,,W0159,1993-94 banquet program p6 (Leyden 112 FIFTH)
+1994-01-08-Leyden-Tournament,Eddie Rayan (1994),119,White Cons. Champion,,W0092,1993-94 banquet program p5-6 ('LEYDEN TOURNAMENT WHITE CONSELATION CHAMP 119 LBS')
+1994-01-08-Leyden-Tournament,Dave Wishnick (1995),125,4,,W0078,1993-94 banquet program p6 (Leyden 125 FOURTH)
+1994-01-08-Leyden-Tournament,Abe Rayan (1994),130,5,,W0003,1993-94 banquet program p6 (Leyden 130 FIFTH)
+1994-01-08-Leyden-Tournament,Mike Jameson (1994),135,5,,W0197,1993-94 banquet program p6 (Leyden 135 FIFTH)
+1994-01-08-Leyden-Tournament,Andy Rosenthal (1994),140,4,,W0016,1993-94 banquet program p6 (Leyden 140 FOURTH)
+1994-01-08-Leyden-Tournament,Rich Park (1995),145,White Cons. Champion,,W0235,1993-94 banquet program p6 (Leyden 145 'WHITE CONS')
+1994-01-08-Leyden-Tournament,Steve Kim (1994),160,White Cons. Champion,,W0271,1993-94 banquet program p6 (Leyden 160 'WHITE CONS')
+1994-01-08-Leyden-Tournament,Pravit Kopsombut (1994),171,6,,W0226,1993-94 banquet program p6 (Leyden 171 SIXTH)
+1994-01-08-Leyden-Tournament,Erik Hildebrandt (1996),189,5,,W0100,1993-94 banquet program p6 (Leyden 189 FIFTH)
+1994-01-01-Maine-East-Tournament-Sophomore,Pete Costianis (1996),119,2,,W0223,1993-94 banquet program p7 (JV/Soph: Maine East 119 Pete Costianis SECOND)
+1994-01-01-Glenbard-North-Tournament-JV,Pete Costianis (1996),119,3,,W0223,1993-94 banquet program p7 (handwritten beside 'GLENBARD NORTH': 119 Peter Costianis THIRD)
+1994-01-01-Glenbard-North-Tournament-JV,Danny Yoon (1996),130,4,,W0072,1993-94 banquet program p7 (handwritten beside 'GLENBARD NORTH': 130 Danny Yoon FOURTH)
+1994-01-01-Glenbard-North-Tournament-JV,Will Song (1996),160,4,,W0291,1993-94 banquet program p7 (handwritten beside 'GLENBARD NORTH': 160 Will Song FOURTH)
+1994-01-01-Glenbard-North-Tournament-JV,John Hedrick (1995),171,4,,W0145,1993-94 banquet program p7 (handwritten beside 'GLENBARD NORTH': 171 John Hedrick FOURTH)
+1994-01-01-CSL-Conference-JV,Chris Torres (1995),112,3,,W0057,1993-94 banquet program p7 (handwritten under JV 'CSL CONFERENCE': 112 Chris Torres THIRD)
+1994-01-01-CSL-Conference-JV,Lester Krzysik (1995),145,2,,W1167,1993-94 banquet program p7 (handwritten under JV 'CSL CONFERENCE': 145 Lester Krzysik SECOND)
+1994-01-01-Glenbard-South-Freshman,Matt Smith (1997),95,4,,W0189,"1993-94 banquet program p7 (Freshman, Glenbard South)"
+1994-01-01-Glenbard-South-Freshman,David Rosen (1997),103,5,,W0081,"1993-94 banquet program p7 (Freshman, Glenbard South)"
+1994-01-01-Glenbard-South-Freshman,Josh Smith (1997),112,2,,W1203,"1993-94 banquet program p7 (Freshman, Glenbard South)"
+1994-01-01-Glenbard-South-Freshman,Gary Hocutt (1997),130,4,,W1210,"1993-94 banquet program p7 (Freshman, Glenbard South)"
+1994-01-01-Glenbard-South-Freshman,Brad Alper (1997),189,5,,W0037,"1993-94 banquet program p7 (Freshman, Glenbard South)"
+1994-01-01-Deerfield-Tournament-Freshman,"Ignatius ""Dadi"" Benetatos (1997)",125,5,,W0119,"1993-94 banquet program p7 (Freshman, Deerfield: Dadi Benetatos)"
+1994-01-01-Deerfield-Tournament-Freshman,Gary Hocutt (1997),130,3,,W1210,"1993-94 banquet program p7 (Freshman, Deerfield)"
+1994-01-01-Deerfield-Tournament-Freshman,Nick Cimmarusti (1997),135,4,,W0204,"1993-94 banquet program p7 (Freshman, Deerfield)"
+1994-01-01-Deerfield-Tournament-Freshman,Mark Purtell (1997),160,5,,W0179,"1993-94 banquet program p7 (Freshman, Deerfield)"
+1994-01-01-Deerfield-Tournament-Freshman,Lou Calamaras (1997),189,3,,W0169,"1993-94 banquet program p7 (Freshman, Deerfield)"
+1994-01-01-Deerfield-Tournament-Freshman,Peter Kopec (1997),275,2,,W1536,"1993-94 banquet program p7 (Freshman, Deerfield)"
+1994-01-01-CSL-Conference-Freshman,Matt Smith (1997),95,4,,W0189,"1993-94 banquet program p7 (Freshman CSL Conference, handwritten)"
+1994-01-01-CSL-Conference-Freshman,David Rosen (1997),103,2,,W0081,"1993-94 banquet program p7 (Freshman CSL Conference, handwritten)"
+1994-01-01-CSL-Conference-Freshman,Anand Soni (1997),112,5,,W0013,"1993-94 banquet program p7 (Freshman CSL Conference, handwritten)"
+1994-01-01-CSL-Conference-Freshman,Hyung-Sup Kim (1997),119,5,,W0118,"1993-94 banquet program p7 (Freshman CSL Conference, handwritten)"
+1994-01-01-CSL-Conference-Freshman,"Ignatius ""Dadi"" Benetatos (1997)",125,4,,W0119,"1993-94 banquet program p7 (Freshman CSL Conference, handwritten)"
+1994-01-01-CSL-Conference-Freshman,Gary Hocutt (1997),130,4,,W1210,"1993-94 banquet program p7 (Freshman CSL Conference, handwritten)"
+1994-01-01-CSL-Conference-Freshman,Nick Cimmarusti (1997),135,1,,W0204,"1993-94 banquet program p7 (Freshman CSL Conference, handwritten: FIRST)"
+1994-01-01-CSL-Conference-Freshman,Tim Moy (1997),140,5,,W0281,"1993-94 banquet program p7 (Freshman CSL Conference, handwritten)"
+1994-01-01-CSL-Conference-Freshman,BJ Youngsteadt (1997),160,4,,W0031,"1993-94 banquet program p7 (Freshman CSL Conference, handwritten)"
+1994-01-01-CSL-Conference-Freshman,Mark Purtell (1997),171,5,,W0179,"1993-94 banquet program p7 (Freshman CSL Conference, handwritten)"
+1964-01-01-District,Russ Lain (1964),112,1,,W0248,"Chicago Tribune, Sun Feb 16 1964, Sec. 2 p7 (won the final 2-0)"
+1964-01-01-District,Ted Forsberg (1964),133,2,,W0490,"Chicago Tribune, Sun Feb 16 1964, Sec. 2 p7 (lost the final 3-4 to Bill Pauss, Niles East)"
+1964-01-01-District,Walter Kummerow (1964),145,1,,W0290,"Chicago Tribune, Sun Feb 16 1964, Sec. 2 p7 (won the final by injury default; John 2026-12-15)"
+2025-12-06-Elias-George-Memorial,Lucas Youmara (2028),144,1,,W0399,FloWrestling 2Vt87uaJxJusbC9g placers; IWCOA 2025-12-10 finals list
+2025-12-06-Elias-George-Memorial,Qaisar Sadat (2027),157,1,,W0400,FloWrestling placers; IWCOA 2025-12-10
+2025-12-06-Elias-George-Memorial,Ismail Mehmedovic (2028),132,2,,W0429,FloWrestling; IWCOA 2025-12-10 finals list
+2025-12-06-Elias-George-Memorial,Noah Lariosa (2027),106,3,,W0432,FloWrestling; IWCOA 2025-12-10 third-place list
+2025-12-06-Elias-George-Memorial,David Okon (2027),126,3,,W0403,FloWrestling; IWCOA 2025-12-10 third-place list (Inj. 0:00)
+2025-12-06-Elias-George-Memorial,Isaiah Cordero (2027),138,4,,W0426,IWCOA 2025-12-10 (lost 3rd-place bout to David Cruz 9-6)
+2025-12-06-Elias-George-Memorial,John Barkhoo (2028),113,5,,W0433,FloWrestling bracket placers (5-man bracket)
+2025-12-06-Elias-George-Memorial,Lev Zemlinsky (2028),150,5,,W0435,FloWrestling bracket placers
+2025-12-06-Elias-George-Memorial,Parth Barot (2028),120,6,,W0434,FloWrestling bracket placers
+2025-12-06-Elias-George-Memorial-Girls,Sarah Al Radi (2027),135,1,,W0436,IWCOA 2025-12-09 championship matches; FloWrestling 2ZhRlvI7tw7usbwD
+2025-12-06-Elias-George-Memorial-Girls,Nour Al Radi (2027),115,2,,W0447,IWCOA 2025-12-09 championship matches
+2025-12-06-Elias-George-Memorial-Girls,Zoe Pomeranets (2026),130,2,,W0439,IWCOA 2025-12-09 championship matches
+2025-12-06-Elias-George-Memorial-Girls,Emma Wilson (2028),190,3,,W0460,IWCOA 2025-12-09 third-place matches
+2025-12-06-Elias-George-Memorial-Girls,Stevie Bass (2027),110,4,,W0448,"IWCOA 2025-12-09 third-place matches (lost; printed ""Steve Bass"")"
+2025-12-20-Lady-of-Lane-Girls,Sarah Al Radi (2027),135,2,,W0436,IWCOA 2025-12-26 runners-up list
+2025-12-20-Lady-of-Lane-Girls,Nour Al Radi (2027),115,3,,W0447,IWCOA 2025-12-26 third-place results
+2025-12-20-Lady-of-Lane-Girls,Zoe Pomeranets (2026),140,3,,W0439,IWCOA 2025-12-26 third-place results (won by forfeit)
+2025-12-20-Lady-of-Lane-Girls,Emma Wilson (2028),190,3,,W0460,IWCOA 2025-12-26 third-place results
+2025-12-20-Lady-of-Lane-Girls,Talifa Khamraeva (2029),155,6,,W0452,"Place inferred: her last bout (FloWrestling #245) was a loss to Layla Moreland (Lane), whom IWCOA 2025-12-26 lists as 5th"
+2026-01-03-Rickover-Rumble-Girls,Talifa Khamraeva (2029),155,2,,W0452,"IWCOA 2026-01-07 runners-up list (""Khamreava"")"
+2026-01-03-Rickover-Rumble-Girls,Nour Al Radi (2027),115,4,,W0447,IWCOA 2026-01-07 third-place results (lost)
+2026-01-03-Rickover-Rumble-Girls,Emma Wilson (2028),190,4,,W0460,IWCOA 2026-01-07 third-place results (lost)
+2026-01-10-Sullivan-Slam,Ismail Mehmedovic (2028),132,3,,W0429,IWCOA 2026-01-15 third-place results
+2026-01-10-Sullivan-Slam,Daud Chaudhry (2027),144,4,,W0422,IWCOA 2026-01-15 third-place results (lost)
+2026-01-10-Sullivan-Slam,Qaisar Sadat (2027),157,4,,W0400,IWCOA 2026-01-15 third-place results (lost)
+2026-01-31-Regional,Joshua Mreana (2027),165,1,,W0404,"IWCOA 2026-02-02 Maine South Regional champions (""12-7"")"
+2026-01-31-Regional,Ismail Mehmedovic (2028),132,2,,W0429,"FloWrestling https://www.flowrestling.org/events/14468660 bout panels (""2nd place"")"
+2026-01-31-Regional,Daud Chaudhry (2027),144,4,,W0422,"FloWrestling https://www.flowrestling.org/events/14468660 bout panels (""4th place"")"
+2026-11-14-Niles-West-Girls-Invite,Syeda Amina (2030),100,1,,W1724,FloWrestling https://www.flowrestling.org/events/2sW6E8B2n5JkC3v6 (place shown next to the wrestler)
+2026-11-14-Niles-West-Girls-Invite,Ana Celerin (2029),190,1,,W0449,FloWrestling https://www.flowrestling.org/events/2sW6E8B2n5JkC3v6 (place shown next to the wrestler)
+2026-11-14-Niles-West-Girls-Invite,Rachel Jacobs (2028),120,2,,W1723,FloWrestling https://www.flowrestling.org/events/2sW6E8B2n5JkC3v6 (place shown next to the wrestler)
+2026-11-14-Niles-West-Girls-Invite,Jessica Hernandez (2029),140,2,,W1545,FloWrestling https://www.flowrestling.org/events/2sW6E8B2n5JkC3v6 (place shown next to the wrestler)
+2026-11-14-Niles-West-Girls-Invite,Krystyna Tu (2029),145,6,,W1725,FloWrestling https://www.flowrestling.org/events/2sW6E8B2n5JkC3v6 (place shown next to the wrestler)
+2026-11-14-Niles-West-Girls-Invite,Katia Dorf (2029),140,7,,W0450,FloWrestling https://www.flowrestling.org/events/2sW6E8B2n5JkC3v6 (place shown next to the wrestler)
+2026-11-14-Niles-West-Girls-Invite,Nicole Okzersik (2029),155,8,,W0453,FloWrestling https://www.flowrestling.org/events/2sW6E8B2n5JkC3v6 (place shown next to the wrestler)
+2026-11-14-Niles-West-Girls-Invite,Maya Silverwood (2027),125,9,,W0442,FloWrestling https://www.flowrestling.org/events/2sW6E8B2n5JkC3v6 (place shown next to the wrestler)
+2026-11-14-Niles-West-Girls-Invite,Madeline Otte (2030),155,9,,W1722,FloWrestling https://www.flowrestling.org/events/2sW6E8B2n5JkC3v6 (place shown next to the wrestler)
+2026-11-14-Niles-West-Girls-Invite,Momina Khwaja (2029),155,12,,W1726,FloWrestling https://www.flowrestling.org/events/2sW6E8B2n5JkC3v6 (place shown next to the wrestler)
+2026-12-05-Elias-George-Memorial,Lucas Youmara (2028),157,1,,W0399,FloWrestling https://www.flowrestling.org/events/2HanHotD3WAl54pD (place shown next to the wrestler)
+2026-12-05-Elias-George-Memorial,Ismail Mehmedovic (2028),150,1,,W0429,FloWrestling https://www.flowrestling.org/events/2HanHotD3WAl54pD (place shown next to the wrestler)
+2026-12-05-Elias-George-Memorial,Sean Cabrera (2027),144,2,,W1547,FloWrestling https://www.flowrestling.org/events/2HanHotD3WAl54pD (place shown next to the wrestler)
+2026-12-05-Elias-George-Memorial,Isaiah Cordero (2027),138,2,,W0426,FloWrestling https://www.flowrestling.org/events/2HanHotD3WAl54pD (place shown next to the wrestler)
+2026-12-05-Elias-George-Memorial,Noah Lariosa (2027),106,3,,W0432,FloWrestling https://www.flowrestling.org/events/2HanHotD3WAl54pD (place shown next to the wrestler)
+2026-12-05-Elias-George-Memorial,John Barkhoo (2028),120,3,,W0433,FloWrestling https://www.flowrestling.org/events/2HanHotD3WAl54pD (place shown next to the wrestler)
+2026-12-05-Elias-George-Memorial,Idriz Redzovic (2027),190,5,,W0428,FloWrestling https://www.flowrestling.org/events/2HanHotD3WAl54pD (place shown next to the wrestler)
+2026-12-05-Elias-George-Memorial,Alex Barkhoo (2029),106,6,,W1702,FloWrestling https://www.flowrestling.org/events/2HanHotD3WAl54pD (place shown next to the wrestler)
+2026-12-05-Elias-George-Memorial,Stefan Marjanovic (2029),175,6,,W1737,FloWrestling https://www.flowrestling.org/events/2HanHotD3WAl54pD (place shown next to the wrestler)
+2026-12-05-Elias-George-Memorial-Girls,Rachel Jacobs (2028),120,1,,W1723,FloWrestling https://www.flowrestling.org/events/2RU0OZ5u4aUFZu8X (place shown next to the wrestler)
+2026-12-05-Elias-George-Memorial-Girls,Ana Celerin (2029),190,2,,W0449,FloWrestling https://www.flowrestling.org/events/2RU0OZ5u4aUFZu8X (place shown next to the wrestler)
+2026-12-05-Elias-George-Memorial-Girls,Sarah Al Radi (2027),140,3,,W0436,FloWrestling https://www.flowrestling.org/events/2RU0OZ5u4aUFZu8X (place shown next to the wrestler)
+2026-12-05-Elias-George-Memorial-Girls,Maya Silverwood (2027),125,4,,W0442,FloWrestling https://www.flowrestling.org/events/2RU0OZ5u4aUFZu8X (place shown next to the wrestler)
+2026-12-12-Mejoe-Hernandez-Invitational-Girls,Sarah Al Radi (2027),140,2,,W0436,FloWrestling https://www.flowrestling.org/events/2GS490qKIRb7nvOt (place shown next to the wrestler)
+2026-12-12-Mejoe-Hernandez-Invitational-Girls,Emma Wilson (2028),155,5,,W0460,FloWrestling https://www.flowrestling.org/events/2GS490qKIRb7nvOt (place shown next to the wrestler)
+2024-11-30-Niles-West-Girls-Invite,Zoe Pomeranets (2026),115,3,,W0439,IWCOA 2024-12-03: '3rd: Zoe Pomeranets (Niles W) over Kai Zamora (Fenton) (F 4:15)'
+2024-12-07-Elias-George-Memorial,Daud Chaudhry (2027),138,1,,W0422,IWCOA 2024-12-09 (final over teammate Youmara)
+2024-12-07-Elias-George-Memorial,David Okon (2027),120,2,,W0403,IWCOA 2024-12-09
+2024-12-07-Elias-George-Memorial,Piero Ruiz (2026),132,2,,W0427,IWCOA 2024-12-09
+2024-12-07-Elias-George-Memorial,Lucas Youmara (2028),138,2,,W0399,IWCOA 2024-12-09
+2024-12-07-Elias-George-Memorial,Sebastian Gordon (2025),150,2,,W0396,IWCOA 2024-12-09
+2024-12-07-Elias-George-Memorial,Joshua Mreana (2027),157,2,,W0404,IWCOA 2024-12-09
+2024-12-07-Elias-George-Memorial,Fayyaz Munshi (2025),120,3,,W0402,IWCOA 2024-12-09
+2024-12-07-Elias-George-Memorial,Qaisar Sadat (2027),144,3,,W0400,IWCOA 2024-12-09
+2024-12-07-Elias-George-Memorial,Manny Olojo (2025),285,3,,W0401,IWCOA 2024-12-09
+2024-12-07-Elias-George-Memorial,Nikolas Mestousis (2026),175,5,,W0397,IWCOA 2024-12-09 (5th-place bout over teammate Redzovic)
+2024-12-07-Elias-George-Memorial,Idriz Redzovic (2027),175,6,,W0428,IWCOA 2024-12-09
+2024-12-07-Elias-George-Memorial-Girls,Zainab Nathani (2027),135,1,,W0444,IWCOA 2024-12-09 (only entrant; no bouts on Flo)
+2024-12-07-Elias-George-Memorial-Girls,Isabella Odisho (2025),130,2,,W0459,IWCOA 2024-12-09
+2024-12-07-Elias-George-Memorial-Girls,Harmony Donerson (2026),170,2,,W1676,IWCOA 2024-12-09
+2024-12-07-Elias-George-Memorial-Girls,Stevie Bass (2027),110,3,,W0448,IWCOA 2024-12-09 (3rd by bye)
+2024-12-07-Elias-George-Memorial-Girls,Maya Silverwood (2027),120,4,,W0442,IWCOA 2024-12-09
+2024-12-07-Elias-George-Memorial-Girls,Vlada Shavurska (2028),125,4,,W1674,IWCOA 2024-12-09 ('Vlada Shavaruska')
+2024-12-07-Elias-George-Memorial-Girls,Aaizah Khan (2025),145,4,,W0456,IWCOA 2024-12-09
+2024-12-07-Elias-George-Memorial-Girls,Chinyari Parrish (2028),115,5,,W0445,IWCOA 2024-12-09: 'a fifth from non-scoring wrestler Yari Parrish'
+2024-12-07-Elias-George-Memorial-Girls,Nour Al Radi (2027),115,6,,W0447,IWCOA 2024-12-09
+2024-12-14-Mejoe-Hernandez-Invitational-Girls,Zoe Pomeranets (2026),115,3,,W0439,IWCOA 2024-12-17 (3rd Place Match)
+2024-12-14-Mejoe-Hernandez-Invitational-Girls,Nour Al Radi (2027),110,4,,W0447,IWCOA 2024-12-17 (lost 3rd Place Match)
+2024-12-14-Mejoe-Hernandez-Invitational-Girls,Aaizah Khan (2025),145,5,,W0456,IWCOA 2024-12-17 (5th Place Match)
+2025-01-04-Rickover-Rumble-Girls,Nour Al Radi (2027),110,1,,W0447,IWCOA 2025-01-09
+2025-01-04-Rickover-Rumble-Girls,Zoe Pomeranets (2026),120,1,,W0439,IWCOA 2025-01-09
+2025-01-04-Rickover-Rumble-Girls,Chinyari Parrish (2028),110,3,,W0445,IWCOA 2025-01-09
+2025-01-04-Rickover-Rumble-Girls,Aaizah Khan (2025),145,3,,W0456,IWCOA 2025-01-09
+2025-01-04-Rickover-Rumble-Girls,Sienna Rauzi (2027),125,4,,W0440,IWCOA 2025-01-09 (lost 3rd Place Match)
+2025-01-11-Sullivan-Slam,Manny Olojo (2025),285,3,,W0401,IWCOA 2025-01-13
+2025-01-11-Sullivan-Slam,Sebastian Gordon (2025),150,4,,W0396,IWCOA 2025-01-13
+2025-01-11-Sullivan-Slam,Jacob Collings (2025),132,5,,W0395,IWCOA 2025-01-13
+2025-01-11-Sullivan-Slam,Qaisar Sadat (2027),144,5,,W0400,IWCOA 2025-01-13
+2025-01-11-Sullivan-Slam,Joshua Mreana (2027),157,5,,W0404,IWCOA 2025-01-13
+2025-01-11-Conant-Girls,Nour Al Radi (2027),110,4th (A bracket),,W0447,IWCOA 2025-01-14 (lost the A-bracket 3rd-place bout to Sophia Orcasitas)
+2025-01-18-Larkin-Invitational,Fayyaz Munshi (2025),120,5,,W0402,IWCOA 2025-01-21
+2025-01-18-Larkin-Invitational,Qaisar Sadat (2027),144,6,,W0400,IWCOA 2025-01-21
+2026-01-10-Conant-Girls,Ana Celerin (2029),190,2nd (D bracket),,W0449,IWCOA 2026-01-30 (D-bracket final)
+2025-02-01-CSL-Freshman,Asher Waltzer (),101-111,6,,W1698,"FloWrestling 2OqFpwBLSy1oFDwh bout panel (""6 place""; Flo name ""Asher Waltzer"")"
+2025-02-01-CSL-Freshman,Christos Tsaklidis (2028),151-159,3,,W1548,"FloWrestling 2OqFpwBLSy1oFDwh bout panel (""3 place""; Flo name ""Christos Tsdalakis"")"
+2025-02-01-CSL-Freshman,Ismail Mehmedovic (2028),125-135,3,,W0429,"FloWrestling 2OqFpwBLSy1oFDwh bout panel (""3 place""; Flo name ""Ishmail Mehmedovic"")"
+2025-02-01-CSL-Freshman,Issa (),173-189,4,,W1694,"FloWrestling 2OqFpwBLSy1oFDwh bout panel (""4 place""; Flo name ""Issa"")"
+2025-02-01-CSL-Freshman,James Joseph (2028),140-146,2,,W1560,"FloWrestling 2OqFpwBLSy1oFDwh bout panel (""2 place""; Flo name ""James Joseph"")"
+2025-02-01-CSL-Freshman,John Barkhoo (2028),118-127,7,,W0433,"FloWrestling 2OqFpwBLSy1oFDwh bout panel (""7 place""; Flo name ""John Barkhoo"")"
+2025-02-01-CSL-Freshman,Lev Zemlinsky (2028),145-156,8,,W0435,"FloWrestling 2OqFpwBLSy1oFDwh bout panel (""8 place""; Flo name ""Lev Zemlinsky"")"
+2025-02-01-CSL-Freshman,Muhamamd Salaamah (2028),131-143,6,,W1563,"FloWrestling 2OqFpwBLSy1oFDwh bout panel (""6 place""; Flo name ""Muhammad Salamaah"")"
+2025-02-01-CSL-Freshman,Muhammad Khan (),132-139,4,,W1699,"FloWrestling 2OqFpwBLSy1oFDwh bout panel (""4 place""; Flo name ""Muhammad Khan"")"
+2025-02-01-CSL-Freshman,Parth Barot (2028),113-121,3,,W0434,"FloWrestling 2OqFpwBLSy1oFDwh bout panel (""3 place""; Flo name ""Parth Barot"")"
+2025-02-01-CSL-JV,David Okon (2027),116-124,3,,W0403,"FloWrestling 2CKi76SCT09rudyz bout panel (""3 place""; Flo name ""David Okon"")"
+2025-02-01-CSL-JV,Eshaan Mohammed (),183-200,2,,W1697,"FloWrestling 2CKi76SCT09rudyz bout panel (""2 place""; Flo name ""Eshaan Mohammed"")"
+2025-02-01-CSL-JV,Hasn Al-Radi (2027),142-148,3,,W0393,"FloWrestling 2CKi76SCT09rudyz bout panel (""3 place""; Flo name ""Al Hasn Al Radi"")"
+2025-02-01-CSL-JV,Khaled Ahmed (),122-126,4,,W1696,"FloWrestling 2CKi76SCT09rudyz bout panel (""4 place""; Flo name ""Khaled Ahmed"")"
+2025-02-01-CSL-JV,Neo Nodir (),177-184,7,,W1691,"FloWrestling 2CKi76SCT09rudyz bout panel (""7 place""; Flo name ""Neo Nodir"")"
+2025-02-01-CSL-JV,Piero Ruiz (2026),133-143,2,,W0427,"FloWrestling 2CKi76SCT09rudyz bout panel (""2 place""; Flo name ""Piero Ruiz"")"
+2025-02-01-CSL-JV,Simon Joseph (2026),105-112,7,,W1546,"FloWrestling 2CKi76SCT09rudyz bout panel (""7 place""; Flo name ""Simon Joseph"")"
+2025-02-01-CSL-JV,Suleiman Kahn (),209-229,8,,W1692,"FloWrestling 2CKi76SCT09rudyz bout panel (""8 place""; Flo name ""Suleiman Kahn"")"
+2025-02-01-CSL-JV,Idriz Redzovic (2027),158-170,5,,W0428,"FloWrestling 2CKi76SCT09rudyz bout panel (""5 place""; Flo name ""Idriz Redzovic"")"
+2023-12-02-Weiss-Invitational,Ivan Gonzalez (2024),150,6,,W0381,IWCOA 2023-12-05 (lost the 5th-place bout)
+2024-01-06-Conant-Girls,Zoe Pomeranets (2026),110,3rd (A bracket),,W0439,"IWCOA 2024-01-12 ('pinned ... in the third place bout'; IWCOA spells the opponent Samantha Hacek, Flo Samantha Macek)"
+2024-01-27-CSL-Freshman,Abdulmuiz Munshi (),134-144,7,,W1641,"FloWrestling 2bgIk4XGCij4APGx bout panel (""7 place""; Flo name ""Abdulmuiz Munshi"")"
+2024-01-27-CSL-Freshman,Athan Frake (),147-149,6,,W1664,"FloWrestling 2bgIk4XGCij4APGx bout panel (""6 place""; Flo name ""Athan Frake"")"
+2024-01-27-CSL-Freshman,Bernard LaVallas (),238-268,4,,W1665,"FloWrestling 2bgIk4XGCij4APGx bout panel (""4 place""; Flo name ""Bernard LaVallas"")"
+2024-01-27-CSL-Freshman,Darion Gordon (2027),186-204,5,,W0406,"FloWrestling 2bgIk4XGCij4APGx bout panel (""5 place""; Flo name ""Darion Gordon"")"
+2024-01-27-CSL-Freshman,David Auslin (),138-146,8,,W1644,"FloWrestling 2bgIk4XGCij4APGx bout panel (""8 place""; Flo name ""David Auslin"")"
+2024-01-27-CSL-Freshman,David Okon (2027),104-114,2,,W0403,"FloWrestling 2bgIk4XGCij4APGx bout panel (""2 place""; Flo name ""David Okon"")"
+2024-01-27-CSL-Freshman,Demarco Downer (),238-268,6,,W1645,"FloWrestling 2bgIk4XGCij4APGx bout panel (""6 place""; Flo name ""Demarco Downer"")"
+2024-01-27-CSL-Freshman,Fahd Zaheer (),186-204,6,,W1666,"FloWrestling 2bgIk4XGCij4APGx bout panel (""6 place""; Flo name ""Fahd Zaheer"")"
+2024-01-27-CSL-Freshman,Gian-Franco Pena (),172-177,8,,W1671,"FloWrestling 2bgIk4XGCij4APGx bout panel (""8 place""; Flo name ""Gian-Franco Pena"")"
+2024-01-27-CSL-Freshman,Hasn Al-Radi (2027),119-128,1,,W0393,"FloWrestling 2bgIk4XGCij4APGx bout panel (""1 place""; Flo name ""Hasn Al-Radi"")"
+2024-01-27-CSL-Freshman,Idriz Redzovic (2027),144-158,4,,W0428,"FloWrestling 2bgIk4XGCij4APGx bout panel (""4 place""; Flo name ""Idris Redzovic"")"
+2024-01-27-CSL-Freshman,Isaiah Cordero (2027),109-118,7,,W0426,"FloWrestling 2bgIk4XGCij4APGx bout panel (""7 place""; Flo name ""Isaiah Cordero"")"
+2024-01-27-CSL-Freshman,Joshua Mreana (2027),148-159,7,,W0404,"FloWrestling 2bgIk4XGCij4APGx bout panel (""7 place""; Flo name ""Joshua Mreana"")"
+2024-01-27-CSL-Freshman,Sean Cabrera (2027),130-134,6,,W1547,"FloWrestling 2bgIk4XGCij4APGx bout panel (""6 place""; Flo name ""Sean Raymond Cabrera"")"
+2024-02-25-IWCOA-FroshSoph-Regional,Isaiah Cordero (2027),113,4,,W0426,FloWrestling https://www.flowrestling.org/events/11239209-iwcoa-2024-nc-reg-niles-notre-dame team panel ('4TH'); lost the 3rd-place bout to Johnniel Otero
+2024-02-25-IWCOA-FroshSoph-Regional,Nikolas Mestousis (2026),157,4,,W0397,FloWrestling https://www.flowrestling.org/events/11239209-iwcoa-2024-nc-reg-niles-notre-dame team panel ('4TH'); lost the 3rd-place bout to Ricardo Garcia-Chavez
+2023-11-25-Niles-West-Girls-Invite,Zoe Pomeranets (2026),115,3,,W0439,FloWrestling https://www.flowrestling.org/events/2hpyXuxWkF545dVf team panel ('3RD') and bracket; John 2026-12-17
+2023-11-25-Niles-West-Girls-Invite,Sarina Kreiger (2024),115,4,,W1640,FloWrestling https://www.flowrestling.org/events/2hpyXuxWkF545dVf team panel ('4TH'; lost the 3rd-place bout to teammate Zoe Pomeranets)
+2024-01-06-Conant-Girls,Sarah Al Radi (2027),120,1st (B bracket),,W0436,FloWrestling https://www.flowrestling.org/events/2X86gE8spWPiBVuR team panel ('120B ... 1ST'; Flo name 'Sarh Al Radi')
+2024-01-06-Conant-Girls,Ari Leon (2024),235,2nd (B bracket),,W0437,FloWrestling https://www.flowrestling.org/events/2X86gE8spWPiBVuR team panel ('235B ... 2ND')
+2024-01-06-Conant-Girls,Aaizah Khan (2025),140,5th (B bracket),,W0456,FloWrestling https://www.flowrestling.org/events/2X86gE8spWPiBVuR team panel ('140B ... 5TH')
+2024-01-06-Conant-Girls,Briana Regules (2024),100,6th (B bracket),,W0441,FloWrestling https://www.flowrestling.org/events/2X86gE8spWPiBVuR team panel ('100B ... 6TH')
+2024-01-06-Conant-Girls,Maya Silverwood (2027),115,8th (C bracket),,W0442,FloWrestling https://www.flowrestling.org/events/2X86gE8spWPiBVuR team panel ('115C ... 8TH')
+2023-12-02-Weiss-Invitational,Hesham Ghiasuddin (2024),106,4,,W0386,IWCOA 2023-12-05 https://www.iwcoa.net/3rd-times-the-charm-for-riverside-brookfield-at-fenton ('Gonzalez pinned Ghiasuddin for third place')
+2023-12-02-Weiss-Invitational,Alex Hernandez (2025),285,4,,W0421,IWCOA 2023-12-05 https://www.iwcoa.net/3rd-times-the-charm-for-riverside-brookfield-at-fenton ('Armour went on to win a 7-0 decision on the third-place mat against Hernandez')
+2022-11-26-Niles-West-Girls-Invite,Al Ghala Al Radi (2023),140,1,,W0455,FloWrestling https://www.flowrestling.org/events/28sCM9WJtl8e0vSt/team-scores?team=141oEa2gMRg4M5Nm8 team panel ('1ST'; Flo name 'Al Ghala Mariam Al Radi')
+2022-11-26-Niles-West-Girls-Invite,Aaizah Khan (2025),140,3,,W0456,FloWrestling https://www.flowrestling.org/events/28sCM9WJtl8e0vSt/team-scores?team=141oEa2gMRg4M5Nm8 team panel ('3RD')
+2022-11-26-Niles-West-Girls-Invite,Zoe Pomeranets (2026),115,6,,W0439,FloWrestling https://www.flowrestling.org/events/28sCM9WJtl8e0vSt/team-scores?team=141oEa2gMRg4M5Nm8 team panel ('6TH')
+2015-03-01-IWCOA-FroshSoph-Regional,Aidan Montoya (2017),220,3,,W0345,"FloWrestling 8168842 bout panel (""3 place""; Flo name ""Aidan Montoya"")"
+2015-03-01-IWCOA-FroshSoph-Regional,Alejandro Vargas (2018),152,6,,W0346,"FloWrestling 8168842 bout panel (""6 place""; Flo name ""Alejandro Vargas"")"
+2015-03-01-IWCOA-FroshSoph-Regional,David Apple (2017),145,3,,W0334,"FloWrestling 8168842 bout panel (""3 place""; Flo name ""David Apple"")"
+2016-02-28-IWCOA-FroshSoph-Regional,Alejandro Vargas (2018),152,4,,W0346,"FloWrestling 8144306 bout panel (""4 place""; Flo name ""Alejandro Vargas"")"
+2017-02-26-IWCOA-FroshSoph-Regional,Alex Angulo (),170,4,,W1596,"FloWrestling 8190216 bout panel (""4 place""; Flo name ""Alex Angulo"")"
+2017-02-26-IWCOA-FroshSoph-Regional,Alfonso Hanson (2020),285,2,,W0373,"FloWrestling 8190216 bout panel (""2 place""; Flo name ""Alfonso Hanson"")"
+2017-02-26-IWCOA-FroshSoph-Regional,Mohammed Sami (2019),152,3,,W0352,"FloWrestling 8190216 bout panel (""3 place""; Flo name ""Mohammed Sami"")"
+2017-02-26-IWCOA-FroshSoph-Regional,Omar Alali (2019),160,1,,W0361,"FloWrestling 8190216 bout panel (""1 place""; Flo name ""Omar Alali"")"
+2018-02-25-IWCOA-FroshSoph-Regional,Alfonso Hanson (2020),285,4,,W0373,"FloWrestling 8842624 bout panel (""4 place""; Flo name ""Alfonso (Fonzie) Hanson"")"
+2018-02-25-IWCOA-FroshSoph-Regional,Foahd Masad (2021),220,1,,W0369,"FloWrestling 8842624 bout panel (""1 place""; Flo name ""Foahd Masad"")"
+2018-02-25-IWCOA-FroshSoph-Regional,Ismail Patel (2020),120,4,,W0360,"FloWrestling 8842624 bout panel (""4 place""; Flo name ""Ismail Patel"")"
+2018-02-25-IWCOA-FroshSoph-Regional,Johnny Larionesi (2020),195,3,,W0368,"FloWrestling 8842624 bout panel (""3 place""; Flo name ""John Larionesi"")"
+2018-02-25-IWCOA-FroshSoph-Regional,Marcos Nateras (2020),132,3,,W0365,"FloWrestling 8842624 bout panel (""3 place""; Flo name ""Marcos Nateras"")"
+2019-02-24-IWCOA-FroshSoph-Regional,Mustafa Sami (2021),152,1,,W0371,"FloWrestling 8927423 bout panel (""1 place""; Flo name ""Mustafa Sami"")"
+2019-02-24-IWCOA-FroshSoph-Regional,Peter Frake (2022),182,2,,W1620,"FloWrestling 8927423 bout panel (""2 place""; Flo name ""Peter Frake"")"
+2019-02-24-IWCOA-FroshSoph-Regional,Zulfo Mehmedovic (2021),145,2,,W0411,"FloWrestling 8927423 bout panel (""2 place""; Flo name ""Zulfo Mehmedovic"")"
+2020-03-01-IWCOA-FroshSoph-Regional,Orimoloye Williams-Reneau (2022),160,4,,W0385,"FloWrestling 8684896 bout panel (""4 place""; Flo name ""Orimoloye Williams-Reneau"")"
+2020-03-01-IWCOA-FroshSoph-Regional,Peter Frake (2022),182,3,,W1620,"FloWrestling 8684896 bout panel (""3 place""; Flo name ""Peter Frake"")"
+2022-01-29-CSL-Freshman,Lucas Walesieniuk (),163-170,6,,W1630,"FloWrestling 2FuFRA5mKMVfH5RA bout panel (""6 place""; Flo name ""Lucas Walesienuk"")"
+2022-01-29-CSL-Freshman,Yusuf Redzovic (2025),133-140,8,,W0425,"FloWrestling 2FuFRA5mKMVfH5RA bout panel (""8 place""; Flo name ""Yusif Redzovic"")"
+2025-12-02-CSL-B-Mania,Aariz Faridi (),206-215,2,,W1700,"FloWrestling 2QtVEZveigPXcQO4 bout panel (""2 place""; Flo name ""Aariz Faridi"")"
+2025-12-02-CSL-B-Mania,Adrian Frank (),144-157,2,,W1701,"FloWrestling 2QtVEZveigPXcQO4 bout panel (""2 place""; Flo name ""Adrian Frank"")"
+2025-12-02-CSL-B-Mania,Alex Barkhoo (2029),99-100,3,,W1702,"FloWrestling 2QtVEZveigPXcQO4 bout panel (""3 place""; Flo name ""Alex Barkhoo"")"
+2025-12-02-CSL-B-Mania,Dimitrios Mestousis (),175-190,1,,W1703,"FloWrestling 2QtVEZveigPXcQO4 bout panel (""1 place""; Flo name ""Dimitrios Mestousis"")"
+2025-12-02-CSL-B-Mania,Enrique Mejia (),190-205,1,,W1704,"FloWrestling 2QtVEZveigPXcQO4 bout panel (""1 place""; Flo name ""Enrique Mejia"")"
+2025-12-02-CSL-B-Mania,Jonah Plaza (),114-121,3,,W1705,"FloWrestling 2QtVEZveigPXcQO4 bout panel (""3 place""; Flo name ""Jonah Plaza"")"
+2025-12-02-CSL-B-Mania,Nathan Chalabi (2029),186-199,4,,W1706,"FloWrestling 2QtVEZveigPXcQO4 bout panel (""4 place""; Flo name ""Nathan Chalabi"")"
+2025-12-02-CSL-B-Mania,Raahil Lakha (2029),114-120,3,,W1707,"FloWrestling 2QtVEZveigPXcQO4 bout panel (""3 place""; Flo name ""Rahil Lakha"")"
+2025-12-02-CSL-B-Mania,Ramadan Hadzovic (2029),223-237,3,,W1708,"FloWrestling 2QtVEZveigPXcQO4 bout panel (""3 place""; Flo name ""Ramadan Hadzovic"")"
+2026-01-24-CSL-Freshman,Ashar Jafri (),163-172,6,,W1709,"FloWrestling 2ACUZ6fm1pTjeORc bout panel (""6 place""; Flo name ""Ashar Jafri"")"
+2026-01-24-CSL-Freshman,Dimitrios Mestousis (),173-189,3,,W1703,"FloWrestling 2ACUZ6fm1pTjeORc bout panel (""3 place""; Flo name ""Dimitrius Mestousis"")"
+2026-01-24-CSL-Freshman,Enrique Mejia (),195-212,1,,W1704,"FloWrestling 2ACUZ6fm1pTjeORc bout panel (""1 place""; Flo name ""Enrique Mejia"")"
+2026-01-24-CSL-Freshman,Jordan Ryan (2029),119-128,5,,W1715,"FloWrestling 2ACUZ6fm1pTjeORc bout panel (""5 place""; Flo name ""Jordan Ryan"")"
+2026-01-24-CSL-Freshman,Maximiliano Morales (2029),142-152,4,,W1716,"FloWrestling 2ACUZ6fm1pTjeORc bout panel (""4 place""; Flo name ""Max Morales"")"
+2026-01-24-CSL-Freshman,Ramadan Hadzovic (2029),218-237,2,,W1708,"FloWrestling 2ACUZ6fm1pTjeORc bout panel (""2 place""; Flo name ""Ramadan Hadzovic"")"
+2026-01-24-CSL-JV,Declan Hennessy (),161-166,8,,W1717,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""8 place""; Flo name ""Declan Hennessy"")"
+2026-01-24-CSL-JV,Drake Kyan (2027),128-135,3,,W1554,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""3 place""; Flo name ""Drake Kyan"")"
+2026-01-24-CSL-JV,Ibrahim Shahid (2028),102-112,8,,W1550,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""8 place""; Flo name ""Ibrahim Shahid"")"
+2026-01-24-CSL-JV,Idriz Redzovic (2027),168-180,1,,W0428,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""1 place""; Flo name ""Idriz Redzovic"")"
+2026-01-24-CSL-JV,John Barkhoo (2028),112-120,7,,W0433,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""7 place""; Flo name ""John Barkhoo"")"
+2026-01-24-CSL-JV,Julian Garcia (),172-186,7,,W1718,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""7 place""; Flo name ""Julian Garcia"")"
+2026-01-24-CSL-JV,Lukes Belay (2028),153-168,8,,W1564,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""8 place""; Flo name ""Lukes Belay"")"
+2026-01-24-CSL-JV,Michael Cohen (2026),161-166,1,,W0430,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""1 place""; Flo name ""Michael Cohen"")"
+2026-01-24-CSL-JV,Michael Dang (),156-163,8,,W1719,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""8 place""; Flo name ""Michael Dang"")"
+2026-01-24-CSL-JV,Muhamamd Salaamah (2028),134-141,7,,W1563,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""7 place""; Flo name ""Muhamamd Salaamah"")"
+2026-01-24-CSL-JV,Muhammad Farhan (),136-146,6,,W1720,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""6 place""; Flo name ""Muhammad Farhan"")"
+2026-01-24-CSL-JV,Muhammad Rayan Kahn (),150-153,5,,W1721,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""5 place""; Flo name ""Muhammad Rayan Kahn"")"
+2026-01-24-CSL-JV,James Joseph (2028),151-162,4,,W1560,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""4 place""; Flo name ""James Joseph""); same wrestler as the 151-162 bouts (Match 7333-7335), not Simon Joseph"
+2026-01-24-CSL-JV,Uno Hermano (2028),146-152,5,,W1555,"FloWrestling 27xT3GIg9fzhIUm0 bout panel (""5 place""; Flo name ""Uno Hermano"")"
+2026-01-10-Niles-North-Freshman-Invite,Alex Barkhoo (2029),101,4,,W1702,FloWrestling https://www.flowrestling.org/events/2qpccNVq5hNj8cHE (place shown next to the wrestler)
+2026-01-10-Niles-North-Freshman-Invite,Christian Flipczuk (),175,4,,W1710,FloWrestling https://www.flowrestling.org/events/2qpccNVq5hNj8cHE (place shown next to the wrestler)
+2026-01-10-Niles-North-Freshman-Invite,Jordan Ryan (2029),126,4,,W1715,FloWrestling https://www.flowrestling.org/events/2qpccNVq5hNj8cHE (place shown next to the wrestler)
+2026-01-10-Niles-North-Freshman-Invite,Nathan Chalabi (2029),190,3,,W1706,FloWrestling https://www.flowrestling.org/events/2qpccNVq5hNj8cHE (place shown next to the wrestler)
+2026-01-10-Niles-North-Freshman-Invite,Enrique Mejia (),215,2,,W1704,FloWrestling https://www.flowrestling.org/events/2qpccNVq5hNj8cHE (place shown next to the wrestler)
+2026-12-01-CSL-B-Mania,Xayden Lamarz-Wilson (),105-108,2,,W1750,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Levi Davis (2030),110-117,2,,W1743,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Joussef Zaya (),112-119,1,,W1730,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Adam Okaz (2030),114-119,3,,W1740,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Radwan Al Khatib (),119-123,3,,W1734,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Drake Nguyen (),127-129,2,,W1729,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Adam Farooq (2030),128-130,1,,W1739,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Qasim Quadri (2030),129-131,3,,W1745,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Nikolai Vucenovic (2030),131-132,3,,W1744,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Keggan Thomas (),132-136,4,,W1731,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Uzair Kahn (2030),135-137,3,,W1748,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Vincent Tunaru (2030),135-139,2,,W1749,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Yusuf Patel (),137-143,2,,W1735,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Matthew Rabin (),139-149,1,,W1732,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Muhammad Syed (),164-166,2,,W1733,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Abdullah Hashmi (),169-184,4,,W1738,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Imran Puthawala (),179-185,3,,W1742,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2026-12-01-CSL-B-Mania,Diyan Parman (),193-205,2,,W1728,FloWrestling https://www.flowrestling.org/events/2742oqvSRgW486d8 (place from the 1st/3rd Place Match round names; pool by weight range)
+2025-12-20-Maine-East-Sophomore-Invite,Alex Barkhoo (2029),106,6,,W1702,"FloWrestling 14920745 bout panel ""6th place"""
+2019-03-03-IWCOA-Girls-Sectional,Hana Ataya (),164,1,,W1622,"FloWrestling 8587164 bout panel ""1st place"""
+2019-03-03-IWCOA-Girls-Sectional,Finn Holleran (),145,3,,W1621,"FloWrestling 8587164 bout panel ""3rd place"""
+2019-03-03-IWCOA-Girls-Sectional,Nicole Iacob (),132,4,,W1624,"FloWrestling 8587164 bout panel ""4th place"""
+2012-11-24-Rockford-East-Freshman-Invite,Vera Massi (),100B,2,,W1579,"FloWrestling 2hkqMwZQWuHZk56S bout panel (""2 place"")"
+2013-01-11-Illini-Classic,Isaac Reinemann (2014),132,3,,W0302,"FloWrestling 2tnoC5u3NLi4AhLR bout panel (""3 place"")"
+2013-01-11-Illini-Classic,Nick Yonan (2013),145,6,,W0323,"FloWrestling 2tnoC5u3NLi4AhLR bout panel (""6 place"")"
+2013-01-11-Illini-Classic,Tom Williams (2013),138,6,,W0320,"FloWrestling 2tnoC5u3NLi4AhLR bout panel (""6 place"")"
+2013-01-11-Illini-Classic,Vaughn Monreal-Berner (2013),182,2,,W0299,"FloWrestling 2tnoC5u3NLi4AhLR bout panel (""2 place"")"
+2014-01-17-Illini-Classic,Brian Knorr (2014),160,4,,W0333,"FloWrestling 2aSIDLb5cRbIjdPX bout panel (""4 place"")"
+2014-01-17-Illini-Classic,Carlos Diaz (2014),195,6,,W0338,"FloWrestling 2aSIDLb5cRbIjdPX bout panel (""6 place"")"
+2014-01-17-Illini-Classic,Isaac Reinemann (2014),138,4,,W0302,"FloWrestling 2aSIDLb5cRbIjdPX bout panel (""4 place"")"
+2014-11-29-Rockford-East-Freshman-Invite,Patrick O'Dwyer (2018),132,4,,W0357,"FloWrestling 2Xl3gMSJydUPYpc3 bout panel (""4 place"")"
+2015-01-16-Illini-Classic,George Tripkos (2015),220,2,,W0339,"FloWrestling 2BuS7EXnoIYCaaSp bout panel (""2 place"")"
+2015-01-16-Illini-Classic,Scott Pechter (2016),126,2,,W0330,"FloWrestling 2BuS7EXnoIYCaaSp bout panel (""2 place"")"
+2016-01-15-Illini-Classic,Neil O'Shaughnessy (2017),138,6,,W0340,"FloWrestling 2CPmMRAlDazh9q8k bout panel (""6 place"")"
+2016-01-15-Illini-Classic,Scott Pechter (2016),132,6,,W0330,"FloWrestling 2CPmMRAlDazh9q8k bout panel (""6 place"")"
+2017-01-13-Illini-Classic,Neil O'Shaughnessy (2017),145,5,,W0340,"FloWrestling 2TJH1sgf25dG4xL5 bout panel (""5 place"")"
+2018-01-12-Illini-Classic,Mohammed Sami (2019),170,6,,W0352,"FloWrestling 2HOYd7xRIXACedC2 bout panel (""6 place"")"
+2023-11-24-Rockford-East-JV-Invite,Zoe Pomeranets (2026),113,4,,W0439,"FloWrestling 2PPf0m25voRXhPxC bout panel (""4 place"")"
+2023-11-25-Rockford-East-Freshman-Invite,Abdulmuiz Munshi (),165,4,,W1641,"FloWrestling 2Hzi3jmgrSFXZ5k8 bout panel (""4 place"")"
+2023-11-25-Rockford-East-Freshman-Invite,Asa Ivester (),132 B,4,,W1642,"FloWrestling 2Hzi3jmgrSFXZ5k8 bout panel (""4 place"")"
+2023-11-25-Rockford-East-Freshman-Invite,Christopher Quizhpi (),126,5,,W1643,"FloWrestling 2Hzi3jmgrSFXZ5k8 bout panel (""5 place"")"
+2023-11-25-Rockford-East-Freshman-Invite,Daud Chaudhry (2027),113,1,,W0422,"FloWrestling 2Hzi3jmgrSFXZ5k8 bout panel (""1 place"")"
+2023-11-25-Rockford-East-Freshman-Invite,Demarco Downer (),285 C,2,,W1645,"FloWrestling 2Hzi3jmgrSFXZ5k8 bout panel (""2 place"")"
+2023-11-25-Rockford-East-Freshman-Invite,Faris Julio (),175,5,,W1647,"FloWrestling 2Hzi3jmgrSFXZ5k8 bout panel (""5 place"")"
+2023-11-25-Rockford-East-Freshman-Invite,Hasn Al-Radi (2027),126,2,,W0393,"FloWrestling 2Hzi3jmgrSFXZ5k8 bout panel (""2 place"")"
+2023-11-25-Rockford-East-Freshman-Invite,Jae Nathan (),113,4,,W1667,"FloWrestling 2Hzi3jmgrSFXZ5k8 bout panel (""4 place"")"
+2024-12-21-Maine-East-Sophomore-Invite,Ismail Mehmedovic (2028),132,6,,W0429,"FloWrestling 22rSWyjGubQ585gu bout panel (""6 place"")"
+2024-12-21-Maine-East-Sophomore-Invite,John Barkhoo (2028),126,6,,W0433,"FloWrestling 22rSWyjGubQ585gu bout panel (""6 place"")"
+2024-12-21-Maine-East-Sophomore-Invite,Yousef Alradi (),120,5,,W1755,"FloWrestling 22rSWyjGubQ585gu bout panel (""5 place"")"
+2026-12-12-Porter-Invite,Alex Barkhoo (2029),106,8,,W1702,"FloWrestling 16481425 bout panel ""8th place"""
+2026-12-12-Porter-Invite,John Barkhoo (2028),120,8,,W0433,"FloWrestling 16481425 bout panel ""8th place"""
+2026-12-12-Porter-Invite,David Okon (2027),132,12,,W0403,"FloWrestling 16481425 bout panel ""12th place"""
+2026-12-12-Porter-Invite,Sean Cabrera (2027),144,18,,W1547,"FloWrestling 16481425 bout panel ""18th place"""
+2026-12-12-Porter-Invite,Ismail Mehmedovic (2028),150,10,,W0429,"FloWrestling 16481425 bout panel ""10th place"""
+2026-12-12-Porter-Invite,Lucas Youmara (2028),157,2,,W0399,"FloWrestling 16481425 bout panel ""2nd place"""
+2026-12-12-Porter-Invite,Idriz Redzovic (2027),190,11,,W0428,"FloWrestling 16481425 bout panel ""11th place"""
+2026-12-12-Porter-Invite,Nathan Chalabi (2029),215,19,,W1706,"FloWrestling 16481425 bout panel ""19th place"""
+2026-12-12-Rickover-Invite-JV,Raahil Lakha (2029),120,4,,W1707,"FloWrestling 16455355 bout panel ""4th place"""
+2026-12-12-Rickover-Invite-JV,Hasn Al-Radi (2027),150,3,,W0393,"FloWrestling 16455355 bout panel ""3rd place"""
+2026-12-12-Rickover-Invite-JV,JJ Macalalad (2029),175,6,,W1752,"FloWrestling 16455355 bout panel ""6th place"""
+2026-12-12-Rickover-Invite-JV,Jaime Gomez (2029),215,5,,W1753,"FloWrestling 16455355 bout panel ""5th place"""
+2011-11-26-Rockford-East-Freshman-Invite,Bobby Brownlow (),285,5,,W1825,"FloWrestling 8046803 bout panel ""5 place"""
+2011-11-26-Rockford-East-Freshman-Invite,Cameron Greenstein (2015),152,6,,W0341,"FloWrestling 8046803 bout panel ""6 place"""
+2011-11-26-Rockford-East-Freshman-Invite,Jonny Babin (),138,3,,W1820,"FloWrestling 8046803 bout panel ""3 place"""
+2011-11-26-Rockford-East-Freshman-Invite,Juan Hernandez (),285,4,,W1826,"FloWrestling 8046803 bout panel ""4 place"""
+2011-11-26-Rockford-East-Freshman-Invite,Rafael Awad (2015),285,2,,W0342,"FloWrestling 8046803 bout panel ""2 place"""
+2011-11-26-Rockford-East-Freshman-Invite,Ryan Chattin (),90,3,,W1816,"FloWrestling 8046803 bout panel ""3 place"""
+2011-11-26-Rockford-East-Freshman-Invite,Sam Shemroske (),90,4,,W1582,"FloWrestling 8046803 bout panel ""4 place"""
+2011-11-26-Rockford-East-Freshman-Invite,Stuart Bekanon (),106,6,,W1817,"FloWrestling 8046803 bout panel ""6 place"""
+2011-12-10-Rockford-East-Sophomore-Invite,Brett Pechter (),126,2,,W1829,"FloWrestling 8047494 bout panel ""2 place"""
+2011-12-10-Rockford-East-Sophomore-Invite,Carlos Diaz (2014),285,4,,W0338,"FloWrestling 8047494 bout panel ""4 place"""
+2011-12-10-Rockford-East-Sophomore-Invite,Ferdinand Soco (),113,3,,W1828,"FloWrestling 8047494 bout panel ""3 place"""
+2011-12-10-Rockford-East-Sophomore-Invite,Jacob Levinson (),152,4,,W1833,"FloWrestling 8047494 bout panel ""4 place"""
+2011-12-10-Rockford-East-Sophomore-Invite,Jeremy Erjavic (),145,6,,W1832,"FloWrestling 8047494 bout panel ""6 place"""
+2011-12-10-Rockford-East-Sophomore-Invite,Jerry Rakochyy (),160,2,,W1834,"FloWrestling 8047494 bout panel ""2 place"""
+2011-12-10-Rockford-East-Sophomore-Invite,Patrick Corlaciu (),132,3,,W1830,"FloWrestling 8047494 bout panel ""3 place"""
+2013-11-30-Freshman-Rockford-East,Bruce Blumenthal (2017),120B,4,,W0344,"FloWrestling 8046142 bout panel ""4 place"""
+2013-11-30-Freshman-Rockford-East,Daniel Gomez (),285,4,,W1815,"FloWrestling 8046142 bout panel ""4 place"""
+2013-11-30-Freshman-Rockford-East,David Apple (2017),138,2,,W0334,"FloWrestling 8046142 bout panel ""2 place"""
+2015-01-24-OPRF-Invite-Freshman,Aaron Greenstein (2018),170,7,,W1583,"FloWrestling 8122384 bout panel ""7 place"""
+2015-01-24-OPRF-Invite-Freshman,Alejandro Vargas (2018),160,6,,W0346,"FloWrestling 8122384 bout panel ""6 place"""
+2015-01-24-OPRF-Invite-Freshman,Chris Nones (2018),145,7,,W0358,"FloWrestling 8122384 bout panel ""7 place"""
+2015-01-24-OPRF-Invite-Freshman,Isaiah Elhamti (2018),138,7,,W1841,"FloWrestling 8122384 bout panel ""7 place"""
+2015-01-24-OPRF-Invite-Freshman,Jaylen Bryant (2018),220,1,,W1842,"FloWrestling 8122384 bout panel ""1 place"""
+2015-01-24-OPRF-Invite-Freshman,Patrick O'Dwyer (2018),132,7,,W0357,"FloWrestling 8122384 bout panel ""7 place"""
+2015-03-08-IWCOA-FroshSoph-Sectional,David Apple (2017),145,4,,W0334,"FloWrestling 8170935 bout panel ""4 place"""
+2016-01-23-Oak-Park-River-Forest-Invite-Freshman,Jonathan Khoshaba (2019),152,7,,W1597,"FloWrestling 8469349 bout panel ""7 place"""
+2016-01-23-Oak-Park-River-Forest-Invite-Freshman,Muhammed Alazzawi (2019),145,8,,W1851,"FloWrestling 8469349 bout panel ""8 place"""
+2016-01-23-Oak-Park-River-Forest-Invite-Freshman,Porter Doherty (2019),220,7,,W1591,"FloWrestling 8469349 bout panel ""7 place"""
+2017-01-21-Oak-Park-River-Forest-Invite-Freshman,Alfonso Hanson (2020),285,3,,W0373,"FloWrestling 8125184 bout panel ""3 place"""
+2017-01-21-Oak-Park-River-Forest-Invite-Freshman,Haashir Khan (2020),160,5,,W0420,"FloWrestling 8125184 bout panel ""5 place"""
+2017-01-21-Oak-Park-River-Forest-Invite-Freshman,Isaiah Iverson (2020),120,2,,W0355,"FloWrestling 8125184 bout panel ""2 place"""
+2017-01-21-Oak-Park-River-Forest-Invite-Freshman,Jacob Shimanski (2020),99,5,,W0353,"FloWrestling 8125184 bout panel ""5 place"""
+2017-01-21-Oak-Park-River-Forest-Invite-Freshman,Kevin Eslick (2020),113,7,,W0354,"FloWrestling 8125184 bout panel ""7 place"""
+2017-01-21-Oak-Park-River-Forest-Invite-Freshman,Marcos Nateras (2020),132,1,,W0365,"FloWrestling 8125184 bout panel ""1 place"""
+2017-01-21-Oak-Park-River-Forest-Invite-Freshman,Mat Murad (2020),152,4,,W1843,"FloWrestling 8125184 bout panel ""4 place"""
+2017-01-21-Oak-Park-River-Forest-Invite-Freshman,Mateo Arroyo (2020),170,2,,W0374,"FloWrestling 8125184 bout panel ""2 place"""
+2017-01-21-Oak-Park-River-Forest-Invite-Freshman,Milton Michael (2020),138,8,,W0363,"FloWrestling 8125184 bout panel ""8 place"""
+2017-01-21-Oak-Park-River-Forest-Invite-Freshman,Tariq Paul (2020),126,4,,W0364,"FloWrestling 8125184 bout panel ""4 place"""
+2017-03-05-IWCOA-FroshSoph-Sectional,Mohammed Sami (2019),152,3,,W0352,"FloWrestling 8190084 bout panel ""3 place"""
+2017-03-05-IWCOA-FroshSoph-Sectional,Omar Alali (2019),160,3,,W0361,"FloWrestling 8190084 bout panel ""3 place"""
+2018-01-20-Oak-Park-River-Forest-Invite-Freshman,Daniel Arnautu (2021),126,5,,W0414,"FloWrestling 8980299 bout panel ""5 place"""
+2018-01-20-Oak-Park-River-Forest-Invite-Freshman,Elion Luu (2021),113,3,,W1615,"FloWrestling 8980299 bout panel ""3 place"""
+2018-01-20-Oak-Park-River-Forest-Invite-Freshman,Foahd Masad (2021),220,2,,W0369,"FloWrestling 8980299 bout panel ""2 place"""
+2018-01-20-Oak-Park-River-Forest-Invite-Freshman,George Vaux (2021),160,4,,W1863,"FloWrestling 8980299 bout panel ""4 place"""
+2018-01-20-Oak-Park-River-Forest-Invite-Freshman,Jonathan Tes (2021),132,6,,W1861,"FloWrestling 8980299 bout panel ""6 place"""
+2018-01-20-Oak-Park-River-Forest-Invite-Freshman,Mary Bayram (2021),Girls A,5,,W1623,"FloWrestling 8980299 bout panel ""5 place"""
+2018-01-20-Oak-Park-River-Forest-Invite-Freshman,Mustafa Sami (2021),152,6,,W0371,"FloWrestling 8980299 bout panel ""6 place"""
+2018-03-04-IWCOA-FroshSoph-Sectional,Foahd Masad (2021),220,2,,W0369,"FloWrestling 8164090 bout panel ""2 place"""
+2018-11-21-HF-Girls-Fest-1,Margaret Jansson (2022),176-185,3,,W1844,"FloWrestling 8191387 bout panel ""3 place"""
+2018-11-21-HF-Girls-Fest-1,Margaret Jansson (2022),176-187,3,,W1844,"FloWrestling 8191387 bout panel ""3 place"""
+2018-11-21-HF-Girls-Fest-1,Rachel Grant (2020),185,3,,W1848,"FloWrestling 8191387 bout panel ""3 place"""
+2018-11-21-HF-Girls-Fest-1,Rachel Grant (2020),185-187A,3,,W1848,"FloWrestling 8191387 bout panel ""3 place"""
+2018-12-08-HF-Girls-Fest-2,Finn Holleran (2020),140-146,1,,W1621,"FloWrestling 8196194 bout panel ""1 place"""
+2018-12-08-HF-Girls-Fest-2,Mariam Solomon (2022),156-158,3,,W0458,"FloWrestling 8196194 bout panel ""3 place"""
+2018-12-08-HF-Girls-Fest-2,Mary Bayram (2021),107-109,2,,W1623,"FloWrestling 8196194 bout panel ""2 place"""
+2018-12-08-HF-Girls-Fest-2,Nicole Iacob (2020),130-132,3,,W1624,"FloWrestling 8196194 bout panel ""3 place"""
+2019-01-19-OPRF-Girls-Invite,Finn Holleran (2020),145,2,,W1621,"FloWrestling 8126965 bout panel ""2 place"""
+2019-01-19-OPRF-Girls-Invite,Hana Richter (2020),164,1,,W1626,"FloWrestling 8126965 bout panel ""1 place"""
+2019-01-19-OPRF-Girls-Invite,Mary Bayram (2021),101,1,,W1623,"FloWrestling 8126965 bout panel ""1 place"""
+2019-01-19-OPRF-Girls-Invite,Nicole Iacob (2020),132,3,,W1624,"FloWrestling 8126965 bout panel ""3 place"""
+2019-01-19-Oak-Park-River-Forest-Invite-Freshman,Israel Islas-Diaz (2022),113,5,,W0376,"FloWrestling 8127313 bout panel ""5 place"""
+2019-01-19-Oak-Park-River-Forest-Invite-Freshman,Kristoff Allison (2022),170,1,,W0378,"FloWrestling 8127313 bout panel ""1 place"""
+2019-01-19-Oak-Park-River-Forest-Invite-Freshman,Nathan Arnauto (),120,3,,W1629,"FloWrestling 8127313 bout panel ""3 place"""
+2019-01-19-Oak-Park-River-Forest-Invite-Freshman,Patrick Etienne (),126,4,,W1845,"FloWrestling 8127313 bout panel ""4 place"""
+2019-01-26-Illinois-HS-Girls-Open-North,Finn Holleran (2020),145,3,,W1621,"FloWrestling 8133442 bout panel ""3 place"""
+2019-01-26-Illinois-HS-Girls-Open-North,Hana Richter (2020),164,4,,W1626,"FloWrestling 8133442 bout panel ""4 place"""
+2019-01-26-Illinois-HS-Girls-Open-North,Mary Bayram (2021),106,3,,W1623,"FloWrestling 8133442 bout panel ""3 place"""
+2019-03-03-IWCOA-FroshSoph-Sectional,Zulfo Mehmedovic (2021),145,2,,W0411,"FloWrestling 8587202 bout panel ""2 place"""
+2019-11-27-Homewood-Flossmoor-Inv-Girls,Al Ghala Al Radi (2023),139-142,2,,W0455,"FloWrestling 8590387 bout panel ""2 place"""
+2019-11-27-Homewood-Flossmoor-Inv-Girls,Finn Holleran (2020),150-153,3,,W1621,"FloWrestling 8590387 bout panel ""3 place"""
+2019-11-27-Homewood-Flossmoor-Inv-Girls,Hana Ataya (2020),155-159,1,,W1622,"FloWrestling 8590387 bout panel ""1 place"""
+2019-11-27-Homewood-Flossmoor-Inv-Girls,Irene Metaxas (2022),193-220,4,,W1627,"FloWrestling 8590387 bout panel ""4 place"""
+2019-11-27-Homewood-Flossmoor-Inv-Girls,Julie Hanson (2021),122-123,2,,W0412,"FloWrestling 8590387 bout panel ""2 place"""
+2019-11-27-Homewood-Flossmoor-Inv-Girls,Mary Hawel (),129-134,1,,W1628,"FloWrestling 8590387 bout panel ""1 place"""
+2019-11-27-Homewood-Flossmoor-Inv-Girls,Nicole Iacob (2020),130-138,3,,W1624,"FloWrestling 8590387 bout panel ""3 place"""
+2019-12-23-IWCOA-IWKAF-Girls-Girls,Al Ghala Al Radi (2023),145,1,,W0455,"FloWrestling 8519180 bout panel ""1 place"""
+2019-12-23-IWCOA-IWKAF-Girls-Girls,Finn Holleran (2020),152,1,,W1621,"FloWrestling 8519180 bout panel ""1 place"""
+2019-12-23-IWCOA-IWKAF-Girls-Girls,Hana Richter (2020),160,1,,W1626,"FloWrestling 8519180 bout panel ""1 place"""
+2019-12-23-IWCOA-IWKAF-Girls-Girls,Irene Metaxas (2022),195,6,,W1627,"FloWrestling 8519180 bout panel ""6 place"""
+2019-12-23-IWCOA-IWKAF-Girls-Girls,Julie Hanson (2021),126,3,,W0412,"FloWrestling 8519180 bout panel ""3 place"""
+2019-12-23-IWCOA-IWKAF-Girls-Girls,Mary Hawel (),132,4,,W1628,"FloWrestling 8519180 bout panel ""4 place"""
+2019-12-23-IWCOA-IWKAF-Girls-Girls,Nicole Iacob (2020),145,5,,W1624,"FloWrestling 8519180 bout panel ""5 place"""
+2019-12-23-IWCOA-IWKAF-Girls-Girls,Omalola Adeleye (2023),126,4,,W1838,"FloWrestling 8519180 bout panel ""4 place"""
+2020-01-04-Homewood-Flossmoor-Inv-Girls,Al Ghala Al Radi (2023),144-147,2,,W0455,"FloWrestling 8104640 bout panel ""2 place"""
+2020-01-04-Homewood-Flossmoor-Inv-Girls,Finn Holleran (2020),154-161,2,,W1621,"FloWrestling 8104640 bout panel ""2 place"""
+2020-01-04-Homewood-Flossmoor-Inv-Girls,Hana Richter (2020),157-165,3,,W1626,"FloWrestling 8104640 bout panel ""3 place"""
+2020-01-04-Homewood-Flossmoor-Inv-Girls,Irene Metaxas (2022),189-198,4,,W1627,"FloWrestling 8104640 bout panel ""4 place"""
+2020-01-04-Homewood-Flossmoor-Inv-Girls,Julie Hanson (2021),120-125 A,2,,W0412,"FloWrestling 8104640 bout panel ""2 place"""
+2020-01-04-Homewood-Flossmoor-Inv-Girls,Mariam Solomon (2022),141-144,4,,W0458,"FloWrestling 8104640 bout panel ""4 place"""
+2020-01-04-Homewood-Flossmoor-Inv-Girls,Mary Hawel (),131-133,2,,W1628,"FloWrestling 8104640 bout panel ""2 place"""
+2020-01-04-Homewood-Flossmoor-Inv-Girls,Omalola Adeleye (2023),123-127,1,,W1838,"FloWrestling 8104640 bout panel ""1 place"""
+2020-01-04-Morton,Basit Zakeria (2021),195,7,,W0379,"FloWrestling 8737919 bout panel ""7 place"""
+2020-01-04-Morton,Brandon Manogura (2021),220,4,,W0380,"FloWrestling 8737919 bout panel ""4 place"""
+2020-01-04-Morton,Josh Logsdon (2023),113,5,,W0375,"FloWrestling 8737919 bout panel ""5 place"""
+2020-01-04-Morton,Ke'Sean Watson (2022),120,6,,W0377,"FloWrestling 8737919 bout panel ""6 place"""
+2020-01-04-Morton,Marcos Nateras (2020),152,2,,W0365,"FloWrestling 8737919 bout panel ""2 place"""
+2020-01-04-Morton,Mateo Arroyo (2020),170,5,,W0374,"FloWrestling 8737919 bout panel ""5 place"""
+2020-01-04-Morton,Milton Michael (2020),145,3,,W0363,"FloWrestling 8737919 bout panel ""3 place"""
+2020-01-04-Morton,Omar Abbas (2020),106,4,,W0359,"FloWrestling 8737919 bout panel ""4 place"""
+2020-01-04-Morton,Tariq Paul (2020),132,4,,W0364,"FloWrestling 8737919 bout panel ""4 place"""
+2020-01-04-Morton,Zulfo Mehmedovic (2021),160,3,,W0411,"FloWrestling 8737919 bout panel ""3 place"""
+2020-01-17-Illini-Classic,Marcos Nateras (2020),152,6,,W0365,"FloWrestling 8573635 bout panel ""6 place"""
+2020-01-25-Freshman-Oak-Park-River-Forest,Aryan Hemmat (2023),195,4,,W0417,"FloWrestling 8621661 bout panel ""4 place"""
+2020-01-25-Freshman-Oak-Park-River-Forest,Julian Estrada-Alonso (2023),220,6,,W0418,"FloWrestling 8621661 bout panel ""6 place"""
+2020-01-25-Freshman-Oak-Park-River-Forest,Reuben Arnautu (2023),120,5,,W1853,"FloWrestling 8621661 bout panel ""5 place"""
+2020-01-25-Oak-Park-River-Forest-Invite-Girls,Finn Holleran (2020),152,1,,W1621,"FloWrestling 8621671 bout panel ""1 place"""
+2020-01-25-Oak-Park-River-Forest-Invite-Girls,Hana Richter (2020),160,1,,W1626,"FloWrestling 8621671 bout panel ""1 place"""
+2020-01-25-Oak-Park-River-Forest-Invite-Girls,Irene Metaxas (2022),195,2,,W1627,"FloWrestling 8621671 bout panel ""2 place"""
+2020-01-25-Oak-Park-River-Forest-Invite-Girls,Julie Hanson (2021),120,6,,W0412,"FloWrestling 8621671 bout panel ""6 place"""
+2020-01-25-Oak-Park-River-Forest-Invite-Girls,Mariam Solomon (2022),145,4,,W0458,"FloWrestling 8621671 bout panel ""4 place"""
+2020-01-25-Oak-Park-River-Forest-Invite-Girls,Nicole Iacob (2020),138,6,,W1624,"FloWrestling 8621671 bout panel ""6 place"""
+2020-01-25-Oak-Park-River-Forest-Invite-Girls,Omalola Adeleye (2023),126,2,,W1838,"FloWrestling 8621671 bout panel ""2 place"""
+2020-03-08-IWCOA-FroshSoph-Sectional,Peter Frake (2022),182,3,,W1620,"FloWrestling 8610832 bout panel ""3 place"""
+2021-06-12-IWCOA-3A-Regional-Open,Armani Aranda (2023),126,4,,W0419,"FloWrestling 8141388 bout panel ""4 place"""
+2021-06-12-IWCOA-3A-Regional-Open,Basit Zakeria (2021),285,3,,W0379,"FloWrestling 8141388 bout panel ""3 place"""
+2021-06-12-IWCOA-3A-Regional-Open,Brandon Manogura (2021),220,3,,W0380,"FloWrestling 8141388 bout panel ""3 place"""
+2021-06-12-IWCOA-3A-Regional-Open,Israel Islas-Diaz (2022),120,6,,W0376,"FloWrestling 8141388 bout panel ""6 place"""
+2021-06-12-IWCOA-3A-Regional-Open,Mustafa Sami (2021),170,2,,W0371,"FloWrestling 8141388 bout panel ""2 place"""
+2021-06-12-IWCOA-3A-Regional-Open,Zulfo Mehmedovic (2021),160,5,,W0411,"FloWrestling 8141388 bout panel ""5 place"""
+2021-06-20-IWCOA-Girls-State,Al Ghala Al Radi (2023),138,4,,W0455,"FloWrestling 8684437 bout panel ""4 place"""
+2022-01-22-OPRF-Invite-Girls,Aaizah Khan (2025),140,4,,W0456,"FloWrestling 8725396 bout panel ""4 place"""
+2022-01-22-OPRF-Invite-Girls,Al Ghala Al Radi (2023),135,1,,W0455,"FloWrestling 8725396 bout panel ""1 place"""
+2022-12-03-McLaughlin-Classic,Braedon Manogura (2023),220,5,,W0387,"FloWrestling 9013957 bout panel ""5 place"""
+2022-12-03-McLaughlin-Classic,Josh Logsdon (2023),120 - 5th / 7th,4,,W0375,"FloWrestling 9013957 bout panel ""4 place"""
+2023-01-14-Batavia-Girls-Invite,Aaizah Khan (2025),135B,6,,W0456,"FloWrestling 10287046 bout panel ""6 place"""
+2023-01-14-Batavia-Girls-Invite,Al Ghala Al Radi (2023),135,2,,W0455,"FloWrestling 10287046 bout panel ""2 place"""
+2023-01-14-Batavia-Girls-Invite,Jasmine Larionesi (2026),190B,4,,W1792,"FloWrestling 10287046 bout panel ""4 place"""
+2023-01-14-Batavia-Girls-Invite,Zoe Pomeranets (2026),115B,2,,W0439,"FloWrestling 10287046 bout panel ""2 place"""
+2023-01-21-Oak-Park-River-Forest-Invite-Freshman,George Tibo (2026),92,1,,W0431,"FloWrestling 10370532 bout panel ""1 place"""
+2023-01-21-Oak-Park-River-Forest-Invite-Freshman,Mohammed Moussaoui (2026),195,5,,W0407,"FloWrestling 10370532 bout panel ""5 place"""
+2023-01-28-OPRF-Invite-Girls,Aaizah Khan (2025),134-139,4,,W0456,"FloWrestling 10414964 bout panel ""4 place"""
+2023-01-28-OPRF-Invite-Girls,Al Ghala Al Radi (2023),135-141,1,,W0455,"FloWrestling 10414964 bout panel ""1 place"""
+2023-02-26-IWCOA-FroshSoph-Regional,Alex Hernandez (2025),285,2,,W0421,"FloWrestling 10116224 bout panel ""2 place"""
+2023-02-26-IWCOA-FroshSoph-Regional,Brayden Kuffel (2025),220,3,,W0398,"FloWrestling 10116224 bout panel ""3 place"""
+2023-02-26-IWCOA-FroshSoph-Regional,Sebastian Gordon (2025),138,2,,W0396,"FloWrestling 10116224 bout panel ""2 place"""
+2023-03-05-IWCOA-FroshSoph-Sectional,Alex Hernandez (2025),285,2,,W0421,"FloWrestling 11129498 bout panel ""2 place"""
+2024-01-20-OPRF-Frosh-Tourn,Christopher Quizhpi (2027),120,4,,W1643,"FloWrestling 11846479 bout panel ""4 place"""
+2024-01-20-OPRF-Frosh-Tourn,Faris Julio (2027),175,1,,W1647,"FloWrestling 11846479 bout panel ""1 place"""
+2024-01-20-OPRF-Frosh-Tourn,Hasn Al-Radi (2027),126,3,,W0393,"FloWrestling 11846479 bout panel ""3 place"""
+2024-11-29-Rockford-East-Invite-Freshman,Alex Kopsian (2028),150,6,,W1798,"FloWrestling 12896633 bout panel ""6 place"""
+2024-11-29-Rockford-East-Invite-Freshman,Ismail Mehmedovic (2028),132 B,2,,W0429,"FloWrestling 12896633 bout panel ""2 place"""
+2024-11-29-Rockford-East-Invite-Freshman,James Joseph (2028),144 B,5,,W1560,"FloWrestling 12896633 bout panel ""5 place"""
+2024-11-29-Rockford-East-Invite-Freshman,Jayden Rosales (2028),126,4,,W1797,"FloWrestling 12896633 bout panel ""4 place"""
+2024-11-29-Rockford-East-Invite-Freshman,Lucas Youmara (2028),144,3,,W0399,"FloWrestling 12896633 bout panel ""3 place"""
+2024-11-29-Rockford-East-Invite-Freshman,Parth Barot (2028),120,4,,W0434,"FloWrestling 12896633 bout panel ""4 place"""
+2024-11-29-Rockford-East-Invite-Freshman,William Benjamin (2028),150 B,5,,W1799,"FloWrestling 12896633 bout panel ""5 place"""
+2024-11-29-Rockford-East-Invite-Freshman,Yousef Alradi (2028),120,5,,W1755,"FloWrestling 12896633 bout panel ""5 place"""
+2024-11-29-Rockford-East-Invite-JV,David Okon (2027),120,6,,W0403,"FloWrestling 12896601 bout panel ""6 place"""
+2024-11-29-Rockford-East-Invite-JV,Jae Nathan (2027),150,2,,W1667,"FloWrestling 12896601 bout panel ""2 place"""
+2024-11-29-Rockford-East-Invite-JV,Jonah Cervantes (2027),138 B,6,,W1681,"FloWrestling 12896601 bout panel ""6 place"""
+2024-11-29-Rockford-East-Invite-JV,Mikel Horne (2027),215,5,,W0424,"FloWrestling 12896601 bout panel ""5 place"""
+2024-12-03-Freshman-Invite,Agha Haider (2028),159-170,3,,W1684,"FloWrestling 13022641 bout panel ""3 place"""
+2024-12-03-Freshman-Invite,Alex Kopsian (2028),150-154,3,,W1798,"FloWrestling 13022641 bout panel ""3 place"""
+2024-12-03-Freshman-Invite,Asher Waltzer (2028),101-107,4,,W1698,"FloWrestling 13022641 bout panel ""4 place"""
+2024-12-03-Freshman-Invite,Ben Lee (2028),131-132 A,1,,W1693,"FloWrestling 13022641 bout panel ""1 place"""
+2024-12-03-Freshman-Invite,Christian Gonzales (2028),147-153,4,,W1685,"FloWrestling 13022641 bout panel ""4 place"""
+2024-12-03-Freshman-Invite,Christos Tsaklidis (2028),155-158,3,,W1548,"FloWrestling 13022641 bout panel ""3 place"""
+2024-12-03-Freshman-Invite,Diln Perarzic (2028),131-132 B,4,,W1800,"FloWrestling 13022641 bout panel ""4 place"""
+2024-12-03-Freshman-Invite,Ismail Mehmedovic (2028),131-132 C,3,,W0429,"FloWrestling 13022641 bout panel ""3 place"""
+2024-12-03-Freshman-Invite,James Joseph (2028),139-142,1,,W1560,"FloWrestling 13022641 bout panel ""1 place"""
+2024-12-03-Freshman-Invite,Jayden Rosales (2028),123-128,2,,W1797,"FloWrestling 13022641 bout panel ""2 place"""
+2024-12-03-Freshman-Invite,John Barkhoo (2028),129-131,3,,W0433,"FloWrestling 13022641 bout panel ""3 place"""
+2024-12-03-Freshman-Invite,Lev Zemlinsky (2028),147-150,2,,W0435,"FloWrestling 13022641 bout panel ""2 place"""
+2024-12-03-Freshman-Invite,Marco Koznicki (2028),134-136,2,,W1801,"FloWrestling 13022641 bout panel ""2 place"""
+2024-12-03-Freshman-Invite,Marko Maksimovic (2028),136-137,1,,W1686,"FloWrestling 13022641 bout panel ""1 place"""
+2024-12-03-Freshman-Invite,Mohammed Sadaan (2028),215-219,4,,W1687,"FloWrestling 13022641 bout panel ""4 place"""
+2024-12-03-Freshman-Invite,Muhamamd Salaamah (2028),137-138,2,,W1563,"FloWrestling 13022641 bout panel ""2 place"""
+2024-12-03-Freshman-Invite,Muhammad Khan (2028),137-139,4,,W1699,"FloWrestling 13022641 bout panel ""4 place"""
+2024-12-03-Freshman-Invite,Nemanja Mirovic (2028),93-99,3,,W1688,"FloWrestling 13022641 bout panel ""3 place"""
+2024-12-03-Freshman-Invite,Parth Barot (2028),118-122,1,,W0434,"FloWrestling 13022641 bout panel ""1 place"""
+2024-12-03-Freshman-Invite,William Benjamin (2028),150-157,2,,W1799,"FloWrestling 13022641 bout panel ""2 place"""
+2024-12-03-Freshman-Invite,Yousef Alradi (2028),116-118,1,,W1755,"FloWrestling 13022641 bout panel ""1 place"""
+2025-01-18-Fremd-Frosh-Invite,Ismail Mehmedovic (2028),132,3,,W0429,"FloWrestling 13432697 bout panel ""3 place"""
+2025-01-18-Fremd-Frosh-Invite,James Joseph (2028),144,4,,W1560,"FloWrestling 13432697 bout panel ""4 place"""
+2025-01-18-Fremd-Frosh-Invite,Muhamamd Salaamah (2028),138,6,,W1563,"FloWrestling 13432697 bout panel ""6 place"""
+2025-01-18-Fremd-Frosh-Invite,Yousef Alradi (2028),120,2,,W1755,"FloWrestling 13432697 bout panel ""2 place"""
+2025-01-25-OPRF-Frosh-Tourn,Christos Tsaklidis (2028),157,5,,W1548,"FloWrestling 13490800 bout panel ""5 place"""
+2025-01-25-OPRF-Frosh-Tourn,Ismail Mehmedovic (2028),132,1,,W0429,"FloWrestling 13490800 bout panel ""1 place"""
+2025-03-02-IWCOA-FroshSoph-Regional,Darion Gordon (2027),190,3,,W0406,"FloWrestling 13259922 bout panel ""3 place"""
+2025-03-02-IWCOA-FroshSoph-Regional,Hasn Al-Radi (2027),144,2,,W0393,"FloWrestling 13259922 bout panel ""2 place"""
+2025-03-02-IWCOA-FroshSoph-Regional,Ismail Mehmedovic (2028),132,4,,W0429,"FloWrestling 13259922 bout panel ""4 place"""
+2025-03-02-IWCOA-FroshSoph-Regional,Lucas Youmara (2028),138,3,,W0399,"FloWrestling 13259922 bout panel ""3 place"""
+2025-03-02-IWCOA-FroshSoph-Regional,Qaisar Sadat (2027),144,1,,W0400,"FloWrestling 13259922 bout panel ""1 place"""
+2025-03-09-IWCOA-FroshSoph-Sectional,Hasn Al-Radi (2027),144,6,,W0393,"FloWrestling 13260737 bout panel ""6 place"""
+2025-03-09-IWCOA-FroshSoph-Sectional,Lucas Youmara (2028),138,2,,W0399,"FloWrestling 13260737 bout panel ""2 place"""
+2025-03-09-IWCOA-FroshSoph-Sectional,Qaisar Sadat (2027),144,4,,W0400,"FloWrestling 13260737 bout panel ""4 place"""
+2025-03-09-IWCOA-Girls-Sectional,Leilani Flores (2028),190,4,,W0443,"FloWrestling 13260737 bout panel ""4 place"""
+2025-03-09-IWCOA-Girls-Sectional,Zainab Nathani (2027),135,4,,W0444,"FloWrestling 13260737 bout panel ""4 place"""
+2026-03-01-IWCOA-FroshSoph-Regional,Alex Barkhoo (2029),101,4,,W1702,"FloWrestling 15040272 bout panel ""4 place"""
+2026-03-01-IWCOA-FroshSoph-Regional,Ismail Mehmedovic (2028),132,2,,W0429,"FloWrestling 15040272 bout panel ""2 place"""
+2026-03-01-IWCOA-FroshSoph-Regional,John Barkhoo (2028),113,3,,W0433,"FloWrestling 15040272 bout panel ""3 place"""
+2026-03-01-IWCOA-FroshSoph-Regional,Nathan Chalabi (2029),190,2,,W1706,"FloWrestling 15040272 bout panel ""2 place"""
+2026-03-08-IWCOA-FroshSoph-Sectional,Ismail Mehmedovic (2028),132,5,,W0429,"FloWrestling 15124532 bout panel ""5 place"""
+2026-03-08-IWCOA-FroshSoph-Sectional,John Barkhoo (2028),113,6,,W0433,"FloWrestling 15124532 bout panel ""6 place"""
+2026-03-08-IWCOA-Girls-Sectional,Emma Wilson (2028),170,2,,W0460,"FloWrestling 15124532 bout panel ""2 place"""
+2026-03-08-IWCOA-Girls-Sectional,Talifa Khamraeva (2029),145,2,,W0452,"FloWrestling 15124532 bout panel ""2 place"""
+2026-11-21-Conant-Girls-Invite,Ana Celerin (2029),190,3,,W0449,"FloWrestling 16381890 bout panel ""3 place"""
+2026-11-21-Conant-Girls-Invite,Jessica Hernandez (2029),140,6,,W1545,"FloWrestling 16381890 bout panel ""6 place"""
+2026-11-21-Conant-Girls-Invite,Madeline Otte (2030),145,8,,W1722,"FloWrestling 16381890 bout panel ""8 place"""
+2026-11-21-Conant-Girls-Invite,Rachel Jacobs (2028),120,2,,W1723,"FloWrestling 16381890 bout panel ""2 place"""
+2026-11-25-Addison-Trail-Invite,Enrique Mejia (2029),215,5,,W1704,"FloWrestling 16420328 bout panel ""5 place"""
+2026-11-25-Addison-Trail-Invite,Isaiah Cordero (2027),138,6,,W0426,"FloWrestling 16420328 bout panel ""6 place"""
+2026-11-25-Addison-Trail-Invite,Lucas Youmara (2028),157,4,,W0399,"FloWrestling 16420328 bout panel ""4 place"""
+2026-11-25-Addison-Trail-Invite,Noah Lariosa (2027),106,6,,W0432,"FloWrestling 16420328 bout panel ""6 place"""
+2026-12-12-Mejoe-Hernandez-Invitational-Girls-JV,Jessica Hernandez (2029),140,4,,W1545,"FloWrestling 16487764 bout panel ""4 place"""
+2026-12-12-Mejoe-Hernandez-Invitational-Girls-JV,Madeline Otte (2030),145,2,,W1722,"FloWrestling 16487764 bout panel ""2 place"""
+2026-12-12-Mejoe-Hernandez-Invitational-Girls-JV,Nicole Okzersik (2029),155,1,,W0453,"FloWrestling 16487764 bout panel ""1 place"""

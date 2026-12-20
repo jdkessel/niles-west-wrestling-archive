@@ -1,1 +1,54 @@
-Event ID,Wrestler,Weight,Place,Access ID,Wrestler_ID
+Event ID,Wrestler,Weight,Place,Access ID,Wrestler_ID,Source Note
+1962-02-17-District,Ray Berens (),165,2,,E0001,
+1956-02-24-State,Len Miresse (1956),138,4,,E0012,
+1957-03-01-State,Henry Feuerzeig (1957),95,4,,E0013,
+1959-03-06-State,Glen Kuehn (1959),127,1,,E0017,
+1960-02-26-State,Richard Isel (1961),154,4,,E0020,
+1961-02-24-State,Howard Alder (1961),138,2,,E0023,
+1961-02-24-State,Richard Isel (1961),165,2,,E0020,
+1961-02-24-State,Dennis Dobrowolski (1961),180,2,,E0021,
+1962-03-03-State,Stu Marshall (1962),154,4,,E0008,
+1964-02-28-State,Howard Rosenbaum (1964),103,1,,E0024,
+1964-02-28-State,Mark Newburger (1964),165,3,,E0025,
+1965-02-26-State,Ron Ponticore (1966),180,4,,E0027,
+1966-02-25-State,Bill Pauss (1966),154,1,,E0028,
+1966-02-25-State,Ron Ponticore (1966),180,4,,E0027,
+1967-02-25-State,Tim Cech (1967),120,1,,E0026,
+1967-02-25-State,Vic Mittelberg (1967),HWT,4,,E0029,
+1975-02-28-State,Jeff Rock (1975),98,2,,E0030,
+1979-02-23-State,John LaManna (1979),119,4,,E0034,
+1980-02-29-State,Kelly Walls (1980),HWT,4,,E0035,
+1972-01-01-District,Gary Castino (1972),,2,,E0240,
+1972-01-01-District,Rick Angell (1973),,1,,E0183,
+1972-01-01-District,Phil Cech (1974),,2,,E0191,
+1972-01-01-Glenbrook-South-Tournament,Gary Castino (1972),,1,,E0240,
+1972-01-01-Trojan-Invitational,Rick Angell (1973),,1,,E0183,
+1972-01-01-Trojan-Invitational,Phil Cech (1974),,2,,E0191,
+1971-01-01-Glenbrook-South-Holiday-Tournament,Craig Yale (1971),,4,,E0266,
+1970-01-01-District,Ken Kravitz (1970),,1,,E0291,
+1970-01-01-District,Ralph Satoloe (1970),,3,,E0302,
+1970-01-01-District,Bill Schmitzer (),,3,,E0317,
+1962-02-17-District,John Papandrea (1963),145,1,,E0007,
+1962-02-17-District,Howard Rosenbaum (1964),103,2,,E0024,
+1962-02-17-District,Al Stern (),133,2,,E0006,
+1962-02-17-District,Stu Marshall (1962),154,2,,E0008,
+1962-02-24-Sectional,Stu Marshall (1962),154,1,,E0008,
+1962-02-24-Sectional,John Papandrea (1963),145,2,,E0007,
+1963-02-16-District,Howard Rosenbaum (1964),103,1,,E0024,
+1963-02-16-District,Bob Machacek (1965),95,2,,E0327,
+1963-02-16-District,Jeff Isel (1964),138,2,,E0005,
+1963-02-16-District,Bob Heller (1964),145,2,,E0328,
+1963-02-16-District,Mark Newburger (1964),180,2,,E0025,
+1965-01-01-District,Tim Cech (1967),118,1,,E0026,1965 Reflections p70: 'Outstanding Sophomore Tim Cech placed first in the districts at 118 pounds'.
+1965-01-01-District,Bob Machacek (1965),,2,,E0327,"1965 Reflections p70: Senior Bob Machacek, 18-3-1, 'Finishing second in the district meet, he was unable to wrestle in the sectional match on account of illness.' Weight not given."
+1969-01-01-Waukegan-Tournament,Jack Kandel (1970),,3,,E0289,1969 Reflections p130: 'Jack Kandel's third place in the Waukegan Tournament'.
+1969-01-01-District,Ralph Satoloe (1970),,3,,E0302,1969 Reflections p130: 'Ralph Sataloe's third in State Districts'.
+1955-01-01-Sectional,Jim Esbrook (1956),112,2,,E0011,1955 Reflections p138: 'Jim Esbrook placed second in the sectional and wrestled downstate.' Weight from his 1955 state bracket (112).
+1956-01-01-Sectional,Ed Jaster (),,3,,E0609,"1956 Reflections p88: 'Ed Jaster, who came from the ranks of the frosh-soph team and finished third in the sectional'. Weight not given."
+1964-01-01-District,Ken Isaacson (1965),95,2,,E0410,"Chicago Tribune, Sun Feb 16 1964, Sec. 2 p7 (lost the final 2-3; school not printed, East per John 2026-12-15)"
+1964-01-01-District,Howard Rosenbaum (1964),103,1,,E0024,"Chicago Tribune, Sun Feb 16 1964, Sec. 2 p7"
+1964-01-01-District,Bill Pauss (1966),133,1,,E0028,"Chicago Tribune, Sun Feb 16 1964, Sec. 2 p7"
+1964-01-01-District,Jeff Isel (1964),138,2,,E0005,"Chicago Tribune, Sun Feb 16 1964, Sec. 2 p7"
+1964-01-01-District,Craig Turski (1965),154,2,,E0406,"Chicago Tribune, Sun Feb 16 1964, Sec. 2 p7 (spelled Tursky)"
+1964-01-01-District,Mark Newburger (1964),165,2,,E0025,"Chicago Tribune, Sun Feb 16 1964, Sec. 2 p7"
+1964-01-01-District,Bruce David (1964),HWT,2,,E0415,"Chicago Tribune, Sun Feb 16 1964, Sec. 2 p7"

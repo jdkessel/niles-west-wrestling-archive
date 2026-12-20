@@ -1,0 +1,41 @@
+name: Nightly Sheet backup
+
+on:
+  schedule:
+    - cron: '17 8 * * *'   # about 2-3 am Chicago time
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sheet-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download both Sheets and check the data
+        id: run
+        continue-on-error: true
+        run: python .github/scripts/backup_sheets.py
+      - name: Commit the new copies
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data east/data DATA_CHECKS.md
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -q -m "Nightly Sheet backup $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          exit 1
+      - name: Fail if a tab could not be backed up
+        if: steps.run.outcome == 'failure'
+        run: |
+          echo "Some tabs were not backed up; see DATA_CHECKS.md"
+          exit 1

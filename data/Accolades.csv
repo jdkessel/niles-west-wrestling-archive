@@ -1,397 +1,582 @@
-Season,NW Wrestler,Accolade Type,Notes
-1961-62,Robert Herkert (1962),All-Conference,
-1963-64,Robert Mueller (1965),All-Conference,
-1964-65,Rich Lee (1967),All-Conference,
-1965-66,Chuck Friedman (1966),All-Conference,
-1965-66,Richard Klyman (1966),All-Conference,
-1965-66,Barry Gelfand (1966),All-Conference,
-1965-66,Mark Yohanna (1967),All-Conference,
-1966-67,John Beutler (1968),All-Conference,
-1966-67,Mark Yohanna (1967),All-Conference,
-1967-68,Bob Perz (1969),All-Conference,
-1968-69,Marc Gilbert (1970),All-Conference,
-1968-69,Bob Perz (1969),All-Conference,
-1968-69,Gregg Schneider (1970),All-Conference,
-1969-70,Barry Rosen (1970),All-Conference,
-1969-70,Marc Gilbert (1970),All-Conference,
-1969-70,Pete Witt (1971),All-Conference,
-1969-70,Gregg Schneider (1970),All-Conference,
-1970-71,Pete Witt (1971),All-Conference,
-1970-71,Ray Lain (),All-Conference,
-1971-72,Richard Lain (),All-Conference,
-1971-72,Ray Lain (),All-Conference,
-1972-73,Ron Capodaglia (),All-Conference,
-1973-74,Paul Frazee (1974),All-Conference,
-1973-74,R Schneider (),All-Conference,
-1974-75,Bob Porter (1977),All-Conference,
-1975-76,Bob Porter (1977),All-Conference,
-1975-76,Bill Porter (1978),All-Conference,
-1976-77,Pat Mitsui (),All-Conference,
-1976-77,Bob Porter (1977),All-Conference,
-1976-77,Bill Porter (1978),All-Conference,
-1977-78,Bill Porter (1978),All-Conference,
-1978-79,Bruce Sienkowski (),All-Conference,
-1979-80,Pat Shemroski (),All-Conference,
-1980-81,Nick Rowe (1981),All-Conference,
-1980-81,Art Zygmun (1982),All-Conference,
-1980-81,Al Selemon (1981),All-Conference,
-1980-81,Steve McManamon (1981),All-Conference,
-1980-81,Chris Mamaril (1982),All-Conference,
-1980-81,Paul Kahan (1981),All-Conference,
-1980-81,Bill LaManna (1984),All-Conference,
-1980-81,Tom McCarthy (1983),All-Conference,
-1980-81,Steve Sylvan (1981),All-Conference,
-1980-81,Mike Pechtar (1981),All-Conference,
-1980-81,Steve Melewske (1981),All-Conference,
-1981-82,Chris Mamaril (1982),All-Conference,
-1981-82,Steve Brooks (1983),All-Conference,
-1981-82,Tim Christopolos (1982),All-Conference,
-1981-82,Tom McCarthy (1983),All-Conference,
-1981-82,Rick Van Roeyen (1982),All-Conference,
-1981-82,Art Zygmun (1982),All-Conference,
-1981-82,Bill LaManna (1984),All-Conference,
-1982-83,Matt Unterberger (1985),All-Conference,
-1982-83,Dan Rotblatt (1984),All-Conference,
-1982-83,Jim Carnow (1983),All-Conference,
-1982-83,Steve Brooks (1983),All-Conference,
-1982-83,Tom McCarthy (1983),All-Conference,
-1983-84,Dan Rotblatt (1984),All-Conference,
-1983-84,Scott Binstock (1986),All-Conference,
-1983-84,Bill LaManna (1984),All-Conference,
-1983-84,Jose Gonzalez (1984),All-Conference,
-1983-84,Brad Kolar (1985),All-Conference,
-1983-84,Steve Erickson (1984),All-Conference,
-1983-84,Doug St. Marie (1986),All-Conference,
-1984-85,Brad Kolar (1985),All-Conference,
-1984-85,Matt Unterberger (1985),All-Conference,
-1984-85,Mike Lochner (1985),All-Conference,
-1984-85,Barry Albach (1986),All-Conference,
-1984-85,Scott Binstock (1986),All-Conference,
-1984-85,Dean Bravos (1986),All-Conference,
-1984-85,Doug St. Marie (1986),All-Conference,
-1985-86,John Lee (1988),All-Conference,
-1985-86,Mike Wiltgen (1986),All-Conference,
-1985-86,Dean Bravos (1986),All-Conference,
-1985-86,Doug St. Marie (1986),All-Conference,
-1985-86,Barry Albach (1986),All-Conference,
-1985-86,Scott Binstock (1986),All-Conference,
-1985-86,Eric Nutting (1986),All-Conference,
-1986-87,Andy Rudin (1987),All-Conference,
-1986-87,John Lee (1988),All-Conference,
-1986-87,Gregory Rudin (1988),All-Conference,
-1986-87,George Santillan (1988),All-Conference,
-1987-88,Brett Youstra (1989),All-Conference,
-1987-88,Bob Pine (1989),All-Conference,
-1987-88,Gregory Rudin (1988),All-Conference,
-1987-88,Angelo Tsagalis (1988),All-Conference,
-1987-88,Preston Clark (1988),All-Conference,
-1987-88,Marc Tadelman (1990),All-Conference,
-1987-88,Scott D'Agostino (1988),All-Conference,
-1987-88,John Lee (1988),All-Conference,
-1987-88,Mike Naumann (1988),All-Conference,
-1988-89,Marc Tadelman (1990),All-Conference,
-1988-89,Brett Youstra (1989),All-Conference,
-1988-89,Scott Shapiro (1989),All-Conference,
-1989-90,Joo Park (),All-Conference,
-1989-90,Matt Stern (1990),All-Conference,
-1989-90,Marc Tadelman (1990),All-Conference,
-1989-90,Bill Tsagalis (1990),All-Conference,
-1989-90,Ricki Utsonumiya (1990),All-Conference,
-1991-92,Ryan Gonzalez (1992),All-Conference,
-1991-92,Eddie Rayan (1994),All-Conference,
-1992-93,Sol Ashbach (1993),All-Conference,
-1992-93,Mark Davino (1993),All-Conference,
-1992-93,Dave Wishnick (1995),All-Conference,
-1992-93,Abe Rayan (1994),All-Conference,
-1993-94,Eddie Rayan (1994),All-Conference,
-1993-94,Mike Jameson (1994),All-Conference,
-1994-95,Dave Wishnick (1995),All-Conference,
-1995-96,Matt Smith (1997),All-Conference,
-1995-96,Breandan Holmes (1998),All-Conference,
-1995-96,Nick Cimmarusti (1997),All-Conference,
-1996-97,Hyung-Sup Kim (1997),All-Conference,
-1996-97,Breandan Holmes (1998),All-Conference,
-1996-97,Matt Smith (1997),All-Conference,
-1996-97,Albert Goldstein (1998),All-Conference,
-1996-97,Nick Cimmarusti (1997),All-Conference,
-1997-98,Breandan Holmes (1998),All-Conference,
-1997-98,Jarrett Spiegel (1999),All-Conference,
-1997-98,Joe Ravenna (1999),All-Conference,
-1997-98,Albert Goldstein (1998),All-Conference,
-1998-99,Mike Schaab (1999),All-Conference,
-1998-99,Slava Medvin (1999),All-Conference,
-1998-99,Joe Ravenna (1999),All-Conference,
-1998-99,George Horvath (2000),All-Conference,
-1998-99,Brian DiBasilio (2000),All-Conference,
-1999-00,Brian DiBasilio (2000),All-Conference,
-1999-00,George Horvath (2000),All-Conference,
-2000-01,Aaron Bendel (2003),All-Conference,
-2000-01,Chris Ravenna (2002),All-Conference,
-2000-01,Larry Masarsky (2002),All-Conference,
-2001-02,Chris Ravenna (2002),All-Conference,
-2001-02,Aaron Bendel (2003),All-Conference,
-2001-02,Marty Gould (2005),All-Conference,
-2001-02,Jack Gould (2004),All-Conference,
-1980-81,Steve Sylvan (1981),Captain,
-1980-81,Mike Pechtar (1981),Captain,
-1981-82,Chris Mamaril (1982),Captain,
-1981-82,Rick Van Roeyen (1982),Captain,
-1981-82,Art Zygmun (1982),Captain,
-1982-83,Steve Brooks (1983),Captain,
-1982-83,Tom McCarthy (1983),Captain,
-1983-84,Bill LaManna (1984),Captain,
-1983-84,Dan Rotblatt (1984),Captain,
-1983-84,Tony Tripicchio (1984),Captain,
-1984-85,Mike Lochner (1985),Captain,
-1984-85,Matt Unterberger (1985),Captain,
-1985-86,Dean Bravos (1986),Captain,
-1985-86,Doug St. Marie (1986),Captain,
-1986-87,Andy Rudin (1987),Captain,
-1986-87,John Lee (1988),Captain,
-1987-88,Scott D'Agostino (1988),Captain,
-1987-88,John Lee (1988),Captain,
-1988-89,Marc Tadelman (1990),Captain,
-1988-89,Brett Youstra (1989),Captain,
-1989-90,Matt Stern (1990),Captain,
-1989-90,Marc Tadelman (1990),Captain,
-1990-91,Pete Axelrad (1991),Captain,
-1990-91,Matt Novoselsky (),Captain,
-1991-92,Shashi Gowda (1992),Captain,
-1991-92,Shintaro Shimosawa (1992),Captain,
-1992-93,Nick Sideris (1993),Captain,
-1992-93,Mark Davino (1993),Captain,
-1993-94,Abe Rayan (1994),Captain,
-1993-94,Eddie Rayan (1994),Captain,
-1993-94,Chris Gorka (1994),Captain,
-1994-95,John Hedrick (1995),Captain,
-1994-95,Danny Kim (1995),Captain,
-1994-95,Chris Torres (1995),Captain,
-1995-96,Nick Cimmarusti (1997),Captain,
-1995-96,Kent Kozlowski (1996),Captain,
-1996-97,Nick Cimmarusti (1997),Captain,
-1996-97,Hyung-Sup Kim (1997),Captain,
-1996-97,Matt Smith (1997),Captain,
-1997-98,Sean Henrick (1998),Captain,
-1997-98,Breandan Holmes (1998),Captain,
-1997-98,Albert Goldstein (1998),Captain,
-1998-99,Joe Ravenna (1999),Captain,
-1998-99,Mike Schaab (1999),Captain,
-1998-99,Jarrett Spiegel (1999),Captain,
-1998-99,Slava Medvin (1999),Captain,
-1999-00,Julio Adrian Aponte (2000),Captain,
-1999-00,Brian DiBasilio (2000),Captain,
-1999-00,George Horvath (2000),Captain,
-2000-01,Artem Boldetskiy (2001),Captain,
-2000-01,Chris Ravenna (2002),Captain,
-2001-02,Matt Uyeno (2002),Captain,
-2001-02,Aaron Bendel (2003),Captain,
-2001-02,Chris Ravenna (2002),Captain,
-2001-02,Larry Masarsky (2002),Captain,
-1987-88,Preston Clark (1988),James Swanson Award,
-1988-89,Brett Youstra (1989),James Swanson Award,
-1989-90,Matt Stern (1990),James Swanson Award,
-1990-91,Elliot Malkin (1991),James Swanson Award,
-1991-92,Shintaro Shimosawa (1992),James Swanson Award,
-1992-93,Dave Hildebrandt (1993),James Swanson Award,
-1993-94,Jay Jay Volchenboum (1994),James Swanson Award,
-1994-95,Chris Torres (1995),James Swanson Award,
-1995-96,Kent Kozlowski (1996),James Swanson Award,
-1996-97,BJ Youngsteadt (1997),James Swanson Award,
-1997-98,Dan Flood (1998),James Swanson Award,
-1998-99,Mike Schaab (1999),James Swanson Award,
-1999-00,Tony Rusinak (2000),James Swanson Award,
-2000-01,Shaun Kimura (2001),James Swanson Award,
-2001-02,Matt Uyeno (2002),James Swanson Award,
-1961-62,Robert Herkert (1962),MVP,
-1962-63,Steve Brown (),MVP,
-1963-64,Walter Kummerow (1964),MVP,
-1964-65,Robert Mueller (1965),MVP,
-1965-66,Barry Gelfand (1966),MVP,
-1966-67,Mark Yohanna (1967),MVP,
-1967-68,John Beutler (1968),MVP,
-1968-69,Jeff Kramer (),MVP,
-1969-70,Marc Gilbert (1970),MVP,
-1970-71,Ray Lain (),MVP,
-1971-72,Richard Lain (),MVP,
-1972-73,Ron Capodaglia (),MVP,
-1973-74,Paul Frazee (1974),MVP,
-1974-75,Jim Springer (),MVP,
-1974-75,Bob Porter (1977),MVP,
-1975-76,Bill Porter (1978),MVP,
-1975-76,Bob Porter (1977),MVP,
-1976-77,Bill Porter (1978),MVP,
-1977-78,Bill Porter (1978),MVP,
-1978-79,Bruce Sienkowski (),MVP,
-1978-79,Carlos Fadel (),MVP,
-1979-80,Pat Shemroski (),MVP,
-1980-81,Steve Sylvan (1981),MVP,
-1981-82,Rick Van Roeyen (1982),MVP,
-1982-83,Tom McCarthy (1983),MVP,
-1983-84,Bill LaManna (1984),MVP,
-1984-85,Matt Unterberger (1985),MVP,
-1985-86,Doug St. Marie (1986),MVP,
-1986-87,Gregory Rudin (1988),MVP,
-1987-88,Gregory Rudin (1988),MVP,
-1988-89,Brett Youstra (1989),MVP,
-1989-90,Marc Tadelman (1990),MVP,
-1990-91,Matt Novoselsky (),MVP,
-1991-92,Ryan Gonzalez (1992),MVP,
-1992-93,Mark Davino (1993),MVP,
-1993-94,Eddie Rayan (1994),MVP,
-1994-95,Dave Wishnick (1995),MVP,
-1995-96,Nick Cimmarusti (1997),MVP,
-1996-97,Nick Cimmarusti (1997),MVP,
-1997-98,Breandan Holmes (1998),MVP,
-1998-99,Brian DiBasilio (2000),MVP,
-1999-00,Brian DiBasilio (2000),MVP,
-1999-00,George Horvath (2000),MVP,
-2000-01,Chris Ravenna (2002),MVP,
-2001-02,Chris Ravenna (2002),MVP,
-1990-91,Pete Axelrad (1991),Robert E Porter Award,
-1991-92,Peter Hepner (),Robert E Porter Award,
-1992-93,Nick Sideris (1993),Robert E Porter Award,
-1993-94,Eddie Rayan (1994),Robert E Porter Award,
-1994-95,Danny Kim (1995),Robert E Porter Award,
-1995-96,Kent Kozlowski (1996),Robert E Porter Award,
-1996-97,Nick Cimmarusti (1997),Robert E Porter Award,
-1997-98,Albert Goldstein (1998),Robert E Porter Award,
-1998-99,Joe Ravenna (1999),Robert E Porter Award,
-1999-00,Tony Rusinak (2000),Robert E Porter Award,
-2000-01,Artem Boldetskiy (2001),Robert E Porter Award,
-2001-02,Larry Masarsky (2002),Robert E Porter Award,
-1961-62,Robert Herkert (1962),State Champion,165 lbs
-1976-77,Bob Porter (1977),State Qualifier,105 lbs
-1976-77,Bill Porter (1978),State Placer,"2nd, 112 lbs"
-1977-78,Bill Porter (1978),State Placer,"3rd, 119 lbs"
-1962-63,Steve Brown (),State Qualifier,HWT
-1966-67,John Beutler (1968),State Qualifier,103 lbs
-1969-70,Marc Gilbert (1970),State Placer,"4th, 130 lbs"
-1973-74,Paul Frazee (1974),State Placer,"2nd, 132 lbs"
-1975-76,Bob Porter (1977),State Placer,"3rd, 98 lbs"
-1975-76,Bill Porter (1978),State Placer,"2nd, 105 lbs"
-1980-81,Steve Sylvan (1981),State Qualifier,119 lbs
-1980-81,Paul Kahan (1981),State Qualifier,145 lbs
-1980-81,Steve McManamon (1981),State Qualifier,167 lbs
-1980-81,Art Zygmun (1982),State Qualifier,HWT
-1981-82,Rick Van Roeyen (1982),State Placer,"3rd, 132 lbs"
-1981-82,Bill LaManna (1984),State Qualifier,98 lbs
-1981-82,Art Zygmun (1982),State Qualifier,HWT
-1982-83,Bill LaManna (1984),State Qualifier,105 lbs
-1982-83,Tom McCarthy (1983),State Qualifier,138 lbs
-1983-84,Bill LaManna (1984),State Placer,"5th, 112 lbs"
-1983-84,Dan Rotblatt (1984),State Qualifier,105 lbs
-1984-85,Matt Unterberger (1985),State Placer,"3rd, 105 lbs"
-1984-85,Dean Bravos (1986),State Qualifier,119 lbs
-1985-86,Barry Albach (1986),State Qualifier,98 lbs
-1985-86,Eric Nutting (1986),State Qualifier,132 lbs
-1985-86,Doug St. Marie (1986),State Qualifier,167 lbs
-1986-87,Gregory Rudin (1988),State Placer,"4th, 105 lbs"
-1986-87,Scott D'Agostino (1988),State Qualifier,126 lbs
-1987-88,Gregory Rudin (1988),State Placer,"3rd, 112 lbs"
-1987-88,John Lee (1988),State Qualifier,105 lbs
-1987-88,Scott D'Agostino (1988),State Qualifier,126 lbs
-1988-89,Brett Youstra (1989),State Qualifier,152 lbs
-1989-90,Marc Tadelman (1990),State Placer,"3rd, 125 lbs"
-1996-97,Nick Cimmarusti (1997),State Qualifier,160 lbs
-1997-98,Breandan Holmes (1998),State Qualifier,103 lbs
-1998-99,Brian DiBasilio (2000),State Qualifier,103 lbs
-1999-00,Brian DiBasilio (2000),State Placer,"5th, 103 lbs"
-1999-00,George Horvath (2000),State Qualifier,119 lbs
-2000-01,Chris Ravenna (2002),State Qualifier,130 lbs
-2001-02,Marty Gould (2005),State Qualifier,103 lbs
-2001-02,Chris Ravenna (2002),State Qualifier,135 lbs
-2001-02,Adil Kolovic (2003),State Qualifier,171 lbs
-2002-03,Marc Klein (2005),State Qualifier,103 lbs
-2002-03,Marty Gould (2005),State Qualifier,119 lbs
-2002-03,Jack Gould (2004),State Qualifier,130 lbs
-2002-03,Sergio Alzate (2003),State Qualifier,152 lbs
-2002-03,Adil Kolovic (2003),State Qualifier,189 lbs
-2003-04,Marc Klein (2005),State Qualifier,112 lbs
-2003-04,Marty Gould (2005),State Placer,"5th, 130 lbs"
-2003-04,Jack Gould (2004),State Qualifier,135 lbs
-2003-04,Lewis Hutchison (2005),State Qualifier,160 lbs
-2004-05,Marty Gould (2005),State Placer,"3rd, 135 lbs"
-2004-05,Lewis Hutchison (2005),State Qualifier,160 lbs
-2004-05,Tommy Maddex (2005),State Qualifier,215 lbs
-2005-06,David Robertson (2008),State Qualifier,103 lbs
-2006-07,David Gould (2008),State Qualifier,119 lbs
-2007-08,Stephen Robertson (2011),State Placer,"2nd, 112 lbs"
-2007-08,David Gould (2008),State Qualifier,119 lbs
-2012-13,Vaughn Monreal-Berner (2013),State Placer,"6th, 182 lbs"
-2008-09,Jamal Johnson (2009),State Qualifier,125 lbs
-2009-10,Ben Rosen (2010),State Qualifier,119 lbs
-2013-14,Isaac Reinemann (2014),State Qualifier,138 lbs
-2002-03,Aaron Bendel (2003),State Qualifier,140 lbs
-2021-22,Al Ghala Al Radi (2023),State Placer,"3rd, 135 lbs"
-2022-23,Al Ghala Al Radi (2023),State Placer,"5th, 140 lbs"
-2001-02,Larry Masarsky (2002),All-Conference,
-1998-99,Joe Ravenna (1999),Danny Kim Memorial Scholarship,
-1999-00,George Horvath (2000),Danny Kim Memorial Scholarship,
-1999-00,Tony Rusinak (2000),Adrian Aponte Memorial Scholarship,
-2000-01,Kaushal Patel (2001),Adrian Aponte Memorial Scholarship,
-1998-99,Dave Brodsky (1999),Desire to Train Award,
-1998-99,Jimmy Lochner (1999),Desire to Train Award,
-1999-00,Chris Ravenna (2002),Chief of the Week,Varsity · Nov 23
-1999-00,Emmanuel Simon (2002),Chief of the Week,JV · Nov 23
-1999-00,Brian DiBasilio (2000),Chief of the Week,Varsity · Dec 4
-1999-00,Rainer Reyes (),Chief of the Week,JV · Dec 4
-1999-00,Aaron Bendel (2003),Chief of the Week,Freshman · Dec 4
-1999-00,Larry Masarsky (2002),Chief of the Week,Varsity · Dec 11
-1999-00,George Horvath (2000),Chief of the Week,Varsity · Dec 22
-1999-00,George Horvath (2000),Chief of the Week,Varsity · Jan 25
-1999-00,Tony Rusinak (2000),Chief of the Week,Varsity · Feb 5
-1999-00,Larry Masarsky (2002),Chief of the Week,Varsity · Feb 5
-1999-00,George Horvath (2000),Chief of the Week,Varsity · Feb 12
-1999-00,Brian DiBasilio (2000),Chief of the Week,Varsity · Feb 12
-1999-00,Brian DiBasilio (2000),Chief of the Week,Varsity · Feb 19
-2000-01,Chris Ravenna (2002),Chief of the Week,Varsity · Nov 23
-2000-01,Shaun Kimura (2001),Chief of the Week,Varsity · Dec 4
-2000-01,Chris Kimura (2002),Chief of the Week,JV · Dec 4
-2000-01,Kyle Kozlowski (2001),Chief of the Week,Varsity · Dec 11
-2000-01,Sergio Alzate (2003),Chief of the Week,JV · Dec 11
-2000-01,Matt Uyeno (2002),Chief of the Week,Varsity · Dec 18
-2000-01,Adil Kolovic (2003),Chief of the Week,JV · Dec 18
-2000-01,Jack Gould (2004),Chief of the Week,JV · Dec 18
-2000-01,Larry Masarsky (2002),Chief of the Week,Varsity · Dec 22
-2000-01,Chris Kimura (2002),Chief of the Week,Varsity · Dec 31
-2000-01,Chris Ravenna (2002),Chief of the Week,Varsity · Jan 12
-2000-01,Damien Kulikowski (2004),Chief of the Week,JV · Jan 12
-2000-01,Chris Neitlich (2003),Chief of the Week,Varsity · Jan 19
-2000-01,Chris Ravenna (2002),Chief of the Week,Varsity · Jan 25
-2000-01,Sergio Alzate (2003),Chief of the Week,Varsity · Feb 5
-2000-01,Chris Ravenna (2002),Chief of the Week,Varsity · Feb 12
-2000-01,Chris Ravenna (2002),Chief of the Week,Varsity · Feb 19
-2001-02,Aaron Bendel (2003),Alpha Wolf,Varsity · Nov 24
-2001-02,Chris Kimura (2002),Alpha Wolf,JV · Nov 24
-2001-02,Marc Klein (2005),Alpha Wolf,Freshman · Nov 24
-2001-02,Larry Masarsky (2002),Alpha Wolf,Varsity · Dec 1
-2001-02,Mike Artemchik (),Alpha Wolf,JV · Dec 1
-2001-02,Tim O'Reilly (2005),Alpha Wolf,Freshman · Dec 1
-2001-02,Jack Gould (2004),Alpha Wolf,Varsity · Dec 8
-2001-02,Ryan Brkljacic (2004),Alpha Wolf,JV · Dec 8
-2001-02,Dave Bowman (2005),Alpha Wolf,Freshman · Dec 8
-2001-02,Sean Finnerman (2003),Alpha Wolf,Varsity · Dec 15
-2001-02,Sergio Alzate (2003),Alpha Wolf,JV · Dec 15
-2001-02,Tim Payne (2005),Alpha Wolf,Freshman · Dec 15
-2001-02,Chris Ravenna (2002),Alpha Wolf,Varsity · Dec 22
-2001-02,Marc Klein (2005),Alpha Wolf,Varsity · Dec 29
-2001-02,Tommy Maddex (2005),Alpha Wolf,Freshman · Dec 29
-2001-02,Marty Gould (2005),Alpha Wolf,Varsity · Jan 5
-2001-02,Samir Bektasevic (2004),Alpha Wolf,JV · Jan 5
-2001-02,Stephen Park (2005),Alpha Wolf,Freshman · Jan 5
-2001-02,Dmitry Pikovskiy (2005),Alpha Wolf,Freshman · Jan 5
-2001-02,Chris Kimura (2002),Alpha Wolf,Varsity · Jan 12
-2001-02,Sergio Alzate (2003),Alpha Wolf,Varsity · Jan 19
-2001-02,Marty Gould (2005),Alpha Wolf,Varsity · Jan 26
-2001-02,Aaron Bendel (2003),Alpha Wolf,Varsity · Jan 26
-2001-02,Larry Masarsky (2002),Alpha Wolf,Varsity · Jan 26
-2001-02,Chris Ravenna (2002),Alpha Wolf,Varsity · Jan 26
-2001-02,Matt Uyeno (2002),Alpha Wolf,Varsity · Feb 2
-2001-02,Adil Kolovic (2003),Alpha Wolf,Varsity · Feb 9
-2001-02,Chris Ravenna (2002),Alpha Wolf,Varsity · Feb 16
-2001-02,Marty Gould (2005),Alpha Wolf,Varsity · Feb 16
-1964-65,Robert Mueller (1965),Captain,
-1965-66,Barry Gelfand (1966),Captain,
-1966-67,Mark Yohanna (1967),Captain,
-1967-68,John Beutler (1968),Captain,
-1968-69,Bob Perz (1969),Captain,
+Season,Wrestler,Accolade Type,Notes,Wrestler_ID,Source Note
+1961-62,Robert Herkert (1962),All-Conference,,W0242,
+1963-64,Robert Mueller (1965),All-Conference,,W0243,
+1964-65,Rich Lee (1967),All-Conference,,W0229,
+1965-66,Chuck Friedman (1966),All-Conference,,W0045,
+1965-66,Richard Klyman (1966),All-Conference,,W0237,
+1965-66,Barry Gelfand (1966),All-Conference,,W0025,
+1965-66,Mark Yohanna (1967),All-Conference,,W0181,
+1966-67,John Beutler (1968),All-Conference,,W0144,
+1966-67,Mark Yohanna (1967),All-Conference,,W0181,
+1967-68,Bob Perz (1969),All-Conference,,W0590,
+1968-69,Marc Gilbert (1970),All-Conference,,W0173,
+1968-69,Bob Perz (1969),All-Conference,,W0590,
+1968-69,Gregg Schneider (1970),All-Conference,,W0106,
+1969-70,Barry Rosen (1970),All-Conference,,W0663,
+1969-70,Marc Gilbert (1970),All-Conference,,W0173,
+1969-70,Pete Witt (1971),All-Conference,,W0213,
+1969-70,Gregg Schneider (1970),All-Conference,,W0106,
+1970-71,Pete Witt (1971),All-Conference,,W0213,
+1970-71,Ray Lain (),All-Conference,,W0233,
+1971-72,Richard Lain (),All-Conference,,W0238,
+1971-72,Ray Lain (),All-Conference,,W0233,
+1972-73,Ron Capodaglia (),All-Conference,,W0245,
+1973-74,Paul Frazee (1974),All-Conference,,W0219,
+1973-74,R Schneider (),All-Conference,,W0230,
+1974-75,Bob Porter (1977),All-Conference,,W0034,
+1975-76,Bob Porter (1977),All-Conference,,W0034,
+1975-76,Bill Porter (1978),All-Conference,,W0028,
+1976-77,Paul Mitsui (1977),All-Conference,,W0216,
+1976-77,Bob Porter (1977),All-Conference,,W0034,
+1976-77,Bill Porter (1978),All-Conference,,W0028,
+1977-78,Bill Porter (1978),All-Conference,,W0028,
+1978-79,Bruce Sienkowski (),All-Conference,,W0044,
+1979-80,Pat Shemroske (1980),All-Conference,,W0218,
+1980-81,Nick Rowe (1981),All-Conference,,W0208,
+1980-81,Art Zygmun (1982),All-Conference,,W0020,
+1980-81,Al Selemon (1981),All-Conference,,W0008,
+1980-81,Steve McManamon (1981),All-Conference,,W0272,
+1980-81,Chris Mamaril (1982),All-Conference,,W0054,
+1980-81,Paul Kahan (1981),All-Conference,,W0220,
+1980-81,Bill LaManna (1984),All-Conference,,W0027,
+1980-81,Tom McCarthy (1983),All-Conference,,W0283,
+1980-81,Steve Sylvan (1981),All-Conference,,W0276,
+1980-81,Mike Pechter (1981),All-Conference,,W0201,
+1980-81,Steve Melewske (1981),All-Conference,,W0273,
+1981-82,Chris Mamaril (1982),All-Conference,,W0054,
+1981-82,Steve Brooks (1983),All-Conference,,W0268,
+1981-82,Tim Christopolos (1982),All-Conference,,W0280,
+1981-82,Tom McCarthy (1983),All-Conference,,W0283,
+1981-82,Rick Van Roeyen (1982),All-Conference,,W0240,
+1981-82,Art Zygmun (1982),All-Conference,,W0020,
+1981-82,Bill LaManna (1984),All-Conference,,W0027,
+1982-83,Matt Unterberger (1985),All-Conference,,W0191,
+1982-83,Dan Rotblatt (1984),All-Conference,,W0068,
+1982-83,Jim Carnow (1983),All-Conference,,W0131,
+1982-83,Steve Brooks (1983),All-Conference,,W0268,
+1982-83,Tom McCarthy (1983),All-Conference,,W0283,
+1983-84,Dan Rotblatt (1984),All-Conference,,W0068,
+1983-84,Scott Binstock (1986),All-Conference,,W0253,
+1983-84,Bill LaManna (1984),All-Conference,,W0027,
+1983-84,Jose Gonzalez (1984),All-Conference,,W0151,
+1983-84,Brad Kolar (1985),All-Conference,,W0038,
+1983-84,Steve Erickson (1984),All-Conference,,W0270,
+1983-84,Doug St. Marie (1986),All-Conference,,W0088,
+1984-85,Brad Kolar (1985),All-Conference,,W0038,
+1984-85,Matt Unterberger (1985),All-Conference,,W0191,
+1984-85,Mike Lochner (1985),All-Conference,,W0199,
+1984-85,Barry Albach (1986),All-Conference,,W0023,
+1984-85,Scott Binstock (1986),All-Conference,,W0253,
+1984-85,Dean Bravos (1986),All-Conference,,W0082,
+1984-85,Doug St. Marie (1986),All-Conference,,W0088,
+1985-86,John Lee (1988),All-Conference,,W0147,
+1985-86,Mike Wiltgen (1986),All-Conference,,W0203,
+1985-86,Dean Bravos (1986),All-Conference,,W0082,
+1985-86,Doug St. Marie (1986),All-Conference,,W0088,
+1985-86,Barry Albach (1986),All-Conference,,W0023,
+1985-86,Scott Binstock (1986),All-Conference,,W0253,
+1985-86,Eric Nutting (1986),All-Conference,,W0102,
+1986-87,Andy Rudin (1987),All-Conference,,W0017,
+1986-87,John Lee (1988),All-Conference,,W0147,
+1986-87,Gregory Rudin (1988),All-Conference,,W0115,
+1986-87,George Santillan (1988),All-Conference,,W0113,
+1987-88,Brett Youstra (1989),All-Conference,,W0041,
+1987-88,Bob Pine (1989),All-Conference,,W0033,
+1987-88,Gregory Rudin (1988),All-Conference,,W0115,
+1987-88,Angelo Tsagalis (1988),All-Conference,,W0019,
+1987-88,Preston Clark (1988),All-Conference,,W0228,
+1987-88,Marc Tadelman (1990),All-Conference,,W0175,
+1987-88,Scott D'Agostino (1988),All-Conference,,W0254,
+1987-88,John Lee (1988),All-Conference,,W0147,
+1987-88,Mike Naumann (1988),All-Conference,,W1125,
+1988-89,Marc Tadelman (1990),All-Conference,,W0175,
+1988-89,Brett Youstra (1989),All-Conference,,W0041,
+1988-89,Scott Shapiro (1989),All-Conference,,W0255,
+1989-90,Joo Park (),All-Conference,,W0148,
+1989-90,Matt Stern (1990),All-Conference,,W0190,
+1989-90,Marc Tadelman (1990),All-Conference,,W0175,
+1989-90,Bill Tsagalis (1990),All-Conference,,W0030,
+1989-90,Riki Utsunomiya (1990),All-Conference,,W1108,
+1991-92,Ryan Gonzalez (1992),All-Conference,,W1139,
+1991-92,Eddie Rayan (1994),All-Conference,,W0092,
+1992-93,Sol Ashbach (1993),All-Conference,,W0266,
+1992-93,Mark Davino (1993),All-Conference,,W0177,
+1992-93,Dave Wishnick (1995),All-Conference,,W0078,
+1992-93,Abe Rayan (1994),All-Conference,,W0003,
+1993-94,Eddie Rayan (1994),All-Conference,,W0092,
+1993-94,Mike Jameson (1994),All-Conference,,W0197,
+1994-95,Dave Wishnick (1995),All-Conference,,W0078,
+1995-96,Matt Smith (1997),All-Conference,,W0189,
+1995-96,Breandan Holmes (1998),All-Conference,,W0040,
+1995-96,Nick Cimmarusti (1997),All-Conference,,W0204,
+1996-97,Hyung-Sup Kim (1997),All-Conference,,W0118,
+1996-97,Breandan Holmes (1998),All-Conference,,W0040,
+1996-97,Matt Smith (1997),All-Conference,,W0189,
+1996-97,Albert Goldstein (1998),All-Conference,,W0009,
+1996-97,Nick Cimmarusti (1997),All-Conference,,W0204,
+1997-98,Breandan Holmes (1998),All-Conference,,W0040,
+1997-98,Jarrett Spiegel (1999),All-Conference,,W0123,
+1997-98,Joe Ravenna (1999),All-Conference,,W0141,
+1997-98,Albert Goldstein (1998),All-Conference,,W0009,
+1998-99,Mike Schaab (1999),All-Conference,,W0202,
+1998-99,Slava Medvin (1999),All-Conference,,W0265,
+1998-99,Joe Ravenna (1999),All-Conference,,W0141,
+1998-99,George Horvath (2000),All-Conference,,W0110,
+1998-99,Brian DiBasilio (2000),All-Conference,,W0042,
+1999-00,Brian DiBasilio (2000),All-Conference,,W0042,
+1999-00,George Horvath (2000),All-Conference,,W0110,
+2000-01,Aaron Bendel (2003),All-Conference,,W0001,
+2000-01,Chris Ravenna (2002),All-Conference,,W0056,
+2000-01,Larry Masarsky (2002),All-Conference,,W0167,
+2001-02,Chris Ravenna (2002),All-Conference,,W0056,
+2001-02,Aaron Bendel (2003),All-Conference,,W0001,
+2001-02,Marty Gould (2005),All-Conference,,W0183,
+2001-02,Jack Gould (2004),All-Conference,,W0121,
+1980-81,Steve Sylvan (1981),Captain,,W0276,
+1980-81,Mike Pechter (1981),Captain,,W0201,
+1981-82,Chris Mamaril (1982),Captain,,W0054,
+1981-82,Rick Van Roeyen (1982),Captain,,W0240,
+1981-82,Art Zygmun (1982),Captain,,W0020,
+1982-83,Steve Brooks (1983),Captain,,W0268,
+1982-83,Tom McCarthy (1983),Captain,,W0283,
+1983-84,Bill LaManna (1984),Captain,,W0027,
+1983-84,Dan Rotblatt (1984),Captain,,W0068,
+1983-84,Tony Tripicchio (1984),Captain,,W0287,
+1984-85,Mike Lochner (1985),Captain,,W0199,
+1984-85,Matt Unterberger (1985),Captain,,W0191,
+1985-86,Dean Bravos (1986),Captain,,W0082,
+1985-86,Doug St. Marie (1986),Captain,,W0088,
+1986-87,Andy Rudin (1987),Captain,,W0017,
+1986-87,John Lee (1988),Captain,,W0147,
+1987-88,Scott D'Agostino (1988),Captain,,W0254,
+1987-88,John Lee (1988),Captain,,W0147,
+1988-89,Marc Tadelman (1990),Captain,,W0175,
+1988-89,Brett Youstra (1989),Captain,,W0041,
+1989-90,Matt Stern (1990),Captain,,W0190,
+1989-90,Marc Tadelman (1990),Captain,,W0175,
+1990-91,Pete Axelrad (1991),Captain,,W0222,
+1990-91,Matt Novoselsky (),Captain,,W0188,
+1991-92,Shashi Gowda (1992),Captain,,W0261,
+1991-92,Shintaro Shimosawa (1992),Captain,,W0263,
+1992-93,Nick Sideris (1993),Captain,,W0209,
+1992-93,Mark Davino (1993),Captain,,W0177,
+1993-94,Abe Rayan (1994),Captain,,W0003,
+1993-94,Eddie Rayan (1994),Captain,,W0092,
+1993-94,Chris Gorka (1994),Captain,,W0051,
+1994-95,John Hedrick (1995),Captain,,W0145,
+1994-95,Danny Kim (1995),Captain,,W0071,
+1994-95,Chris Torres (1995),Captain,,W0057,
+1995-96,Nick Cimmarusti (1997),Captain,,W0204,
+1995-96,Kent Kozlowski (1996),Captain,,W0159,
+1996-97,Nick Cimmarusti (1997),Captain,,W0204,
+1996-97,Hyung-Sup Kim (1997),Captain,,W0118,
+1996-97,Matt Smith (1997),Captain,,W0189,
+1997-98,Sean Henrick (1998),Captain,,W0257,
+1997-98,Breandan Holmes (1998),Captain,,W0040,
+1997-98,Albert Goldstein (1998),Captain,,W0009,
+1998-99,Joe Ravenna (1999),Captain,,W0141,
+1998-99,Mike Schaab (1999),Captain,,W0202,
+1998-99,Jarrett Spiegel (1999),Captain,,W0123,
+1998-99,Slava Medvin (1999),Captain,,W0265,
+1999-00,Julio Adrian Aponte (2000),Captain,,W0154,
+1999-00,Brian DiBasilio (2000),Captain,,W0042,
+1999-00,George Horvath (2000),Captain,,W0110,
+2000-01,Artem Boldetskiy (2001),Captain,,W0021,
+2000-01,Chris Ravenna (2002),Captain,,W0056,
+2001-02,Matt Uyeno (2002),Captain,,W0192,
+2001-02,Aaron Bendel (2003),Captain,,W0001,
+2001-02,Chris Ravenna (2002),Captain,,W0056,
+2001-02,Larry Masarsky (2002),Captain,,W0167,
+1987-88,Preston Clark (1988),James Swanson Award,,W0228,
+1988-89,Brett Youstra (1989),James Swanson Award,,W0041,
+1989-90,Matt Stern (1990),James Swanson Award,,W0190,
+1990-91,Elliot Malkin (1991),James Swanson Award,,W0096,
+1991-92,Shintaro Shimosawa (1992),James Swanson Award,,W0263,
+1992-93,Dave Hildebrandt (1993),James Swanson Award,,W0077,
+1993-94,Jay Jay Volchenboum (1994),James Swanson Award,,W0125,
+1994-95,Chris Torres (1995),James Swanson Award,,W0057,
+1995-96,Kent Kozlowski (1996),James Swanson Award,,W0159,
+1996-97,BJ Youngsteadt (1997),James Swanson Award,,W0031,
+1997-98,Dan Flood (1998),James Swanson Award,,W0065,
+1998-99,Mike Schaab (1999),James Swanson Award,,W0202,
+1999-00,Tony Rusinak (2000),James Swanson Award,,W0286,
+2000-01,Shaun Kimura (2001),James Swanson Award,,W0262,"John's Word copy of the 2002 banquet program: Kimura = Swanson, Artem = Porter (kept). DISCREPANCY: Shaun Kimura e-mail to John 2026-12-15 says it was reversed (he got the Porter; he told Bill Porter, a Morton Grove firefighter with his dad). On the research list."
+2001-02,Matt Uyeno (2002),James Swanson Award,,W0192,
+1961-62,Robert Herkert (1962),MVP,,W0242,
+1962-63,Steve Brown (1963),MVP,,W0269,
+1963-64,Walter Kummerow (1964),MVP,,W0290,
+1964-65,Robert Mueller (1965),MVP,,W0243,
+1965-66,Barry Gelfand (1966),MVP,,W0025,
+1966-67,Mark Yohanna (1967),MVP,,W0181,
+1967-68,John Beutler (1968),MVP,,W0144,
+1968-69,Jeff Kramer (),MVP,,W0127,
+1969-70,Marc Gilbert (1970),MVP,,W0173,
+1970-71,Ray Lain (),MVP,,W0233,
+1971-72,Richard Lain (),MVP,,W0238,
+1972-73,Ron Capodaglia (),MVP,,W0245,
+1973-74,Paul Frazee (1974),MVP,,W0219,
+1974-75,Jim Springer (),MVP,,W0133,
+1974-75,Bob Porter (1977),MVP,,W0034,
+1975-76,Bill Porter (1978),MVP,,W0028,
+1975-76,Bob Porter (1977),MVP,,W0034,
+1976-77,Bill Porter (1978),MVP,,W0028,
+1977-78,Bill Porter (1978),MVP,,W0028,
+1978-79,Bruce Sienkowski (),MVP,,W0044,
+1978-79,Carlos Fadel (),MVP,,W0047,
+1979-80,Pat Shemroske (1980),MVP,,W0218,
+1980-81,Steve Sylvan (1981),MVP,,W0276,
+1981-82,Rick Van Roeyen (1982),MVP,,W0240,
+1982-83,Tom McCarthy (1983),MVP,,W0283,
+1983-84,Bill LaManna (1984),MVP,,W0027,
+1984-85,Matt Unterberger (1985),MVP,,W0191,
+1985-86,Doug St. Marie (1986),MVP,,W0088,
+1986-87,Gregory Rudin (1988),MVP,,W0115,
+1987-88,Gregory Rudin (1988),MVP,,W0115,
+1988-89,Brett Youstra (1989),MVP,,W0041,
+1989-90,Marc Tadelman (1990),MVP,,W0175,
+1990-91,Matt Novoselsky (),MVP,,W0188,
+1991-92,Ryan Gonzalez (1992),MVP,,W1139,
+1992-93,Mark Davino (1993),MVP,,W0177,
+1993-94,Eddie Rayan (1994),MVP,,W0092,
+1994-95,Dave Wishnick (1995),MVP,,W0078,
+1995-96,Nick Cimmarusti (1997),MVP,,W0204,
+1996-97,Nick Cimmarusti (1997),MVP,,W0204,
+1997-98,Breandan Holmes (1998),MVP,,W0040,
+1998-99,Brian DiBasilio (2000),MVP,,W0042,
+1999-00,Brian DiBasilio (2000),MVP,,W0042,
+1999-00,George Horvath (2000),MVP,,W0110,
+2000-01,Chris Ravenna (2002),MVP,,W0056,
+2001-02,Chris Ravenna (2002),MVP,,W0056,
+1990-91,Pete Axelrad (1991),Robert E Porter Award,,W0222,
+1991-92,Peter Hepner (),Robert E Porter Award,,W0224,
+1992-93,Nick Sideris (1993),Robert E Porter Award,,W0209,
+1993-94,Eddie Rayan (1994),Robert E Porter Award,,W0092,
+1994-95,Danny Kim (1995),Robert E Porter Award,,W0071,
+1995-96,Kent Kozlowski (1996),Robert E Porter Award,,W0159,
+1996-97,Nick Cimmarusti (1997),Robert E Porter Award,,W0204,
+1997-98,Albert Goldstein (1998),Robert E Porter Award,,W0009,
+1998-99,Joe Ravenna (1999),Robert E Porter Award,,W0141,
+1999-00,Tony Rusinak (2000),Robert E Porter Award,,W0286,
+2000-01,Artem Boldetskiy (2001),Robert E Porter Award,,W0021,"John's Word copy of the 2002 banquet program: Artem = Porter, Kimura = Swanson (kept). DISCREPANCY: Shaun Kimura e-mail to John 2026-12-15 says it was reversed (Artem got the Swanson). On the research list."
+2001-02,Larry Masarsky (2002),Robert E Porter Award,,W0167,
+1961-62,Robert Herkert (1962),State Champion,165 lbs,W0242,
+1976-77,Bob Porter (1977),State Qualifier,105 lbs,W0034,
+1976-77,Bill Porter (1978),State Placer,"2nd, 112 lbs",W0028,
+1977-78,Bill Porter (1978),State Placer,"3rd, 119 lbs",W0028,
+1962-63,Steve Brown (1963),State Qualifier,HWT,W0269,
+1966-67,John Beutler (1968),State Qualifier,103 lbs,W0144,
+1969-70,Marc Gilbert (1970),State Placer,"4th, 130 lbs",W0173,
+1973-74,Paul Frazee (1974),State Placer,"2nd, 132 lbs",W0219,
+1975-76,Bob Porter (1977),State Placer,"3rd, 98 lbs",W0034,
+1975-76,Bill Porter (1978),State Placer,"2nd, 105 lbs",W0028,
+1980-81,Steve Sylvan (1981),State Qualifier,119 lbs,W0276,
+1980-81,Paul Kahan (1981),State Qualifier,145 lbs,W0220,
+1980-81,Steve McManamon (1981),State Qualifier,167 lbs,W0272,
+1980-81,Art Zygmun (1982),State Qualifier,HWT,W0020,
+1981-82,Rick Van Roeyen (1982),State Placer,"3rd, 132 lbs",W0240,
+1981-82,Bill LaManna (1984),State Qualifier,98 lbs,W0027,
+1981-82,Art Zygmun (1982),State Qualifier,HWT,W0020,
+1982-83,Bill LaManna (1984),State Qualifier,105 lbs,W0027,
+1982-83,Tom McCarthy (1983),State Qualifier,138 lbs,W0283,
+1983-84,Bill LaManna (1984),State Placer,"5th, 112 lbs",W0027,
+1983-84,Dan Rotblatt (1984),State Qualifier,105 lbs,W0068,
+1984-85,Matt Unterberger (1985),State Placer,"3rd, 105 lbs",W0191,
+1984-85,Dean Bravos (1986),State Qualifier,119 lbs,W0082,
+1985-86,Barry Albach (1986),State Qualifier,98 lbs,W0023,
+1985-86,Eric Nutting (1986),State Qualifier,132 lbs,W0102,
+1985-86,Doug St. Marie (1986),State Qualifier,167 lbs,W0088,
+1986-87,Gregory Rudin (1988),State Placer,"4th, 105 lbs",W0115,
+1986-87,Scott D'Agostino (1988),State Qualifier,126 lbs,W0254,
+1987-88,Gregory Rudin (1988),State Placer,"3rd, 112 lbs",W0115,
+1987-88,John Lee (1988),State Qualifier,105 lbs,W0147,
+1987-88,Scott D'Agostino (1988),State Qualifier,126 lbs,W0254,
+1988-89,Brett Youstra (1989),State Qualifier,152 lbs,W0041,
+1989-90,Marc Tadelman (1990),State Placer,"3rd, 125 lbs",W0175,
+1996-97,Nick Cimmarusti (1997),State Qualifier,160 lbs,W0204,
+1997-98,Breandan Holmes (1998),State Qualifier,103 lbs,W0040,
+1998-99,Brian DiBasilio (2000),State Qualifier,103 lbs,W0042,
+1999-00,Brian DiBasilio (2000),State Placer,"5th, 103 lbs",W0042,
+1999-00,George Horvath (2000),State Qualifier,119 lbs,W0110,
+2000-01,Chris Ravenna (2002),State Qualifier,130 lbs,W0056,
+2001-02,Marty Gould (2005),State Qualifier,103 lbs,W0183,
+2001-02,Chris Ravenna (2002),State Qualifier,135 lbs,W0056,
+2001-02,Adil Kolovic (2003),State Qualifier,171 lbs,W0005,
+2002-03,Marc Klein (2005),State Qualifier,103 lbs,W0174,
+2002-03,Marty Gould (2005),State Qualifier,119 lbs,W0183,
+2002-03,Jack Gould (2004),State Qualifier,130 lbs,W0121,
+2002-03,Sergio Alzate (2003),State Qualifier,152 lbs,W0259,
+2002-03,Adil Kolovic (2003),State Qualifier,189 lbs,W0005,
+2003-04,Marc Klein (2005),State Qualifier,112 lbs,W0174,
+2003-04,Marty Gould (2005),State Placer,"5th, 130 lbs",W0183,
+2003-04,Jack Gould (2004),State Qualifier,135 lbs,W0121,
+2003-04,Lewis Hutchinson (2005),State Qualifier,160 lbs,W1336,
+2004-05,Marty Gould (2005),State Placer,"3rd, 135 lbs",W0183,
+2004-05,Lewis Hutchinson (2005),State Qualifier,160 lbs,W1336,
+2004-05,Tommy Maddex (2005),State Qualifier,215 lbs,W0295,
+2005-06,David Robertson (2008),State Qualifier,103 lbs,W0296,
+2006-07,David Gould (2008),State Qualifier,119 lbs,W0297,
+2007-08,Stephen Robertson (2011),State Placer,"2nd, 112 lbs",W0298,
+2007-08,David Gould (2008),State Qualifier,119 lbs,W0297,
+2012-13,Vaughn Monreal-Berner (2013),State Placer,"6th, 182 lbs",W0299,
+2008-09,Jamal Johnson (2009),State Qualifier,125 lbs,W0300,
+2009-10,Ben Rosen (2010),State Qualifier,119 lbs,W0301,
+2013-14,Isaac Reinemann (2014),State Qualifier,138 lbs,W0302,
+2002-03,Aaron Bendel (2003),State Qualifier,140 lbs,W0001,
+2021-22,Al Ghala Al Radi (2023),State Placer,"3rd, 135 lbs",W0455,
+2022-23,Al Ghala Al Radi (2023),State Placer,"5th, 140 lbs",W0455,
+2001-02,Larry Masarsky (2002),All-Conference,,W0167,
+1998-99,Joe Ravenna (1999),Danny Kim Memorial Scholarship,,W0141,
+1999-00,George Horvath (2000),Danny Kim Memorial Scholarship,,W0110,
+1999-00,Tony Rusinak (2000),Adrian Aponte Memorial Scholarship,,W0286,
+2000-01,Kaushal Patel (2001),Adrian Aponte Memorial Scholarship,,W0157,
+1998-99,Dave Brodsky (1999),Desire to Train Award,,W0074,
+1998-99,Jimmy Lochner (1999),Desire to Train Award,,W0136,
+1999-00,Chris Ravenna (2002),Chief of the Week,Varsity · Nov 23,W0056,
+1999-00,Emmanuel Simon (2002),Chief of the Week,JV · Nov 23,W0097,
+1999-00,Brian DiBasilio (2000),Chief of the Week,Varsity · Dec 4,W0042,
+1999-00,Rainer Reyes (),Chief of the Week,JV · Dec 4,W0485,
+1999-00,Aaron Bendel (2003),Chief of the Week,Freshman · Dec 4,W0001,
+1999-00,Larry Masarsky (2002),Chief of the Week,Varsity · Dec 11,W0167,
+1999-00,George Horvath (2000),Chief of the Week,Varsity · Dec 22,W0110,
+1999-00,George Horvath (2000),Chief of the Week,Varsity · Jan 25,W0110,
+1999-00,Tony Rusinak (2000),Chief of the Week,Varsity · Feb 5,W0286,
+1999-00,Larry Masarsky (2002),Chief of the Week,Varsity · Feb 5,W0167,
+1999-00,George Horvath (2000),Chief of the Week,Varsity · Feb 12,W0110,
+1999-00,Brian DiBasilio (2000),Chief of the Week,Varsity · Feb 12,W0042,
+1999-00,Brian DiBasilio (2000),Chief of the Week,Varsity · Feb 19,W0042,
+2000-01,Chris Ravenna (2002),Chief of the Week,Varsity · Nov 23,W0056,
+2000-01,Shaun Kimura (2001),Chief of the Week,Varsity · Dec 4,W0262,
+2000-01,Chris Kimura (2002),Chief of the Week,JV · Dec 4,W0052,
+2000-01,Kyle Kozlowski (2001),Chief of the Week,Varsity · Dec 11,W0166,
+2000-01,Sergio Alzate (2003),Chief of the Week,JV · Dec 11,W0259,
+2000-01,Matt Uyeno (2002),Chief of the Week,Varsity · Dec 18,W0192,
+2000-01,Adil Kolovic (2003),Chief of the Week,JV · Dec 18,W0005,
+2000-01,Jack Gould (2004),Chief of the Week,JV · Dec 18,W0121,
+2000-01,Larry Masarsky (2002),Chief of the Week,Varsity · Dec 22,W0167,
+2000-01,Chris Kimura (2002),Chief of the Week,Varsity · Dec 31,W0052,
+2000-01,Chris Ravenna (2002),Chief of the Week,Varsity · Jan 12,W0056,
+2000-01,Damien Kulikowski (2004),Chief of the Week,JV · Jan 12,W0062,
+2000-01,Chris Neitlich (2003),Chief of the Week,Varsity · Jan 19,W0055,
+2000-01,Chris Ravenna (2002),Chief of the Week,Varsity · Jan 25,W0056,
+2000-01,Sergio Alzate (2003),Chief of the Week,Varsity · Feb 5,W0259,
+2000-01,Chris Ravenna (2002),Chief of the Week,Varsity · Feb 12,W0056,
+2000-01,Chris Ravenna (2002),Chief of the Week,Varsity · Feb 19,W0056,
+2001-02,Aaron Bendel (2003),Alpha Wolf,Varsity · Nov 24,W0001,
+2001-02,Chris Kimura (2002),Alpha Wolf,JV · Nov 24,W0052,
+2001-02,Marc Klein (2005),Alpha Wolf,Freshman · Nov 24,W0174,
+2001-02,Larry Masarsky (2002),Alpha Wolf,Varsity · Dec 1,W0167,
+2001-02,Mike Artemchik (),Alpha Wolf,JV · Dec 1,W0478,
+2001-02,Tim O'Reilly (2005),Alpha Wolf,Freshman · Dec 1,W0473,
+2001-02,Jack Gould (2004),Alpha Wolf,Varsity · Dec 8,W0121,
+2001-02,Ryan Brkljacic (2004),Alpha Wolf,JV · Dec 8,W0462,
+2001-02,Dave Bowman (2005),Alpha Wolf,Freshman · Dec 8,W0467,
+2001-02,Sean Finnerman (2003),Alpha Wolf,Varsity · Dec 15,W0256,
+2001-02,Sergio Alzate (2003),Alpha Wolf,JV · Dec 15,W0259,
+2001-02,Tim Payne (2005),Alpha Wolf,Freshman · Dec 15,W0474,
+2001-02,Chris Ravenna (2002),Alpha Wolf,Varsity · Dec 22,W0056,
+2001-02,Marc Klein (2005),Alpha Wolf,Varsity · Dec 29,W0174,
+2001-02,Tommy Maddex (2005),Alpha Wolf,Freshman · Dec 29,W0295,
+2001-02,Marty Gould (2005),Alpha Wolf,Varsity · Jan 5,W0183,
+2001-02,Samir Bektasevic (2004),Alpha Wolf,JV · Jan 5,W0252,
+2001-02,Stephen Park (2005),Alpha Wolf,Freshman · Jan 5,W0466,
+2001-02,Dmitry Pikovskiy (2005),Alpha Wolf,Freshman · Jan 5,W0469,
+2001-02,Chris Kimura (2002),Alpha Wolf,Varsity · Jan 12,W0052,
+2001-02,Sergio Alzate (2003),Alpha Wolf,Varsity · Jan 19,W0259,
+2001-02,Marty Gould (2005),Alpha Wolf,Varsity · Jan 26,W0183,
+2001-02,Aaron Bendel (2003),Alpha Wolf,Varsity · Jan 26,W0001,
+2001-02,Larry Masarsky (2002),Alpha Wolf,Varsity · Jan 26,W0167,
+2001-02,Chris Ravenna (2002),Alpha Wolf,Varsity · Jan 26,W0056,
+2001-02,Matt Uyeno (2002),Alpha Wolf,Varsity · Feb 2,W0192,
+2001-02,Adil Kolovic (2003),Alpha Wolf,Varsity · Feb 9,W0005,
+2001-02,Chris Ravenna (2002),Alpha Wolf,Varsity · Feb 16,W0056,
+2001-02,Marty Gould (2005),Alpha Wolf,Varsity · Feb 16,W0183,
+1964-65,Robert Mueller (1965),Captain,,W0243,
+1965-66,Barry Gelfand (1966),Captain,,W0025,
+1966-67,Mark Yohanna (1967),Captain,,W0181,
+1967-68,John Beutler (1968),Captain,,W0144,
+1968-69,Bob Perz (1969),Captain,,W0590,
+1990-91,Matt Novoselsky (1991),All-Conference,,W0188,
+1990-91,Shashi Gowda (1992),All-Conference,,W0261,
+1990-91,Sung-Jin Choi (1991),All-Conference,,W1130,
+1990-91,Ryan Gonzalez (1992),All-Conference,,W1139,
+2002-03,Sergio Alzate (2003),Captain,,W0259,
+2002-03,Sergio Alzate (2003),MVP,,W0259,
+2002-03,Sergio Alzate (2003),All-Conference,,W0259,
+1983-84,Matt Unterberger (1985),All-Conference,,W0191,"1995-96 banquet program (All-Conference list: 'Matt Unterberger 105'). Not in the 1993-94 banquet program list, the old Access export or the yearbooks; John 2026-12-13: keep it, the newer program is probably a correction."
+1986-87,Scott D'Agostino (1988),All-Conference,,W0254,"1995-96 banquet program (All-Conference list: 'Scott D'Agostino 126'). Not in the 1993-94 banquet program list or the old Access export; John 2026-12-13: keep it, the newer program is probably a correction."
+1981-82,Art Zygmun (1982),MVP,,W0020,
+1980-81,Steve Sylvan (1981),Most Proficient,Varsity,W0276,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Varsity): 'S Sylvan'"
+1980-81,Steve Brooks (1983),Most Proficient,JV,W0268,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 JV): 'S Brooks'"
+1980-81,Dave Gershbein (1984),Most Proficient,Sophomore,W0076,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Sophomore): 'D Gershbein'"
+1980-81,Jose Gonzalez (1984),Most Proficient,Freshman,W0151,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Freshman): 'J Gonzala'"
+1981-82,Rick Van Roeyen (1982),Most Proficient,Varsity,W0240,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Varsity): 'R Van Roeyen'"
+1981-82,Steve Potts (1982),Most Proficient,JV,W0274,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 JV): 'S Potts'"
+1981-82,Y. Kim (1984),Most Proficient,Sophomore,W1537,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Sophomore): 'Y Kin'"
+1981-82,Matt Unterberger (1985),Most Proficient,Freshman,W0191,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Freshman): 'M Unterberger'"
+1982-83,Tom McCarthy (1983),Most Proficient,Varsity,W0283,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Varsity): 'M McCarthy'"
+1982-83,Phil Lotsoff (1984),Most Proficient,JV,W0225,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 JV): 'P Lotsoff'"
+1982-83,Mark Silverstein (1985),Most Proficient,Sophomore,W1050,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Sophomore): 'M Silverstein'"
+1982-83,Dean Bravos (1986),Most Proficient,Freshman,W0082,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Freshman): 'D Bravos'"
+1983-84,Bill LaManna (1984),Most Proficient,Varsity,W0027,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Varsity): 'B Lamanna'"
+1983-84,Barry Albach (1986),Most Proficient,JV,W0023,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 JV): 'B Albach'"
+1983-84,Craig Brabec (1986),Most Proficient,Sophomore,W0061,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Sophomore): 'C Brabec'"
+1983-84,Andy Rudin (1987),Most Proficient,Freshman,W0017,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Freshman): 'A Rudin'"
+1984-85,Matt Unterberger (1985),Most Proficient,Varsity,W0191,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Varsity): 'M Unterberger'"
+1984-85,Mark Silverstein (1985),Most Proficient,JV,W1050,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 JV): 'M Silverstein'"
+1984-85,Pat Cattern (1987),Most Proficient,Sophomore,W0215,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Sophomore): 'P Cattern'"
+1984-85,Gregory Rudin (1988),Most Proficient,Freshman,W0115,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Freshman): 'G Rudin'"
+1985-86,Eric Nutting (1986),Most Proficient,Varsity,W0102,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Varsity): 'E Nutting'"
+1985-86,Andy Rudin (1987),Most Proficient,JV,W0017,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 JV): 'A Rudin'"
+1985-86,Scott D'Agostino (1988),Most Proficient,Sophomore,W0254,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Sophomore): 'S D'Agostino'"
+1985-86,Larry Wishnick (1989),Most Proficient,Freshman,W0168,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Freshman): 'L Wishnick'"
+1986-87,John Lee (1988),Most Proficient,Varsity,W0147,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Varsity): 'J Lee'"
+1986-87,Pablo Blanco (1988),Most Proficient,JV,W0214,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 JV): 'P Blanco'"
+1986-87,Brett Youstra (1989),Most Proficient,Sophomore,W0041,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Sophomore): 'B Youstra'"
+1986-87,Howie Amiel (1990),Most Proficient,Freshman,W0117,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Freshman): 'H Ameil'"
+1980-81,Al Selemon (1981),Most Improved,Varsity,W0008,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Varsity): 'A Solemon'"
+1980-81,Nick Rowe (1981),Most Improved,Varsity,W0208,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Varsity): 'N Rowe'"
+1980-81,Mark Cohen (1983),Most Improved,JV,W0176,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 JV): 'M Cohen'"
+1980-81,Mark Winston (1983),Most Improved,JV,W0180,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 JV): 'M Winston'"
+1980-81,K. Lacomet (1983),Most Improved,Sophomore,W1538,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Sophomore): 'K Lacomet'"
+1980-81,Phil Lotsoff (1984),Most Improved,Freshman,W0225,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Freshman): 'P Lotsoff'"
+1981-82,Tim Christopolos (1982),Most Improved,Varsity,W0280,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Varsity): 'T Christopoulos'"
+1981-82,Tony Tripicchio (1984),Most Improved,JV,W0287,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 JV): 'T Tripicchio'"
+1981-82,Phil Lotsoff (1984),Most Improved,JV,W0225,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 JV): 'P Lotsoff'"
+1981-82,K. Wexler (1985),Most Improved,Sophomore,W1043,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Sophomore): 'K Wexler'"
+1981-82,Mike Lochner (1985),Most Improved,Freshman,W0199,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Freshman): 'M Lochner'"
+1982-83,Tony Tripicchio (1984),Most Improved,Varsity,W0287,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Varsity): 'T Tripicchio'"
+1982-83,Mike Lochner (1985),Most Improved,JV,W0199,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 JV): 'M Lochner'"
+1982-83,Rich Begoun (1985),Most Improved,Sophomore,W1051,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Sophomore): 'R Begoun'"
+1982-83,D. Lebovitz (1986),Most Improved,Freshman,W1539,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Freshman): 'D Libovitz'"
+1983-84,Phil Lotsoff (1984),Most Improved,Varsity,W0225,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Varsity): 'P Lotsoff'"
+1983-84,Mike Wiltgen (1986),Most Improved,JV,W0203,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 JV): 'M Wiltgen'"
+1983-84,Theodore George (1986),Most Improved,Sophomore,W0278,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Sophomore): 'T George'"
+1983-84,Pat Cattern (1987),Most Improved,Freshman,W0215,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Freshman): 'P Cattern'"
+1984-85,Dean Bravos (1986),Most Improved,Varsity,W0082,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Varsity): 'D Bravos'"
+1984-85,Frank Delphin (1986),Most Improved,JV,W0104,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 JV): 'F Delphin'"
+1984-85,JJ McCulloh (1987),Most Improved,Sophomore,W0137,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Sophomore): 'JJ McCulloh'"
+1984-85,Preston Clark (1988),Most Improved,Freshman,W0228,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Freshman): 'P Clark'"
+1985-86,John Lee (1988),Most Improved,Varsity,W0147,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Varsity): 'J Lee'"
+1985-86,Erik Bataller (1987),Most Improved,JV,W0098,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 JV): 'E Bataller'"
+1985-86,Tony Carollo (1988),Most Improved,Sophomore,W0284,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Sophomore): 'R Carollo' (first initial unclear in the scan)"
+1985-86,Kevin Hansen (1989),Most Improved,Freshman,W0163,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Freshman): 'K Hansen'"
+1986-87,Scott D'Agostino (1988),Most Improved,Varsity,W0254,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Varsity): 'S D'Agostino'"
+1986-87,Joe Born (1987),Most Improved,JV,W0139,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 JV): 'J Born'"
+1986-87,Larry Wishnick (1989),Most Improved,Sophomore,W0168,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Sophomore): 'L Wishnick'"
+1986-87,Adrian Murillo (1990),Most Improved,Freshman,W0006,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Freshman): 'A Murillo'"
+1980-81,Steve Melewske (1981),Best Team Member,Varsity,W0273,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Varsity): 'S Milewske'"
+1980-81,Nick Rowe (1981),Best Team Member,Varsity,W0208,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Varsity): 'N Rowe'"
+1980-81,Jim Ossey (1981),Best Team Member,JV,W1019,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 JV): 'J Ossey'"
+1980-81,D. Friedman (1983),Best Team Member,Sophomore,W1540,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Sophomore): 'D Friedman'"
+1980-81,Dan Rotblatt (1984),Best Team Member,Freshman,W0068,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Freshman): 'D Rotblatt'"
+1981-82,Chris Mamaril (1982),Best Team Member,Varsity,W0054,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Varsity): 'C Maneril'"
+1981-82,Ken Santillan (1982),Best Team Member,JV,W1020,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 JV): 'K Santillan'"
+1981-82,Larry Fogel (1983),Best Team Member,Sophomore,W1027,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Sophomore): 'L Fogel'"
+1981-82,Brad Kolar (1985),Best Team Member,Freshman,W0038,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Freshman): 'B Kolar'"
+1982-83,Steve Brooks (1983),Best Team Member,Varsity,W0268,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Varsity): 'S Brooks'"
+1982-83,Jose Gonzalez (1984),Best Team Member,JV,W0151,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 JV): 'J Gonzalez'"
+1982-83,B. Kornit (1985),Best Team Member,Sophomore,W1040,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Sophomore): 'B Kornit'"
+1982-83,Doug St. Marie (1986),Best Team Member,Freshman,W0088,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Freshman): 'D St Marie'"
+1983-84,Dan Rotblatt (1984),Best Team Member,Varsity,W0068,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Varsity): 'D Rotblatt'"
+1983-84,D. Lebovitz (1986),Best Team Member,JV,W1539,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 JV): 'D Lebovitz'"
+1983-84,Joseph Hansen (1986),Best Team Member,Sophomore,W0153,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Sophomore): 'J Hanson'"
+1983-84,Erik Bataller (1987),Best Team Member,Freshman,W0098,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Freshman): 'E Batteler'"
+1984-85,Mike Lochner (1985),Best Team Member,Varsity,W0199,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Varsity): 'M Lochner'"
+1984-85,Dave Kolber (1985),Best Team Member,JV,W1039,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 JV): 'D Kolber'"
+1984-85,J. Medvedovsky (1987),Best Team Member,Sophomore,W1541,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Sophomore): 'J Medvedovsky'"
+1984-85,Mike Gershbein (1988),Best Team Member,Freshman,W0196,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Freshman): 'M Gershbein'"
+1985-86,Doug St. Marie (1986),Best Team Member,Varsity,W0088,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Varsity): 'D St Marie'"
+1985-86,J. Medvedovsky (1987),Best Team Member,JV,W1541,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 JV): 'J Medvedovsky'"
+1985-86,Ramel Failma (1988),Best Team Member,Sophomore,W0231,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Sophomore): 'R Failma'"
+1985-86,D. Croni (1989),Best Team Member,Freshman,W1542,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Freshman): 'D Croni'"
+1986-87,Preston Clark (1988),Best Team Member,Varsity,W0228,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Varsity): 'P Clark'"
+1986-87,Greg Mohrdieck (),Best Team Member,JV,W1095,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 JV): 'G Mohrdieck'"
+1986-87,Edward Lee (1989),Best Team Member,Sophomore,W0094,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Sophomore): 'E Lee'"
+1986-87,Corey Stern (1990),Best Team Member,Freshman,W0060,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Freshman): 'C Stern'"
+1980-81,Art Zygmun (1982),Most Pins,Varsity · 26 pins,W0020,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Varsity): 'A Zygmun 26'"
+1980-81,Steve Brooks (1983),Most Pins,JV · 9 pins,W0268,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 JV): 'S Brooks 9'"
+1980-81,Dave Rubenstein (1981),Most Pins,Sophomore · 6 pins,W0962,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Sophomore): 'D Rubenstein 6'"
+1980-81,Steve Erickson (1984),Most Pins,Freshman · 13 pins,W0270,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Freshman): 'S Erickson 13'"
+1981-82,Art Zygmun (1982),Most Pins,Varsity · 26 pins,W0020,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Varsity): 'A Zygmun 26'"
+1981-82,Phil Lotsoff (1984),Most Pins,JV · 8 pins,W0225,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 JV): 'P Lotsoff 8'"
+1981-82,Tony Tripicchio (1984),Most Pins,JV · 8 pins,W0287,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 JV): 'T Tripicchio 8'"
+1981-82,H. Change (1984),Most Pins,Sophomore · 9 pins,W1543,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Sophomore): 'H Change 9'"
+1981-82,Matt Unterberger (1985),Most Pins,Freshman · 16 pins,W0191,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Freshman): 'M Unterberger 16'"
+1981-82,Brad Kolar (1985),Most Pins,Freshman · 16 pins,W0038,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Freshman): 'B Kolar 16'"
+1982-83,Dan Rotblatt (1984),Most Pins,Varsity · 16 pins,W0068,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Varsity): 'D Rotblatt 16'"
+1982-83,Mark Silverstein (1985),Most Pins,JV · 9 pins,W1050,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 JV): 'Silverstein 9'"
+1982-83,Mike Wiltgen (1986),Most Pins,Sophomore · 6 pins,W0203,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Sophomore): 'M Wiltgen 6'"
+1982-83,Scott Binstock (1986),Most Pins,Freshman · 12 pins,W0253,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Freshman): 'Binstock 12'"
+1983-84,Tony Tripicchio (1984),Most Pins,Varsity · 18 pins,W0287,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Varsity): 'Tripicchio 18'"
+1983-84,Mark Silverstein (1985),Most Pins,JV · 10 pins,W1050,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 JV): 'Silverstein 10'"
+1983-84,Scott Binstock (1986),Most Pins,Sophomore · 9 pins,W0253,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Sophomore): 'Binstock 9'"
+1984-85,Doug St. Marie (1986),Most Pins,Varsity · 11 pins,W0088,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Varsity): 'St Marie 11'"
+1984-85,Mark Silverstein (1985),Most Pins,JV · 14 pins,W1050,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 JV): 'Silverstein 14'"
+1984-85,Angelo Tsagalis (1988),Most Pins,Freshman,W0019,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Freshman): 'A Tsagalis' (no count printed)"
+1985-86,Barry Albach (1986),Most Pins,Varsity · 23 pins,W0023,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Varsity): 'B Albach 23'"
+1985-86,Gregory Rudin (1988),Most Pins,JV · 21 pins,W0115,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 JV): 'G Rudin 21'"
+1985-86,George Santillan (1988),Most Pins,Sophomore · 12 pins,W0113,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Sophomore): 'G Santillion 12'"
+1986-87,Gregory Rudin (1988),Most Pins,Varsity · 23 pins,W0115,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Varsity): 'G Rudin 23'"
+1986-87,G. Spiratus (),Most Pins,JV · 9 pins,W1544,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 JV): 'G Spiratus 9'"
+1986-87,Kevin Hansen (1989),Most Pins,Sophomore · 8 pins,W0163,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Sophomore): 'K Hansin 8'"
+1986-87,Brett Youstra (1989),Most Pins,Sophomore · 8 pins,W0041,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Sophomore): 'B Youstra 8'"
+1986-87,Howie Amiel (1990),Most Pins,Freshman · 9 pins,W0117,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Freshman): 'H Ameil 9'"
+1980-81,Paul Kahan (1981),Most Humorous,Varsity,W0220,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Varsity): 'P Kahan'"
+1980-81,Steve McManamon (1981),Most Humorous,Varsity,W0272,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Varsity): 'S McManamon'"
+1980-81,Dave Rubenstein (1981),Most Humorous,JV,W0962,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 JV): 'D Rubenstein'"
+1980-81,Alex Govis (1983),Most Humorous,Sophomore,W0012,"1993-94 banquet program p14 (Special Awards for Individuals, 1981 Sophomore): 'A Govis'"
+1981-82,Art Zygmun (1982),Most Humorous,Varsity,W0020,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Varsity): 'A Zygmun'"
+1981-82,Tom McCarthy (1983),Most Humorous,Varsity,W0283,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Varsity): 'T McCarthy'"
+1981-82,Dino Varnavas (1982),Most Humorous,JV,W0991,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 JV): 'D Varnavas'"
+1981-82,Steve Potts (1982),Most Humorous,JV,W0274,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 JV): 'S Potts'"
+1981-82,Dan Rotblatt (1984),Most Humorous,Sophomore,W0068,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Sophomore): 'D Rotblatt'"
+1981-82,Mike Lochner (1985),Most Humorous,Freshman,W0199,"1993-94 banquet program p14 (Special Awards for Individuals, 1982 Freshman): 'M Lochner'"
+1982-83,Alex Govis (1983),Most Humorous,Varsity,W0012,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Varsity): 'A Govis'"
+1982-83,Mike Wiltgen (1986),Most Humorous,Sophomore,W0203,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Sophomore): 'M Wiltgen'"
+1982-83,Barry Albach (1986),Most Humorous,Freshman,W0023,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Freshman): 'B Albech'"
+1982-83,Eric Nutting (1986),Most Humorous,Freshman,W0102,"1993-94 banquet program p14 (Special Awards for Individuals, 1983 Freshman): 'E Nutting'"
+1983-84,Brad Kolar (1985),Most Humorous,Varsity,W0038,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Varsity): 'Kolar-Bravos' (shared)"
+1983-84,Dean Bravos (1986),Most Humorous,Varsity,W0082,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Varsity): 'Kolar-Bravos' (shared)"
+1983-84,Dave Kolber (1985),Most Humorous,JV,W1039,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 JV): 'D Kolber'"
+1983-84,Barry Albach (1986),Most Humorous,Sophomore,W0023,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Sophomore): 'B Albach'"
+1983-84,J. Medvedovsky (1987),Most Humorous,Freshman,W1541,"1993-94 banquet program p14 (Special Awards for Individuals, 1984 Freshman): 'J Medvedovsky'"
+1984-85,Dean Bravos (1986),Most Humorous,Varsity,W0082,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Varsity): 'D Bravos'"
+1984-85,Barry Albach (1986),Most Humorous,Varsity,W0023,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Varsity): 'B Albach'"
+1984-85,B. Kornit (1985),Most Humorous,JV,W1040,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 JV): 'B Kornit'"
+1984-85,JJ McCulloh (1987),Most Humorous,Sophomore,W0137,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Sophomore): 'JJ McCulloh'"
+1984-85,Pablo Blanco (1988),Most Humorous,Freshman,W0214,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Freshman): 'P Blano'"
+1984-85,Gregory Rudin (1988),Most Humorous,Freshman,W0115,"1993-94 banquet program p14 (Special Awards for Individuals, 1985 Freshman): 'G Rudin'"
+1985-86,Ed Mirkovic (1986),Most Humorous,Varsity,W0091,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Varsity): 'E Mirkovic'"
+1985-86,Kevin Bradbury (1987),Most Humorous,JV,W0161,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 JV): 'K Bradbury'"
+1985-86,Pablo Blanco (1988),Most Humorous,Sophomore,W0214,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Sophomore): 'P Blanco'"
+1985-86,Edward Lee (1989),Most Humorous,Freshman,W0094,"1993-94 banquet program p14 (Special Awards for Individuals, 1986 Freshman): 'E Lee'"
+1986-87,Andy Rudin (1987),Most Humorous,Varsity,W0017,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Varsity): 'A Rudin'"
+1986-87,J. Medvedovsky (1987),Most Humorous,JV,W1541,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 JV): 'J Medvedousky'"
+1986-87,Bob Pine (1989),Most Humorous,Sophomore,W0033,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Sophomore): 'B Pine'"
+1986-87,Bill Tsagalis (1990),Most Humorous,Freshman,W0030,"1993-94 banquet program p14 (Special Awards for Individuals, 1987 Freshman): 'B Tsagalis'"
+1993-94,Dave Wishnick (1995),Most Pins,Varsity,W0078,1993-94 banquet program p5 ('MOST PINS 1994'; 9 falls)
+1993-94,Abe Rayan (1994),Le' Competitor Supreme,,W0003,1993-94 banquet program p5 ('Le' COMPETITOR SUPREME 1994')
+1993-94,Jay Jay Volchenboum (1994),Most Improved,Varsity,W0125,1993-94 banquet program p5 ('MOST IMPROVED WRESTLER 1994')
+1993-94,Pravit Kopsombut (1994),Best Team Member,Varsity,W0226,1993-94 banquet program p6 ('BEST TEAM MEMBER 1994')
+1993-94,Andy Rosenthal (1994),CSL Scholar Athlete,,W0016,1993-94 banquet program p5 (handwritten)
+1993-94,Andy Rosenthal (1994),NJAA Scholar Athlete,,W0016,1993-94 banquet program p5 (handwritten 'NJAA SCHOLAR ATHLETE'; organization name as written)
+1993-94,Jay Jay Volchenboum (1994),CSL Scholar Athlete,,W0125,1993-94 banquet program p5 (handwritten)
+1993-94,Chris Gorka (1994),CSL Scholar Athlete,,W0051,1993-94 banquet program p6 (handwritten)
+1993-94,Pravit Kopsombut (1994),CSL Scholar Athlete,,W0226,1993-94 banquet program p6 (handwritten)
+1992-93,Chris Gorka (1994),Student Athlete Leadership Council,1992-1994,W0051,1993-94 banquet program p6 ('STUDENT ATHLETE LEADERSHIP COUNCIL 1992 - 1994')
+1993-94,Chris Gorka (1994),Student Athlete Leadership Council,1992-1994,W0051,1993-94 banquet program p6 ('STUDENT ATHLETE LEADERSHIP COUNCIL 1992 - 1994')
+1993-94,Danny Kim (1995),Varsity Letter,2nd letter,W0071,1993-94 banquet program p5 ('TWO YEAR VARSITY LETTER WINNER')
+1993-94,Kent Kozlowski (1996),Varsity Letter,1st letter,W0159,1993-94 banquet program p5 ('EARNED FIRST VARSITY LETTER')
+1993-94,Andy Rosenthal (1994),Varsity Letter,1st letter,W0016,1993-94 banquet program p5 ('FIRST VARSITY LETTER')
+1993-94,Jay Jay Volchenboum (1994),Varsity Letter,2nd letter,W0125,1993-94 banquet program p5 ('SECOND VARSITY LETTER')
+1993-94,Rich Park (1995),Varsity Letter,2nd letter,W0235,1993-94 banquet program p5 ('SECOND VARSITY LETTER')
+1993-94,Steve Kim (1994),Varsity Letter,2nd letter,W0271,1993-94 banquet program p6 ('SECOND VARSITY LETTER')
+1993-94,Chris Gorka (1994),Varsity Letter,2nd letter,W0051,1993-94 banquet program p6 ('SECOND VARSITY LETTER')
+1993-94,Pravit Kopsombut (1994),Varsity Letter,1st letter,W0226,1993-94 banquet program p6 ('FIRST VARSITY LETTER')
+1993-94,Erik Hildebrandt (1996),Varsity Letter,1st letter,W0100,1993-94 banquet program p6 ('FIRST VARSITY LETTER')
+1974-75,Jim Springer (),Captain,,W0133,Coach Fogel's handwritten season notes (1975: 'Captain J Springer').
+1975-76,Bill Porter (1978),Captain,Co-captain,W0028,"Coach Fogel's handwritten season notes (1976: Bill Porter and Bob Porter, 'cocaptains')."
+1975-76,Bob Porter (1977),Captain,Co-captain,W0034,"Coach Fogel's handwritten season notes (1976: Bill Porter and Bob Porter, 'cocaptains')."
+1979-80,Pat Shemroske (1980),Captain,Co-captain,W0218,"Coach Fogel's handwritten season notes (1980: 'CoCapt Pat Shemroske, Chris Wheeler')."
+1979-80,Chris Wheeler (1980),Captain,Co-captain,W0944,"Coach Fogel's handwritten season notes (1980: 'CoCapt Pat Shemroske, Chris Wheeler')."
+1999-00,George Horvath (2000),Ken Gerdes III Memorial Leadership Award,,W0110,"IWCOA All-State banquet programs 2014-16: 1997-2014 recipients list ('George Horvath, Niles West'), no year given. Season 1999-00 per John 2026-12-15 (his senior year; exact year unconfirmed)."

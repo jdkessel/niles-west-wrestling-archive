@@ -1,1 +1,27 @@
-Wrestler,Season,Weight,Level,Grade,Won,Lost,Tied,Team Points,Falls,First Takedown,Takedowns,Escapes,Reverses,2-point Near Falls,3-point Near Falls,Total Points,Wrestler_ID
+Wrestler,Season,Weight,Level,Grade,Won,Lost,Tied,Team Points,Falls,First Takedown,Takedowns,Escapes,Reverses,2-point Near Falls,3-point Near Falls,Total Points,Wrestler_ID,Source Note
+Ron Ponticore (1966),1965-66,180,,Sr,16,5,1,,,,,,,,,,E0027,"Final record printed in the IHSA 1966 state bracket placer box (Sr, 16-5-1)."
+Bill Pauss (1966),1965-66,154,,Sr,28,0,,,,,,,,,,,E0028,"Final record printed in the IHSA 1966 state bracket placer box (Sr, 28-0)."
+Tim Cech (1967),1966-67,120,,Sr,27,0,,,,,,,,,,,E0026,"Final record printed in the IHSA 1967 state bracket placer box (Sr, 27-0)."
+Vic Mittelberg (1967),1966-67,HWT,,Sr,24,2,1,,,,,,,,,,E0029,"Final record printed in the IHSA 1967 state bracket placer box (Sr, 24-2-1)."
+Jeff Rock (1975),1974-75,98,,Sr,32,4,1,,,,,,,,,,E0030,"Final record printed in the IHSA 1975 Class AA state bracket placer box (Sr, 32-4-1)."
+Pete Christopoulos (1976),1975-76,185,,Sr,21,2,,,,,,,,,,,E0031,IHSA 1976 Class AA bracket shows 20-0 entering state; plus 1-2 at state = 21-2.
+Dave Polin (1979),1976-77,98,,So,22,14,,,,,,,,,,,E0032,IHSA 1977 Class AA bracket shows 22-12 entering state; plus 0-2 at state = 22-14.
+Scott Norris (1978),1977-78,126,,Sr,29,7,1,,,,,,,,,,E0033,IHSA 1978 Class AA bracket shows 27-5-1 entering state; plus 2-2 at state = 29-7-1.
+John LaManna (1979),1978-79,119,,Sr,37,3,1,,,,,,,,,,E0034,"Final record printed in the IHSA 1979 Class AA state bracket placer box (Sr, 37-3-1)."
+Kelly Walls (1980),1978-79,HWT,,Jr,25,2,,,,,,,,,,,E0035,IHSA 1979 Class AA bracket shows 25-1 entering state; plus 0-1 at state = 25-2.
+Steve Sylvan (1981),1979-80,105,,Jr,35,8,,,,,,,,,,,E0036,IHSA 1980 Class AA bracket shows 35-7 entering state; plus 0-1 at state = 35-8.
+Mark DeMar (1980),1979-80,126,,Sr,33,10,1,,,,,,,,,,E0037,IHSA 1980 Class AA bracket shows 32-8-1 entering state; plus 1-2 at state = 33-10-1.
+Dan Sarasin (1980),1979-80,155,,Sr,27,13,2,,,,,,,,,,E0038,IHSA 1980 Class AA bracket shows 26-11-2 entering state; plus 1-2 at state = 27-13-2.
+Kelly Walls (1980),1979-80,HWT,,Sr,39,7,,,,,,,,,,,E0035,"Final record printed in the IHSA 1980 Class AA state bracket placer box (Sr, 39-7)."
+Larry Yale (1974),1970-71,,Freshman,Fr,14,1,,,,,,,,,,,E0193,"1971 Reflections text: freshman leaders ""Larry Yale (14-1)""."
+Phil Cech (1974),1970-71,,Freshman,Fr,13,1,,,,,,,,,,,E0191,"1971 Reflections text: freshman leaders ""Phil Chech (13-1)""."
+Fred Albrecht (1974),1970-71,,Freshman,Fr,12,2,,,,,,,,,,,E0190,"1971 Reflections text: freshman leaders ""Fred Albrecht (12-2)""."
+Rick Angell (1973),1970-71,,Sophomore,So,,,,,8,,,,,,,,E0183,"1971 Reflections text: ""Rick Angell, Steve Soler, and Randy Blair, each with 8 pins"" (sophomore team)."
+Steven Soler (1973),1970-71,,Sophomore,So,,,,,8,,,,,,,,E0248,"1971 Reflections text: ""Rick Angell, Steve Soler, and Randy Blair, each with 8 pins"" (sophomore team)."
+Randy Blair (1973),1970-71,,Sophomore,So,,,,,8,,,,,,,,E0275,"1971 Reflections text: ""Rick Angell, Steve Soler, and Randy Blair, each with 8 pins"" (sophomore team)."
+Ralph Satoloe (1970),1969-70,,,Sr,17,6,,,,,,,,,,,E0302,"1970 Reflections text: ""Sataloe was also Suburban league champ in his weight class, compiling a 17-6 record."""
+Jim Miresse (1961),1959-60,,,Jr,20,5,,,,,,,,,,,E0019,1960 Reflections p84: 'Co-captain Jim Miresse grappled his way to an impressive record of twenty wins and five losses.'
+Bob Machacek (1965),1964-65,,,Sr,18,3,1,,,,,,,,,,E0327,1965 Reflections p70: 'Senior Bob Machacek proved to be a successful regular with an 18-3-1 record.'
+Ron Ponticore (1966),1964-65,,,Jr,8,0,1,,,,,,,,,,E0027,"1965 Reflections p70: 'the inability of Ron Pontecore to compete during the season, earning an 8-0-1 record approaching the district meet.' Record before the district only; IHSA has him 4th at state in 1965."
+Phil Figa (1969),1967-68,,,Jr,9,4,1,,,,,,,,,,E0497,1968 Reflections p104: 'Phil Figa's 9-4-1 record helped brighten the otherwise dismal year.'
+Henry Feuerzeig (1957),1955-56,,,,13,2,,,,,,,,,,,E0013,"1956 Reflections p88: 'Henry Feuerzeig, who finished the season with a thirteen win, two loss total'."
