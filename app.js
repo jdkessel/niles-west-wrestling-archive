@@ -22,6 +22,7 @@ const TABS = {
   teamscores:{ gid: SCHOOL.gids.teamscores,  file: 'Team_Scores.csv' },
   quickpins: { gid: SCHOOL.gids.quickpins, file: 'Quick_Pins.csv' },
   notes:     { gid: SCHOOL.gids.notes, file: 'People_Notes.csv', optional: true },   // People_Notes: sourced facts about a wrestler or coach ("About" on their page)
+  photos:    { gid: SCHOOL.gids.photos, file: 'Photos.csv', optional: true },   // Photos: profile, coach and season-gallery photos (replaces the tables in school.js)
 };
 
 /* ---------------- helpers ---------------- */
@@ -244,6 +245,31 @@ function applyIds(t, former) {
   for (const [k] of moved) delete PROFILE_PHOTOS[k];
   for (const [, key, p] of moved) PROFILE_PHOTOS[key] ||= p;
   return t;
+}
+/* Photos tab (2026-12-20): one row per photo, profile photos by Wrestler_ID. When the tab has rows it replaces the
+ * photo tables in school.js, which stay only as a fallback for a school whose Sheet has no Photos tab yet.
+ * Profile: Order 1 (or blank) is the photo shown; Order 2+ are extra photos kept for the record.
+ * Gallery: a season's photos in Order; the season's other settings (source, team photo credit) still come from school.js. */
+function applyPhotos(rows) {
+  rows = (rows || []).filter(r => r['Type'] && r['Photo']);
+  if (!rows.length) return;
+  const profile = {}, coach = {}, gallery = {}, shown = r => !r['Order'] || +r['Order'] === 1;
+  for (const r of rows) {
+    const p = [bustUrl(r['Photo']), bustUrl(r['From Photo'] || ''), r['Credit'] || ''];
+    if (r['Type'] === 'Profile' && shown(r)) {
+      const key = ID_KEY.get(r['Wrestler_ID']) || (r['Wrestler_ID'] ? '' : r['Name']);
+      if (key) profile[key] ||= p;
+      else DB.issues.push({ tab: 'Photos', raw: `${r['Name']}: ID ${r['Wrestler_ID']} is not on the Roster`, key: r['Name'], fixed: false });
+    } else if (r['Type'] === 'Coach' && r['Name']) coach[r['Name']] ||= p;
+    else if (r['Type'] === 'Gallery' && r['Season']) (gallery[normSeason(r['Season'])] ||= []).push(r);
+  }
+  for (const T of [PROFILE_PHOTOS, COACH_PHOTOS]) for (const k of Object.keys(T)) delete T[k];
+  Object.assign(PROFILE_PHOTOS, profile); Object.assign(COACH_PHOTOS, coach);
+  for (const g of Object.values(SEASON_PHOTOS)) g.items = [];
+  for (const [id, list] of Object.entries(gallery)) {
+    const g = SEASON_PHOTOS[id] ||= { source: '', team: '', items: [] };
+    g.items = list.sort((a, b) => num(a['Order']) - num(b['Order'])).map(r => r['Credit'] ? [r['Photo'], r['Caption'] || '', r['Credit']] : [r['Photo'], r['Caption'] || '']);
+  }
 }
 // a wrestler from a page address or caption: current name, an earlier name, or the ID itself
 const findWrestler = k => DB.wrestlers.get(k) || DB.wrestlers.get(ID_KEY.get(k) || formerKey(k)) || null;
@@ -1964,7 +1990,8 @@ document.addEventListener('click', ev => {
     const got = await Promise.all(names.map(n => loadTab(TABS[n])));
     const t = {}; names.forEach((n, i) => t[n] = parseCSV(got[i].text));
     DB.live = got.every(g => g.live);
-    build(sideFilter(applyIds(t, await former)));
+    applyIds(t, await former); applyPhotos(t.photos);
+    build(sideFilter(t));
     lastPath = location.hash.split('?')[0];
     const late = !(await Promise.race([scoring.then(() => true), new Promise(r => setTimeout(() => r(false), 1500))]));
     route();

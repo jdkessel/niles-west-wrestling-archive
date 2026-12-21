@@ -188,6 +188,25 @@ def checks(school, folder, letter, t):
         if r.get('Match_ID') and r['Match_ID'] not in mids:
             out['Match_Scoring: Match_ID not in IndividualMatches'].append(f'row {n}: Match {r["Match_ID"]}')
 
+    # Photos tab: every image file must be in the site's photos folder (school folder = parent of its data folder)
+    ph, photos = table(t.get('Photos', []))
+    site = os.path.dirname(os.path.join(ROOT, folder))
+    for n, r in photos:
+        for c in ('Photo', 'From Photo'):
+            f = r.get(c, '')
+            if f and not re.match(r'https?://', f) and not os.path.exists(os.path.join(site, f.split('?')[0])):
+                out['Photos: image file not in the site'].append(f'row {n}: {c} {f}')
+        if r.get('Type') not in ('Profile', 'Coach', 'Gallery'):
+            out['Photos: unexpected Type'].append(f'row {n}: "{r.get("Type", "")}"')
+        elif r['Type'] == 'Profile' and not r.get('Wrestler_ID'):
+            out['Photos: profile photo with no Wrestler_ID'].append(f'row {n}: {r.get("Name", "")}')
+        elif r['Type'] == 'Gallery' and not re.fullmatch(r'\d{4}-\d{2}', r.get('Season', '')):
+            out['Photos: gallery photo with a bad Season'].append(f'row {n}: "{r.get("Season", "")}"')
+    shown = Counter(r['Wrestler_ID'] for _, r in photos if r.get('Type') == 'Profile' and r.get('Wrestler_ID') and r.get('Order', '1') in ('', '1'))
+    for i, k in shown.items():
+        if k > 1:
+            out['Photos: more than one Order 1 profile photo'].append(f'{i} ({k} rows)')
+
     for tab in ('Placements', 'Team_Scores', 'Quick_Pins'):
         h, body = table(t.get(tab, []))
         c = col(h, 'Event ID', 'Event_ID')
