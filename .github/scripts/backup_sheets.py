@@ -207,6 +207,18 @@ def checks(school, folder, letter, t):
         if k > 1:
             out['Photos: more than one Order 1 profile photo'].append(f'{i} ({k} rows)')
 
+    # Team_Photo_Names: coach links must be real coaches, seasons well formed
+    _, ss = table(t.get('Season_Summaries', []))
+    _, ac = table(t.get('Assistant_Coaches', []))
+    coaches = {r.get('Head Coach', '') for _, r in ss} | {r.get('Coach', '') for _, r in ac} | \
+              {x.strip() for _, r in ss for x in r.get('Assistant Coaches', '').split(',')}
+    _, tpn = table(t.get('Team_Photo_Names', []))
+    for n, r in tpn:
+        if r.get('Coach') and r['Coach'] not in coaches:
+            out['Team_Photo_Names: Coach is not a coach in Season_Summaries or Assistant_Coaches'].append(f'row {n}: {r["Coach"]}')
+        if not re.fullmatch(r'\d{4}-\d{2}', r.get('Season', '')):
+            out['Team_Photo_Names: bad Season'].append(f'row {n}: "{r.get("Season", "")}"')
+
     for tab in ('Placements', 'Team_Scores', 'Quick_Pins'):
         h, body = table(t.get(tab, []))
         c = col(h, 'Event ID', 'Event_ID')
