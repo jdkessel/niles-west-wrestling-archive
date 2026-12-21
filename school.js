@@ -7,7 +7,7 @@ const SCHOOL = {
   sheet: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRTqlhxpjjeElhIYzpsOYkWxeMhPKSQrFtePVH8u8Hrnc33_oaPri88wmf8CF5IyK6QqVTHfIR77hGE/pub',
   gids: { events: 0, matches: 189243341, stats: 554488905, summaries: 904814565, accolades: 2031887200, roster: 1848966924,
     memoriam: 777000001, links: 777000002, staff: 777000003, standings: 777000004, placements: 777000005, teamscores: 777000006,
-    quickpins: 1695993402, scoring: 777000007, notes: 777000009, photos: 777000010, captions: 777000011, awards: 777000012 },
+    quickpins: 1695993402, scoring: 777000007, notes: 777000009, photos: 777000010, captions: 777000011, awards: 777000012, tournNames: 777000013 },
   fbGroup: 'https://www.facebook.com/groups/nileswesthighschoolwrestling',   // '' = no Facebook link
   mail: ['info', 'nileswestwrestlingarchive', 'com'],   // forwards to the archive Gmail (Porkbun email forwarding)
   youtube: 'https://www.youtube.com/results?search_query=Niles+West+Wrestling',   // '' = no YouTube link
@@ -19,12 +19,7 @@ const SCHOOL = {
 
 const WEEKLY = /(?!)/;   // weekly honors: now the Award_Types tab's Weekly column (2026-12-20)
 
-const TOURN_ALIAS = { 'Bulldog Invitational': 'Mahomet-Seymour Bulldog Invitational', 'Mahomet Seymour Tournament': 'Mahomet-Seymour Bulldog Invitational',
-  'Bob Moore - Prettyman Tournament': 'Bob Moore Invitational', 'Glenbrook North': 'Glenbrook North Tournament', 'Niles West': 'Niles West Tournament',
-  'Glenbrook South Tournament': 'Rus Erb Tournament', 'Rus Erb Memorial Tournament': 'Rus Erb Tournament', 'Russ Erb Memorial Tournament': 'Rus Erb Tournament',
-  // 2026-12-13: names from Fogel's printouts kept in EventName; group them with the other years of the same meet
-  'Barrington Tournament': 'Bob Moore Invitational', 'Bob Moore Memorial': 'Bob Moore Invitational',
-  'Ralph Krupke Classic': 'Lake Park Tournament', 'Ralph Krupke Invite': 'Lake Park Tournament', 'Leyden "Eagle" Invitational': 'Leyden Tournament' };
+const TOURN_ALIAS = {};   // moved to the Tournament_Names tab in the Sheet (2026-12-20); app.js fills this from it
 
 const PROFILE_PHOTOS = {};   // moved to the Photos tab in the Sheet (2026-12-20); app.js fills this from it
 
@@ -32,8 +27,7 @@ const COACH_PHOTOS = {};   // moved to the Photos tab in the Sheet (2026-12-20);
 
 /* Yearbook / action photos shown on a season page (team photos stay in Season_Summaries "Team Photo URL").
    Files live in photos/; tap a photo to open it full size. */
-// Season recaps written from a yearbook: shown as a source line under the recap
-const RECAP_SOURCES = { '1962-63': '1963 Spectrum yearbook', '1963-64': '1964 Spectrum yearbook', '1964-65': '1965 Spectrum yearbook', '1965-66': '1966 Spectrum yearbook', '1966-67': '1967 Spectrum yearbook', '1967-68': '1968 Spectrum yearbook', '1968-69': '1969 Spectrum yearbook', '1969-70': '1970 Spectrum yearbook', '1970-71': '1971 Spectrum yearbook', '1971-72': '1972 Spectrum yearbook', '1972-73': '1973 Spectrum yearbook', '1973-74': '1974 Spectrum yearbook', '1974-75': '1975 Spectrum yearbook', '1975-76': '1976 Spectrum yearbook', '1976-77': '1977 Spectrum yearbook', '1977-78': '1978 Spectrum yearbook', '1978-79': '1979 Spectrum yearbook', '1979-80': '1980 Spectrum yearbook', '1980-81': '1981 Spectrum yearbook', '1981-82': '1982 Spectrum yearbook', '1982-83': '1983 Spectrum yearbook', '1983-84': '1984 Spectrum yearbook', '1984-85': '1985 Spectrum yearbook', '1985-86': '1986 Spectrum yearbook', '1986-87': '1987 Spectrum yearbook', '1987-88': '1988 Spectrum yearbook', '1988-89': '1989 Spectrum yearbook', '1989-90': '1990 Spectrum yearbook', '1990-91': '1991 Spectrum yearbook', '1991-92': '1992 Spectrum yearbook', '1992-93': '1993 Spectrum yearbook', '1993-94': '1994 Spectrum yearbook', '1994-95': '1995 Spectrum yearbook', '1995-96': '1996 Spectrum yearbook', '1996-97': '1997 Spectrum yearbook', '1997-98': '1998 Spectrum yearbook', '1998-99': '1999 Spectrum yearbook', '1999-00': '2000 Spectrum yearbook', '2000-01': '2001 Spectrum yearbook', '2001-02': '2002 Spectrum yearbook', '2002-03': '2003 Spectrum yearbook', '2003-04': '2004 Spectrum yearbook', '2004-05': '2005 Spectrum yearbook', '2005-06': '2006 Spectrum yearbook', '2006-07': '2007 Spectrum yearbook', '2007-08': '2008 Spectrum yearbook' };
+const RECAP_SOURCES = {};   // moved to the Season_Summaries "Recap Source" column (2026-12-20)
 // Season gallery settings: source = default photo credit, team / teamBy = team photo credits. The gallery photos themselves
 // are in the Photos tab in the Sheet (2026-12-20); app.js fills items from it.
 const SEASON_PHOTOS = {

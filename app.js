@@ -25,6 +25,7 @@ const TABS = {
   photos:    { gid: SCHOOL.gids.photos, file: 'Photos.csv', optional: true },   // Photos: profile, coach and season-gallery photos (replaces the tables in school.js)
   captions:  { gid: SCHOOL.gids.captions, file: 'Team_Photo_Names.csv', optional: true },   // Team_Photo_Names: names under each team photo (was TEAM_CAPTIONS in school.js)
   awards:    { gid: SCHOOL.gids.awards, file: 'Award_Types.csv', optional: true },   // Award_Types: what each award means, its order, weekly honors (was HONOR_INFO / AWARD_ORDER / WEEKLY in school.js)
+  tournNames: { gid: SCHOOL.gids.tournNames, file: 'Tournament_Names.csv', optional: true },   // Tournament_Names: other names a tournament went by, grouped under one (was TOURN_ALIAS in school.js)
 };
 
 /* ---------------- helpers ---------------- */
@@ -262,7 +263,7 @@ function applyPhotos(rows) {
       const key = ID_KEY.get(r['Wrestler_ID']) || (r['Wrestler_ID'] ? '' : r['Name']);
       if (key) profile[key] ||= p;
       else DB.issues.push({ tab: 'Photos', raw: `${r['Name']}: ID ${r['Wrestler_ID']} is not on the Roster`, key: r['Name'], fixed: false });
-    } else if (r['Type'] === 'Coach' && r['Name']) coach[r['Name']] ||= p;
+    } else if (r['Type'] === 'Coach' && r['Name']) { if (shown(r)) coach[r['Name']] ||= p; }
     else if (r['Type'] === 'Gallery' && r['Season']) (gallery[normSeason(r['Season'])] ||= []).push(r);
   }
   for (const T of [PROFILE_PHOTOS, COACH_PHOTOS]) for (const k of Object.keys(T)) delete T[k];
@@ -296,6 +297,13 @@ function applyCaptions(rows) {
 }
 /* Award_Types tab (2026-12-20): one row per award (Award as in Accolades, Name, Order, Short, Text, Coach, Source, Weekly).
  * When the tab has rows it replaces HONOR_INFO, AWARD_ORDER and WEEKLY from school.js. Text paragraphs are separated by a blank line. */
+/* Tournament_Names tab (2026-12-20): Name (as in Events EventName) -> Group As (the name its years are listed under). Fills TOURN_ALIAS. */
+function applyTournNames(rows) {
+  rows = (rows || []).filter(r => r['Name'] && r['Group As']);
+  if (!rows.length) return;
+  for (const k of Object.keys(TOURN_ALIAS)) delete TOURN_ALIAS[k];
+  for (const r of rows) TOURN_ALIAS[r['Name'].trim()] = r['Group As'].trim();
+}
 let WEEKLY_SET = null;
 const isWeekly = t => WEEKLY_SET ? WEEKLY_SET.has(awardKey(t)) : WEEKLY.test(t);
 function applyAwards(rows) {
@@ -332,7 +340,7 @@ function build(t) {
     const lvl = (r['Level'] || '').trim();
     if (lvl && !/^varsity$/i.test(lvl)) { if (r['Dual Record']) (s.lowRecs ||= []).push({ level: lvl, rec: r['Dual Record'] }); continue; }
     Object.assign(s, { coach: r['Head Coach'], assistants: r['Assistant Coaches'], dual: r['Dual Record'], conf: r['Conference Finish'],
-      photo: r['Team Photo URL'], recap: r['Season Recap'], team: r['Team Name'] });
+      photo: r['Team Photo URL'], recap: r['Season Recap'], recapSrc: r['Recap Source'] || '', team: r['Team Name'] });
   }
   for (const r of t.events) {
     const s = S(r['Season']);
@@ -1308,7 +1316,7 @@ function pageSeason(id) {
     <div class="tile"><b>${s.events.reduce((n, e) => n + eBouts(e).length, 0)}</b><span>bouts recorded</span></div>
   </div>
   ${s.lowRecs?.length ? `<p class="small" style="margin:10px 0 0"><span class="muted">Other levels:</span> ${s.lowRecs.slice().sort((a, b) => ['jv', 'sophomore', 'freshman / sophomore', 'freshman'].indexOf(a.level.toLowerCase()) - ['jv', 'sophomore', 'freshman / sophomore', 'freshman'].indexOf(b.level.toLowerCase())).map(x => `${esc(x.level)} <b>${esc(x.rec.replace(/^Won (\d+), Lost (\d+)(?:, Tied (\d+))?$/, (m, w, l, t) => record(+w, +l, +(t || 0))))}</b>`).join(' · ')}</p>` : ''}
-  ${s.recap ? `<div class="card" style="margin-top:12px">${esc(s.recap)}${RECAP_SOURCES[s.id] ? `<div class="muted small" style="margin-top:6px">Summary based on the ${esc(RECAP_SOURCES[s.id])}; quoted words are the yearbook's.</div>` : ''}</div>` : ''}
+  ${s.recap ? `<div class="card" style="margin-top:12px">${esc(s.recap)}${(s.recapSrc || RECAP_SOURCES[s.id]) ? `<div class="muted small" style="margin-top:6px">Summary based on the ${esc(s.recapSrc || RECAP_SOURCES[s.id])}; quoted words are the yearbook's.</div>` : ''}</div>` : ''}
   ${honors.size ? `<h2>Honors</h2><div class="grid cols-2">${[...honors].map(([t, ws]) => `<div class="card"><h3><a href="${awardHref(t)}" style="color:inherit" title="${esc(awardInfo(t)?.short || '')}">${honorIcon(t)} ${esc(t)}</a></h3>${ws.map(x => wLink(x) + (x.xN ? ` <span class="muted small">×${x.xN}</span>` : '') + (schoolYr(x, s) ? ` <span class="muted small">${schoolYr(x, s)}</span>` : '')).join(', ')}</div>`).join('')}</div>` : ''}
   ${seasonGallery(s.id)}
   ${s.standings?.length > 1 ? `<h2>Conference · ${esc(s.confName || '')}</h2>${s.standings.some(x => x.w != null) ? `<div class="list">${s.standings.map(x => {
@@ -2035,7 +2043,7 @@ document.addEventListener('click', ev => {
     const got = await Promise.all(names.map(n => loadTab(TABS[n])));
     const t = {}; names.forEach((n, i) => t[n] = parseCSV(got[i].text));
     DB.live = got.every(g => g.live);
-    applyIds(t, await former); applyPhotos(t.photos); applyCaptions(t.captions); applyAwards(t.awards);
+    applyIds(t, await former); applyPhotos(t.photos); applyCaptions(t.captions); applyAwards(t.awards); applyTournNames(t.tournNames);
     build(sideFilter(t));
     lastPath = location.hash.split('?')[0];
     const late = !(await Promise.race([scoring.then(() => true), new Promise(r => setTimeout(() => r(false), 1500))]));

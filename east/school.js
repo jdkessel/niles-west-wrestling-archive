@@ -10,7 +10,7 @@ const SCHOOL = {
   closed: 1980,                                // last season 1979-80: the home page says "from 1951 to 1980" instead of "since 1951"
   gids: { events: 0, matches: 189243341, stats: 554488905, summaries: 904814565, accolades: 2031887200, roster: 1848966924,
     memoriam: 777000001, links: 777000002, staff: 777000003, standings: 777000004, placements: 777000005, teamscores: 777000006,
-    quickpins: 1695993402, scoring: 777000007, notes: 777000009, photos: 777000010, captions: 777000011, awards: 777000012 },
+    quickpins: 1695993402, scoring: 777000007, notes: 777000009, photos: 777000010, captions: 777000011, awards: 777000012, tournNames: 777000013 },
   fbGroup: '',                                 // '' = no Facebook link
   mail: ['info', 'nileswestwrestlingarchive', 'com'],   // same archive inbox as Niles West
   mailTag: 'Niles East',                       // email subjects start "[Niles East] …"
@@ -23,10 +23,10 @@ const SCHOOL = {
 
 // Content blocks (same names as in ../school.js); fill in as yearbook pages are processed.
 const WEEKLY = /(?!)/;   // weekly honors: now the Award_Types tab's Weekly column (2026-12-20)
-const TOURN_ALIAS = {};
+const TOURN_ALIAS = {};   // moved to the Tournament_Names tab in the Sheet (2026-12-20); app.js fills this from it
 const PROFILE_PHOTOS = {};   // moved to the Photos tab in the Sheet (2026-12-20); app.js fills this from it
 const COACH_PHOTOS = {};   // moved to the Photos tab in the Sheet (2026-12-20); app.js fills this from it
-const RECAP_SOURCES = { '1977-78': '1978 Reflections yearbook (pp. 86-89)', '1978-79': '1979 Reflections yearbook (pp. 126-129)' };
+const RECAP_SOURCES = {};   // moved to the Season_Summaries "Recap Source" column (2026-12-20)
 // Season gallery settings: source = default photo credit, team / teamBy = team photo credits. The gallery photos themselves
 // are in the Photos tab in the Sheet (2026-12-20); app.js fills items from it.
 const SEASON_PHOTOS = {
