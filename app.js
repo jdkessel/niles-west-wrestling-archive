@@ -1154,10 +1154,10 @@ function pageSeasons(params) {
     const r = seasonRec(s), y = yrOf(s), nDuals = r?.est ? r.w + r.l + r.t : 0;
     const bouts = s.events.reduce((n, e) => n + eBouts(e).length, 0), vids = s.events.reduce((n, e) => n + e.matches.filter(m => isBout(m) && m.video?.url).length, 0);
     const rest = [bouts ? pl(bouts, 'bout') : '', vids ? `<span title="Bouts with video">🎥 ${vids}</span>` : '', s.accolades.length ? `<span title="Honors">🏅 ${honorList(s.accolades).length}</span>` : ''].filter(Boolean).join(' · ');
-    const extra = (s.events.length ? `<span class="xe">${pl(s.events.length, 'event')}${rest ? ' · ' : ''}</span>` : '') + rest;
+    const extra = (s.events.length ? `<span${rest ? ' class="xe"' : ''}>${pl(s.events.length, 'event')}${rest ? ' · ' : ''}</span>` : '') + rest;
     return `<a class="srow${y ? ' mine' : ''}" id="sy${s.start}" href="#/s/${enc(s.id)}"><span class="sy">${esc(s.id)}${y ? `<small>${y}</small>` : ''}</span>
       <span class="sc">${s.coach ? `<span class="cw">Coach </span>${esc(s.coach)}` : ''}</span>
-      <span class="sr${r ? '' : ' none'}"${r ? ` aria-label="Won ${r.w}, Lost ${r.l}${r.t ? ', Tied ' + r.t : ''}"` : ''}${r?.est ? ` title="Counted from the ${pl(nDuals, 'dual')} on file"` : ''}>${r ? `<span class="w">${r.w}</span>-<span class="l">${r.l}</span>${r.t ? '-' + r.t : ''}${r.est ? '*' : ''}` : 'No record yet'}</span>
+      <span class="sr${r ? '' : ' none'}"${r ? ` aria-label="Won ${r.w}, Lost ${r.l}${r.t ? ', Tied ' + r.t : ''}"` : ''}${r?.est ? ` title="Counted from the ${pl(nDuals, 'dual')} on file"` : ''}>${r ? `<span class="w">${r.w}</span>-<span class="l">${r.l}</span>${r.t ? '-' + r.t : ''}${r.est ? '*' : ''}` : ''}</span>
       <span class="sx">${extra}</span>${CHEV}</a>`;
   };
   const draw = () => {
