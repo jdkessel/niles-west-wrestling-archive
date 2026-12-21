@@ -315,7 +315,7 @@ body.lb-open{overflow:hidden}
 .srow .sc{color:var(--muted);font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srow .sr{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .srow .sr.none{color:#b0b8c6;font-weight:400;font-size:.85rem}
-.srow .sx{color:var(--muted);font-size:.8rem;text-align:left;padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .sx{color:var(--muted);font-size:.8rem;text-align:right;padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srow .chev{justify-self:end}
 .srow .chev{color:#b0b8c6}
 .slist a.srow.mine{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--brand)}
