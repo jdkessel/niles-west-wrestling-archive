@@ -57,5 +57,11 @@ const SEASON_PHOTOS = {
 };
 // Team photo captions moved to the Team_Photo_Names tab of the Sheet (2026-12-20); app.js fills this from the tab.
 const TEAM_CAPTIONS = {};
-const HONOR_INFO = {};
+// Awards: what each honor means (general texts copied from Niles West, John 2026-12-20). Moving to the Award_Types tab of the Sheet.
+const HONOR_INFO = {
+  'captain': { name: 'Team Captain', short: 'Chosen team captain for the season.', text: ['Wrestlers chosen to captain the varsity team for the season.'] },
+  'state champion': { name: 'State Champion', short: 'Won an IHSA individual state title.', text: ['Won his or her weight class at the IHSA individual state tournament.'] },
+  'state placer': { name: 'State Placer (All-State)', short: 'Earned a medal at the IHSA state tournament.', text: ['Placed (medaled) at the IHSA individual state tournament, earning All-State honors.'] },
+  'state qualifier': { name: 'State Qualifier', short: 'Qualified for the IHSA individual state tournament.', text: ['Advanced through District/Regional and Sectional to wrestle at the IHSA individual state tournament.'] },
+};
 const AWARD_ORDER = [];

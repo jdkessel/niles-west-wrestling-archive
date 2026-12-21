@@ -109,7 +109,7 @@ const HONOR_INFO = {
     text: ["Wrestlers named to their conference's all-conference team. In the early years, before conference tournaments, this generally meant the top wrestler at a weight based on dual meets."] },
   'state champion': { name: 'State Champion', short: 'Won an IHSA individual state title.', text: ['Won his or her weight class at the IHSA individual state tournament.'] },
   'state placer': { name: 'State Placer (All-State)', short: 'Earned a medal at the IHSA state tournament.', text: ['Placed (medaled) at the IHSA individual state tournament, earning All-State honors.'] },
-  'state qualifier': { name: 'State Qualifier', short: 'Qualified for the IHSA individual state tournament.', text: ['Advanced through the regional and sectional to wrestle at the IHSA individual state tournament.'] },
+  'state qualifier': { name: 'State Qualifier', short: 'Qualified for the IHSA individual state tournament.', text: ['Advanced through District/Regional and Sectional to wrestle at the IHSA individual state tournament.'] },
   'danny kim memorial scholarship': { name: 'Danny Kim Memorial Scholarship', short: 'A scholarship for Niles West wrestlers given in memory of Danny Kim, a 1994-95 captain.',
     text: ['Danny Kim (Class of 1995) was a captain of the 1994-95 team and a Robert E. Porter Award winner. After he died in 1998, the Daniel Kim Foundation was established by his family to raise money for scholarships for Niles West wrestlers. The first Danny Kim Memorial Scholarship was awarded in 1999.'],
     source: 'Niles West Wrestling banquet programs, 2001-2002' },
