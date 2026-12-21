@@ -22,7 +22,7 @@ const SCHOOL = {
 };
 
 // Content blocks (same names as in ../school.js); fill in as yearbook pages are processed.
-const WEEKLY = /(?!)/;            // weekly honors shown once per season with a count (none yet)
+const WEEKLY = /(?!)/;   // weekly honors: now the Award_Types tab's Weekly column (2026-12-20)
 const TOURN_ALIAS = {};
 const PROFILE_PHOTOS = {};   // moved to the Photos tab in the Sheet (2026-12-20); app.js fills this from it
 const COACH_PHOTOS = {};   // moved to the Photos tab in the Sheet (2026-12-20); app.js fills this from it
@@ -57,11 +57,6 @@ const SEASON_PHOTOS = {
 };
 // Team photo captions moved to the Team_Photo_Names tab of the Sheet (2026-12-20); app.js fills this from the tab.
 const TEAM_CAPTIONS = {};
-// Awards: what each honor means (general texts copied from Niles West, John 2026-12-20). Moving to the Award_Types tab of the Sheet.
-const HONOR_INFO = {
-  'captain': { name: 'Team Captain', short: 'Chosen team captain for the season.', text: ['Wrestlers chosen to captain the varsity team for the season.'] },
-  'state champion': { name: 'State Champion', short: 'Won an IHSA individual state title.', text: ['Won his or her weight class at the IHSA individual state tournament.'] },
-  'state placer': { name: 'State Placer (All-State)', short: 'Earned a medal at the IHSA state tournament.', text: ['Placed (medaled) at the IHSA individual state tournament, earning All-State honors.'] },
-  'state qualifier': { name: 'State Qualifier', short: 'Qualified for the IHSA individual state tournament.', text: ['Advanced through District/Regional and Sectional to wrestle at the IHSA individual state tournament.'] },
-};
+// Awards (HONOR_INFO / AWARD_ORDER) moved to the Award_Types tab in the Sheet (2026-12-20); app.js fills these from it
+const HONOR_INFO = {};
 const AWARD_ORDER = [];

@@ -17,8 +17,7 @@ const SCHOOL = {
   pinSources: "from three sources: wins by fall with a pin time in the bout records on file; the old Niles West wrestling website's quickest-pins lists for 1995-96 and 1996-97; and a 1983 paper pin record sheet (1980-81 to 1982-83, saved on that website's all-time page).",
 };
 
-// weekly honors (Chief of the Week, Alpha Wolf…) are one Accolades row per week; show them once per wrestler per season with a count
-const WEEKLY = /^(chief of the week|alpha wolf)$/i;
+const WEEKLY = /(?!)/;   // weekly honors: now the Award_Types tab's Weekly column (2026-12-20)
 
 const TOURN_ALIAS = { 'Bulldog Invitational': 'Mahomet-Seymour Bulldog Invitational', 'Mahomet Seymour Tournament': 'Mahomet-Seymour Bulldog Invitational',
   'Bob Moore - Prettyman Tournament': 'Bob Moore Invitational', 'Glenbrook North': 'Glenbrook North Tournament', 'Niles West': 'Niles West Tournament',
@@ -92,60 +91,6 @@ const SEASON_PHOTOS = {
 // Team photo captions moved to the Team_Photo_Names tab of the Sheet (2026-12-20); app.js fills this from the tab.
 const TEAM_CAPTIONS = {};
 
-/* Awards: what each honor means (Porter & Swanson text from the 2001–02 banquet programs), shown on #/awards and as hover text */
-const HONOR_INFO = {
-  'mvp': { name: 'Most Valuable Wrestler', short: "The team's top individual award, chosen each season since 1961-62.",
-    text: ["The Most Valuable Wrestler award goes to the team's top wrestler each season. Some years it was shared by two wrestlers."] },
-  'robert e porter award': { name: 'Robert E. Porter Award', short: 'Given each year since 1990-91 to the senior varsity wrestler who best shows the qualities Coach Porter valued.',
-    text: ['From 1961 until his retirement in 1989, Coach Porter taught Niles West students to be wrestlers. He served as the head coach from 1962-1978 and again from 1985-1988. During his time 51 Niles West wrestlers earned All Conference designations, 27 wrestlers were District/Regional Champs, 9 wrestlers were sectional placers and 8 wrestlers were state place winners. Two of these state place-winning wrestlers were his sons Bill (a 3 x All State wrestler) and Bob (a 2 x All State wrestler). In recognition of his outstanding achievements as a wrestling coach, Coach Porter was elected to the Illinois Wrestling Coaches and Officials Association Hall of Fame in 1990.',
-      'Each year we honor the senior varsity wrestler who demonstrates the following qualities most admired and emulated by Coach Porter: self-discipline, sound moral values, dedication, leadership, and motivation.'],
-    source: 'Niles West Wrestling banquet program, 2002', coach: 'Bob Porter' },
-  'james swanson award': { name: 'Jim Swanson Memorial Good Sportsmanship Award', short: 'A Booster Club award to one senior in each varsity sport: never a quitter, always gives his best, always pulls for the team.',
-    text: ['Mr. Jim Swanson was the Athletic Director at Niles East High School, moving to Niles West as Building Manager when Niles East closed in 1980. Mr. Swanson passed away shortly after retiring from Niles West in 1983. Each year the Niles West Booster Club gives this award to one senior athlete in each of the varsity sports.',
-      'The athlete is recognized as holding the qualities held highest by Jim Swanson: never a quitter, always gives his or her best effort, and always pulls for the team.'],
-    source: 'Niles West Wrestling banquet program, 2002' },
-  'captain': { name: 'Team Captain', short: 'Chosen team captain for the season.', text: ['Wrestlers chosen to captain the varsity team for the season.'] },
-  'all-conference': { name: 'All-Conference', short: 'Named to the conference all-star team at his weight.',
-    text: ["Wrestlers named to their conference's all-conference team. In the early years, before conference tournaments, this generally meant the top wrestler at a weight based on dual meets."] },
-  'state champion': { name: 'State Champion', short: 'Won an IHSA individual state title.', text: ['Won his or her weight class at the IHSA individual state tournament.'] },
-  'state placer': { name: 'State Placer (All-State)', short: 'Earned a medal at the IHSA state tournament.', text: ['Placed (medaled) at the IHSA individual state tournament, earning All-State honors.'] },
-  'state qualifier': { name: 'State Qualifier', short: 'Qualified for the IHSA individual state tournament.', text: ['Advanced through District/Regional and Sectional to wrestle at the IHSA individual state tournament.'] },
-  'danny kim memorial scholarship': { name: 'Danny Kim Memorial Scholarship', short: 'A scholarship for Niles West wrestlers given in memory of Danny Kim, a 1994-95 captain.',
-    text: ['Danny Kim (Class of 1995) was a captain of the 1994-95 team and a Robert E. Porter Award winner. After he died in 1998, the Daniel Kim Foundation was established by his family to raise money for scholarships for Niles West wrestlers. The first Danny Kim Memorial Scholarship was awarded in 1999.'],
-    source: 'Niles West Wrestling banquet programs, 2001-2002' },
-  'ken gerdes iii memorial leadership award': { name: 'Ken Gerdes III Memorial Leadership Award', short: 'A statewide award from the Ken Gerdes III Memorial Foundation for senior wrestlers who give back to Illinois wrestling.',
-    text: ['Given each year since 1997 by the Ken Gerdes III Memorial Foundation, which works with the Illinois Wrestling Coaches and Officials Association (IWCOA). It goes to high school seniors who wrestle, have made a contribution to the wrestling community, and are recommended by a high school coach or official.'],
-    source: 'IWCOA All-State banquet programs, 2014-2016' },
-  'adrian aponte memorial scholarship': { name: 'Adrian Aponte Memorial Scholarship', short: 'A scholarship for Niles West wrestlers given in memory of Julio Adrian Aponte, a 1999-2000 captain.',
-    text: ['Given in memory of Julio Adrian Aponte (Class of 2000), a three-time varsity letter winner and captain of the 1999-2000 team. It was first awarded in 2000.'],
-    source: 'Niles West Wrestling banquet programs, 2001-2002' },
-  'chief of the week': { name: 'Chief of the Week', short: "The coaches' weekly pick for outstanding wrestler (varsity, JV and freshman), 1999-2001.",
-    text: ["The coaches' choice for Outstanding Wrestler of the Week, picked at the varsity, JV and freshman levels during the 1999-2000 and 2000-01 seasons. When the team became the Wolves in 2001-02, the honor was renamed Alpha Wolf."],
-    source: 'Niles West Wrestling banquet programs, 2001-2002' },
-  'alpha wolf': { name: 'Alpha Wolf', short: "The coaches' weekly pick for outstanding wrestler (varsity, JV and freshman) once the team became the Wolves.",
-    text: ["The weekly Outstanding Wrestler honor after the team became the Wolves in 2001-02 (it had been called Chief of the Week). Picked at the varsity, JV and freshman levels."],
-    source: 'Niles West Wrestling banquet program, 2002' },
-  'desire to train award': { name: 'Desire to Train Award', short: 'Recognized for dedication in training (listed in the 2001-02 banquet programs for 1998-99).',
-    text: ['Listed in the banquet programs for the 1998-99 season. The programs do not describe it further.'], source: 'Niles West Wrestling banquet programs, 2001-2002' },
-  'varsity letter': { name: 'Varsity Letter', short: 'Earned a varsity letter that season (the note says first, second ... letter when the source does).',
-    text: ['A varsity letter for the season. The archive started tracking letter winners in December 2026, from the banquet programs, so the list is still short.'], source: 'Niles West Wrestling banquet programs' },
-  'most proficient': { name: 'Most Proficient', short: 'Team award for the most proficient wrestler, given at each level (varsity, JV, sophomore, freshman) in the 1980s.',
-    text: ['Listed for 1981-1987 in the 1993-94 banquet program, with one winner per level.'], source: 'Niles West Wrestling banquet program, 1993-94' },
-  'most improved': { name: 'Most Improved', short: 'Team award for the most improved wrestler, given at each level.',
-    text: ['Listed for 1981-1987 at each level in the 1993-94 banquet program, and for 1993-94 ("Most Improved Wrestler").'], source: 'Niles West Wrestling banquet program, 1993-94' },
-  'best team member': { name: 'Best Team Member', short: 'Team award for the best team member, given at each level.',
-    text: ['Listed for 1981-1987 at each level in the 1993-94 banquet program, and for 1993-94.'], source: 'Niles West Wrestling banquet program, 1993-94' },
-  'most pins': { name: 'Most Pins', short: 'Team award for the most falls in a season; the note gives the count when the source does.',
-    text: ['Listed for 1981-1987 at each level (with pin counts) in the 1993-94 banquet program, and for 1993-94.'], source: 'Niles West Wrestling banquet program, 1993-94' },
-  'most humorous': { name: 'Most Humorous', short: 'Team award for the funniest wrestler, given at each level in the 1980s.',
-    text: ['Listed for 1981-1987 at each level in the 1993-94 banquet program.'], source: 'Niles West Wrestling banquet program, 1993-94' },
-  "le' competitor supreme": { name: "Le' Competitor Supreme", short: 'Team award listed in the 1993-94 banquet program.',
-    text: ['Named as written in the 1993-94 banquet program. The program does not describe it further.'], source: 'Niles West Wrestling banquet program, 1993-94' },
-  'csl scholar athlete': { name: 'CSL Scholar Athlete', short: 'Central Suburban League academic honor for athletes.',
-    text: ['Handwritten into the 1993-94 banquet program.'], source: 'Niles West Wrestling banquet program, 1993-94' },
-  'njaa scholar athlete': { name: 'NJAA Scholar Athlete', short: 'Academic honor for athletes, written "NJAA" in the source.',
-    text: ['Handwritten into the 1993-94 banquet program as "NJAA Scholar Athlete"; the name is as written.'], source: 'Niles West Wrestling banquet program, 1993-94' },
-  'student athlete leadership council': { name: 'Student Athlete Leadership Council', short: 'Served on the school Student Athlete Leadership Council.',
-    text: ['Listed in the 1993-94 banquet program ("Student Athlete Leadership Council 1992 - 1994").'], source: 'Niles West Wrestling banquet program, 1993-94' },
-};
-const AWARD_ORDER = ['mvp', 'robert e porter award', 'james swanson award', 'captain', 'all-conference', 'state champion', 'state placer', 'state qualifier', 'ken gerdes iii memorial leadership award', 'danny kim memorial scholarship', 'adrian aponte memorial scholarship', 'chief of the week', 'alpha wolf', 'desire to train award', 'varsity letter', 'most proficient', 'most improved', 'best team member', 'most pins', 'most humorous', "le' competitor supreme", 'csl scholar athlete', 'njaa scholar athlete', 'student athlete leadership council'];
+// Awards (HONOR_INFO / AWARD_ORDER) moved to the Award_Types tab in the Sheet (2026-12-20); app.js fills these from it
+const HONOR_INFO = {};
+const AWARD_ORDER = [];
