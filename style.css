@@ -322,10 +322,11 @@ body.lb-open{overflow:hidden}
 .slist a.srow.flash{animation:sflash 1.8s}
 @keyframes sflash{0%,40%{background:#ffe08a}100%{background:transparent}}
 @media (max-width:640px){
-  .slist a.srow{grid-template-columns:78px minmax(0,1fr) 4.6em 14px;row-gap:1px;padding:9px 12px}
+  .slist a.srow{grid-template-columns:78px minmax(0,1fr) 3.6em 12px;column-gap:10px;row-gap:1px;padding:9px 10px 9px 12px}
   .srow .sy{grid-row:1 / 3}
   .srow .sc{grid-column:2;grid-row:1}
-  .srow .sr{grid-column:3;grid-row:1}
+  .srow .sr{grid-column:3;grid-row:1;justify-self:end}
+  .srow .sc{white-space:normal;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .srow .sx{grid-column:2 / 4;grid-row:2;text-align:left;padding-left:0;font-size:.76rem}
   .srow .cw,.srow .xe{display:none}
   .srow .chev{grid-column:4;grid-row:1 / 3}
