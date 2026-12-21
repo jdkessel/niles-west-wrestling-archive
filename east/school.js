@@ -27,34 +27,7 @@ const TOURN_ALIAS = {};   // moved to the Tournament_Names tab in the Sheet (202
 const PROFILE_PHOTOS = {};   // moved to the Photos tab in the Sheet (2026-12-20); app.js fills this from it
 const COACH_PHOTOS = {};   // moved to the Photos tab in the Sheet (2026-12-20); app.js fills this from it
 const RECAP_SOURCES = {};   // moved to the Season_Summaries "Recap Source" column (2026-12-20)
-// Season gallery settings: source = default photo credit, team / teamBy = team photo credits. The gallery photos themselves
-// are in the Photos tab in the Sheet (2026-12-20); app.js fills items from it.
-const SEASON_PHOTOS = {
-  '1951-52': { source: '1952 yearbook', team: '1952 yearbook', items: [] },
-  '1952-53': { source: '1953 yearbook', team: '1953 yearbook', items: [] },
-  '1953-54': { source: '1954 yearbook', team: '1954 yearbook', items: [] },
-  '1954-55': { source: '1955 yearbook', team: '1955 yearbook', items: [] },
-  '1955-56': { source: '1956 yearbook', team: '1956 yearbook', items: [] },
-  '1956-57': { source: '1957 yearbook', team: '1957 yearbook', items: [] },
-  '1957-58': { source: '1958 yearbook', team: '1958 yearbook', items: [] },
-  '1958-59': { source: '1959 yearbook', team: '1959 yearbook', items: [] },
-  '1978-79': { source: '1979 yearbook', team: '1979 yearbook', items: [] },
-  '1959-60': { source: '1960 yearbook', team: '1960 yearbook', items: [] },
-  '1960-61': { source: '1961 yearbook', team: '1961 yearbook', items: [] },
-  '1961-62': { source: '1962 yearbook', team: '1962 yearbook', items: [] },
-  '1962-63': { source: '1963 yearbook', team: '1963 yearbook', items: [] },
-  '1963-64': { source: '1964 yearbook', team: '1964 yearbook', items: [] },
-  '1964-65': { source: '1965 yearbook', team: '1965 yearbook', items: [] },
-  '1967-68': {source: '1968 yearbook', team: '1968 yearbook', items: [] },
-  '1968-69': { source: '1969 yearbook', team: '1969 yearbook', items: [] },
-  '1969-70': { source: '1970 yearbook', team: '1970 yearbook', items: [] },
-  '1970-71': { source: '1971 yearbook', team: '1971 yearbook', items: [] },
-  '1971-72': { source: '1972 yearbook', team: '1972 yearbook', items: [] },
-  '1972-73': { source: '1973 yearbook', team: '1973 yearbook', items: [] },
-  '1974-75': { source: '1975 yearbook', team: '1975 yearbook', items: [] },
-  '1976-77': { source: '1977 yearbook', team: '1977 yearbook', items: [] },
-  '1977-78': { source: '1978 yearbook', team: '1978 yearbook', items: [] },
-};
+const SEASON_PHOTOS = {};   // credits moved to Season_Summaries "Photo Credit" / "Team Photo Credits" (2026-12-20); gallery photos are in the Photos tab
 // Team photo captions moved to the Team_Photo_Names tab of the Sheet (2026-12-20); app.js fills this from the tab.
 const TEAM_CAPTIONS = {};
 // Awards (HONOR_INFO / AWARD_ORDER) moved to the Award_Types tab in the Sheet (2026-12-20); app.js fills these from it

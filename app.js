@@ -341,6 +341,11 @@ function build(t) {
     if (lvl && !/^varsity$/i.test(lvl)) { if (r['Dual Record']) (s.lowRecs ||= []).push({ level: lvl, rec: r['Dual Record'] }); continue; }
     Object.assign(s, { coach: r['Head Coach'], assistants: r['Assistant Coaches'], dual: r['Dual Record'], conf: r['Conference Finish'],
       photo: r['Team Photo URL'], recap: r['Season Recap'], recapSrc: r['Recap Source'] || '', team: r['Team Name'] });
+    // Photo Credit (2026-12-20): the season's credit for its gallery and team photos; Team Photo Credits: exceptions per team photo,
+    // "Freshman: Sergio Alzate (color print); Varsity & JV: ..." (was SEASON_PHOTOS source / team / teamBy in school.js)
+    const g = SEASON_PHOTOS[s.id] ||= { source: '', team: '', items: [] };
+    if (r['Photo Credit']) g.source = g.team = r['Photo Credit'].trim();
+    if (r['Team Photo Credits']) g.teamBy = Object.fromEntries(r['Team Photo Credits'].split(/\s*;\s*/).map(x => x.match(/^([^:]+):\s*(.+)$/)).filter(Boolean).map(m => [m[1].trim(), m[2].trim()]));
   }
   for (const r of t.events) {
     const s = S(r['Season']);

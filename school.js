@@ -28,59 +28,7 @@ const COACH_PHOTOS = {};   // moved to the Photos tab in the Sheet (2026-12-20);
 /* Yearbook / action photos shown on a season page (team photos stay in Season_Summaries "Team Photo URL").
    Files live in photos/; tap a photo to open it full size. */
 const RECAP_SOURCES = {};   // moved to the Season_Summaries "Recap Source" column (2026-12-20)
-// Season gallery settings: source = default photo credit, team / teamBy = team photo credits. The gallery photos themselves
-// are in the Photos tab in the Sheet (2026-12-20); app.js fills items from it.
-const SEASON_PHOTOS = {
-  '1961-62': { source: '1962 Spectrum yearbook', team: '1962 Spectrum yearbook', items: [] },
-  '1962-63': { source: '1963 Spectrum yearbook', team: '1963 Spectrum yearbook', items: [] },
-  '1966-67': { source: '1967 Spectrum yearbook', team: '1967 Spectrum yearbook', items: [] },
-  '1967-68': { source: '1968 Spectrum yearbook', team: '1968 Spectrum yearbook', items: [] },
-  '1970-71': { source: '1971 Spectrum yearbook', team: '1971 Spectrum yearbook', items: [] },
-  '1971-72': { source: '1972 Spectrum yearbook', team: '1972 Spectrum yearbook', items: [] },
-  '1973-74': { source: '1974 Spectrum yearbook', team: '1974 Spectrum yearbook', items: [] },
-  '1974-75': { source: '1975 Spectrum yearbook', team: '1975 Spectrum yearbook', items: [] },
-  '1975-76': { source: '1976 Spectrum yearbook', team: '1976 Spectrum yearbook', items: [] },
-  '1976-77': { source: '1977 Spectrum yearbook', team: '1977 Spectrum yearbook', items: [] },
-  '1977-78': { source: '1978 Spectrum yearbook', team: '1978 Spectrum yearbook', items: [] },
-  '1978-79': { source: '1979 Spectrum yearbook', team: '1979 Spectrum yearbook', items: [] },
-  '1979-80': { source: '1980 Spectrum yearbook', team: '1980 Spectrum yearbook', items: [] },
-  '1980-81': { source: '1981 Spectrum yearbook', team: '1981 Spectrum yearbook', items: [] },
-  '1972-73': { source: '1973 Spectrum yearbook', team: '1973 Spectrum yearbook', items: [] },
-  '1969-70': { source: '1970 Spectrum yearbook', team: '1970 Spectrum yearbook', items: [] },
-  '1968-69': { source: '1969 Spectrum yearbook', team: '1969 Spectrum yearbook', items: [] },
-  '1963-64': { source: '1964 Spectrum yearbook', team: '1964 Spectrum yearbook', items: [] },
-  '1964-65': { source: '1965 Spectrum yearbook', team: '1965 Spectrum yearbook', items: [] },
-  '1965-66': { source: '1966 Spectrum yearbook', team: '1966 Spectrum yearbook', items: [] },
-  '1981-82': { source: '1982 Spectrum yearbook', team: '1982 Spectrum yearbook', items: [] },
-  '1982-83': { source: '1983 Spectrum yearbook', team: '1983 Spectrum yearbook', items: [] },
-  '1983-84': { source: '1984 Spectrum yearbook', team: '1984 Spectrum yearbook', items: [] },
-  '1984-85': { source: '1985 Spectrum yearbook', team: '1985 Spectrum yearbook', items: [] },
-  '1986-87': { source: '1987 Spectrum yearbook', team: '1987 Spectrum yearbook', items: [] },
-  '1987-88': { source: '1988 Spectrum yearbook', team: '1988 Spectrum yearbook', items: [] },
-  '1988-89': { source: '1989 Spectrum yearbook', team: '1989 Spectrum yearbook', items: [] },
-  '1989-90': { source: '1990 Spectrum yearbook', team: '1990 Spectrum yearbook', items: [] },
-  '1990-91': { source: '1991 Spectrum yearbook', team: '1991 Spectrum yearbook', items: [] },
-  '1991-92': { source: '1992 Spectrum yearbook', team: '1992 Spectrum yearbook', items: [] },
-  '1992-93': { source: '1993 Spectrum yearbook', team: '1993 Spectrum yearbook', items: [] },
-  '1993-94': { source: '1994 Spectrum yearbook', team: '1994 Spectrum yearbook', items: [] },
-  '1994-95': { source: '1995 Spectrum yearbook', team: '1995 Spectrum yearbook', items: [] },
-  '1995-96': { source: '1996 Spectrum yearbook', team: '1996 Spectrum yearbook', items: [] },
-  '1996-97': { source: '1997 Spectrum yearbook', team: '1997 Spectrum yearbook', items: [] },
-  '1997-98': { source: '1998 Spectrum yearbook', team: '1998 Spectrum yearbook', items: [] },
-  '1998-99': { source: '1999 Spectrum yearbook', team: '1999 Spectrum yearbook', items: [] },
-  '1999-00': { source: '2000 Spectrum yearbook', team: '2000 Spectrum yearbook', teamBy: { Freshman: 'Sergio Alzate (color print)' }, items: [] },
-  '2000-01': { source: '2001 Spectrum yearbook', team: '2001 Spectrum yearbook', teamBy: { 'Varsity & JV': 'Sergio Alzate (color print)' }, items: [] },
-  '2001-02': { source: '2002 Spectrum yearbook', team: '2002 Spectrum yearbook', items: [] },
-  '2002-03': { source: '2003 Spectrum yearbook', team: '2003 Spectrum yearbook', teamBy: { Varsity: 'Sergio Alzate (color print from his 2002-03 MVP plaque)' }, items: [] },
-  '2003-04': { source: '2004 Spectrum yearbook', team: '2004 Spectrum yearbook', items: [] },
-  '2004-05': { source: '2005 Spectrum yearbook', team: '2005 Spectrum yearbook', items: [] },
-  '2005-06': { source: '2006 Spectrum yearbook', team: '2006 Spectrum yearbook', items: [] },
-  '2006-07': { source: '2007 Spectrum yearbook', team: '2007 Spectrum yearbook', items: [] },
-  '2007-08': { source: '2008 Spectrum yearbook', team: '2008 Spectrum yearbook', items: [] },
-  '2008-09': { source: '2009 Spectrum yearbook', team: '2009 Spectrum yearbook', items: [] },
-  '2009-10': { source: '2010 Spectrum yearbook', team: '2010 Spectrum yearbook', items: [] },
-  '1985-86': { source: '1986 Spectrum yearbook', team: '1986 Spectrum yearbook', items: [] },
-};
+const SEASON_PHOTOS = {};   // credits moved to Season_Summaries "Photo Credit" / "Team Photo Credits" (2026-12-20); gallery photos are in the Photos tab
 
 // Team photo captions moved to the Team_Photo_Names tab of the Sheet (2026-12-20); app.js fills this from the tab.
 const TEAM_CAPTIONS = {};
