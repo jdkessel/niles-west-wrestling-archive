@@ -22,7 +22,8 @@ const TABS = {
   teamscores:{ gid: SCHOOL.gids.teamscores,  file: 'Team_Scores.csv' },
   quickpins: { gid: SCHOOL.gids.quickpins, file: 'Quick_Pins.csv' },
   notes:     { gid: SCHOOL.gids.notes, file: 'People_Notes.csv', optional: true },   // People_Notes: sourced facts about a wrestler or coach ("About" on their page)
-  photos:    { gid: SCHOOL.gids.photos, file: 'Photos.csv', optional: true },   // Photos: profile, coach and season-gallery photos (replaces the tables in school.js)
+  photos:    { gid: SCHOOL.gids.photos, file: 'Photos.csv', optional: true },
+  captions:  { gid: SCHOOL.gids.captions, file: 'Team_Photo_Names.csv', optional: true },   // Team_Photo_Names: names under each team photo (replaces TEAM_CAPTIONS in school.js)   // Photos: profile, coach and season-gallery photos (replaces the tables in school.js)
 };
 
 /* ---------------- helpers ---------------- */
@@ -270,6 +271,27 @@ function applyPhotos(rows) {
     const g = SEASON_PHOTOS[id] ||= { source: '', team: '', items: [] };
     g.items = list.sort((a, b) => num(a['Order']) - num(b['Order'])).map(r => r['Credit'] ? [r['Photo'], r['Caption'] || '', r['Credit']] : [r['Photo'], r['Caption'] || '']);
   }
+}
+/* Team_Photo_Names tab (2026-12-20): one row per name under a team photo (Season, Team, Row, Seq, Printed Name, Wrestler_ID, Coach).
+ * When the tab has rows it replaces TEAM_CAPTIONS from school.js. Each name becomes the same "Printed=Key" / "Printed=@Coach" /
+ * "Printed" form capLink() already reads; a name with no ID and no coach is matched by initial + surname as before. */
+function applyCaptions(rows) {
+  rows = (rows || []).filter(r => r['Season'] && r['Team'] && r['Printed Name']);
+  if (!rows.length) return;
+  const caps = {};
+  for (const r of rows.map((r, i) => ({ r, i })).sort((a, b) => num(a.r['Seq']) - num(b.r['Seq']) || a.i - b.i).map(x => x.r)) {
+    const team = ((caps[normSeason(r['Season'])] ||= {})[r['Team']] ||= []);
+    let name = r['Printed Name'];
+    if (r['Coach']) name += '=@' + r['Coach'];
+    else if (r['Wrestler_ID']) {
+      if (ID_KEY.has(r['Wrestler_ID'])) name += '=' + ID_KEY.get(r['Wrestler_ID']);
+      else DB.issues.push({ tab: 'Team_Photo_Names', raw: `${r['Printed Name']} (${r['Season']} ${r['Team']}): ID ${r['Wrestler_ID']} is not on the Roster`, key: r['Printed Name'], fixed: false });
+    }
+    const last = team[team.length - 1];
+    if (last && last[0] === r['Row']) last[1].push(name); else team.push([r['Row'], [name]]);
+  }
+  for (const k of Object.keys(TEAM_CAPTIONS)) delete TEAM_CAPTIONS[k];
+  Object.assign(TEAM_CAPTIONS, caps);
 }
 // a wrestler from a page address or caption: current name, an earlier name, or the ID itself
 const findWrestler = k => DB.wrestlers.get(k) || DB.wrestlers.get(ID_KEY.get(k) || formerKey(k)) || null;
@@ -1990,7 +2012,7 @@ document.addEventListener('click', ev => {
     const got = await Promise.all(names.map(n => loadTab(TABS[n])));
     const t = {}; names.forEach((n, i) => t[n] = parseCSV(got[i].text));
     DB.live = got.every(g => g.live);
-    applyIds(t, await former); applyPhotos(t.photos);
+    applyIds(t, await former); applyPhotos(t.photos); applyCaptions(t.captions);
     build(sideFilter(t));
     lastPath = location.hash.split('?')[0];
     const late = !(await Promise.race([scoring.then(() => true), new Promise(r => setTimeout(() => r(false), 1500))]));
