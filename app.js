@@ -24,6 +24,7 @@ const TABS = {
   notes:     { gid: SCHOOL.gids.notes, file: 'People_Notes.csv', optional: true },   // People_Notes: sourced facts about a wrestler or coach ("About" on their page)
   photos:    { gid: SCHOOL.gids.photos, file: 'Photos.csv', optional: true },   // Photos: profile, coach and season-gallery photos (replaces the tables in school.js)
   captions:  { gid: SCHOOL.gids.captions, file: 'Team_Photo_Names.csv', optional: true },   // Team_Photo_Names: names under each team photo (was TEAM_CAPTIONS in school.js)
+  awards:    { gid: SCHOOL.gids.awards, file: 'Award_Types.csv', optional: true },   // Award_Types: what each award means, its order, weekly honors (was HONOR_INFO / AWARD_ORDER / WEEKLY in school.js)
 };
 
 /* ---------------- helpers ---------------- */
@@ -292,6 +293,27 @@ function applyCaptions(rows) {
   }
   for (const k of Object.keys(TEAM_CAPTIONS)) delete TEAM_CAPTIONS[k];
   Object.assign(TEAM_CAPTIONS, caps);
+}
+/* Award_Types tab (2026-12-20): one row per award (Award as in Accolades, Name, Order, Short, Text, Coach, Source, Weekly).
+ * When the tab has rows it replaces HONOR_INFO, AWARD_ORDER and WEEKLY from school.js. Text paragraphs are separated by a blank line. */
+let WEEKLY_SET = null;
+const isWeekly = t => WEEKLY_SET ? WEEKLY_SET.has(awardKey(t)) : WEEKLY.test(t);
+function applyAwards(rows) {
+  rows = (rows || []).filter(r => r['Award']);
+  if (!rows.length) return;
+  const info = {};
+  for (const r of rows) {
+    const text = String(r['Text'] || '').split(/\r?\n\s*\r?\n/).map(p => p.trim()).filter(Boolean);
+    if (!r['Name'] && !r['Short'] && !text.length && !r['Source'] && !r['Coach']) continue;
+    const i = {}; if (r['Name']) i.name = r['Name']; if (r['Short']) i.short = r['Short']; if (text.length) i.text = text;
+    if (r['Source']) i.source = r['Source']; if (r['Coach']) i.coach = r['Coach'];
+    info[awardKey(r['Award'])] = i;
+  }
+  for (const k of Object.keys(HONOR_INFO)) delete HONOR_INFO[k];
+  Object.assign(HONOR_INFO, info);
+  AWARD_ORDER.length = 0;
+  AWARD_ORDER.push(...rows.filter(r => r['Order'] !== '' && r['Order'] != null && !isNaN(+r['Order'])).sort((a, b) => +a['Order'] - +b['Order']).map(r => awardKey(r['Award'])));
+  WEEKLY_SET = new Set(rows.filter(r => /^y/i.test(r['Weekly'] || '')).map(r => awardKey(r['Award'])));
 }
 // a wrestler from a page address or caption: current name, an earlier name, or the ID itself
 const findWrestler = k => DB.wrestlers.get(k) || DB.wrestlers.get(ID_KEY.get(k) || formerKey(k)) || null;
@@ -601,7 +623,7 @@ const honorIcon = t => /champion/i.test(t) ? '🏆' : isState(t) ? '🥇' : '�
 function honorList(accs) {
   const out = [], seen = new Map();
   for (const a of accs) {
-    if (!WEEKLY.test(a.type)) { out.push(a); continue; }
+    if (!isWeekly(a.type)) { out.push(a); continue; }
     const k = `${a.type}|${a.season?.id}|${a.w?.key}`;
     if (seen.has(k)) { const g = seen.get(k); g.n++; g.weeks.push(a.notes); continue; }
     const g = { ...a, n: 1, weeks: [a.notes] }; seen.set(k, g); out.push(g);
@@ -2013,7 +2035,7 @@ document.addEventListener('click', ev => {
     const got = await Promise.all(names.map(n => loadTab(TABS[n])));
     const t = {}; names.forEach((n, i) => t[n] = parseCSV(got[i].text));
     DB.live = got.every(g => g.live);
-    applyIds(t, await former); applyPhotos(t.photos); applyCaptions(t.captions);
+    applyIds(t, await former); applyPhotos(t.photos); applyCaptions(t.captions); applyAwards(t.awards);
     build(sideFilter(t));
     lastPath = location.hash.split('?')[0];
     const late = !(await Promise.race([scoring.then(() => true), new Promise(r => setTimeout(() => r(false), 1500))]));
