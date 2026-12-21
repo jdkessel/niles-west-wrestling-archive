@@ -22,8 +22,8 @@ const TABS = {
   teamscores:{ gid: SCHOOL.gids.teamscores,  file: 'Team_Scores.csv' },
   quickpins: { gid: SCHOOL.gids.quickpins, file: 'Quick_Pins.csv' },
   notes:     { gid: SCHOOL.gids.notes, file: 'People_Notes.csv', optional: true },   // People_Notes: sourced facts about a wrestler or coach ("About" on their page)
-  photos:    { gid: SCHOOL.gids.photos, file: 'Photos.csv', optional: true },
-  captions:  { gid: SCHOOL.gids.captions, file: 'Team_Photo_Names.csv', optional: true },   // Team_Photo_Names: names under each team photo (replaces TEAM_CAPTIONS in school.js)   // Photos: profile, coach and season-gallery photos (replaces the tables in school.js)
+  photos:    { gid: SCHOOL.gids.photos, file: 'Photos.csv', optional: true },   // Photos: profile, coach and season-gallery photos (replaces the tables in school.js)
+  captions:  { gid: SCHOOL.gids.captions, file: 'Team_Photo_Names.csv', optional: true },   // Team_Photo_Names: names under each team photo (was TEAM_CAPTIONS in school.js)
 };
 
 /* ---------------- helpers ---------------- */
@@ -273,7 +273,7 @@ function applyPhotos(rows) {
   }
 }
 /* Team_Photo_Names tab (2026-12-20): one row per name under a team photo (Season, Team, Row, Seq, Printed Name, Wrestler_ID, Coach).
- * When the tab has rows it replaces TEAM_CAPTIONS from school.js. Each name becomes the same "Printed=Key" / "Printed=@Coach" /
+ * Fills TEAM_CAPTIONS (empty in school.js since 2026-12-20). Each name becomes the same "Printed=Key" / "Printed=@Coach" /
  * "Printed" form capLink() already reads; a name with no ID and no coach is matched by initial + surname as before. */
 function applyCaptions(rows) {
   rows = (rows || []).filter(r => r['Season'] && r['Team'] && r['Printed Name']);
