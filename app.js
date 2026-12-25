@@ -351,7 +351,7 @@ function build(t) {
     const s = S(r['Season']);
     const e = { id: r['Event ID'], date: parseDate(r['Date']), season: s, gender: r['BoysOrGirls'], level: r['Level'] || 'Varsity', type: r['Type'],
       name: r['EventName'], opp: r['Opponent'], host: r['HostSite'], result: r['Result'], nw: r['Our_Score'], os: r['Opp_Score'],
-      place: r['Our_Place'], teams: r['Total Teams'], video: r['Full Video URL'], conf: r['Conference'] === 'TRUE', startW: (r['Start_Weight'] || '').trim(), matches: [], src: r['Source Note'] || '', floIds: new Set() };
+      place: r['Our_Place'], teams: r['Total Teams'], video: r['Full Video URL'], conf: r['Conference'] === 'TRUE', startW: (r['Start_Weight'] || '').trim(), matches: [], src: r['Source Note'] || '', note: (r['Event Note'] || '').trim(), floIds: new Set() };
     DB.events.set(e.id, e); if (s) s.events.push(e);
   }
   for (const r of t.matches) {
@@ -1442,6 +1442,7 @@ function pageEvent(id) {
     ${srcLinks(e)}
     ${e.tourn && DB.tourns.get(e.tourn)?.years.size > 1 ? `<a class="chip" href="#/t/${enc(e.tourn)}">Every year of ${esc(e.tourn)} →</a>` : ''}
     ${e.type === 'Dual' && DB.opps.has(e.opp) ? `<a class="chip" href="#/o/${enc(e.opp)}">All-time vs. ${esc(oppName(e.opp))} · ${record(DB.opps.get(e.opp).won, DB.opps.get(e.opp).lost, DB.opps.get(e.opp).tied)}</a>` : ''}</div>
+  ${e.note ? `<p class="small" style="margin:0 0 10px">${esc(e.note)}</p>` : ''}
   ${boysTwin ? `<p class="small" style="margin:0 0 6px">Girls wrestled their own brackets at the same tournament as the boys; the team standings were kept as one combined boys-and-girls list. <a href="#/e/${enc(boysTwin.id)}" data-side="Boys">See the boys results →</a></p>` : ''}
   ${e.placings?.length ? `<h2>${esc(SCHOOL.name)} placers <span class="muted small">· ${e.placings.length}</span></h2><div class="list">${e.placings.map(p => `<a class="row" href="#/w/${enc(p.w.key)}"><div class="main"><div class="title">${esc(p.w.name)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}</div></div><b>${placeTxt(p.place, p.ptxt)}</b></a>`).join('')}</div>` : ''}
   ${e.teamScores?.length ? `<h2>Team standings <span class="muted small">· ${e.teamScores.length} teams${boysTwin ? ' · boys &amp; girls combined' : ''}</span></h2><div class="list">${e.teamScores.map(x => {
