@@ -760,7 +760,7 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,O
 1995-12-30-Jv-Buffalo-Grove,1995-12-30,1995-96,,JV,Dual,,Buffalo Grove,Buffalo Grove,W,54,21,,,https://www.youtube.com/watch?v=gs8giP6yEEs,FALSE,,,
 1996-01-01-Freshman-Tournament-Conant,1996-01-06,1995-96,,Freshman,Tournament,Freshman Tournament,Conant,Niles West,L,22,56,,,,FALSE,,,
 1995-12-30-Crystal-Lake-Central,1995-12-30,1995-96,Boys,Varsity,Dual,,Crystal Lake Central,Buffalo Grove,L,12,54,,,https://www.youtube.com/watch?v=mV6k3U8whv4,FALSE,,,
-1995-12-30-Jv-Crystal-Lake-Central,1995-12-30,1995-96,,JV,Dual,,Crystal Lake Central,,W,33,28,,,https://www.youtube.com/watch?v=EsYZ9nDR1Y4,FALSE,,,
+1995-12-30-Jv-Crystal-Lake-Central,1995-12-30,1995-96,,JV,Dual,,Crystal Lake Central,Buffalo Grove,W,33,28,,,https://www.youtube.com/watch?v=EsYZ9nDR1Y4,FALSE,,,Host from the 1995-96 Niles West schedule (bus-schedule copy); filled 2026-12-25 (John)
 1996-01-06-Elk-Grove,1996-01-06,1995-96,,Varsity,Dual,,Elk Grove,Wheeling,L,10,59,,,https://www.youtube.com/watch?v=PU3IDZFUHD0,FALSE,,,
 1996-01-19-Evanston,1996-01-19,1995-96,Boys,Varsity,Dual,,Evanston,Niles West,L,32,33,,,https://www.youtube.com/watch?v=gWoUjwdNXGU,TRUE,,,
 1995-12-08-Glenbrook-North,1995-12-08,1995-96,Boys,Varsity,Dual,,Glenbrook North,Glenbrook North,L,18,51,,,,FALSE,,,
@@ -773,10 +773,10 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,O
 1995-12-02-Maine-West,1995-12-02,1995-96,Boys,Varsity,Dual,,Maine West,Maine West,L,6,72,,,https://www.youtube.com/watch?v=yR_aagtOero,FALSE,,,
 1995-12-09-Marist,1995-12-09,1995-96,Boys,Varsity,Dual,,Marist,Niles West,L,13,56,,,https://www.youtube.com/watch?v=cDo3GuS84gw,FALSE,,,
 1995-12-14-New-Trier,1995-12-14,1995-96,Boys,Varsity,Dual,,New Trier,New Trier,L,20,47,,,https://www.youtube.com/watch?v=f-HXMXo5sfM,TRUE,,,
-1995-12-01-Freshman-Niles-North,1995-12-01,1995-96,Boys,Freshman,Dual,,Niles North,,W,51,27,,,https://www.youtube.com/watch?v=P3M-4kbbUms,FALSE,,,
-1995-12-01-Jv-Niles-North,1995-12-01,1995-96,Boys,JV,Dual,,Niles North,,L,12,65,,,https://www.youtube.com/watch?v=y1oRTTSlYkE,FALSE,,,
+1995-12-01-Freshman-Niles-North,1995-12-01,1995-96,Boys,Freshman,Dual,,Niles North,Niles West,W,51,27,,,https://www.youtube.com/watch?v=P3M-4kbbUms,FALSE,,,Host from the 1995-96 Niles West schedule (bus-schedule copy); filled 2026-12-25 (John)
+1995-12-01-Jv-Niles-North,1995-12-01,1995-96,Boys,JV,Dual,,Niles North,Niles West,L,12,65,,,https://www.youtube.com/watch?v=y1oRTTSlYkE,FALSE,,,Host from the 1995-96 Niles West schedule (bus-schedule copy); filled 2026-12-25 (John)
 1995-12-01-Niles-North,1995-12-01,1995-96,Boys,Varsity,Dual,,Niles North,Niles West,L,0,74,,,,FALSE,,,
-1995-12-30-Jv-Notre-Dame,1995-12-30,1995-96,,JV,Dual,,Notre Dame,,L,27,33,,,https://www.youtube.com/watch?v=5oKAOS-FFRo,FALSE,,,
+1995-12-30-Jv-Notre-Dame,1995-12-30,1995-96,,JV,Dual,,Notre Dame,Buffalo Grove,L,27,33,,,https://www.youtube.com/watch?v=5oKAOS-FFRo,FALSE,,,Host from the 1995-96 Niles West schedule (bus-schedule copy); filled 2026-12-25 (John)
 1995-12-30-Notre-Dame,1995-12-30,1995-96,Boys,Varsity,Dual,,Notre Dame,Buffalo Grove,L,13,51,,,https://www.youtube.com/watch?v=P5RTwgYyIcQ,FALSE,,,
 1996-01-01-Freshman-Tournament-Notre-Dame,1996-01-06,1995-96,,Freshman,Tournament,Freshman Tournament,Notre Dame,Niles West,W,42,40,,,,FALSE,,,
 1995-12-09-Oak-Park-River-Forest,1995-12-09,1995-96,,Varsity,Dual,,Oak Park and River Forest High School,Niles West,L,12,65,,,https://www.youtube.com/watch?v=m_aYyozuBso,FALSE,,,
@@ -787,7 +787,7 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,O
 1995-11-22-Jv-Weber,1995-11-22,1995-96,,JV,Dual,,Weber,Maine South,L,30,42,,,https://www.youtube.com/watch?v=7nsO84rDEeQ,FALSE,,,
 1995-11-22-Weber,1995-11-22,1995-96,Boys,Varsity,Dual,,Weber,Maine South,L,18,52,,,https://www.youtube.com/watch?v=10tQQo4FpHw,FALSE,,,
 1995-12-09-West-Aurora,1995-12-09,1995-96,Boys,Varsity,Dual,,West Aurora,Niles West,L,0,74,,,https://www.youtube.com/watch?v=SBGt1eB0p0M,FALSE,,,
-1996-01-06-Wheeling,1996-01-06,1995-96,,Varsity,Dual,,Wheeling,,L,15,54,,,https://www.youtube.com/watch?v=kz1n6ISw_FU,FALSE,,,
+1996-01-06-Wheeling,1996-01-06,1995-96,,Varsity,Dual,,Wheeling,Wheeling,L,15,54,,,https://www.youtube.com/watch?v=kz1n6ISw_FU,FALSE,,,Host from the 1995-96 Niles West schedule (bus-schedule copy); filled 2026-12-25 (John)
 1995-11-24-Barrington-Tournament,1995-11-24,1995-96,,Varsity,Tournament,Bob Moore Invitational,,Barrington,,19,,27,28,https://www.youtube.com/watch?v=WZ7K0ddt2O4,FALSE,,,
 1995-12-15-Glenbrook-South-Tournament,1995-12-15,1995-96,,Varsity,Tournament,Russ Erb Memorial Tournament,,Glenbrook South,,22,,15,16,https://www.youtube.com/watch?v=mbh42zOr7TA,FALSE,,,
 1995-12-16-Maine-East-Tournament-Sophomore,1995-12-16,1995-96,,Sophomore,Tournament,Maine East Tournament (Sophomore),,Maine East,,85.5,,9,,https://www.youtube.com/watch?v=JqBthfkJ_cE,FALSE,,,
@@ -820,9 +820,9 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,O
 1997-01-24-New-Trier,1997-01-24,1996-97,Boys,Varsity,Dual,,New Trier,Niles West,L,32,37,,,https://www.youtube.com/watch?v=BSuzVn-Vurs,TRUE,,,
 1997-01-25-North-Chicago,1997-01-25,1996-97,Boys,Varsity,Dual,,North Chicago,Warren,W,53,18,,,https://www.youtube.com/watch?v=UCjBIzua0YE,FALSE,,,
 1997-01-25-Warren,1997-01-25,1996-97,Boys,Varsity,Dual,,Warren,Warren,L,33,37,,,https://www.youtube.com/watch?v=d0u7SCjEOnQ,FALSE,,,
-1997-01-30-Glenbrook-South,1997-01-30,1996-97,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,W,41,28,,,,TRUE,,,
+1997-01-30-Glenbrook-South,1997-01-30,1996-97,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,W,41,28,,,,TRUE,,"Originally scheduled for Friday, Jan. 17, 1997; postponed to Jan. 30.","Original date from the 1996-97 Niles West schedule (Apr 24, 1996 copy); postponement John 2026-12-25."
 1997-01-31-Maine-East,1997-01-31,1996-97,Boys,Varsity,Dual,,Maine East,Niles West,L,6,66,,,https://www.youtube.com/watch?v=4hY5jqNccnw,TRUE,171,,
-1997-02-08-Regional,1997-02-08,1996-97,Boys,Varsity,Tournament,IHSA Regional Tournament,,Fenton,,37,,7,8,,FALSE,,,
+1997-02-08-Regional,1997-02-08,1996-97,Boys,Varsity,Tournament,IHSA Regional Tournament,,Fenton,,37,,7,8,,FALSE,,,"1997 IHSA Class AA regional program (Fenton, Bensenville; head coach Scott Clark, manager Chuck Upson): 8 teams (Fenton, Maine West, Elk Grove, Notre Dame, Maine East, Maine South, Niles North, Niles West); 1st round 10 am, 2nd round 1 pm, finals 4 pm. Feeds the Naperville North individual sectional and the Willowbrook team sectional."
 1997-02-15-Sectional,1997-02-15,1996-97,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Naperville North,,,,,29,,FALSE,,,
 1997-02-22-State,1997-02-22,1996-97,Boys,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,,,,,,FALSE,,,
 1997-11-26-Maine-South,1997-11-26,1997-98,Boys,Varsity,Dual,,Maine South,Maine South,L,18,51,,,https://www.youtube.com/watch?v=zV0qIzmwLNI,FALSE,,,
@@ -1399,9 +1399,9 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,O
 2000-01-01-CSL-Conference-Freshman,2000-01-01,1999-00,Boys,Freshman,Tournament,CSL South Conference Tournament (Freshman),,,,,,,,,FALSE,,,
 2003-02-25-Evanston-Dual-Team-Sectional,2003-02-25,2002-03,Boys,Varsity,Dual,IHSA Sectional Semi-Final (Dual Team),Evanston,Leyden,W,35,33,,,,FALSE,,,
 2003-02-25-St.-Patrick-Dual-Team-Sectional,2003-02-25,2002-03,Boys,Varsity,Dual,IHSA Sectional Final (Dual Team),St. Patrick,Leyden,L,32,40,,,,FALSE,,,
-1995-12-02-Jv-Notre-Dame,1995-12-02,1995-96,Boys,JV,Dual,,Notre Dame,,,,,,,,FALSE,,,
-1995-12-02-Jv-Lake-Zurich,1995-12-02,1995-96,Boys,JV,Dual,,Lake Zurich,,,,,,,,FALSE,,,
-1995-12-02-Jv-Buffalo-Grove,1995-12-02,1995-96,Boys,JV,Dual,,Buffalo Grove,,,,,,,,FALSE,,,
+1995-12-02-Jv-Notre-Dame,1995-12-02,1995-96,Boys,JV,Dual,,Notre Dame,Buffalo Grove,,,,,,,FALSE,,,Host from the 1995-96 Niles West schedule (bus-schedule copy); filled 2026-12-25 (John)
+1995-12-02-Jv-Lake-Zurich,1995-12-02,1995-96,Boys,JV,Dual,,Lake Zurich,Buffalo Grove,,,,,,,FALSE,,,Host from the 1995-96 Niles West schedule (bus-schedule copy); filled 2026-12-25 (John)
+1995-12-02-Jv-Buffalo-Grove,1995-12-02,1995-96,Boys,JV,Dual,,Buffalo Grove,Buffalo Grove,,,,,,,FALSE,,,Host from the 1995-96 Niles West schedule (bus-schedule copy); filled 2026-12-25 (John)
 1995-12-08-Jv-Glenbrook-North,1995-12-08,1995-96,Boys,JV,Dual,,Glenbrook North,Glenbrook North,L,21,41,,,,FALSE,,,
 1995-12-09-Jv-West-Aurora,1995-12-09,1995-96,Boys,JV,Dual,,West Aurora,Niles West,L,3,72,,,,FALSE,,,
 1995-12-09-Jv-Oak-Park-River-Forest,1995-12-09,1995-96,Boys,JV,Dual,,Oak Park and River Forest High School,Niles West,L,24,40,,,,FALSE,,,
@@ -1410,23 +1410,23 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,O
 1996-01-05-Jv-Waukegan,1996-01-05,1995-96,Boys,JV,Dual,,Waukegan,Niles West,L,12,41,,,,TRUE,,,
 1996-01-13-Notre-Dame-Tournament-Sophomore,1996-01-13,1995-96,Boys,Sophomore,Tournament,Bill Casey Memorial Tournament (Sophomore),,Notre Dame,,70,,8,,,FALSE,,,
 1996-01-19-Jv-Evanston,1996-01-19,1995-96,Boys,JV,Dual,,Evanston,Niles West,W,34,28,,,,TRUE,,,
-1996-01-20-Jv-Gordon-Tech,1996-01-20,1995-96,Boys,JV,Dual,,Gordon Tech,,L,22,50,,,,FALSE,,,
+1996-01-20-Jv-Gordon-Tech,1996-01-20,1995-96,Boys,JV,Dual,,Gordon Tech,Gordon Tech,L,22,50,,,,FALSE,,,Host from the 1995-96 Niles West schedule (bus-schedule copy); filled 2026-12-25 (John) ('Brother Rice @ Gordon Tech')
 1996-01-26-Jv-Maine-East,1996-01-26,1995-96,Boys,JV,Dual,,Maine East,Maine East,L,25,36,,,,TRUE,,,
-1996-01-27-CSL-Conference-Sophomore,1996-01-27,1995-96,Boys,Sophomore,Tournament,CSL Conference Tournament (Sophomore),,,,,,,,,FALSE,,,
-1996-01-27-CSL-Conference-JV,1996-01-27,1995-96,Boys,JV,Tournament,CSL Conference Tournament (JV),,,,,,,,,FALSE,,,
+1996-01-27-CSL-Conference-Sophomore,1996-01-27,1995-96,Boys,Sophomore,Tournament,CSL Conference Tournament (Sophomore),,Maine West,,,,,,,FALSE,,,Host from the 1995-96 Niles West schedule (bus-schedule copy); filled 2026-12-25 (John)
+1996-01-27-CSL-Conference-JV,1996-01-27,1995-96,Boys,JV,Tournament,CSL Conference Tournament (JV),,Glenbrook North,,,,,,,FALSE,,,Host from the 1995-96 Niles West schedule (bus-schedule copy); filled 2026-12-25 (John)
 1995-11-22-Freshman-Maine-South,1995-11-22,1995-96,Boys,Freshman,Dual,,Maine South,Maine South,L,22,50,,,,FALSE,,,
 1995-12-02-Glenbard-South-Freshman,1995-12-02,1995-96,Boys,Freshman,Tournament,Glenbard South Tournament (Freshman),,Glenbard South,,80,,10,,,FALSE,,,
 1995-12-08-Freshman-Glenbrook-North,1995-12-08,1995-96,Boys,Freshman,Dual,,Glenbrook North,Glenbrook North,W,57,18,,,,FALSE,,,
 1995-12-09-Deerfield-Tournament-Freshman,1995-12-09,1995-96,Boys,Freshman,Tournament,Deerfield Tournament (Freshman),,Deerfield,,,,,,,FALSE,,,
 1995-12-14-Freshman-New-Trier,1995-12-14,1995-96,Boys,Freshman,Dual,,New Trier,New Trier,L,30,50,,,,TRUE,,,
-1995-12-16-Freshman-Gordon-Tech,1995-12-16,1995-96,Boys,Freshman,Dual,,Gordon Tech,Gordon Tech,L,30,46,,,,FALSE,,,
-1995-12-16-Freshman-Providence-Catholic,1995-12-16,1995-96,Boys,Freshman,Dual,,Providence Catholic,,L,12,63,,,,FALSE,,,
-1995-12-16-Freshman-Oak-Park-River-Forest,1995-12-16,1995-96,Boys,Freshman,Dual,,Oak Park and River Forest High School,,W,48,36,,,,FALSE,,,
+1995-12-16-Freshman-Gordon-Tech,1995-12-16,1995-96,Boys,Freshman,Dual,,Gordon Tech,Oak Park and River Forest High School,L,30,46,,,,FALSE,,,"Host set to Oak Park per the 1995-96 Niles West schedule ('Gordon T, Providence @ Oak Park'); John 2026-12-25: all three Dec 16 frosh duals at Oak Park until another source says otherwise. The earlier host 'Gordon Tech' had no source recorded (it predates the nightly backups; possibly a default)."
+1995-12-16-Freshman-Providence-Catholic,1995-12-16,1995-96,Boys,Freshman,Dual,,Providence Catholic,Oak Park and River Forest High School,L,12,63,,,,FALSE,,,"Host set to Oak Park per the 1995-96 Niles West schedule ('Gordon T, Providence @ Oak Park'); John 2026-12-25: all three Dec 16 frosh duals at Oak Park until another source says otherwise"
+1995-12-16-Freshman-Oak-Park-River-Forest,1995-12-16,1995-96,Boys,Freshman,Dual,,Oak Park and River Forest High School,Oak Park and River Forest High School,W,48,36,,,,FALSE,,,"Host set to Oak Park per the 1995-96 Niles West schedule ('Gordon T, Providence @ Oak Park'); John 2026-12-25: all three Dec 16 frosh duals at Oak Park until another source says otherwise"
 1996-01-05-Freshman-Waukegan,1996-01-05,1995-96,Boys,Freshman,Dual,,Waukegan,Niles West,W,39,37,,,https://www.youtube.com/watch?v=jYZRHKWSaMM,TRUE,,,
 1996-01-12-Freshman-Glenbrook-South,1996-01-12,1995-96,Boys,Freshman,Dual,,Glenbrook South,Niles West,L,34,45,,,,TRUE,,,
 1996-01-19-Freshman-Evanston,1996-01-19,1995-96,Boys,Freshman,Dual,,Evanston,Niles West,W,45,21,,,,TRUE,,,
 1996-01-26-Freshman-Maine-East,1996-01-26,1995-96,Boys,Freshman,Dual,,Maine East,Maine East,L,18,66,,,,TRUE,,,
-1996-01-27-CSL-Conference-Freshman,1996-01-27,1995-96,Boys,Freshman,Tournament,CSL South Conference Tournament (Freshman),,,,,,,,,FALSE,,,
+1996-01-27-CSL-Conference-Freshman,1996-01-27,1995-96,Boys,Freshman,Tournament,CSL South Conference Tournament (Freshman),,Waukegan,,,,,,,FALSE,,,Host from the 1995-96 Niles West schedule (bus-schedule copy); filled 2026-12-25 (John)
 1993-11-24-Jv-Maine-West,1993-11-24,1993-94,Boys,JV,Dual,,Maine West,,L,18,44,,,,FALSE,,,1993-94 banquet program p3 (JV column)
 1993-12-02-Jv-Highland-Park,1993-12-02,1993-94,Boys,JV,Dual,,Highland Park,Highland Park,W,78,0,,,,FALSE,,,1993-94 banquet program p3 (JV column)
 1993-12-03-Jv-Niles-North,1993-12-03,1993-94,Boys,JV,Dual,,Niles North,Niles West,L,18,51,,,,FALSE,,,1993-94 banquet program p3 (JV column)
@@ -2488,3 +2488,35 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,O
 2026-11-20-Deerfield-Girls-2,2026-11-20,2026-27,Girls,Varsity,Dual,CSL Quad at Deerfield,Deerfield,Deerfield,L,12,41,,,,FALSE,,,"FloWrestling event 16450280 (CSL Quad at Deerfield, 2026-11-20) https://www.flowrestling.org/events/16450280; found 2026-12-19 from wrestler profiles (John 2026-12-19); Flo lists two duals with Deerfield this day (35-18 and 41-12); probably wrestled twice for mat time, recorded as two duals unless we hear otherwise (John 2026-12-19)"
 2026-12-19-Taft,2026-12-19,2026-27,Boys,Varsity,Dual,Niles West Quad,Taft,Skokie (Niles West),W,42,30,,,,FALSE,,,"FloWrestling https://www.flowrestling.org/events/16489953 (Niles West Quad, Dec 19 2026): Skokie (Niles West) 42, Chicago (Taft) 30; Flo adds 'Team score adjustment: Chicago (Taft) +12 (not tied to a bout)'; 285 Hadzovic bout left out (Flo: 'vs. — (TAFT), Fall', F 1:03, no winner or points); no move-by-move scoring on Flo; referenced 2026-12-20 (John 2026-12-20)"
 2026-12-19-Burlington-Central,2026-12-19,2026-27,Boys,Varsity,Dual,Niles West Quad,Burlington Central,Skokie (Niles West),L,30,54,,,,FALSE,,,"FloWrestling https://www.flowrestling.org/events/16489953 (Niles West Quad, Dec 19 2026): Burlington (Central) 54, Skokie (Niles West) 30; Flo adds 'Team score adjustment: Burlington (Central) +18 (not tied to a bout)'; 120 John Barkhoo bout left out (Flo: 'vs. — (BURLNGTN), Fall', F 0:58, no winner or points); no move-by-move scoring on Flo; referenced 2026-12-20 (John 2026-12-20)"
+1996-11-27-Jv-Maine-South,1996-11-27,1996-97,Boys,JV,Dual,,Maine South,Maine South,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-11-27-Freshman-Weber,1996-11-27,1996-97,Boys,Freshman,Dual,,Weber,Maine South,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-11-30-Glenbard-North-Tournament-JV,1996-11-30,1996-97,Boys,JV,Tournament,Glenbard North Tournament (JV),,Glenbard North,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-12-07-Glenbard-South-Tournament-Freshman,1996-12-07,1996-97,Boys,Freshman,Tournament,Glenbard South Tournament (Freshman),,Glenbard South,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-12-07-Buffalo-Grove-Tournament-JV,1996-12-07,1996-97,Boys,JV,Tournament,Buffalo Grove Tournament (JV),,Buffalo Grove,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-12-10-Freshman-Glenbrook-North,1996-12-10,1996-97,Boys,Freshman,Dual,,Glenbrook North,Glenbrook North,,,,,,,FALSE,,"Listed as a ""Frosh B Meet"" on the 1996-97 schedule; no results on file yet.","1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-12-13-Freshman-Glenbrook-North,1996-12-13,1996-97,Boys,Freshman,Dual,,Glenbrook North,Niles West,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-12-14-Deerfield-Tournament-Freshman,1996-12-14,1996-97,Boys,Freshman,Tournament,Deerfield Tournament (Freshman),,Deerfield,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-12-14-Jv-Marist,1996-12-14,1996-97,Boys,JV,Dual,,Marist,West Aurora,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-12-14-Jv-Oak-Park-River-Forest,1996-12-14,1996-97,Boys,JV,Dual,,Oak Park and River Forest High School,West Aurora,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-12-19-Jv-Evanston,1996-12-19,1996-97,Boys,JV,Dual,,Evanston,Evanston,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-12-19-Freshman-Evanston,1996-12-19,1996-97,Boys,Freshman,Dual,,Evanston,Evanston,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-12-21-Maine-East-Tournament-Sophomore,1996-12-21,1996-97,Boys,Sophomore,Tournament,Maine East Tournament (Sophomore),,Maine East,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-12-21-Freshman-Gordon-Tech,1996-12-21,1996-97,Boys,Freshman,Dual,,Gordon Tech,Niles West,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1996-12-21-Freshman-Oak-Park-River-Forest,1996-12-21,1996-97,Boys,Freshman,Dual,,Oak Park and River Forest High School,Niles West,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1997-01-04-Jv-Buffalo-Grove,1997-01-04,1996-97,Boys,JV,Dual,,Buffalo Grove,Buffalo Grove,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1997-01-10-Jv-Waukegan,1997-01-10,1996-97,Boys,JV,Dual,,Waukegan,Waukegan,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1997-01-10-Freshman-Waukegan,1997-01-10,1996-97,Boys,Freshman,Dual,,Waukegan,Waukegan,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1997-01-11-Niles-West-Tournament-Freshman,1997-01-11,1996-97,Boys,Freshman,Tournament,Niles West (Freshman) Tournament,,Niles West,,,,,,,FALSE,,"Listed as the ""NW 11th Annual Frosh Team Tournament"" on the 1996-97 schedule; no results on file yet.","1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1997-01-18-Notre-Dame-Tournament-Sophomore,1997-01-18,1996-97,Boys,Sophomore,Tournament,Notre Dame Invitational (Sophomore),,Notre Dame,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1997-01-18-Freshman-Maine-South,1997-01-18,1996-97,Boys,Freshman,Dual,,Maine South,Maine South,,,,,,,FALSE,,"Freshman quad at Maine South on the 1996-97 schedule (handwritten: ""Lane, Quad""; the fourth team isn't named); no results on file yet.","1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1997-01-18-Freshman-Lane-Tech,1997-01-18,1996-97,Boys,Freshman,Dual,,Lane Tech,Maine South,,,,,,,FALSE,,"Freshman quad at Maine South on the 1996-97 schedule (handwritten: ""Lane, Quad""; the fourth team isn't named); no results on file yet.","1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1997-01-24-Jv-New-Trier,1997-01-24,1996-97,Boys,JV,Dual,,New Trier,Niles West,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1997-01-24-Freshman-New-Trier,1997-01-24,1996-97,Boys,Freshman,Dual,,New Trier,Niles West,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1997-01-30-Jv-Glenbrook-South,1997-01-30,1996-97,Boys,JV,Dual,,Glenbrook South,Glenbrook South,,,,,,,FALSE,,"Originally scheduled for Friday, Jan. 17, 1997, and postponed to Jan. 30 with the varsity dual; no results on file yet.","1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25; postponement John"
+1997-01-30-Freshman-Glenbrook-South,1997-01-30,1996-97,Boys,Freshman,Dual,,Glenbrook South,Glenbrook South,,,,,,,FALSE,,"Originally scheduled for Friday, Jan. 17, 1997, and postponed to Jan. 30 with the varsity dual; no results on file yet.","1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25; postponement John"
+1997-01-31-Freshman-Maine-East,1997-01-31,1996-97,Boys,Freshman,Dual,,Maine East,Niles West,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1997-02-01-CSL-Division-Meet-JV,1997-02-01,1996-97,Boys,JV,Tournament,CSL Division Meet (JV),,Evanston,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1997-02-01-CSL-Division-Meet-Sophomore,1997-02-01,1996-97,Boys,Sophomore,Tournament,CSL Division Meet (Sophomore),,Deerfield,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1997-02-01-CSL-Division-Meet-Freshman,1997-02-01,1996-97,Boys,Freshman,Tournament,CSL Division Meet (Freshman),,New Trier,,,,,,,FALSE,,On the 1996-97 schedule; no results on file yet.,"1996-97 Niles West schedule (Apr 24, 1996 copy); added per John 2026-12-25"
+1995-12-05-Glenbrook-North-Tournament-Freshman,1995-12-05,1995-96,Boys,Freshman,Tournament,Glenbrook North Tournament (Freshman),,Glenbrook North,,,,,,,FALSE,,"Listed as the ""Glenbrook North Frosh 'Extras' Inv"" on the 1995-96 schedule; no results on file yet.","1995-96 Niles West schedule (Aug 8, 1995 and bus-schedule copies); added per John 2026-12-25"
+1996-01-20-Jv-Brother-Rice,1996-01-20,1995-96,Boys,JV,Dual,,Brother Rice,Gordon Tech,,,,,,,FALSE,,On the 1995-96 schedule; no results on file yet.,"1995-96 Niles West schedule ('Brother Rice @ Gordon Tech', JV 9:00 A); added per John 2026-12-25"

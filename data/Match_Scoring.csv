@@ -21220,3 +21220,33 @@ Match_ID,Seq,Period,Clock,By,Move,Detail,Points,Source
 10072,3,3,,Us,Escape,,1,Video (John 2026-12-24); Masarsky on bottom to start P3
 10072,4,3,,Us,Takedown,,2,Video (John 2026-12-24)
 10072,5,3,,Opp,Escape,,1,Video (John 2026-12-24)
+10073,1,2,,Opp,Near fall,,3,Video (John 2026-12-25); P1 had no scoring; Poloz on bottom to start P2
+10073,2,2,,Us,Reversal,,2,Video (John 2026-12-25)
+10073,3,3,,Opp,Escape,,1,Video (John 2026-12-25); Brother Rice on bottom to start P3
+10073,4,3,,Opp,Takedown,,2,Video (John 2026-12-25)
+10073,5,3,,Us,Escape,,1,Video (John 2026-12-25)
+10074,1,1,,Us,Takedown,,2,Video (John 2026-12-25)
+10074,2,1,,Opp,Reversal,,2,Video (John 2026-12-25)
+10074,3,1,,Us,Escape,,1,Video (John 2026-12-25)
+10074,4,2,,Opp,Choice,Bottom (assumed),0,John 2026-12-26: pretty likely Green (Brother Rice) had choice in P2; Brother Rice started on bottom
+10074,5,2,,Opp,Escape,,1,Video (John 2026-12-25)
+10074,6,2,,Us,Takedown,,2,Video (John 2026-12-25)
+10074,7,2,,Us,Near fall,,2,Video (John 2026-12-25)
+10074,8,3,,Us,Choice,Bottom,0,Video (John 2026-12-25): red gets choice; Bottom inferred from the escape that followed
+10074,9,3,,Us,Escape,,1,Video (John 2026-12-25)
+10074,10,3,,Us,Takedown,,2,Video (John 2026-12-25)
+10074,11,3,,Opp,Escape,,1,Video (John 2026-12-25)
+10074,12,3,,Opp,Takedown,,2,Video (John 2026-12-25)
+10075,1,1,,Us,Takedown,,2,Video (John 2026-12-26)
+10075,2,2,,Us,Escape,,1,Video (John 2026-12-26); Kramarz on bottom to start P2
+10075,3,,,Us,Takedown,,2,Video (John 2026-12-26); period not noted (P2 or P3)
+10075,4,,,Us,Near fall,,3,Video (John 2026-12-26); period not noted
+10075,5,,,Opp,Escape,,1,Video (John 2026-12-26); period not noted
+10075,6,,,Us,Takedown,,2,Video (John 2026-12-26); period not noted
+10076,1,1,,Us,Takedown,,2,Video (John 2026-12-26)
+10076,2,3,,Us,Escape,,1,Video (John 2026-12-26); P2 had no scoring (Brother Rice on bottom); Kolovic on bottom to start P3
+10076,3,3,,Us,Takedown,,2,Video (John 2026-12-26)
+10076,4,3,,Opp,Escape,,1,Video (John 2026-12-26)
+10076,5,3,,Us,Takedown,,2,Video (John 2026-12-26)
+10076,6,3,,Opp,Escape,,1,Video (John 2026-12-26)
+10077,1,,,Us,Takedown,,2,Video (John 2026-12-26); then Uyeno won by fall
