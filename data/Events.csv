@@ -929,11 +929,9 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,O
 2000-12-01-Maine-West,2000-12-01,2000-01,Boys,Varsity,Dual,,Maine West,Maine West,L,28,48,,,https://www.youtube.com/watch?v=M_7ekRGeBO8,FALSE,,,
 2000-12-08-Evanston,2000-12-08,2000-01,Boys,Varsity,Dual,,Evanston,Evanston,W,45,27,,,,TRUE,,,
 2000-12-09-Evanston,2000-12-09,2000-01,,Varsity,Dual,,Evanston,Evanston,,,,,,https://www.youtube.com/watch?v=W9dUmU7SCGY,FALSE,,,
-2000-12-09-Brother-Rice,2000-12-09,2000-01,Boys,Varsity,Dual,,Brother Rice,Marist,W,46,12,,,https://www.youtube.com/watch?v=zBcjTytA-3s,FALSE,,,
-2000-12-09-Marist,2000-12-09,2000-01,Boys,Varsity,Dual,,Marist,Marist,L,0,65,,,,FALSE,,,
-2000-12-09-West-Aurora,2000-12-09,2000-01,Boys,Varsity,Dual,,West Aurora,Marist,L,9,53,,,,FALSE,,,
-2000-12-10-Marist,2000-12-10,2000-01,,Varsity,Dual,,Marist,,,,,,,https://www.youtube.com/watch?v=1BcN5uxTpFQ,FALSE,,,
-2000-12-10-West-Aurora,2000-12-10,2000-01,,Varsity,Dual,,West Aurora,,,,,,,https://www.youtube.com/watch?v=bm-NwUb6mIo,FALSE,,,
+2000-12-09-Brother-Rice,2000-12-09,2000-01,Boys,Varsity,Dual,,Brother Rice,Marist,W,46,12,,,https://www.youtube.com/watch?v=zBcjTytA-3s,FALSE,,,"Chicago Tribune 2000-12-10 Sec 3 p22 (Saturday's results), Marist Quad: ""Niles West 46, Brother Rice 12"""
+2000-12-09-Marist,2000-12-09,2000-01,Boys,Varsity,Dual,,Marist,Marist,L,0,65,,,https://www.youtube.com/watch?v=1BcN5uxTpFQ,FALSE,,,"Chicago Tribune 2000-12-10 Sec 3 p22 (Saturday's results), Marist Quad: ""Marist 65, Niles West 0"". Video 1BcN5uxTpFQ was on a duplicate event 2000-12-10-Marist; merged here 2026-12-26 (John: Marist, West Aurora and Brother Rice were likely a Saturday morning quad)"
+2000-12-09-West-Aurora,2000-12-09,2000-01,Boys,Varsity,Dual,,West Aurora,Marist,L,9,53,,,https://www.youtube.com/watch?v=bm-NwUb6mIo,FALSE,,,"Chicago Tribune 2000-12-10 Sec 3 p22 (Saturday's results), Marist Quad: ""West Aurora 53, Niles West 9"". Video bm-NwUb6mIo and its 9 bouts (Match 2081-2089) were on a duplicate event 2000-12-10-West-Aurora; merged here 2026-12-26 (John)"
 2000-12-15-Waukegan,2000-12-15,2000-01,Boys,Varsity,Dual,,Waukegan,Waukegan,L,16,51,,,,TRUE,,,
 2000-12-21-Glenbrook-South,2000-12-21,2000-01,Boys,Varsity,Dual,,Glenbrook South,Glenbrook South,L,21,42,,,,TRUE,,,
 2000-12-24-Lake-Park-Tournament,2000-12-24,2000-01,,Varsity,Tournament,Lake Park Tournament,,Lake Park,,80,,10,16,https://www.youtube.com/watch?v=sFAutVVo02E,FALSE,,,
