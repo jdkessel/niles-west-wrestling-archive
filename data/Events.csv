@@ -943,7 +943,7 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,O
 2001-01-12-New-Trier,2001-01-12,2000-01,Boys,Varsity,Dual,,New Trier,Niles West,L,25,43,,,https://www.youtube.com/watch?v=3g196v7KjCg,TRUE,,,
 2001-01-13-Mahomet-Seymour-Tournament,2001-01-13,2000-01,,Varsity,Tournament,Mahomet Seymour Tournament,,Mahomet-Seymour,,,,,15,https://www.youtube.com/watch?v=mLgTLZ2T8zk,FALSE,,,
 2001-01-18-Niles-North,2001-01-18,2000-01,Boys,Varsity,Dual,,Niles North,,W,,,,,https://www.youtube.com/watch?v=kg-QBUd_SvA,FALSE,,,
-2001-01-19-Maine-South,2001-01-19,2000-01,Boys,Varsity,Dual,,Maine South,,L,6,57,,,https://www.youtube.com/watch?v=fwkU1nI0BIQ,TRUE,,,
+2001-01-19-Maine-South,2001-01-19,2000-01,Boys,Varsity,Dual,,Maine South,,L,6,57,,,https://www.youtube.com/watch?v=AgmTmqNWYsY,TRUE,,,"Video re-uploaded 2026-12-27 (John): old fwkU1nI0BIQ (bad YouTube processing batch, ""REDO this with FFMPEG"") → new AgmTmqNWYsY (reprocessed with ffmpeg)"
 2001-01-21-Carmel,2001-01-21,2000-01,,Varsity,Dual,,Carmel,Warren,,,,,,https://www.youtube.com/watch?v=6s1_9vDYcb0,FALSE,,,
 2001-01-21-Warren,2001-01-21,2000-01,,Varsity,Dual,,Warren,,,,,,,https://www.youtube.com/watch?v=YnGOUtUY4pQ,FALSE,,,
 2001-01-27-Csl-Conference-Tournament-At-Highland-Park,2001-01-27,2000-01,,Varsity,Tournament,Central Suburban League,,Highland Park,,,,,12,https://www.youtube.com/watch?v=3WDTfqZGABo,FALSE,,,
