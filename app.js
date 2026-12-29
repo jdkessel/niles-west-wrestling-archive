@@ -769,7 +769,8 @@ function withMoves(r) {
   if (r.falls == null && r.season) { const f = boutTally(r.w, r.season, r.lvl).falls; if (f) r = { ...r, falls: f, mv: { ...r.mv, falls: true } }; }
   if (r.tp == null && r.season && r.season.start >= TP_FROM) { const p = teamPts(r.w, r.season, r.lvl);
     // floor from a typed season record (John, 2026-12-11): 6 per typed fall + 3 per other typed win, shown as "≥" when it beats the bouts on file
-    const fl = !r.est && r.won != null && r.falls != null && !r.mv?.falls ? tpFloor(r) : 0;
+    // falls left blank in the record: count the falls on file instead (none on file = 0), so 28 wins still give at least 84 (John, 2026-12-28)
+    const fl = !r.est && r.won != null ? tpFloor(r.falls != null ? r : { ...r, falls: 0 }) : 0;
     if (fl > p.tp) r = { ...r, tp: fl, tpMin: true };
     else if (p.tp || (r.est && p.n)) r = { ...r, tp: p.tp, mv: { ...r.mv, tp: true } }; }
   // before 1980 a fall was worth a different number of team points, but every win was worth at least 3 (a decision)
@@ -781,7 +782,7 @@ function withMoves(r) {
   if (nfPts(o) == null) { o.nfp = t.nfp; o.mv.nf = true; }
   return o;
 }
-const TP_MIN_NOTE = '≥ = at least: 6 team points for each fall in the season record, the other wins on file at their value (major 4, tech fall 5, forfeit 6), and 3 for each remaining win.';
+const TP_MIN_NOTE = '≥ = at least: 6 team points for each fall in the season record (or on file, when the record gives no falls), the other wins on file at their value (major 4, tech fall 5, forfeit 6), and 3 for each remaining win.';
 const TP_OLD_NOTE = '≥ = at least: 3 team points for each win and 2 for each tie in the season record (before 1980 a fall was worth a different number of points, so only the minimum is shown).';
 const tpNote = rows => (rows.some(r => r.tpMin && !r.tpOld) ? ' ' + TP_MIN_NOTE : '') + (rows.some(r => r.tpOld) ? ' ' + TP_OLD_NOTE : '');
 const mvCell = k => r => { const v = k === 'nf' ? nfPts(r) : r[k]; return v == null ? '<span class="muted">—</span>' : k === 'tp' && r.tpMin ? `<span title="${r.tpOld ? TP_OLD_NOTE : TP_MIN_NOTE}">≥${v}</span>` : v + (r.mv?.[k] ? STAR : ''); };
