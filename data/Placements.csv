@@ -73,8 +73,8 @@ Event ID,Wrestler,Weight,Place,Access ID,Wrestler_ID,Source Note
 1982-01-01-Sectional,Bill LaManna (1984),98,,85,W0027,
 1982-01-01-State,Rick Van Roeyen (1982),132,3,168,W0240,
 1983-01-01-C.-O.-Feutz-Wrestling-Classic,Bill LaManna (1984),,1,108,W0027,
-1983-01-01-Niles-West,Dan Rotblatt (1984),,1,111,W0068,
-1983-01-01-Niles-West,Tom McCarthy (1983),,1,109,W0283,
+1983-01-01-Niles-West,Dan Rotblatt (1984),98,1,111,W0068,"Chicago Tribune (Suburban Trib) 1982-12-24 p14 (Niles West Classic): won the 98 final, pinned Zammindio 1:03"
+1983-01-01-Niles-West,Tom McCarthy (1983),145,1,109,W0283,Chicago Tribune (Suburban Trib) 1982-12-24 p14 (Niles West Classic): won the 145 final over Sampey 14-2
 1983-01-01-Regional,Bill LaManna (1984),105,1,107,W0027,
 1983-01-01-Regional,Steve Brooks (1983),126,1,112,W0268,
 1983-01-01-Regional,Tom McCarthy (1983),138,1,110,W0283,
@@ -87,35 +87,35 @@ Event ID,Wrestler,Weight,Place,Access ID,Wrestler_ID,Source Note
 1983-01-01-Sectional,Bill LaManna (1984),105,,180,W0027,
 1983-01-01-Sectional,Tom McCarthy (1983),138,,181,W0283,
 1984-01-01-C.-O.-Feutz-Wrestling-Classic,Bill LaManna (1984),,1,122,W0027,
-1984-01-01-Leyden-Tournament,Bill LaManna (1984),,1,121,W0027,
-1984-01-01-Regional,Bill LaManna (1984),112,1,206,W0027,
-1984-01-01-Regional,Dan Rotblatt (1984),105,1,205,W0068,
-1984-01-01-Regional,Jose Gonzalez (1984),132,1,209,W0151,
-1984-01-01-Regional,Matt Unterberger (1985),98,1,204,W0191,
-1984-01-01-Regional,Mike Lochner (1985),119,1,207,W0199,
-1984-01-01-Regional,Phil Lotsoff (1984),138,1,210,W0225,
-1984-01-01-Regional,Robert Gershbein (1985),126,1,208,W0241,
-1984-01-01-Regional,Tony Tripicchio (1984),HWT,1,214,W0287,
-1984-01-01-Regional,Brad Kolar (1985),145,2,211,W0038,
-1984-01-01-Regional,Steve Erickson (1984),185,3,213,W0270,
-1984-01-01-Regional,Doug St. Marie (1986),155,4,212,W0088,
+1984-01-01-Leyden-Tournament,Bill LaManna (1984),112,1,121,W0027,Chicago Tribune 1984-01-09 Sec. 4 p23 (Leyden Tournament): won the 112 final over Logan 10-2
+1984-01-01-Regional,Bill LaManna (1984),112,1,206,W0027,Chicago Tribune 1984-02-13 Sec. 4 p31 article (112 champion). The p29 box score instead lists Nat Shapo (Evanston) as the 112 champion and 'Bill Lamanna' in the 105 third-place match; see the Puzzles list
+1984-01-01-Regional,Dan Rotblatt (1984),105,1,205,W0068,Chicago Tribune 1984-02-13 Sec. 4 p29 and p31 (Niles West regional)
+1984-01-01-Regional,Jose Gonzalez (1984),132,1,209,W0151,Chicago Tribune 1984-02-13 Sec. 4 p29 and p31 (Niles West regional)
+1984-01-01-Regional,Matt Unterberger (1985),98,1,204,W0191,Chicago Tribune 1984-02-13 Sec. 4 p29 and p31 (Niles West regional)
+1984-01-01-Regional,Mike Lochner (1985),119,1,207,W0199,Chicago Tribune 1984-02-13 Sec. 4 p29 and p31 (Niles West regional)
+1984-01-01-Regional,Phil Lotsoff (1984),138,1,210,W0225,Chicago Tribune 1984-02-13 Sec. 4 p29 and p31 (Niles West regional)
+1984-01-01-Regional,Robert Gershbein (1985),126,1,208,W0241,Chicago Tribune 1984-02-13 Sec. 4 p29 and p31 (Niles West regional; 'Gersbein')
+1984-01-01-Regional,Tony Tripicchio (1984),HWT,1,214,W0287,Chicago Tribune 1984-02-13 Sec. 4 p29 and p31 (Niles West regional)
+1984-01-01-Regional,Brad Kolar (1985),145,2,211,W0038,Chicago Tribune 1984-02-13 Sec. 4 p29 (Niles West regional): lost the 145 final to Barksdale 7-5
+1984-01-01-Regional,Steve Erickson (1984),185,3,213,W0270,Chicago Tribune 1984-02-13 Sec. 4 p29 (Niles West regional): won the 185 third-place match over Hernandez 3-2
+1984-01-01-Regional,Doug St. Marie (1986),155,4,212,W0088,Chicago Tribune 1984-02-13 Sec. 4 p29 (Niles West regional): lost the 155 third-place match to Kowalczyk 7-5
 1984-01-01-Sectional,Bill LaManna (1984),112,1,182,W0027,
 1984-01-01-Sectional,Dan Rotblatt (1984),105,3,120,W0068,
 1984-01-01-State,Bill LaManna (1984),112,5,161,W0027,
 1985-01-01-C.-O.-Feutz-Wrestling-Classic,Matt Unterberger (1985),,1,118,W0191,
-1985-01-01-Regional,Dean Bravos (1986),119,1,218,W0082,
-1985-01-01-Regional,Eric Nutting (1986),126,1,219,W0102,
-1985-01-01-Regional,Matt Unterberger (1985),105,1,216,W0191,
-1985-01-01-Regional,Mike Lochner (1985),112,1,217,W0199,
-1985-01-01-Regional,Brad Kolar (1985),145,2,221,W0038,
-1985-01-01-Regional,Doug St. Marie (1986),155,2,222,W0088,
-1985-01-01-Regional,Robert Gershbein (1985),132,2,220,W0241,
-1985-01-01-Regional,Scott Binstock (1986),98,2,215,W0253,
-1985-01-01-Regional,JJ McCulloh (1987),HWT,3,224,W0137,
+1985-01-01-Regional,Dean Bravos (1986),119,1,218,W0082,Chicago Tribune 1985-02-11 Sec. 3 p20 (Niles West regional)
+1985-01-01-Regional,Eric Nutting (1986),126,1,219,W0102,Chicago Tribune 1985-02-11 Sec. 3 p20 (Niles West regional)
+1985-01-01-Regional,Matt Unterberger (1985),105,1,216,W0191,Chicago Tribune 1985-02-11 Sec. 3 p20 (Niles West regional)
+1985-01-01-Regional,Mike Lochner (1985),112,1,217,W0199,Chicago Tribune 1985-02-11 Sec. 3 p20 (Niles West regional)
+1985-01-01-Regional,Brad Kolar (1985),145,2,221,W0038,Chicago Tribune 1985-02-11 Sec. 3 p20 (Niles West regional)
+1985-01-01-Regional,Doug St. Marie (1986),155,2,222,W0088,Chicago Tribune 1985-02-11 Sec. 3 p20 (Niles West regional)
+1985-01-01-Regional,Robert Gershbein (1985),132,2,220,W0241,Chicago Tribune 1985-02-11 Sec. 3 p20 (Niles West regional)
+1985-01-01-Regional,Scott Binstock (1986),98,2,215,W0253,Chicago Tribune 1985-02-11 Sec. 3 p20 (Niles West regional)
+1985-01-01-Regional,JJ McCulloh (1987),HWT,3,224,W0137,"Chicago Tribune 1985-02-11 Sec. 3 p20 (Niles West regional): HWT 3rd printed as 'Gerald McCullough, Niles W.'; John 2026-12-28 thinks Gerald is JJ McCulloh (not confirmed; check for a brother, ROADMAP puzzle)"
 1985-01-01-Regional,Ed Mirkovic (1986),167,4,223,W0091,
-1985-01-01-Russ-Erb-Memorial-Tournament,Matt Unterberger (1985),,1,117,W0191,
-1985-01-01-Sectional,Matt Unterberger (1985),105,1,114,W0191,
-1985-01-01-Sectional,Dean Bravos (1986),119,3,116,W0082,
+1985-01-01-Russ-Erb-Memorial-Tournament,Matt Unterberger (1985),105,1,117,W0191,"Chicago Tribune 1984-12-31 Sec. 2 p2 (Glenbrook South Tournament): weight 105, champion"
+1985-01-01-Sectional,Matt Unterberger (1985),105,1,114,W0191,Chicago Tribune 1985-02-18 Sec. 4 p20 (Fenton sectional): won the 105 final
+1985-01-01-Sectional,Dean Bravos (1986),119,3,116,W0082,Chicago Tribune 1985-02-18 Sec. 4 p20 (Fenton sectional): won the 119 third-place match
 1985-01-01-State,Matt Unterberger (1985),105,3,115,W0191,
 1985-11-29-C.-O.-Feutz-Wrestling-Classic,Barry Albach (1986),98,1,1,W0023,
 1985-11-29-C.-O.-Feutz-Wrestling-Classic,Dean Bravos (1986),119,1,2,W0082,
@@ -130,9 +130,9 @@ Event ID,Wrestler,Weight,Place,Access ID,Wrestler_ID,Source Note
 1986-01-01-Regional,Gregory Rudin (1988),112,2,9,W0115,
 1986-01-01-Regional,Craig Brabec (1986),155,3,12,W0061,
 1986-01-01-Regional,Andy Rudin (1987),145,4,225,W0017,
-1986-01-01-Sectional,Barry Albach (1986),98,2,16,W0023,
-1986-01-01-Sectional,Doug St. Marie (1986),167,2,15,W0088,
-1986-01-01-Sectional,Eric Nutting (1986),132,2,14,W0102,
+1986-01-01-Sectional,Barry Albach (1986),98,2,16,W0023,Chicago Tribune 1986-02-24 Sec. 3 p12 (Leyden sectional)
+1986-01-01-Sectional,Doug St. Marie (1986),167,2,15,W0088,Chicago Tribune 1986-02-24 Sec. 3 p12 (Leyden sectional)
+1986-01-01-Sectional,Eric Nutting (1986),132,2,14,W0102,Chicago Tribune 1986-02-24 Sec. 3 p12 (Leyden sectional)
 1986-01-11-Leyden-Tournament,Doug St. Marie (1986),167,1,4,W0088,
 1987-01-01-C.-O.-Feutz-Wrestling-Classic,Gregory Rudin (1988),112,3,27,W0115,
 1987-01-01-C.-O.-Feutz-Wrestling-Classic,Marc Tadelman (1990),105,3,26,W0175,
@@ -615,8 +615,8 @@ Event ID,Wrestler,Weight,Place,Access ID,Wrestler_ID,Source Note
 1986-01-11-Leyden-Tournament,Dean Bravos (1986),126,3,,W0082,
 1986-01-11-Leyden-Tournament,Mike Wiltgen (1986),145,2,,W0203,
 1986-01-11-Leyden-Tournament,Ed Mirkovic (1986),185,5,,W0091,
-1986-01-01-Sectional,Gregory Rudin (1988),112,4,,W0115,
-1986-01-01-Sectional,Mike Wiltgen (1986),138,4,,W0203,
+1986-01-01-Sectional,Gregory Rudin (1988),112,4,,W0115,Chicago Tribune 1986-02-24 Sec. 3 p12 (Leyden sectional)
+1986-01-01-Sectional,Mike Wiltgen (1986),138,4,,W0203,Chicago Tribune 1986-02-24 Sec. 3 p12 (Leyden sectional)
 1962-01-01-Prospect-Holiday-Tournament,Robert Herkert (1962),165,1,,W0242,
 1962-01-01-Prospect-Holiday-Tournament,Jerry Kahn (),180,1,,W0129,
 1962-01-01-Prospect-Holiday-Tournament,Gary Lindemann (),112,2,,W0108,
@@ -1266,3 +1266,17 @@ Event ID,Wrestler,Weight,Place,Access ID,Wrestler_ID,Source Note
 2026-12-12-Mejoe-Hernandez-Invitational-Girls-JV,Jessica Hernandez (2029),140,4,,W1545,"FloWrestling 16487764 bout panel ""4 place"""
 2026-12-12-Mejoe-Hernandez-Invitational-Girls-JV,Madeline Otte (2030),145,2,,W1722,"FloWrestling 16487764 bout panel ""2 place"""
 2026-12-12-Mejoe-Hernandez-Invitational-Girls-JV,Nicole Okzersik (2029),155,1,,W0453,"FloWrestling 16487764 bout panel ""1 place"""
+1985-01-01-Russ-Erb-Memorial-Tournament,Scott Binstock (1986),98,2,,W0253,Chicago Tribune 1984-12-31 Sec. 2 p2 (Glenbrook South Tournament): lost the 98 final to Durlacher 7-4
+1985-01-01-Russ-Erb-Memorial-Tournament,Doug St. Marie (1986),155,2,,W0088,Chicago Tribune 1984-12-31 Sec. 2 p2 (Glenbrook South Tournament): lost the 155 final to Wolschlager 5-3 (Tribune 'St. Mare')
+1984-01-01-Russ-Erb-Memorial-Tournament,Matt Unterberger (1985),98,1,,W0191,Chicago Tribune 1983-12-24 Sec. 2 p4 (Glenbrook South Tournament): won the 98 final
+1984-01-01-Russ-Erb-Memorial-Tournament,Bill LaManna (1984),112,1,,W0027,Chicago Tribune 1983-12-24 Sec. 2 p4 (Glenbrook South Tournament): won the 112 final
+1984-01-01-Russ-Erb-Memorial-Tournament,Dan Rotblatt (1984),105,2,,W0068,Chicago Tribune 1983-12-24 Sec. 2 p4 (Glenbrook South Tournament): lost the 105 final
+1984-01-01-Russ-Erb-Memorial-Tournament,Robert Gershbein (1985),126,2,,W0241,Chicago Tribune 1983-12-24 Sec. 2 p4 (Glenbrook South Tournament): lost the 126 final
+1984-01-01-Russ-Erb-Memorial-Tournament,Tony Tripicchio (1984),HWT,2,,W0287,Chicago Tribune 1983-12-24 Sec. 2 p4 (Glenbrook South Tournament): lost the HWT final (Tribune 'Trippicchio')
+1985-01-01-Sectional,Mike Lochner (1985),112,4,,W0199,Chicago Tribune 1985-02-18 Sec. 4 p20 (Fenton sectional): lost the 112 third-place match to Ybarra 9-6
+1985-01-01-Sectional,Eric Nutting (1986),126,4,,W0102,Chicago Tribune 1985-02-18 Sec. 4 p20 (Fenton sectional): lost the 126 third-place match to Narve 11-9
+1983-01-01-Niles-West,Matt Unterberger (1985),105,2,,W0191,Chicago Tribune (Suburban Trib) 1982-12-24 p14 (Niles West Classic): lost the 105 final to Hentschel 5-2 OT
+1983-01-01-Niles-West,Steve Brooks (1983),132,2,,W0268,Chicago Tribune (Suburban Trib) 1982-12-24 p14 (Niles West Classic): lost the 132 final to Ferguson 12-5
+1983-01-01-Niles-West,Tony Tripicchio (1984),HWT,2,,W0287,"Chicago Tribune (Suburban Trib) 1982-12-24 p14 (Niles West Classic): lost the HWT final to Finney, fall 3:37 (Tribune 'Tripeicchio')"
+1984-01-01-Leyden-Tournament,Matt Unterberger (1985),98,1,,W0191,Chicago Tribune 1984-01-09 Sec. 4 p23 (Leyden Tournament): won the 98 final over DeCiccio 10-0
+1984-01-01-Leyden-Tournament,Dan Rotblatt (1984),105,1,,W0068,Chicago Tribune 1984-01-09 Sec. 4 p23 (Leyden Tournament): won the 105 final over Cabrera 4-2 (Tribune 'Roblatt')

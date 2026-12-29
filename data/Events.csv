@@ -384,7 +384,7 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,O
 1982-12-18-Leyden,1982-12-18,1982-83,Boys,Varsity,Dual,,Leyden,,L,7,42,,,,FALSE,,,
 1983-01-01-C.-O.-Feutz-Wrestling-Classic,1983-01-01,1982-83,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,,,4,,,FALSE,,,
 1983-01-01-Glenbrook-North,1983-01-01,1982-83,Boys,Varsity,Tournament,Glenbrook North,,Glenbrook North,,,,1,,,FALSE,,,
-1983-01-01-Niles-West,1983-01-01,1982-83,Boys,Varsity,Tournament,Niles West,,Niles West,,,,2,,,FALSE,,,
+1983-01-01-Niles-West,1982-12-22,1982-83,Boys,Varsity,Tournament,Niles West,,Niles West,,141.5,,2,9,,,,,"Chicago Tribune (Suburban Trib) 1982-12-24 p14, Wednesday's results: Niles West Classic, 2nd of 9 with 141½ (Joliet Central 143½); date set from the paper (was placeholder 1983-01-01)"
 1983-01-01-Regional,1983-01-01,1982-83,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,103.5,,1,,,FALSE,,,
 1983-01-01-Russ-Erb-Memorial-Tournament,1983-01-01,1982-83,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,,,1,,,FALSE,,,
 1983-01-01-Sectional,1983-01-01,1982-83,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,5,,,FALSE,,,
@@ -402,9 +402,9 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,O
 1984-01-01-C.-O.-Feutz-Wrestling-Classic,1984-01-01,1983-84,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,,,6,,,FALSE,,,
 1984-01-01-Notre-Dame,1984-01-01,1983-84,Boys,Varsity,Dual,,Notre Dame,,W,33,24,,,,FALSE,,,
 1984-01-01-Glenbrook-North-Tournament,1984-01-01,1983-84,Boys,Varsity,Tournament,Glenbrook North,,Glenbrook North,,,,2,,,FALSE,,,
-1984-01-01-Leyden-Tournament,1984-01-01,1983-84,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,,,,,,FALSE,,,
-1984-01-01-Regional,1984-02-11,1983-84,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,212,,1,,,FALSE,,,
-1984-01-01-Russ-Erb-Memorial-Tournament,1984-01-01,1983-84,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,,,1,,,FALSE,,,
+1984-01-01-Leyden-Tournament,1984-01-07,1983-84,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,104.5,,4,8,,,,,"Chicago Tribune 1984-01-09 Sec. 4 p23, Saturday's results: Leyden Tournament, 4th of 8 with 104½; date set from the paper (was placeholder 1984-01-01)"
+1984-01-01-Regional,1984-02-11,1983-84,Boys,Varsity,Tournament,IHSA Regional Tournament,,Niles West,,212.5,,1,7,,,,,"Chicago Tribune 1984-02-13 Sec. 4 p29 (Niles West Class AA regional, 1st of 7 with 212½) and p31 article; Our_Score was 212"
+1984-01-01-Russ-Erb-Memorial-Tournament,1983-12-23,1983-84,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,130,,1,16,,FALSE,,,"Chicago Tribune 1983-12-24 Sec. 2 p4, 'Glenbrook South Tournament' final team standings (Friday's results): Niles West 1st, 130, of 16. Date was a placeholder (1984-01-01); set to Fri 1983-12-23 (John 2026-12-28)."
 1984-01-01-Sectional,1984-02-18,1983-84,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE,,,
 1984-01-01-State,1984-02-23,1983-84,Boys,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,,,,,,FALSE,,,
 1984-01-01-Addison-Trail,1984-01-01,1983-84,Boys,Varsity,Dual,,Addison Trail,,W,25,23,,,,FALSE,,,
@@ -423,7 +423,7 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,O
 1984-01-01-Libertyville,1984-01-01,1983-84,Boys,Varsity,Dual,,Libertyville,,W,36,14,,,,FALSE,,,
 1984-01-01-Loyola,1984-01-01,1983-84,Boys,Varsity,Dual,,Loyola,,W,66,6,,,,FALSE,,,
 1984-01-01-Maine-East,1984-01-01,1983-84,Boys,Varsity,Dual,,Maine East,,W,28,27,,,,FALSE,,,
-1984-01-01-Maine-East-2,1984-03-30,1983-84,Boys,Varsity,Dual,IHSA Sectional (Dual Team),Maine East,Fenton,L,25,26,,,,FALSE,,,
+1984-01-01-Maine-East-2,1984-02-14,1983-84,Boys,Varsity,Dual,IHSA Sectional (Dual Team),Maine East,Leyden,L,25,26,,,,FALSE,,,"Chicago Tribune 1984-02-13 Sec. 4 p31 (preview): Maine East 'will meet Niles West Tuesday in a first-round dual match of the Leyden sectional'; date 1984-02-14 and host Leyden from that (were 1984-03-30, a placeholder, and Fenton). John 2026-12-28"
 1984-01-01-Maine-West,1984-01-01,1983-84,Boys,Varsity,Dual,,Maine West,,W,25,23,,,,FALSE,,,
 1984-01-01-Naperville-Central,1984-01-01,1983-84,Boys,Varsity,Dual,,Naperville Central,,W,39,11,,,,FALSE,,,
 1984-01-01-New-Trier,1984-01-01,1983-84,Boys,Varsity,Dual,,New Trier,,W,54,13,,,,FALSE,,,
@@ -432,12 +432,12 @@ Event ID,Date,Season,BoysOrGirls,Level,Type,EventName,Opponent,HostSite,Result,O
 1984-01-01-St.-Charles,1984-01-01,1983-84,Boys,Varsity,Dual,,St. Charles,,W,46,15,,,,FALSE,,,
 1984-01-01-Waukegan-West,1984-01-01,1983-84,Boys,Varsity,Dual,,Waukegan West,,W,28,23,,,,FALSE,,,
 1985-01-01-Notre-Dame,1985-01-01,1984-85,Boys,Varsity,Dual,,Notre Dame,,W,35,19,,,,FALSE,,,
-1985-01-01-C.-O.-Feutz-Wrestling-Classic,1985-01-01,1984-85,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,,,4,,,FALSE,,,
+1985-01-01-C.-O.-Feutz-Wrestling-Classic,1984-11-24,1984-85,Boys,Varsity,Tournament,C. O. Feutz Wrestling Classic,,Conant,,122,,4,16,,FALSE,,,"Chicago Tribune 1984-11-26 Sec. 4 p24, 'Conant Invitational' final team standings (Saturday's results): Niles West 4th, 122, of 16. Date was a placeholder (1985-01-01); set to Sat 1984-11-24, may have started Fri Nov 23 (John 2026-12-28)."
 1985-01-01-Glenbrook-North,1985-01-01,1984-85,Boys,Varsity,Tournament,Glenbrook North,,Glenbrook North,,,,3,,,FALSE,,,
 1985-01-01-Leyden-Tournament,1985-01-01,1984-85,Boys,Varsity,Tournament,Leyden Tournament,,Leyden,,,,4,,,FALSE,,,
-1985-01-01-Regional,1985-01-01,1984-85,Boys,Varsity,Tournament,IHSA Regional Tournament,,,,173,,1,,,FALSE,,,
-1985-01-01-Russ-Erb-Memorial-Tournament,1985-01-01,1984-85,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,,,1,,,FALSE,,,
-1985-01-01-Sectional,1985-01-01,1984-85,Boys,Varsity,Tournament,IHSA Sectional Tournament,,,,,,,,,FALSE,,,
+1985-01-01-Regional,1985-02-09,1984-85,Boys,Varsity,Tournament,IHSA Regional Tournament,,Niles West,,177.5,,1,8,,FALSE,,,"Chicago Tribune 1985-02-11 Sec. 3 p20, 'Niles West Class AA regional' final team standings (Saturday's results): Niles West 1st, 177½, of 8. Our_Score was 173 (source unknown); changed to the Tribune's 177.5. Date was a placeholder (1985-01-01); set to Sat 1985-02-09 (John 2026-12-28)."
+1985-01-01-Russ-Erb-Memorial-Tournament,1984-12-29,1984-85,Boys,Varsity,Tournament,Rus Erb Tournament,,Glenbrook South,,159,,1,16,,FALSE,,,"Chicago Tribune 1984-12-31 Sec. 2 p2, 'Glenbrook South Tournament' final team standings (Saturday's results): Niles West 1st, 159, of 16. Date was a placeholder (1985-01-01); set to Sat 1984-12-29 (John 2026-12-28)."
+1985-01-01-Sectional,1985-02-16,1984-85,Boys,Varsity,Tournament,IHSA Sectional Tournament,,Fenton,,,,,,,FALSE,,,"Chicago Tribune 1985-02-18 Sec. 4 p20, 'Fenton sectional' results (Saturday's results; no team standings printed). Date was a placeholder (1985-01-01); set to Sat 1985-02-16 (John 2026-12-28)."
 1985-01-01-State,1985-02-22,1984-85,Boys,Varsity,Tournament,IHSA State Tournament,,University of Illinois,,,,,,,FALSE,,,
 1985-01-01-Addison-Trail,1985-01-01,1984-85,Boys,Varsity,Dual,,Addison Trail,,W,48,6,,,,FALSE,,,
 1985-01-01-Barrington,1985-01-01,1984-85,Boys,Varsity,Dual,,Barrington,,W,51,17,,,,FALSE,,,
