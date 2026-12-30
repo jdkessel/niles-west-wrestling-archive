@@ -653,7 +653,9 @@ const oppName = n => (n || '').replace(/\s+High School$/i, '');
 const oLink = n => DB.opps?.has(n) ? `<a href="#/o/${enc(n)}">${esc(oppName(n))}</a>` : esc(oppName(n));
 const pct3 = v => v == null ? '—' : v.toFixed(3).replace(/^0/, '');
 const LVL_SHORT = { JV: 'JV', Freshman: 'Frosh', Sophomore: 'Soph' };
-const lvlTag = e => e && e.level && e.level !== 'Varsity' ? ` <span class="lvl" title="${esc(e.level)}">${esc(LVL_SHORT[e.level] || e.level)}</span>` : '';
+// level badge: JV blue, Soph purple, Frosh green; withV adds a red V on varsity rows (John 2026-12-30)
+const lvlCls = l => /fresh|frosh/i.test(l || '') && !/soph/i.test(l || '') ? 'lvl-fr' : /soph/i.test(l || '') ? 'lvl-so' : /jv|junior varsity/i.test(l || '') ? 'lvl-jv' : 'lvl-v';
+const lvlTag = (e, withV) => !e ? '' : e.level && e.level !== 'Varsity' ? ` <span class="lvl ${lvlCls(e.level)}" title="${esc(e.level)}">${esc(LVL_SHORT[e.level] || (/soph/i.test(e.level) ? 'Soph' : e.level))}</span>` : withV ? ' <span class="lvl lvl-v" title="Varsity">V</span>' : '';
 // team levels below varsity, as grouped on wrestler pages ('' = varsity or not stated)
 const SUB_LVLS = ['JV', 'Sophomore', 'Frosh-Soph', 'Freshman'];   // JV and Sophomore kept apart (John 2026-12-18)
 const subLvl = l => { l = l || ''; return /fr(osh|esh\w*)\W*soph/i.test(l) ? 'Frosh-Soph' : /fresh|frosh/i.test(l) ? 'Freshman' : /jv|junior varsity/i.test(l) ? 'JV' : /soph/i.test(l) ? 'Sophomore' : ''; };
@@ -683,7 +685,7 @@ function matchRow(m, opts = {}) {
   // Niles West wrestler not named yet: "?" plus a "name them?" email link, same as an unknown opponent
   const idNW = m.unknown && !m.openFF ? ` <span class="idq">${mailLink('name them?', `Match ${m.id}: ${SCHOOL.name} wrestler`, `Match ${m.id}\n${eTitle(e)} ${d ? fmtDate(d) : ''}\n${m.weight ? 'Weight: ' + m.weight + '\n' : ''}Opponent: ${[m.opp, m.oppSchool].filter(Boolean).join(', ') || '?'}\n${mailCtx(m)}\nThe ${SCHOOL.name} wrestler was: `)}</span>` : '';
   const who = opts.showWrestler ? `<div class="title">${m.openFF ? esc(m.label) : m.unknown ? `<span class="unk" title="Unidentified ${esc(SCHOOL.name)} wrestler">?</span>${idNW}${m.guess ? ` <span class="muted small">· possibly ${esc(m.guess.replace(/\?+$/, ''))}</span>` : ''}` : esc(m.w ? m.w.name : m.label)}${m.weight ? ` <span class="muted small">${esc(wtTxt(m.weight))}</span>` : ''}${opts.noLevel ? '' : lvlTag(e)}</div>`
-    : `<div class="title">${esc(eTitle(e))}${m.weight ? ` <span class="muted small">${esc(wtTxt(m.weight))}</span>` : ''}${lvlTag(e)}${dualTag(e)}</div>`;   // weight on wrestler pages too (John 2026-12-18)
+    : `<div class="title">${esc(eTitle(e))}${m.weight ? ` <span class="muted small">${esc(wtTxt(m.weight))}</span>` : ''}${lvlTag(e, opts.v)}${dualTag(e)}</div>`;   // weight on wrestler pages too (John 2026-12-18)
   const oppBits = [m.opp, m.oppSchool].filter(Boolean).join(', ');
   const kind = m.exh ? ['Exhibition', m.round].filter(Boolean).join(' · ') : m.mtype && m.mtype !== 'Match' ? m.mtype : m.round;
   if (m.prevDec) m = { ...m, rtype: `previous decision${m.pdTo ? ' to ' + m.pdTo : ''} · not wrestled, not counted`, outcome: '' };
@@ -885,7 +887,9 @@ function renderResults(r) {
   if (r.guesses.length) h += `<h3>Unidentified clips that might be them</h3><div class="list">${r.guesses.map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>`;
   if (r.clips.length) h += `<h3>Moments &amp; extras <span class="muted small">· ${r.clipsTotal}${r.clipsTotal > r.clips.length ? `, newest ${r.clips.length} shown` : ''}</span></h3><div class="list">${r.clips.map(clipRow).join('')}</div>${r.clipsTotal > r.clips.length ? '<p><a class="chip" href="#/clips">See all moments &amp; extras →</a></p>' : ''}`;
   if (r.seasons.length) h += `<h3>Seasons</h3><div class="list">${r.seasons.map(s => `<a class="row" href="#/s/${enc(s.id)}"><div class="main"><div class="title">${esc(s.id)} season</div><div class="sub">${esc(s.coach || '')}</div></div>${CHEV}</a>`).join('')}</div>`;
-  if (r.events.length) h += `<h3>Meets &amp; tournaments</h3><div class="list">${r.events.map(eventRow).join('')}</div>`;
+  if (r.events.length) { // level filter, starts on All (John 2026-12-30)
+    const lvs = ['Varsity', 'JV', 'Sophomore', 'Freshman'].map(l => [l, r.events.filter(e => lvlName(e.level) === l).length]).filter(x => x[1]);
+    h += `<h3>Meets &amp; tournaments</h3>${lvs.length > 1 ? `<div class="chips" id="evlv" role="group" aria-label="Show one level"><button class="chip on" data-l="" aria-pressed="true">All <span class="muted small">${r.events.length}</span></button>${lvs.map(([l, n]) => `<button class="chip" data-l="${l}" aria-pressed="false">${l} <span class="muted small">${n}</span></button>`).join('')}</div>` : ''}<div class="list" id="evls">${r.events.map(eventRow).join('')}</div>`; }
   if (r.vs.length) {
     const one = r.schools.length === 1 ? r.schools[0] : null;
     h += `<h3>Bouts vs. these schools <span class="muted small">· ${r.vsTotal}${r.vsTotal > r.vs.length ? `, newest ${r.vs.length} shown` : ''}</span></h3>
@@ -899,16 +903,20 @@ function wrestlerRow(w) {
   const bits = [w.cls ? `Class of ${w.cls}` : '', w.stats.length ? `${record(w.won, w.lost, w.tied)} career` : '', w.bouts ? `${w.bouts} match${w.bouts > 1 ? 'es' : ''}` : '', w.accolades.length ? `🏅 ${honorList(w.accolades).length}` : ''].filter(Boolean).join(' · ');
   return `<a class="row" href="#/w/${enc(w.key)}">${listAvatar(PROFILE_PHOTOS[w.key], w.name)}<div class="main"><div class="title">${esc(w.name)}${memTag(w.memorial)}${hofTag(w)}</div><div class="sub">${bits}</div></div>${CHEV}</a>`;
 }
+const lvlName = l => !l || l === 'Varsity' ? 'Varsity' : /fresh|frosh/i.test(l) && !/soph/i.test(l) ? 'Freshman' : /soph/i.test(l) ? 'Sophomore' : /jv|junior varsity/i.test(l) ? 'JV' : l;
 function eventRow(e) {
   const d = e.date;
-  const sub = [isDualLike(e) ? e.name : '',e.level !== 'Varsity' ? e.level : '', e.host ? '@ ' + e.host : '', eBouts(e).length ? `${eBouts(e).length} bout${eBouts(e).length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
-  return `<a class="row" href="#/e/${enc(e.id)}">${d ? `<div class="when" style="flex:none;width:46px;text-align:center;font-size:.72rem;color:var(--muted);line-height:1.1">${MONTHS[d.getMonth()]}<b style="display:block;font-size:1.05rem;color:var(--ink)">${d.getDate()}</b>${d.getFullYear()}</div>` : ''}
-    <div class="main"><div class="title">${esc(eTitle(e))}</div><div class="sub">${esc(sub) || '&nbsp;'}</div></div>${eResult(e)}${e.video || e.matches.some(m => m.video?.url) ? ' <span title="Video available">🎥</span>' : ''}</a>`;
+  const sub = [isDualLike(e) ? e.name : '', e.host ? '@ ' + e.host : '', eBouts(e).length ? `${eBouts(e).length} bout${eBouts(e).length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+  return `<a class="row" data-l="${esc(lvlName(e.level))}" href="#/e/${enc(e.id)}">${d ? `<div class="when" style="flex:none;width:46px;text-align:center;font-size:.72rem;color:var(--muted);line-height:1.1">${MONTHS[d.getMonth()]}<b style="display:block;font-size:1.05rem;color:var(--ink)">${d.getDate()}</b>${d.getFullYear()}</div>` : ''}
+    <div class="main"><div class="title">${esc(eTitle(e))}${lvlTag(e, true)}</div><div class="sub">${esc(sub) || '&nbsp;'}</div></div>${eResult(e)}${e.video || e.matches.some(m => m.video?.url) ? ' <span title="Video available">🎥</span>' : ''}</a>`;
 }
 function bindSearch(input, out, syncUrl) {
   // syncUrl = the page's base hash ('#/search' or '#/'): the typed search is kept in the address so Back returns to it
   const go = () => { out.innerHTML = renderResults(search(input.value)); if (syncUrl) history.replaceState(null, '', syncUrl + (input.value.trim() ? '?q=' + enc(input.value) : '')); };
   let t; input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(go, 120); });
+  out.addEventListener('click', ev => { const b = ev.target.closest('#evlv .chip'); if (!b) return;
+    b.parentNode.querySelectorAll('.chip').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    out.querySelectorAll('#evls .row').forEach(x => { x.style.display = !b.dataset.l || x.dataset.l === b.dataset.l ? '' : 'none'; }); });
   // Phones: the keyboard covers half the screen. The keyboard's "Search" key closes it and jumps to the results,
   // and focusing the box slides it up under the top bar so results show right below it.
   const form = input.closest('form');
@@ -1100,12 +1108,12 @@ function pageWrestler(key, params) {
   ${w.accolades.length ? `<h2>Honors</h2><div>${honorList(w.accolades).sort((a, b) => honorRank(a.type) - honorRank(b.type)).map(a => `<a class="award${isState(a.type) ? ' state' : ''}" href="${awardHref(a.type)}" title="${esc([awardInfo(a.type)?.short, a.weeks ? a.weeks.join('; ') : ''].filter(Boolean).join(' — '))}">${honorIcon(a.type)} ${esc(a.type)}${a.notes ? ` · ${esc(a.notes)}` : ''} <span class="muted">${esc(a.season?.id || '')}</span></a>`).join('')}</div><p class="muted small" style="margin-top:6px"><a href="#/awards">What these honors mean →</a></p>` : ''}
   ${w.placings?.length ? `<h2>Tournament placings <span class="muted small">· ${w.placings.length}${(n => n ? ` · ${n} title${n > 1 ? 's' : ''}` : '')(w.placings.filter(p => p.place === 1).length)}</span></h2>
     ${plv.length > 1 ? `<div class="chips" id="plv" role="group" aria-label="Show placings at one level"><button class="chip on" data-l="" aria-pressed="true">All<span class="chip-rec">${w.placings.length}</span></button>${plv.map(l => `<button class="chip" data-l="${esc(l)}" aria-pressed="false">${esc(l)}<span class="chip-rec">${w.placings.filter(p => (p.e.level || 'Varsity') === l).length}</span></button>`).join('')}</div>` : ''}
-    <div class="list" id="pls">${w.placings.map(p => `<a class="row" data-l="${esc(p.e.level || 'Varsity')}" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place, p.ptxt)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}${lvlTag(p.e)}</div><div class="sub">${esc(eTitle(p.e).replace(/\s*\((JV|Freshman|Sophomore)\)$/, ''))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
+    <div class="list" id="pls">${w.placings.map(p => `<a class="row" data-l="${esc(p.e.level || 'Varsity')}" href="#/e/${enc(p.e.id)}"><div class="main"><div class="title">${placeTxt(p.place, p.ptxt)}${p.weight ? ` <span class="muted small">${esc(wtTxt(p.weight))}</span>` : ''}${lvlTag(p.e, true)}</div><div class="sub">${esc(eTitle(p.e).replace(/\s*\((JV|Freshman|Sophomore)\)$/, ''))} · ${esc(p.e.season?.id || '')}</div></div>${CHEV}</a>`).join('')}</div>` : ''}
   ${wsViews.length ? `<h2>Season by season${wsViews.length === 1 && wsViews[0][0] !== 'Varsity' ? ` <span class="muted small">· ${esc(wsViews[0][0])}</span>` : ''}</h2>${wsViews.length > 1 ? `<div class="chips" id="wslv" role="group" aria-label="Show one level">${wsViews.map(([l], i) => `<button class="chip${i ? '' : ' on'}" data-i="${i}" aria-pressed="${!i}">${esc(l)}</button>`).join('')}</div>` : ''}${table('ws', [], [], 'season', 'asc')}<div id="wsnote"></div>` : ''}
   <h2>Matches${w.matches.length ? ` <span class="muted small">· ${w.matches.length}${(t => t > w.matches.length ? ` of ${t} on file` : '')(w.stats.length && w.won != null && w.lost != null ? w.won + w.lost + (w.tied || 0) : 0)}${w.videos && w.videos < w.matches.length ? ` · ${w.videos} on video` : ''}</span>` : ''}</h2>
   ${bySeason.size > 1 ? `<div class="chips" id="wsel" role="group" aria-label="Show one season"><button class="chip on" data-s="">All</button>${[...bySeason].map(([sid, ms]) => { const s = DB.seasons.get(sid), y = s ? schoolYr(w, s) : ''; return `<button class="chip" data-s="${esc(sid)}">${esc(sid)}${y ? ` · ${y}` : ''} <span class="muted small">${ms.length}</span></button>`; }).join('')}</div>` : ''}
   ${w.matches.length ? [...bySeason].map(([sid, ms]) => `<div class="sgrp" data-s="${esc(sid)}"><h3 style="margin-top:14px">${DB.seasons.has(sid) ? sLink(DB.seasons.get(sid)) + yrTag(w, DB.seasons.get(sid)) : esc(sid)} <span class="muted small">· ${ms.length}</span></h3>
-    <div class="list">${ms.map(m => matchRow(m).replace('<div class="row match"', `<div class="row match" ${m.id === hl ? 'id="hl" style="background:var(--gold-soft)"' : ''}`)).join('')}</div></div>`).join('')
+    <div class="list">${ms.map(m => matchRow(m, { v: true }).replace('<div class="row match"', `<div class="row match" ${m.id === hl ? 'id="hl" style="background:var(--gold-soft)"' : ''}`)).join('')}</div></div>`).join('')
     : '<div class="card empty">No individual matches recorded for this wrestler yet.</div>'}
   ${w.clips?.length ? `<h2>Video clips <span class="muted small">· ${w.clips.length} · awards &amp; more</span></h2><div class="list">${w.clips.map(m => matchRow(m)).join('')}</div>` : ''}`;
 
@@ -1595,7 +1603,7 @@ function pageRecords(params) {
       const wts = [...new Set(atLv.map(wk))].filter(k => k !== '?').sort((a, b) => pinWtKey(a) - pinWtKey(b));
       if (wt && !wts.includes(wt)) wt = '';
       const all = wt ? atLv.filter(x => wk(x) === wt) : atLv;
-      const lvTag = x => lv === 'all' && x.lvl !== 'Varsity' ? ` <span class="lvl">${x.lvl === 'Freshman' ? 'Frosh' : x.lvl === 'Sophomore' ? 'Soph' : 'JV'}</span>` : '';
+      const lvTag = x => lv === 'all' && x.lvl !== 'Varsity' ? ` <span class="lvl ${lvlCls(x.lvl)}">${x.lvl === 'Freshman' ? 'Frosh' : x.lvl === 'Sophomore' ? 'Soph' : 'JV'}</span>` : '';
       const who = x => x.w ? wLink(x.w) : esc(x.label);
       const when = x => { const d = x.date ? fmtDate(x.date) : x.season?.id || x.seasonTxt || ''; return x.e ? `<a href="#/e/${enc(x.e.id)}">${esc(d || 'event')}</a>` : esc(d); };
       const sub = (x, wt = true) => [wt && x.weight ? esc(wtTxt(x.weight)) : '', x.school ? 'vs. ' + esc(x.opp ? `${x.opp}, ${x.school}` : x.school) : '', when(x)].filter(Boolean).join(' · ');
