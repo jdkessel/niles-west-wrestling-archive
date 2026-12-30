@@ -351,7 +351,7 @@ function build(t) {
     const s = S(r['Season']);
     const e = { id: r['Event ID'], date: parseDate(r['Date']), season: s, gender: r['BoysOrGirls'], level: r['Level'] || 'Varsity', type: r['Type'],
       name: r['EventName'], opp: r['Opponent'], host: r['HostSite'], result: r['Result'], nw: r['Our_Score'], os: r['Opp_Score'],
-      place: r['Our_Place'], teams: r['Total Teams'], video: r['Full Video URL'], conf: r['Conference'] === 'TRUE', startW: (r['Start_Weight'] || '').trim(), matches: [], src: r['Source Note'] || '', note: (r['Event Note'] || '').trim(), floIds: new Set() };
+      place: r['Our_Place'], teams: r['Total Teams'], video: r['Full Video URL'], conf: r['Conference'] === 'TRUE', startW: (r['Start_Weight'] || '').trim(), matches: [], src: r['Source Note'] || '', note: (r['Event Note'] || '').trim(), ded: parseDed(r['Team_Deduction']), floIds: new Set() };
     DB.events.set(e.id, e); if (s) s.events.push(e);
   }
   for (const r of t.matches) {
@@ -1431,6 +1431,12 @@ function boutTeamPts(m) {
   if (/^(dec|ot|sv|rd)$/.test(t)) return 3;
   return null;
 }
+/* Team point deductions (Events "Team_Deduction", John 2026-12-30): "Opp -1 at 135", "Us -2", several separated by ";".
+ * "at <weight>" places it after that bout in the running score; without it, it comes off after the last bout. */
+function parseDed(v) {
+  return (v || '').split(';').map(x => x.match(/^\s*(us|opp)\s*-?\s*(\d+(?:\.\d+)?)(?:\s*(?:at|@)\s*(\S+))?/i)).filter(Boolean)
+    .map(x => ({ us: /^us/i.test(x[1]), pts: +x[2], at: (x[3] || '').toLowerCase().replace(/lbs?$/, '') }));
+}
 function dualPoints(e) {
   if (e.type !== 'Dual' || !(parseInt(e.season?.id) >= 1975)) return null;
   const bouts = eBouts(e).filter(m => !m.noCount);
@@ -1442,11 +1448,16 @@ function dualPoints(e) {
     const mine = m.outcome === 'W' || m.outcome === 'T', theirs = m.outcome === 'L' || m.outcome === 'T';
     if (mine) us += p; if (theirs) them += p;
     const who = m.outcome === 'T' ? `+${p} each` : `+${p} ${mine ? esc(SCHOOL.name) : esc(oppName(e.opp || 'Opponent'))}`;
-    line.set(m, `<div class="sub tp">Team score: ${who}${unk ? '' : ` · <b>${us}–${them}</b>`}</div>`);
+    let dl = '';
+    for (const d of (e.ded || []).filter(d => d.at && d.at === String(m.weight || '').toLowerCase().replace(/lbs?$/, ''))) {
+      d.used = true; if (d.us) us -= d.pts; else them -= d.pts; dl += ` · −${d.pts} ${d.us ? esc(SCHOOL.name) : esc(oppName(e.opp || 'Opponent'))} (team point deduction)`; }
+    line.set(m, `<div class="sub tp">Team score: ${who}${dl}${unk ? '' : ` · <b>${us}–${them}</b>`}</div>`);
   }
+  for (const d of (e.ded || [])) { if (!d.used) { if (d.us) us -= d.pts; else them -= d.pts; } delete d.used; }
+  const dedTxt = (e.ded || []).map(d => `${d.pts} team point${d.pts === 1 ? '' : 's'} taken from ${d.us ? esc(SCHOOL.name) : esc(oppName(e.opp || 'Opponent'))}`).join(' and ');
   const fin = e.nw && e.os && !isNaN(parseFloat(e.nw)) && !isNaN(parseFloat(e.os)) ? [parseFloat(e.nw), parseFloat(e.os)] : null;
   const match = fin && !unk && fin[0] === us && fin[1] === them;
-  const summary = `<p class="small muted" style="margin:10px 0 0">Team score from the bouts on file: <b>${us}–${them}</b>${unk ? ` plus ${unk} bout${unk > 1 ? 's' : ''} with an unknown result type` : ''}${fin ? ` · final score ${fin[0]}–${fin[1]}${match ? ' ✓' : ''}` : ''}. Double forfeits and team penalty points aren't counted. ${e.startW ? `The first bout was at ${esc(wtTxt(e.startW))}, so the running score follows the real order.` : 'Starting weight not known, so the running score follows the order shown.'}</p>`;
+  const summary = `<p class="small muted" style="margin:10px 0 0">Team score from the bouts on file: <b>${us}–${them}</b>${unk ? ` plus ${unk} bout${unk > 1 ? 's' : ''} with an unknown result type` : ''}${dedTxt ? `, after ${dedTxt}` : ''}${fin ? ` · final score ${fin[0]}–${fin[1]}${match ? ' ✓' : ''}` : ''}. ${dedTxt ? 'Double forfeits aren’t counted.' : 'Double forfeits and team penalty points aren’t counted.'} ${e.startW ? `The first bout was at ${esc(wtTxt(e.startW))}, so the running score follows the real order.` : 'Starting weight not known, so the running score follows the order shown.'}</p>`;
   return { line, summary };
 }
 
