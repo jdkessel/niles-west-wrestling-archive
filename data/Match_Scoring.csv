@@ -21250,3 +21250,17 @@ Match_ID,Seq,Period,Clock,By,Move,Detail,Points,Source
 10076,5,3,,Us,Takedown,,2,Video (John 2026-12-26)
 10076,6,3,,Opp,Escape,,1,Video (John 2026-12-26)
 10077,1,,,Us,Takedown,,2,Video (John 2026-12-26); then Uyeno won by fall
+10100,1,1,,Us,Takedown,,2,Video (John 2026-12-30)
+10100,2,1,,Opp,Reversal,,2,Video (John 2026-12-30)
+10100,3,1,,Opp,Near fall,,3,Video (John 2026-12-30)
+10100,4,1,0:33,Us,Blood time,,0,"Video (John 2026-12-30); whose blood not stated here, Niles West's assumed since Niles West later ran out of blood time"
+10100,5,1,,Us,Escape,,1,Video (John 2026-12-30)
+10100,6,1,,Opp,Takedown,,2,"Video (John 2026-12-30); end of P1 Evanston 7, Niles West 3"
+10100,7,2,,Us,Choice,Defer,0,Video (John 2026-12-30)
+10100,8,2,,Opp,Choice,Bottom,0,Video (John 2026-12-30)
+10100,9,2,1:13,Opp,Reversal,,2,Video (John 2026-12-30); 9-3
+10100,10,2,,Opp,Points (move not named),Not seen: the video stops after the reversal; the scoreboard then shows Evanston 10,1,"Video (John 2026-12-30): scoreboard Evanston 10, Niles West 3 at 0:43 of P2"
+10100,11,2,0:43,Us,Blood time,,0,Video (John 2026-12-30)
+10100,12,2,,Us,Reversal,,2,Video (John 2026-12-30); 10-5
+10100,13,2,,Us,Blood time,Out of blood time: injury default,0,Video (John 2026-12-30)
+10101,1,1,,Us,Takedown,,2,Video (John 2026-12-30); then won by fall with 0:12 left in P1
