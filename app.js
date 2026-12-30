@@ -684,7 +684,7 @@ function matchRow(m, opts = {}) {
   const e = m.event, d = e?.date;
   // Niles West wrestler not named yet: "?" plus a "name them?" email link, same as an unknown opponent
   const idNW = m.unknown && !m.openFF ? ` <span class="idq">${mailLink('name them?', `Match ${m.id}: ${SCHOOL.name} wrestler`, `Match ${m.id}\n${eTitle(e)} ${d ? fmtDate(d) : ''}\n${m.weight ? 'Weight: ' + m.weight + '\n' : ''}Opponent: ${[m.opp, m.oppSchool].filter(Boolean).join(', ') || '?'}\n${mailCtx(m)}\nThe ${SCHOOL.name} wrestler was: `)}</span>` : '';
-  const who = opts.showWrestler ? `<div class="title">${m.openFF ? esc(m.label) : m.unknown ? `<span class="unk" title="Unidentified ${esc(SCHOOL.name)} wrestler">?</span>${idNW}${m.guess ? ` <span class="muted small">· possibly ${esc(m.guess.replace(/\?+$/, ''))}</span>` : ''}` : esc(m.w ? m.w.name : m.label)}${m.weight ? ` <span class="muted small">${esc(wtTxt(m.weight))}</span>` : ''}${opts.noLevel ? '' : lvlTag(e)}</div>`
+  const who = opts.showWrestler ? `<div class="title">${m.openFF ? esc(m.label) : m.unknown ? `<span class="unk" title="Unidentified ${esc(SCHOOL.name)} wrestler">?</span>${idNW}${m.guess ? ` <span class="muted small">· possibly ${esc(m.guess.replace(/\?+$/, ''))}</span>` : ''}` : esc(m.w ? m.w.name : m.label)}${m.weight ? ` <span class="muted small">${esc(wtTxt(m.weight))}</span>` : ''}${opts.noLevel ? '' : lvlTag(e, opts.v)}</div>`
     : `<div class="title">${esc(eTitle(e))}${m.weight ? ` <span class="muted small">${esc(wtTxt(m.weight))}</span>` : ''}${lvlTag(e, opts.v)}${dualTag(e)}</div>`;   // weight on wrestler pages too (John 2026-12-18)
   const oppBits = [m.opp, m.oppSchool].filter(Boolean).join(', ');
   const kind = m.exh ? ['Exhibition', m.round].filter(Boolean).join(' · ') : m.mtype && m.mtype !== 'Match' ? m.mtype : m.round;
@@ -883,8 +883,11 @@ function search(q) {
   // tournament series: by name, or by host only when (nearly) every year was held there — so "glenbard north" doesn't
   // pull in the IHSA Sectional just because it rotated there once, but a school's own invitational still shows
   const tourns = DB.tournList.filter(t => hit(t.name) || (t.events.length && t.events.filter(e => e.host && hit(e.host)).length >= 0.75 * t.events.length)).slice(0, 8);
-  return { clips: clipsAll.slice(0, 12), clipsTotal: clipsAll.length, guesses, coaches, wrestlers, events, eventsTotal: eventsAll.length, evVia, seasons, opps, schools, tourns, vs: vsAll.slice(0, 50), vsTotal: vsAll.length };
+  return { clips: clipsAll.slice(0, 12), clipsTotal: clipsAll.length, guesses, coaches, wrestlers, events, eventsTotal: eventsAll.length, evVia, seasons, opps, schools, tourns, vs: vsAll.slice(0, 600), vsTotal: vsAll.length, vsLv: lvlCounts(vsAll.map(m => m.event?.level)) };
 }
+// level filter chips for a search list (All first); rows carry data-l, at most `max` shown (John 2026-12-30)
+const lvlCounts = ls => ['Varsity', 'JV', 'Sophomore', 'Freshman'].map(l => [l, ls.filter(x => lvlName(x) === l).length]).filter(x => x[1]);
+const lvlChips = (list, lvs, all, max) => lvs.length > 1 ? `<div class="chips lvchips" data-for="${list}" data-max="${max || 9999}" role="group" aria-label="Show one level"><button class="chip on" data-l="" aria-pressed="true">All <span class="muted small">${all}</span></button>${lvs.map(([l, n]) => `<button class="chip" data-l="${l}" aria-pressed="false">${l} <span class="muted small">${n}</span></button>`).join('')}</div>` : '';
 function renderResults(r) {
   if (!r) return '';
   const n = r.clips.length + r.guesses.length + r.tourns.length + r.vs.length + r.schools.length + r.coaches.length + r.wrestlers.length + r.events.length + r.seasons.length + r.opps.length;
@@ -898,12 +901,11 @@ function renderResults(r) {
   if (r.clips.length) h += `<h3>Moments &amp; extras <span class="muted small">· ${r.clipsTotal}${r.clipsTotal > r.clips.length ? `, newest ${r.clips.length} shown` : ''}</span></h3><div class="list">${r.clips.map(clipRow).join('')}</div>${r.clipsTotal > r.clips.length ? '<p><a class="chip" href="#/clips">See all moments &amp; extras →</a></p>' : ''}`;
   if (r.seasons.length) h += `<h3>Seasons</h3><div class="list">${r.seasons.map(s => `<a class="row" href="#/s/${enc(s.id)}"><div class="main"><div class="title">${esc(s.id)} season</div><div class="sub">${esc(s.coach || '')}</div></div>${CHEV}</a>`).join('')}</div>`;
   if (r.events.length) { // level filter, starts on All (John 2026-12-30)
-    const lvs = ['Varsity', 'JV', 'Sophomore', 'Freshman'].map(l => [l, r.events.filter(e => lvlName(e.level) === l).length]).filter(x => x[1]);
-    h += `<h3>Meets &amp; tournaments${r.eventsTotal > r.events.length ? ` <span class="muted small">· ${r.eventsTotal}, newest ${r.events.length} shown</span>` : ''}</h3>${lvs.length > 1 ? `<div class="chips" id="evlv" role="group" aria-label="Show one level"><button class="chip on" data-l="" aria-pressed="true">All <span class="muted small">${r.events.length}</span></button>${lvs.map(([l, n]) => `<button class="chip" data-l="${l}" aria-pressed="false">${l} <span class="muted small">${n}</span></button>`).join('')}</div>` : ''}<div class="list" id="evls">${r.events.map(e => eventRow(e, r.evVia?.get(e))).join('')}</div>`; }
+    h += `<h3>Meets &amp; tournaments${r.eventsTotal > r.events.length ? ` <span class="muted small">· ${r.eventsTotal}, newest ${r.events.length} shown</span>` : ''}</h3>${lvlChips('evls', lvlCounts(r.events.map(e => e.level)), r.events.length)}<div class="list" id="evls">${r.events.map(e => eventRow(e, r.evVia?.get(e))).join('')}</div>`; }
   if (r.vs.length) {
     const one = r.schools.length === 1 ? r.schools[0] : null;
     h += `<h3>Bouts vs. these schools <span class="muted small">· ${r.vsTotal}${r.vsTotal > r.vs.length ? `, newest ${r.vs.length} shown` : ''}</span></h3>
-      <div class="list">${r.vs.map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>
+      ${lvlChips('vsls', r.vsLv, r.vsTotal, 50)}<div class="list" id="vsls">${r.vs.map((m, i) => matchRow(m, { showWrestler: true, year: true, v: true }).replace('<div class="row match"', `<div class="row match" data-l="${esc(lvlName(m.event?.level))}"${i >= 50 ? ' style="display:none"' : ''}`)).join('')}</div>
       ${one && r.vsTotal > r.vs.length ? `<p><a class="chip" href="#/o/${enc(one.name)}">See all bouts vs. ${esc(oppName(one.name))} →</a></p>` : ''}`;
   }
   if (r.opps.length) h += `<h3>Opposing wrestlers</h3><div class="list">${r.opps.map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>`;
@@ -924,9 +926,9 @@ function bindSearch(input, out, syncUrl) {
   // syncUrl = the page's base hash ('#/search' or '#/'): the typed search is kept in the address so Back returns to it
   const go = () => { out.innerHTML = renderResults(search(input.value)); if (syncUrl) history.replaceState(null, '', syncUrl + (input.value.trim() ? '?q=' + enc(input.value) : '')); };
   let t; input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(go, 120); });
-  out.addEventListener('click', ev => { const b = ev.target.closest('#evlv .chip'); if (!b) return;
-    b.parentNode.querySelectorAll('.chip').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-    out.querySelectorAll('#evls .row').forEach(x => { x.style.display = !b.dataset.l || x.dataset.l === b.dataset.l ? '' : 'none'; }); });
+  out.addEventListener('click', ev => { const b = ev.target.closest('.lvchips .chip'); if (!b) return; const box = b.parentNode, max = +box.dataset.max; let n = 0;
+    box.querySelectorAll('.chip').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    out.querySelectorAll(`#${box.dataset.for} > .row`).forEach(x => { const ok = (!b.dataset.l || x.dataset.l === b.dataset.l) && n < max; if (ok) n++; x.style.display = ok ? '' : 'none'; }); });
   // Phones: the keyboard covers half the screen. The keyboard's "Search" key closes it and jumps to the results,
   // and focusing the box slides it up under the top bar so results show right below it.
   const form = input.closest('form');
