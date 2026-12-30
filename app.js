@@ -854,7 +854,10 @@ function search(q) {
   // events: opponent, event name, season, and where it was held (except home meets, so "niles" doesn't match everything)
   // ...and tournaments where the searched school competed: in the team standings or as a bout opponent (John 2026-12-30)
   const evVia = new Map();
+  // a school search lists a dual only when that school was the opponent, not the host or another team at a quad day (John 2026-12-30)
+  const schoolQ = DB.oppList.some(o => hit(o.name));
   const eventsAll = [...DB.events.values()].filter(e => { const own = `${e.opp} ${e.name} ${e.season?.id || ''} ${e.host === SCHOOL.name ? '' : e.host}`;
+    if (isDualLike(e) && e.opp) return hit(`${e.opp} ${e.season?.id || ''}`) || (!schoolQ && hit(own));
     if (hit(own)) return true; if (e.type !== 'Tournament') return false;
     const schools = [...new Set([...(e.teamScores || []).map(x => x.school), ...e.matches.map(m => m.oppSchool)])].filter(x => x && x !== SCHOOL.name);
     const by = schools.find(x => terms.some(t => norm(x).includes(t)) && hit(`${own} ${x}`));
