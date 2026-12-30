@@ -852,8 +852,15 @@ function search(q) {
   const hit = s => { s = norm(s); return terms.every(t => s.includes(t)); };
   const wrestlers = DB.wrestlerList.filter(w => hit(`${w.name} ${w.cls}`)).slice(0, 30);
   // events: opponent, event name, season, and where it was held (except home meets, so "niles" doesn't match everything)
-  const events = [...DB.events.values()].filter(e => hit(`${e.opp} ${e.name} ${e.season?.id || ''} ${e.host === SCHOOL.name ? '' : e.host}`))
-    .sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, 40);
+  // ...and tournaments where the searched school competed: in the team standings or as a bout opponent (John 2026-12-30)
+  const evVia = new Map();
+  const eventsAll = [...DB.events.values()].filter(e => { const own = `${e.opp} ${e.name} ${e.season?.id || ''} ${e.host === SCHOOL.name ? '' : e.host}`;
+    if (hit(own)) return true; if (e.type !== 'Tournament') return false;
+    const schools = [...new Set([...(e.teamScores || []).map(x => x.school), ...e.matches.map(m => m.oppSchool)])].filter(x => x && x !== SCHOOL.name);
+    const by = schools.find(x => terms.some(t => norm(x).includes(t)) && hit(`${own} ${x}`));
+    if (by) evVia.set(e, by); return !!by; })
+    .sort((a, b) => (b.date || 0) - (a.date || 0));
+  const events = eventsAll.slice(0, 80);
   const seasons = DB.seasonList.filter(s => hit(`${s.id} ${s.team || ''}`)).slice(0, 10);
   // bouts vs. an opposing wrestler, oldest first so a rivalry reads in order
   const opps = DB.matches.filter(m => m.opp && !isExtra(m) && hit(m.opp))
@@ -873,7 +880,7 @@ function search(q) {
   // tournament series: by name, or by host only when (nearly) every year was held there — so "glenbard north" doesn't
   // pull in the IHSA Sectional just because it rotated there once, but a school's own invitational still shows
   const tourns = DB.tournList.filter(t => hit(t.name) || (t.events.length && t.events.filter(e => e.host && hit(e.host)).length >= 0.75 * t.events.length)).slice(0, 8);
-  return { clips: clipsAll.slice(0, 12), clipsTotal: clipsAll.length, guesses, coaches, wrestlers, events, seasons, opps, schools, tourns, vs: vsAll.slice(0, 50), vsTotal: vsAll.length };
+  return { clips: clipsAll.slice(0, 12), clipsTotal: clipsAll.length, guesses, coaches, wrestlers, events, eventsTotal: eventsAll.length, evVia, seasons, opps, schools, tourns, vs: vsAll.slice(0, 50), vsTotal: vsAll.length };
 }
 function renderResults(r) {
   if (!r) return '';
@@ -889,7 +896,7 @@ function renderResults(r) {
   if (r.seasons.length) h += `<h3>Seasons</h3><div class="list">${r.seasons.map(s => `<a class="row" href="#/s/${enc(s.id)}"><div class="main"><div class="title">${esc(s.id)} season</div><div class="sub">${esc(s.coach || '')}</div></div>${CHEV}</a>`).join('')}</div>`;
   if (r.events.length) { // level filter, starts on All (John 2026-12-30)
     const lvs = ['Varsity', 'JV', 'Sophomore', 'Freshman'].map(l => [l, r.events.filter(e => lvlName(e.level) === l).length]).filter(x => x[1]);
-    h += `<h3>Meets &amp; tournaments</h3>${lvs.length > 1 ? `<div class="chips" id="evlv" role="group" aria-label="Show one level"><button class="chip on" data-l="" aria-pressed="true">All <span class="muted small">${r.events.length}</span></button>${lvs.map(([l, n]) => `<button class="chip" data-l="${l}" aria-pressed="false">${l} <span class="muted small">${n}</span></button>`).join('')}</div>` : ''}<div class="list" id="evls">${r.events.map(eventRow).join('')}</div>`; }
+    h += `<h3>Meets &amp; tournaments${r.eventsTotal > r.events.length ? ` <span class="muted small">· ${r.eventsTotal}, newest ${r.events.length} shown</span>` : ''}</h3>${lvs.length > 1 ? `<div class="chips" id="evlv" role="group" aria-label="Show one level"><button class="chip on" data-l="" aria-pressed="true">All <span class="muted small">${r.events.length}</span></button>${lvs.map(([l, n]) => `<button class="chip" data-l="${l}" aria-pressed="false">${l} <span class="muted small">${n}</span></button>`).join('')}</div>` : ''}<div class="list" id="evls">${r.events.map(e => eventRow(e, r.evVia?.get(e))).join('')}</div>`; }
   if (r.vs.length) {
     const one = r.schools.length === 1 ? r.schools[0] : null;
     h += `<h3>Bouts vs. these schools <span class="muted small">· ${r.vsTotal}${r.vsTotal > r.vs.length ? `, newest ${r.vs.length} shown` : ''}</span></h3>
@@ -904,9 +911,9 @@ function wrestlerRow(w) {
   return `<a class="row" href="#/w/${enc(w.key)}">${listAvatar(PROFILE_PHOTOS[w.key], w.name)}<div class="main"><div class="title">${esc(w.name)}${memTag(w.memorial)}${hofTag(w)}</div><div class="sub">${bits}</div></div>${CHEV}</a>`;
 }
 const lvlName = l => !l || l === 'Varsity' ? 'Varsity' : /fresh|frosh/i.test(l) && !/soph/i.test(l) ? 'Freshman' : /soph/i.test(l) ? 'Sophomore' : /jv|junior varsity/i.test(l) ? 'JV' : l;
-function eventRow(e) {
+function eventRow(e, via) {
   const d = e.date;
-  const sub = [isDualLike(e) ? e.name : '', e.host ? '@ ' + e.host : '', eBouts(e).length ? `${eBouts(e).length} bout${eBouts(e).length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+  const sub = [isDualLike(e) ? e.name : '', via ? `${oppName(via)} competed` : '', e.host ? '@ ' + e.host : '', eBouts(e).length ? `${eBouts(e).length} bout${eBouts(e).length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
   return `<a class="row" data-l="${esc(lvlName(e.level))}" href="#/e/${enc(e.id)}">${d ? `<div class="when" style="flex:none;width:46px;text-align:center;font-size:.72rem;color:var(--muted);line-height:1.1">${MONTHS[d.getMonth()]}<b style="display:block;font-size:1.05rem;color:var(--ink)">${d.getDate()}</b>${d.getFullYear()}</div>` : ''}
     <div class="main"><div class="title">${esc(eTitle(e))}${lvlTag(e, true)}</div><div class="sub">${esc(sub) || '&nbsp;'}</div></div>${eResult(e)}${e.video || e.matches.some(m => m.video?.url) ? ' <span title="Video available">🎥</span>' : ''}</a>`;
 }
@@ -980,7 +987,7 @@ function pageHome(params) {
     <h2>Jump to a decade</h2>
     <div class="chips">${decades.map(d => `<a class="chip" href="#/seasons?d=${d}">${d}s</a>`).join('')}</div>
     <h2>Latest video additions</h2>
-    <div class="list">${latestVideoEvents(6).map(eventRow).join('')}</div>
+    <div class="list">${latestVideoEvents(6).map(e => eventRow(e)).join('')}</div>
   </div>
   <div class="footer">${DB.live ? 'Live from the archive spreadsheet' : 'Showing saved snapshot of the archive'}${SCHOOL.youtube ? ` · <a href="${SCHOOL.youtube}" target="_blank" rel="noopener">YouTube</a>` : ''} · <a href="#/check">Data check</a></div>`;
   const input = document.getElementById('q'), res = document.getElementById('results'), body = document.getElementById('home-body');
@@ -1345,7 +1352,7 @@ function pageSeason(id) {
   ${ssGroups.length ? `<h2>Individual stats</h2>${ssGroups.length > 1 ? `<div class="chips" id="sslv">${ssGroups.map(([id, l, rows], j) => `<button class="chip${j ? '' : ' on'}" data-s="${id}">${l}<span class="chip-rec">${rows.length}</span></button>`).join('')}</div>` : ''}` : ''}
   ${ssGroups.map(([id, , rows], j) => `<div id="ss${id}"${j ? ' hidden' : ''}>${table('sst' + id, [], [], 'won')}${starNote(rows)}</div>`).join('')}
   <div class="pager">${prev ? `<a class="btn ghost" href="#/s/${enc(prev.id)}">‹ ${esc(prev.id)}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/s/${enc(next.id)}">${esc(next.id)} ›</a>` : ''}</div>`;
-  const drawEv = lvl => { const ev = s.events.filter(e => !lvl || e.level === lvl); document.getElementById('ev').innerHTML = ev.map(eventRow).join('') || '<div class="empty">No events recorded.</div>'; };
+  const drawEv = lvl => { const ev = s.events.filter(e => !lvl || e.level === lvl); document.getElementById('ev').innerHTML = ev.map(e => eventRow(e)).join('') || '<div class="empty">No events recorded.</div>'; };
   drawEv(levels.length > 1 ? levels[0] : null);
   const ph = document.getElementById('ph');
   if (ph) ph.onclick = e => { const j = e.target.dataset.p; if (j == null) return; ph.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); const img = document.getElementById('phimg'); img.src = photos[j].url; img.alt = `${s.id} ${photos[j].label} team photo`; document.getElementById('phcap').innerHTML = capHtml(s, photos[j].label); const cr = document.getElementById('phcr'); if (cr) cr.innerHTML = teamCreditHtml(s.id, photos[j].label); };
@@ -1746,7 +1753,7 @@ function pageOpp(name) {
     <p class="muted small">Includes tournaments, not just duals.</p>
     <div class="list">${o.bouts.slice(0, nb).map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>
     ${o.bouts.length > nb ? `<details><summary class="btn" style="margin-top:10px">Show all ${o.bouts.length}</summary><div class="list">${o.bouts.slice(nb).map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div></details>` : ''}` : ''}`;
-  const drawO = l => { const ev = evs.filter(e => !l || (e.level || 'Varsity') === l); document.getElementById('oev').innerHTML = ev.map(eventRow).join('') || '<div class="empty">No duals recorded.</div>'; document.getElementById('oevn').textContent = '· ' + ev.length; };
+  const drawO = l => { const ev = evs.filter(e => !l || (e.level || 'Varsity') === l); document.getElementById('oev').innerHTML = ev.map(e => eventRow(e)).join('') || '<div class="empty">No duals recorded.</div>'; document.getElementById('oevn').textContent = '· ' + ev.length; };
   drawO(olevels.length > 1 ? olevels[0] : null);
   const olv = document.getElementById('olv');
   if (olv) olv.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; olv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); drawO(b.dataset.l); };
