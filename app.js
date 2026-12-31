@@ -1461,6 +1461,15 @@ function dualPoints(e) {
   return { line, summary };
 }
 
+/* Share button: the event's share page (e/<id>/, built nightly by .github/scripts/share_pages.py) carries its own
+   Facebook preview (video thumbnail) and forwards to #/e/<id>. Phones open the share sheet; computers copy the link. */
+async function shareEv(btn, id) {
+  const url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'e/' + id.split('/').map(encodeURIComponent).join('/') + '/';
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ url }); } catch (_) {} return; }
+  try { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied ✓'; }
+  catch (_) { prompt('Copy this link:', url); return; }
+  setTimeout(() => { btn.textContent = 'Share'; }, 2500);
+}
 function pageEvent(id) {
   const e = DB.events.get(id); if (!e) return notFound();
   const d = e.date, bouts = eBouts(e), clips = e.matches.filter(m => !isBout(m));
@@ -1470,6 +1479,7 @@ function pageEvent(id) {
   <h1>${esc(eTitle(e))}</h1>
   <div class="muted">${[fmtDate(d), e.type === 'Dual' && e.name ? e.name : '', e.level, e.gender, e.host ? 'at ' + e.host : '', e.conf ? 'Conference' : '', e.type === 'Dual' && e.startW ? 'Started at ' + wtTxt(e.startW) : ''].filter(Boolean).map(esc).join(' · ')}</div>
   <div style="margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${eResult(e)} ${e.video ? watchBtn(e.video, 'Watch full meet') : ''}
+    <button class="chip" onclick="shareEv(this, '${esc(e.id).replace(/'/g, '&#39;')}')">Share</button>
     ${ihsaPdf(e) ? `<a class="chip" href="${ihsaPdf(e)}" target="_blank" rel="noopener">📄 IHSA state bracket (PDF) ↗</a>` : ''}
     ${srcLinks(e)}
     ${e.tourn && DB.tourns.get(e.tourn)?.years.size > 1 ? `<a class="chip" href="#/t/${enc(e.tourn)}">Every year of ${esc(e.tourn)} →</a>` : ''}
