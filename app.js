@@ -1970,6 +1970,19 @@ function route() {
   const t = { home: '', search: 'Search', wrestlers: 'Wrestlers', w: parts[1] && (findWrestler(parts[1])?.name || parseName(parts[1]).name), seasons: 'Seasons', s: parts[1] && `${parts[1]} Season`, e: 'Event', records: 'Record Book', c: parts[1], check: 'Data check', clips: 'Moments & extras', id: 'Help identify', memoriam: 'In memoriam', t: parts[1] || 'Tournaments', opp: 'Head-to-head', o: parts[1] && `vs. ${oppName(parts[1])}` }[section];
   document.title = (t ? t + ' · ' : '') + SCHOOL.title;
   restorePicks();
+  countView();
+}
+/* Visitor counts (GoatCounter, no cookies; John 2026-12-31): the script in index.html loads with no_onload, and each page
+   of the site is counted here as its own path, e.g. /e/2000-12-09-Marist or /east/w/... (the part after "#"). A page
+   re-drawn in place (scoring loading late) is not counted twice; local test copies are not counted. */
+let lastCounted = '';
+function countView(tries = 0) {
+  if (!/^https:/.test(location.protocol) || /localhost|127\.0\.0\.1/.test(location.hostname)) return;
+  const path = location.pathname.replace(/index\.html$/, '') + (location.hash.slice(1).split('?')[0] || '/').replace(/^\//, '');
+  if (path === lastCounted) return;
+  if (!window.goatcounter?.count) { if (tries < 20) setTimeout(() => countView(tries + 1), 300); return; }
+  lastCounted = path;
+  window.goatcounter.count({ path, title: document.title });
 }
 // Back also returns to the same view: the level / photo button you had picked, a table's sort, an opened "Show all".
 // (Pages that keep their choice in the URL, like the Record Book, already do this themselves.)
