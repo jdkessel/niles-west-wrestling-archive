@@ -336,3 +336,7 @@ body.lb-open{overflow:hidden}
 /* Total row under the season-by-season table (2026-12-18) */
 .rt tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0;background:#f8fafc}
 @media (max-width:640px){.rt tfoot{display:block;width:100%}.rt tfoot td:empty{display:none}.rt tfoot tr{background:#f8fafc;border-top:2px solid var(--line)}.rt tfoot td{border:0}}
+
+/* event page Share link: quiet, in the date line (John 2026-12-31) */
+.share-link{color:inherit;text-decoration:none;opacity:.8}
+.share-link:hover{text-decoration:underline;opacity:1}

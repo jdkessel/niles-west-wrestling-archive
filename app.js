@@ -1466,7 +1466,7 @@ function dualPoints(e) {
 async function shareEv(btn, id) {
   const url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'e/' + id.split('/').map(encodeURIComponent).join('/') + '/';
   if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ url }); } catch (_) {} return; }
-  try { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied ✓'; }
+  try { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; }
   catch (_) { prompt('Copy this link:', url); return; }
   setTimeout(() => { btn.textContent = 'Share'; }, 2500);
 }
@@ -1479,7 +1479,6 @@ function pageEvent(id) {
   <h1>${esc(eTitle(e))}</h1>
   <div class="muted">${[fmtDate(d), e.type === 'Dual' && e.name ? e.name : '', e.level, e.gender, e.host ? 'at ' + e.host : '', e.conf ? 'Conference' : '', e.type === 'Dual' && e.startW ? 'Started at ' + wtTxt(e.startW) : ''].filter(Boolean).map(esc).join(' · ')}</div>
   <div style="margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${eResult(e)} ${e.video ? watchBtn(e.video, 'Watch full meet') : ''}
-    <button class="chip" onclick="shareEv(this, '${esc(e.id).replace(/'/g, '&#39;')}')">Share</button>
     ${ihsaPdf(e) ? `<a class="chip" href="${ihsaPdf(e)}" target="_blank" rel="noopener">📄 IHSA state bracket (PDF) ↗</a>` : ''}
     ${srcLinks(e)}
     ${e.tourn && DB.tourns.get(e.tourn)?.years.size > 1 ? `<a class="chip" href="#/t/${enc(e.tourn)}">Every year of ${esc(e.tourn)} →</a>` : ''}
@@ -1528,7 +1527,8 @@ function pageEvent(id) {
     const toggle = canVid || hasRounds ? `<div class="small" style="margin:-4px 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="muted">Order:</span>${canVid ? chip('bv', 'Chronological', true) : ''}${chip('bw', 'By wrestler', !canVid)}${hasRounds ? chip('br', 'By round', false) : ''}${!canVid ? '' : !hasVid ? `<span class="muted" style="flex-basis:100%">From bracket rounds${tail ? `; ${tail} with no round listed last` : ''}</span>` : timed.length < bouts.length ? `<span class="muted" style="flex-basis:100%">${bouts.length - timed.length} not on video${tail ? `, ${tail} with order unknown listed last` : ', placed by round'}</span>` : ''}</div>` : '';
     return `<h2>Bouts${bouts.length ? ` <span class="muted small">· ${bouts.length}</span>` : ''}</h2>${toggle}
   ${bouts.length ? (canVid ? `<div class="list" id="bv">${medalSplit(vidList, rows)}${tail ? DIVIDER(hasVid ? 'Not on video · order unknown' : 'No round listed · order unknown', 'quiet') + rows(unplaced) : ''}</div><div class="list" id="bw" hidden>${rows(bouts)}</div>` : `<div class="list" id="bw">${rows(bouts)}</div>`) : '<div class="card empty">No individual bouts recorded for this event.</div>'}${hasRounds ? `<div class="list" id="br" hidden>${byRound(canVid ? [...vidList, ...unplaced] : bouts, rows)}</div>` : ''}${tp ? tp.summary : ''}`; })()}
-  ${clips.length ? `<h2>Video clips <span class="muted small">· ${clips.length} · awards, intros &amp; more</span></h2><div class="list">${clips.map(m => matchRow(m, { showWrestler: true, noLevel: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : ''}`;
+  ${clips.length ? `<h2>Video clips <span class="muted small">· ${clips.length} · awards, intros &amp; more</span></h2><div class="list">${clips.map(m => matchRow(m, { showWrestler: true, noLevel: true }).replace(/<div class="when">.*?<\/div>/, '')).join('')}</div>` : ''}
+  <p class="small muted" style="margin:28px 0 4px;text-align:center"><a href="javascript:void 0" class="share-link" onclick="shareEv(this, '${esc(e.id).replace(/'/g, '&#39;')}')">Share</a></p>`;
 }
 
 /* Record Book leaderboards, shared with wrestler pages ("In the record book") so the ranks always match */
