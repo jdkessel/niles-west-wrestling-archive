@@ -21264,3 +21264,26 @@ Match_ID,Seq,Period,Clock,By,Move,Detail,Points,Source
 10100,12,2,,Us,Reversal,,2,Video (John 2026-12-30); 10-5
 10100,13,2,,Us,Blood time,Out of blood time: injury default,0,Video (John 2026-12-30)
 10101,1,1,,Us,Takedown,,2,Video (John 2026-12-30); then won by fall with 0:12 left in P1
+1493,1,1,,Us,Takedown,,2,Video (John 2026-12-30)
+1493,2,1,,Opp,Escape,,1,Video (John 2026-12-30); John wasn't sure this was still P1 ('end of first period?')
+1493,3,2,,Us,Escape,,1,Video (John 2026-12-30); Holmes on bottom to start P2
+1493,4,3,,Opp,Escape,,1,Video (John 2026-12-30); Ferrer on bottom to start P3
+1493,5,3,,Opp,Takedown,,2,Video (John 2026-12-30)
+10102,1,1,,Opp,Takedown,,2,"Video (John 2026-12-30); John's notes mention this takedown twice ('match still in progress'), counted once to match his 12-0"
+10102,2,1,,Opp,Near fall,,2,Video (John 2026-12-30)
+10102,3,2,,Us,Choice,Defer,0,Video (John 2026-12-30)
+10102,4,2,,Opp,Choice,Top,0,Video (John 2026-12-30)
+10102,5,2,,Opp,Near fall,,3,Video (John 2026-12-30)
+10102,6,3,,Us,Choice,Neutral,0,Video (John 2026-12-30)
+10102,7,3,,Opp,Takedown,,2,Video (John 2026-12-30)
+10102,8,3,,Opp,Near fall,,3,Video (John 2026-12-30)
+10113,1,1,,Us,Takedown,,2,Video (John 2026-12-30); then won by fall with 1:16 left in P1
+10116,1,2,,Opp,Choice,Bottom,0,Video (John 2026-12-31)
+10117,1,2,,Opp,Choice,Defer,0,Video (John 2026-12-31); no scoring in P1
+10117,2,2,,Us,Choice,Bottom,0,Video (John 2026-12-31)
+10117,3,2,,Us,Escape,,1,Video (John 2026-12-31)
+10117,4,3,,Opp,Choice,Bottom,0,Video (John 2026-12-31)
+10117,5,3,,Opp,Escape,,1,Video (John 2026-12-31)
+10117,6,OT2,,Opp,Choice,Bottom,0,Video (John 2026-12-31); no score in OT1 (sudden victory); this is the ride-out tiebreaker
+10117,7,OT2,,Opp,Escape,,1,Video (John 2026-12-31); Marist wins on the ride-out
+10123,1,2,,Us,Choice,Bottom,0,Video (John 2026-12-31): Matt chooses down for 2nd period
