@@ -1978,7 +1978,8 @@ function route() {
 let lastCounted = '';
 function countView(tries = 0) {
   if (!/^https:/.test(location.protocol) || /localhost|127\.0\.0\.1/.test(location.hostname)) return;
-  const path = location.pathname.replace(/index\.html$/, '') + (location.hash.slice(1).split('?')[0] || '/').replace(/^\//, '');
+  let path = location.pathname.replace(/index\.html$/, '') + (location.hash.slice(1).split('?')[0] || '/').replace(/^\//, '');
+  try { path = decodeURIComponent(path); } catch (_) {}   // "John Kessel (1997)", not "John%20Kessel"
   if (path === lastCounted) return;
   if (!window.goatcounter?.count) { if (tries < 20) setTimeout(() => countView(tries + 1), 300); return; }
   lastCounted = path;
