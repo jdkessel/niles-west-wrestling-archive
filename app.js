@@ -1749,7 +1749,9 @@ function pageOpps() {
 }
 function pageOpp(name) {
   const o = DB.opps.get(name); if (!o) return notFound();
-  const evs = [...o.events].reverse();
+  // oldest first by default (John 2026-12-31: a head-to-head reads like a history); the choice is remembered like the Seasons page
+  let order = (() => { try { return localStorage.getItem('oppOrder') === 'new' ? 'new' : 'old'; } catch (e) { return 'old'; } })();
+  const evsNew = [...o.events].reverse(), evs = evsNew;
   const nb = 40;
   const OLV = ['Varsity', 'JV', 'Sophomore', 'Frosh-Soph', 'Freshman'], orank = l => { const i = OLV.indexOf(l); return i < 0 ? 99 : i; };
   const olevels = [...new Set(evs.map(e => e.level || 'Varsity'))].sort((a, b) => orank(a) - orank(b));
@@ -1762,17 +1764,27 @@ function pageOpp(name) {
     <div class="tile"><b>${esc(o.streak || '—')}</b><span>current streak</span></div>
     <div class="tile"><b>${esc(o.first)}</b><span>first meeting</span></div>
   </div>
+  <div class="sl-tools"><div class="seg sl-order" id="oord"><button type="button" data-o="old">Oldest first</button><button type="button" data-o="new">Newest first</button></div></div>
   <h2>Every dual <span class="muted small" id="oevn">· ${evs.length}</span></h2>
   ${olevels.length > 1 ? `<div class="chips" id="olv">${olevels.map((l, i) => `<button class="chip${i ? '' : ' on'}" data-l="${esc(l)}">${esc(l)}${olRec(l) ? `<span class="chip-rec">${olRec(l)}</span>` : ''}</button>`).join('')}</div>` : ''}
   <div class="list" id="oev"></div>
   ${o.bouts.length ? `<h2>Bouts vs. ${esc(oppName(o.name))} <span class="muted small">· ${o.bouts.length}</span></h2>
     <p class="muted small">Includes tournaments, not just duals.</p>
-    <div class="list">${o.bouts.slice(0, nb).map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div>
-    ${o.bouts.length > nb ? `<details><summary class="btn" style="margin-top:10px">Show all ${o.bouts.length}</summary><div class="list">${o.bouts.slice(nb).map(m => matchRow(m, { showWrestler: true, year: true })).join('')}</div></details>` : ''}` : ''}`;
-  const drawO = l => { const ev = evs.filter(e => !l || (e.level || 'Varsity') === l); document.getElementById('oev').innerHTML = ev.map(e => eventRow(e)).join('') || '<div class="empty">No duals recorded.</div>'; document.getElementById('oevn').textContent = '· ' + ev.length; };
-  drawO(olevels.length > 1 ? olevels[0] : null);
+    ${lvlChips('obt', lvlCounts(o.bouts.map(m => m.event?.level)), o.bouts.length)}<div id="obt"></div>` : ''}`;
+  let blvl = '';   // level chips on the bouts list (John 2026-12-31), same as search's "Bouts vs. these schools"
+  const drawB = () => { const el = document.getElementById('obt'); if (!el) return;
+    const bs0 = order === 'old' ? [...o.bouts].sort((a, b) => (a.event?.date || 0) - (b.event?.date || 0)) : o.bouts,   /* stable sort: a day's bouts keep their order */ row = m => matchRow(m, { showWrestler: true, year: true, v: true });
+    const bs = bs0.filter(m => !blvl || lvlName(m.event?.level) === blvl);
+    el.innerHTML = `<div class="list">${bs.slice(0, nb).map(row).join('')}</div>${bs.length > nb ? `<details><summary class="btn" style="margin-top:10px">Show all ${bs.length}</summary><div class="list">${bs.slice(nb).map(row).join('')}</div></details>` : ''}`; };
+  let lvl = olevels.length > 1 ? olevels[0] : null;
+  const drawO = () => { const ev = (order === 'old' ? [...evsNew].reverse() : evsNew).filter(e => !lvl || (e.level || 'Varsity') === lvl); document.getElementById('oev').innerHTML = ev.map(e => eventRow(e)).join('') || '<div class="empty">No duals recorded.</div>'; document.getElementById('oevn').textContent = '· ' + ev.length;
+    document.querySelectorAll('#oord button').forEach(b => b.classList.toggle('on', b.dataset.o === order)); };
+  drawO(); drawB();
   const olv = document.getElementById('olv');
-  if (olv) olv.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; olv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); drawO(b.dataset.l); };
+  if (olv) olv.onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; olv.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); lvl = b.dataset.l; drawO(); };
+  const obl = document.querySelector('.lvchips[data-for="obt"]');
+  if (obl) obl.onclick = e => { const b = e.target.closest('.chip'); if (!b) return; obl.querySelectorAll('.chip').forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-pressed', String(c === b)); }); blvl = b.dataset.l; drawB(); };
+  document.getElementById('oord').onclick = e => { const v = e.target.closest('button')?.dataset.o; if (!v || v === order) return; order = v; try { localStorage.setItem('oppOrder', v); } catch (x) {} drawO(); drawB(); };
 }
 
 /* Tournaments: every tournament Niles West entered, with its finish each year */
